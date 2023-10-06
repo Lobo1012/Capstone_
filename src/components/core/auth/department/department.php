@@ -1,0 +1,103 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Register the department user.
+ *
+ * @param object $pdo The database connection.
+ * @param string $first_name The first name input.
+ * @param string $last_name The last name input.
+ * @param string $email The email input.
+ * @param string $phone The phone input.
+ * @param string $password The password input.
+ * 
+ * @return bool Return true if register successful, else return false.
+ * @throws Exception If there was an error querying the database.
+ */
+function departmentRegister(
+    object $pdo, 
+    string $first_name,
+    string $last_name,
+    string $email, 
+    string $phone, 
+    string $password
+): bool {
+    try {
+        $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+        
+        $signup_query = <<<'SQL'
+            INSERT INTO department_user (first_name, last_name, email, phone, password)
+            VALUES (:first_name, :last_name, :email, :phone, :password);
+        SQL;
+
+        $stmt = $pdo->prepare($signup_query);
+        $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
+        $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+        $stmt->bindParam(':password', $hash, PDO::PARAM_STR);
+
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Register Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Login in the department user.
+ *
+ * @param object $pdo The database connection.
+ * @param string $email The email input.
+ * @param string $password The password input.
+ * 
+ * @return bool Return true if login successful, else return false.
+ * @throws Exception If there was an error querying the database.
+ */
+function departmentLogin(object $pdo, string $email, string $password): bool {
+    try {
+        $stmt = $pdo->prepare('SELECT * FROM department_user WHERE email = :email;');
+        $stmt->bindValue(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+        $department = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($department && password_verify($password, $department['password'])) {
+            session_regenerate_id();
+            $_SESSION['department_id'] = $department['id'];
+            $_SESSION['department_name'] = $department['first_name'] . ' ' . $department['last_name'];
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Sign In Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Logout the department user.
+ *
+ * This method logs out the department by clearing all session variables,
+ * destroying the session cookie and session itself.
+ */
+function departmentLogout(): void {
+    // Clear all session variables
+    $_SESSION = [];
+
+    // Destroy the session cookie
+    if (ini_get("session.use_cookies")) {
+        $params = session_get_cookie_params();
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $params["path"],
+            $params["domain"],
+            $params["secure"],
+            $params["httponly"]
+        );
+    }
+    session_destroy();
+}

@@ -1,0 +1,41 @@
+<div class="login-box">
+    <div class="card shadow rounded-lg">
+        <div class="card-header text-center mt-4">
+            <h4 class="text-gray-900 mt-4"><strong>Sign</strong> In.</h4>
+        </div>
+        <div class="card-body login-card-body rounded-lg">
+            <form action="../components/core/auth/department/department_login.php" id="login-form" method="post" autocomplete="on">
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="login-email">Email</label>
+                    <input type="email" class="form-control" name="login-email" id="login-email">
+                </div>
+                <!-- Password -->
+                <div class="mb-3">
+                    <label for="login-password">Password</label>
+                    <input type="password" class="form-control" name="login-password" id="login-password">
+                </div>
+                <!-- Show password -->
+                <div class="row">
+                    <div class="col-6 d-flex align-items-center">
+                        <div class="icheck-primary">
+                            <input type="checkbox" id="show_pass">
+                            <label for="show_pass">Show password</label>
+                        </div>
+                    </div>
+                </div>
+                <!-- Login button -->
+                <div class="text-center mt-2 mb-3">
+                    <button class="btn btn-block btn-primary">LOGIN</button>
+                </div>
+            </form>
+            <hr>
+            <!-- Link to forgot password -->
+            <p class="text-center">
+                <a href="../department/forgot_pass.php">Forgot password?</a>
+            </p>
+            <!-- Link to register -->
+            <p class="text-center">Don't have an Account? <a href="../department/register.php">Register!</a></p>
+        </div>
+    </div>
+</div>
