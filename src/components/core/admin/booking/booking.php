@@ -1,0 +1,69 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Create approval request.
+ * 
+ * @param object $pdo The database connection.
+ * @param string $event The event name input.
+ * @param string $organization The organization input.
+ * @param string $description The description input.
+ * @param string $venue The venue input.
+ * @param string $event_started The event_started datetime.
+ * @param string $event_ended The event_ended datetime.
+ *
+ * @return bool Returns true if the booking creation is successful, otherwise false.
+ * @throws Exception If there was an error querying the database.
+ */
+function createBooking(
+    object $pdo,
+    string $event,
+    string $organization,
+    string $description,
+    string $venue,
+    string $event_started,
+    string $event_ended
+): bool {
+    try {
+        // Heredoc syntax
+        $insert_query = <<<'SQL'
+            INSERT INTO booking (event, organization, description, venue, event_started, event_ended)
+            VALUES (:event, :organization, :description, :venue, :event_started, :event_ended);
+        SQL;
+
+        $stmt = $pdo->prepare($insert_query);
+        $stmt->bindParam(':event',  $event, PDO::PARAM_STR);
+        $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
+        $stmt->bindParam(':description', $description, PDO::PARAM_STR);
+        $stmt->bindParam(':venue', $venue, PDO::PARAM_STR);
+        $stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+        $stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Create Booking Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Fetch booking.
+ *
+ * @param object $pdo The database connection.
+ * 
+ * @return array Returns the booking data if the query is successful, otherwise 0.
+ * @throws Exception If there was an error querying the database.
+ */
+function displayBookings(object $pdo): array {
+    try {
+        $read_query = 'SELECT * FROM booking;';
+        $stmt = $pdo->prepare($read_query);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        throw new Exception('Fetch Booking Query Failed. Error: ' . $e->getMessage());
+    }
+}

@@ -1,0 +1,99 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Create a venue name.
+ * 
+ * @param object $pdo The database connection.
+ * @param string $venue_name The venue name input.
+ *
+ * @return bool Returns true if the venue name creation is successful, otherwise false.
+ * @throws Exception If there was an error querying the database.
+ */
+function creatVenueName(object $pdo, string $venue_name): bool {
+    try {
+        $stmt = $pdo->prepare('INSERT INTO venue (venue_name) VALUES (:venue_name);');
+        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Create Venue Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Fetch venue names.
+ *
+ * @param object $pdo The database connection.
+ * 
+ * @return array Returns the venue names if the venue fetch is successful, otherwise 0.
+ * @throws Exception If there was an error querying the database.
+ */
+function displayVenueNames(object $pdo): array {
+    try {
+        $query = 'SELECT * FROM venue;';
+        $stmt = $pdo->prepare($query);
+        $stmt->execute();
+        
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        throw new Exception('Fetch Venue Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+
+/**
+ * Update a venue name.
+ * 
+ * @param object $pdo The database connection.
+ * @param int $id The venue ID.
+ * @param string $venue_name The venue name input.
+ *
+ * @return bool Returns true if the venue name update is successful, otherwise false.
+ * @throws Exception If there was an error querying the database.
+ */
+function updateVenue(object $pdo, int $id, string $venue_name): bool {
+    try {
+        $stmt = $pdo->prepare('UPDATE venue SET venue_name = :venue_name WHERE id = :id;');
+        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+
+        if ($stmt->execute()) {
+            return true;
+        }
+
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Update Venue Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+
+/**
+ * Delete the venue name.
+ *
+ * @param object $pdo The database connection.
+ * @param int $venue_id The venue ID.
+ * 
+ * @return string Returns true if the venue is deleted successfully, otherwise false.
+ * @throws Exception If there was an error querying the database.
+ */
+function deleteVenueName(object $pdo, int $venue_id): bool {
+    try {
+        $query = 'DELETE FROM venue WHERE id = :venue_id;';
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':venue_id', $venue_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Delete Venue Query Failed. Error: ' . $e->getMessage());
+    }
+}

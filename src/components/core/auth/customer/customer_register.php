@@ -1,0 +1,43 @@
+<?php
+
+require_once __DIR__ . '/../../functions/session.php';
+require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/customer_validate.php';
+require_once __DIR__ . '/customer.php';
+
+// Customer register form handler
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $first_name = $_POST['register-first-name'];
+    $last_name = $_POST['register-last-name'];
+    $email = $_POST['register-email'];
+    $phone = $_POST['register-phone'];
+    $password = $_POST['register-password'];
+
+    // Validate user input and check for registration errors.
+    $error = customerRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $password);
+
+    if ($error > 0) {
+        // Redirect to the registration page with an error message.
+        messageRedirect(strval($error), '../../../../customer/register.php');
+    } else {
+        try {
+            // Attempt to register the user if validation passes.
+            $success = customerRegister($pdo, $first_name, $last_name, $email, $phone, $password);
+
+            if ($success === true) {
+                // Redirect to the login page after successful registration.
+                messageRedirect('Register Success.', '../../../../customer/index.php');
+            }
+        } catch(Exception $e) {
+            // throw and error message if registration fails.
+            throw new Exception('Register Failed. Error: ' . $e->getMessage());
+        }
+    }
+
+    // Close the database connection.
+    $pdo = null;
+
+    // Clear the message session variable.
+    $_SESSION['message'] = null;
+}

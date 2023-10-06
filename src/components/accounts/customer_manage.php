@@ -48,8 +48,9 @@
                                         <td>$image</td>
                                         <td>Tenant</td>
                                         <td><span class="badge badge-success">Active</span></td>
-                                        <td><button class='btn btn-secondary btn-sm details_acc'><i class="bi bi-search"></i> Details</button>
-                                            <button class='btn btn-primary btn-sm edit_acc'><i class="bi bi-pen-fill"></i> Edit</button>
+                                        <td>
+                                            <button class='btn btn-secondary btn-sm details_acc'><i class="bi bi-search"></i> Details</button>
+                                            <button class='btn btn-primary btn-sm editbtn'><i class="bi bi-pen-fill"></i> Edit</button>
                                             <button class='btn btn-danger btn-sm delete_acc'><i class="bi bi-trash-fill"></i> Delete</button>
                                         </td>
                                     </tr>

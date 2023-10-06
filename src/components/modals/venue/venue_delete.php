@@ -1,0 +1,24 @@
+<div class="modal fade" id="deletemodal" tabindex="-1" role="dialog" aria-labelledby="DeleteVenue" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="DeleteVenue"> Delete Venue Data </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/venue/venue_delete.php" id="venue_delete" method="POST">
+                    <input type="hidden" name="delete_id" id="delete_id">
+                    <h4> Do you want to Delete this Venue ??</h4>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-dismiss="modal"> NO </button>
+                <button name="deleteVenue" class="btn btn-danger" form="venue_delete"> Yes !! Delete it. </button>
+            </div>
+        </div>
+    </div>
+</div>
