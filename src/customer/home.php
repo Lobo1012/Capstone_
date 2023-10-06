@@ -5,11 +5,11 @@ $title = 'Home';
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/customer/customer_not_logged_in.php";
 require_once __DIR__ . "/../database/conn.php";
-require_once __DIR__ . "/../components/alerts/alerts.php";
 require_once __DIR__ . "/../components/customers/header.php";
 ?>
 <div class="wrapper">
 <?php
+require_once __DIR__ . "/../components/alerts/alerts.php";
 require_once __DIR__ . "/../components/customers/navbar.php";
 require_once __DIR__ . "/../components/customers/sidebar.php";
 require_once __DIR__ . "/../components/customers/calendar.php";

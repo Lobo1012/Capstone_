@@ -6,7 +6,6 @@
                 <div class="col-sm-6">
                     <h1>My Bookings</h1>
                 </div>
-
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
                         <li class="breadcrumb-item"><a href="home.php">Home</a></li>
@@ -17,7 +16,6 @@
             </div>
         </div>
     </section>
-
     <!-- Main content -->
     <section class="content">
         <div class="container-fluid">
@@ -28,11 +26,9 @@
                             <div class="card-header">
                                 <h3 class="card-title">Approved by <?= '$name' ?></h3>
                             </div>
-
                             <div class="card-header ">
                                 <button class='btn btn-primary btn-sm book'><i class="bi bi-plus-lg"></i> Book</button>
                             </div>
-
                             <div class="card-body">
                                 <table id="example" class="table">
                                     <thead>
@@ -45,25 +41,22 @@
                                             <th>Event Ended</th>
                                         </tr>
                                     </thead>
-
                                     <tbody>
                                         <?php
-
-                                        function fetchBookingResult($pdo) {
-                                            foreach(displayBookings($pdo) as $booking) {
-                                                echo "<tr>";
-                                                echo "<td>{$booking['event']}</td>";
-                                                echo "<td>{$booking['organization']}</td>";
-                                                echo "<td>{$booking['description']}</td>";
-                                                echo "<td>{$booking['venue']}</td>";
-                                                echo "<td>{$booking['event_started']}</td>";
-                                                echo "<td>{$booking['event_ended']}</td>";
-                                                echo "</tr>";
+                                            function fetchBookingResult($pdo) {
+                                                foreach(displayBookings($pdo) as $booking) {
+                                                    echo "<tr>";
+                                                    echo "<td>{$booking['event']}</td>";
+                                                    echo "<td>{$booking['organization']}</td>";
+                                                    echo "<td>{$booking['description']}</td>";
+                                                    echo "<td>{$booking['venue']}</td>";
+                                                    echo "<td>{$booking['event_started']}</td>";
+                                                    echo "<td>{$booking['event_ended']}</td>";
+                                                    echo "</tr>";
+                                                }
                                             }
-                                        }
 
-                                        fetchBookingResult($pdo);
-
+                                            fetchBookingResult($pdo);
                                         ?>
                                     </tbody>
                                 </table>

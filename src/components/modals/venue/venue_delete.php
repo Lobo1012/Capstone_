@@ -7,17 +7,18 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
-
             <div class="modal-body">
                 <form action="../components/core/admin/venue/venue_delete.php" id="venue_delete" method="POST">
+                    <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" id="delete_id">
-                    <h4> Do you want to Delete this Venue ??</h4>
+                    <h4> Do you want to Delete this Venue? </h4>
                 </form>
             </div>
-
             <div class="modal-footer">
+                <!-- Close button -->
                 <button class="btn btn-secondary" data-dismiss="modal"> NO </button>
-                <button name="deleteVenue" class="btn btn-danger" form="venue_delete"> Yes !! Delete it. </button>
+                <!-- Delete button -->
+                <button name="deleteVenue" class="btn btn-danger" form="venue_delete"> Yes! Delete it. </button>
             </div>
         </div>
     </div>

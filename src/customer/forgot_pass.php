@@ -1,3 +1,11 @@
-<?php require "../components/auth/header_auth.php"; ?>
-<?php require "../components/auth/customer_forgotpass.php"; ?>
-<?php require "../components/scripts/scripts.php"; ?>
+<?php
+
+$title = 'Forgot Password';
+
+require_once __DIR__ . "/../components/core/functions/session.php";
+require_once __DIR__ . "/../components/core/auth/customer/customer_logged_in.php";
+require_once __DIR__ . "/../database/conn.php";
+require_once __DIR__ . "/../components/auth/header.php";
+require_once __DIR__ . "/../components/alerts/alerts.php";
+require_once __DIR__ . "/../components/auth/customer/customer_forgot_pass.php";
+require_once __DIR__ . "/../components/scripts/scripts.php";

@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone = $_POST['register-phone'];
     $password = $_POST['register-password'];
 
-    // Validate user input and check for registration errors.
+    // Validate customer input and check for registration errors.
     $error = customerRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $password);
 
     if ($error > 0) {
@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         messageRedirect(strval($error), '../../../../customer/register.php');
     } else {
         try {
-            // Attempt to register the user if validation passes.
+            // Attempt to register the customer if validation passes.
             $success = customerRegister($pdo, $first_name, $last_name, $email, $phone, $password);
 
             if ($success === true) {
@@ -31,13 +31,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } catch(Exception $e) {
             // throw and error message if registration fails.
-            throw new Exception('Register Failed. Error: ' . $e->getMessage());
+            throw new Exception('Customer Register Failed. Error: ' . $e->getMessage());
         }
     }
 
     // Close the database connection.
     $pdo = null;
-
-    // Clear the message session variable.
-    $_SESSION['message'] = null;
 }

@@ -11,7 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['login-email'];
     $password = $_POST['login-password'];
 
-    // Validate user input and check for login errors.
+    // Validate customer input and check for login errors.
     $error = customerLoginValidator($pdo, $email, $password);
 
     if ($error > 0) {
@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         messageRedirect(strval($error), '../../../../customer/index.php');
     } else {
         try {
-            // Attempt to login the user if validation passes.
+            // Attempt to login the customer if validation passes.
             $success = customerLogin($pdo, $email, $password);
 
             if ($success === true) {
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } catch(Exception $e) {
             // throw and error message if login fails.
-            throw new Exception('Login Failed. Error: ' . $e->getMessage());
+            throw new Exception('Customer Login Failed. Error: ' . $e->getMessage());
         }
     }
 

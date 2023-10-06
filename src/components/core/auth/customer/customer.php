@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Register the user.
+ * Register the customer.
  *
  * @param object $pdo The database connection.
  * @param string $first_name The first name input.
@@ -48,7 +48,7 @@ function customerRegister(
 }
 
 /**
- * Login in the user.
+ * Login in the customer.
  *
  * @param object $pdo The database connection.
  * @param string $email The email input.
@@ -77,7 +77,7 @@ function customerLogin(object $pdo, string $email, string $password): bool {
 }
 
 /**
- * Logout the user.
+ * Logout the customer.
  *
  * This method logs out the user by clearing all session variables,
  * destroying the session cookie and session itself.

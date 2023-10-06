@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Validate all register inputs.
+ * Validate all customer register inputs.
  *
  * @param object $pdo The database connection.
  * @param string $first_name The first name input.
@@ -172,7 +172,7 @@ function validateRegisterPassword(string $password): string {
 }
 
 /**
- * Validate all login inputs.
+ * Validate all customer login inputs.
  *
  * @param object $pdo The database connection.
  * @param string $email The email input.
