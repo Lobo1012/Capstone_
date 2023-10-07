@@ -1,5 +1,5 @@
 <!-- Customer account edit -->
-<div class="modal fade" id="editmodal" tabindex="-1" role="dialog" aria-labelledby="EditCustomer" aria-hidden="true">
+<div class="modal fade" id="editCustomer" tabindex="-1" role="dialog" aria-labelledby="EditCustomer" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -29,7 +29,7 @@
                     </div>
                     <!-- Phone Number -->
                     <div class="form-group">
-                        <label> Phone Number </label>
+                        <label> Contact Number </label>
                         <input type="text" name="contact" id="contact" class="form-control" placeholder="Enter Phone Number">
                     </div>
                 </form>

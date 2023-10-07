@@ -9,6 +9,38 @@ $(function() {
         getRow(id);
         
     });
+
+    // Edit Customer Modal //
+    $(document).on('click', '.editCustomerbtn', function(e) {
+        e.preventDefault();
+        $('#editCustomer').modal('show');
+            $tr = $(this).closest('tr');
+            var data = $tr.children("td").map(function () {
+                return $(this).text();
+            }).get();
+            console.log(data);
+            $('#update_id').val(data[0]);
+            $('#fname').val(data[1]);
+            $('#lname').val(data[2]);
+            $('#email').val(data[3]);
+            $('#contact').val(data[4]);
+    });
+
+    // Delete Customer Modal //
+    $(document).on('click', '.deleteCustomer_acc', function(e) {
+        e.preventDefault();
+        $('#deletemodal').modal('show');
+            $tr = $(this).closest('tr');
+            var data = $tr.children("td").map(function () {
+                return $(this).text();
+            }).get();
+            console.log(data);
+            $('#update_id').val(data[0]);
+            $('#fname').val(data[1]);
+            $('#lname').val(data[2]);
+            $('#email').val(data[3]);
+            $('#contact').val(data[4]);
+    });
     
     // Delete Modal //
     $(document).on('click', '.delete', function(e) {
