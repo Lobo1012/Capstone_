@@ -1,3 +1,4 @@
+<!-- Department booking form -->
 <div class="modal fade" id="book">
     <div class="modal-dialog">
         <div class="modal-content">

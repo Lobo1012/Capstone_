@@ -1,3 +1,4 @@
+<!-- Customer event request form -->
 <div class="modal fade" id="request">
     <div class="modal-dialog">
         <div class="modal-content">

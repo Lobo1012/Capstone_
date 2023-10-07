@@ -35,6 +35,7 @@
                 <a href="#" class="dropdown-item dropdown-footer">See All Notifications</a>
             </div>
         </li>
+        <!-- logout -->
         <li class="nav-item">
             <a class="nav-link" data-widget="control-sidebar" data-controlsidebar-slide="true" href="#" role="button">
                 <h5><i class="bi bi-box-arrow-right logout"></i></h5>
@@ -42,4 +43,3 @@
         </li>
     </ul>
 </nav>
-<!-- /.navbar -->

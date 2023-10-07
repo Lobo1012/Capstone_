@@ -1,3 +1,4 @@
+<!-- Register content -->
 <div class="register-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center">

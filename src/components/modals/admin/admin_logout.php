@@ -1,3 +1,4 @@
+<!-- Admin Logout -->
 <div class="modal fade" id="logout">
     <div class="modal-dialog">
         <div class="modal-content">

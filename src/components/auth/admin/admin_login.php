@@ -1,3 +1,4 @@
+<!-- Login content -->
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center mt-4">

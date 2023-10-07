@@ -1,3 +1,4 @@
+<!-- Department account delete -->
 <div class="modal fade" id="deletemodal" tabindex="-1" role="dialog" aria-labelledby="DeleteCustomer"aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
