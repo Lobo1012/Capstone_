@@ -46,3 +46,4 @@
 <script src="../dist/js/modal.js"></script>
 <script src="../dist/js/select.js"></script>
 <script src="../dist/js/timepicker.js"></script>
+<script src="../dist/js/form.js"></script>

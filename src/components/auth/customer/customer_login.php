@@ -8,20 +8,20 @@
             <form action="../components/core/auth/customer/customer_login.php" id="login-form" method="post" autocomplete="on">
                 <!-- Email -->
                 <div class="mb-3">
-                    <label for="login-email">Email</label>
-                    <input type="email" class="form-control" name="login-email" id="login-email">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" name="login-email" id="email">
                 </div>
                 <!-- Password -->
                 <div class="mb-3">
-                    <label for="login-password">Password</label>
-                    <input type="password" class="form-control" name="login-password" id="login-password">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-control" name="login-password" id="password">
                 </div>
                 <!-- Show password -->
                 <div class="row">
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
-                            <input type="checkbox" id="show_pass">
-                            <label for="show_pass">Show password</label>
+                            <input type="checkbox" id="toggle-password" onclick="togglePassword()">
+                            <label for="toggle-password">Show password</label>
                         </div>
                     </div>
                 </div>

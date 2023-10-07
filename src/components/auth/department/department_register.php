@@ -10,39 +10,39 @@
                     <!-- First name -->
                     <div class="col">
                         <div class="mb-2">
-                            <label for="register-firstname">Firstname</label>
-                            <input type="text" class="form-control" name="register-first-name" id="register-firstname">
+                            <label for="firstname">Firstname</label>
+                            <input type="text" class="form-control" name="register-first-name" id="firstname">
                         </div>
                     </div>
                     <!-- Last name -->
                     <div class="col">
                         <div class="mb-2">
-                            <label for="register-lastname">Lastname</label>
-                            <input type="text" class="form-control" name="register-last-name" id="register-lastname">
+                            <label for="lastname">Lastname</label>
+                            <input type="text" class="form-control" name="register-last-name" id="lastname">
                         </div>
                     </div>
                 </div>
                 <!-- Email -->
                 <div class="mb-2">
-                    <label for="register-email">Email</label>
-                    <input type="email" class="form-control" name="register-email" id="register-email">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" name="register-email" id="email">
                 </div>
                 <!-- Contact -->
                 <div class="mb-2">
-                    <label for="register-phone">Contact no.</label>
-                    <input type="number" class="form-control" name="register-phone" id="register-phone">
+                    <label for="phone">Contact no.</label>
+                    <input type="number" class="form-control" name="register-phone" id="phone">
                 </div>
                 <!-- Password -->
                 <div class="mb-2">
-                    <label for="register-password">Password</label>
-                    <input type="password" class="form-control" name="register-password" id="register-password">
+                    <label for="password">Password</label>
+                    <input type="password" class="form-control" name="register-password" id="password">
                 </div>
                 <!-- Show password -->
                 <div class="row">
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
-                            <input type="checkbox" id="show_pass">
-                            <label for="show_pass">Show password</label>
+                            <input type="checkbox" id="toggle-password" onclick="togglePassword()">
+                            <label for="toggle-password">Show password</label>
                         </div>
                     </div>
                 </div>

@@ -8,20 +8,20 @@
             <form action="../components/core/auth/admin/admin_login.php" method="post">
                 <!-- Username -->
                 <div class="mb-3">
-                    <label>Username</label>
-                    <input name="admin-username" type="text" class="form-control">
+                    <label for="username">Username</label>
+                    <input type="text" name="admin-username" id="username" class="form-control">
                 </div>
                 <!-- Password -->
                 <div class="mb-3">
-                    <label>Password</label>
-                    <input name="admin-password" type="password" class="form-control">
+                    <label for="password">Password</label>
+                    <input type="password" name="admin-password" id="password" class="form-control">
                 </div>
                 <!-- Show password -->
                 <div class="row">
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
-                            <input type="checkbox" id="show_pass">
-                            <label for="show_pass">Show password</label>
+                            <input type="checkbox" id="toggle-password" onclick="togglePassword()">
+                            <label for="toggle-password">Show password</label>
                         </div>
                     </div>
                 </div>
