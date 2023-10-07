@@ -1,9 +1,16 @@
-<?php require "../components/admin/header.php"; ?>
-    <div class="wrapper">
-        <?php require "../components/admin/navbar.php"; ?>
-        <?php require "../components/admin/sidebar.php"; ?>
-        <?php require "../components/admin/event-list.php"; ?>
-        <?php require "../components/modals/modal.php"; ?>
-        <?php require "../components/scripts/scripts.php"; ?>
-        <?php require "../components/admin/footer.php"; ?>
-    </div>
+<?php
+
+$title = 'Admin Info';
+
+require_once __DIR__ . "/../components/admin/head.php";
+
+require_once __DIR__ . "/../components/admin/wrapper_open.php";
+require_once __DIR__ . "/../components/admin/navbar.php";
+require_once __DIR__ . "/../components/admin/sidebar.php";
+// events file here
+require_once __DIR__ . "/../components/modals/modal.php";
+require_once __DIR__ . "/../components/admin/footer.php";
+require_once __DIR__ . "/../components/admin/wrapper_close.php";
+
+require_once __DIR__ . "/../components/scripts/scripts.php";
+require_once __DIR__ . "/../components/admin/foot.php";
