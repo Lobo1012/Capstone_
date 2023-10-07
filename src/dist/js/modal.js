@@ -32,39 +32,6 @@ $(function() {
         $('#logout').modal('show');
         
     });
- // Edit Customers //
-    $(document) .on('click', '.editbtn', function(e) {
-        e.preventDefault();
-        $('#editmodal').modal('show');
-            $tr = $(this).closest('tr');
-            var data = $tr.children("td").map(function () {
-                return $(this).text();
-            }).get();
-            console.log(data);
-            $('#update_id').val(data[0]);
-            $('#fname').val(data[1]);
-            $('#lname').val(data[2]);
-            $('#email').val(data[3]);
-            $('#contact').val(data[4]);
-            $('#password').val(data[6]);
-    }); 
-
-    // Add Venue //
-    $(document).on('click', '#addVenueModal', function () {
-        $('#addmodal').modal('show');
-    });
-    // Edit Venue //
-    $(document) .on('click', '.editVenuebtn', function(e) {
-        e.preventDefault();
-        $('#editmodal').modal('show');
-            $tr = $(this).closest('tr');
-            var data = $tr.children("td").map(function () {
-                return $(this).text();
-            }).get();
-            console.log(data);
-            $('#venue_id').val(data[0]);
-            $('#venue_name').val(data[1]);
-    }); 
 
     // Request Modal //
     $(document).on('click', '.request', function(e) {
@@ -81,7 +48,6 @@ $(function() {
         const id = $(this).data('id');
         getRow(id);
     });
-});
 
     // Update Profile //
     $(document).on('click', '.update_profile', function(e) {

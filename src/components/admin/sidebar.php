@@ -11,30 +11,30 @@
             <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent nav-legacy" data-widget="treeview" role="menu" data-accordion="false">
             <li class="nav-header">Monitor</li>
             <li class="nav-item"><a href="../admin/home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i><p class="ml-2">Dashboard</p></a></li>
-            <li class="nav-item"><a href="../admin/approved.php" class="nav-link"><i class="nav-icon bi bi-clipboard2-check-fill"></i><p class="ml-2">Approved-List</p></a></li>
+            <li class="nav-item"><a href="../admin/approvals.php" class="nav-link"><i class="nav-icon bi bi-clipboard2-check-fill"></i><p class="ml-2">Approved-List</p></a></li>
             <li class="nav-item"><a href="../admin/bookings.php" class="nav-link"><i class="nav-icon bi bi-book-fill"></i><p class="ml-2">Book-List</p></a></li>
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-people-fill"></i><p class="ml-2">Manage Accounts<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="../admin/admin_acc.php" class="nav-link">
+                <a href="../admin/admin-account.php" class="nav-link">
                 <i class="nav-icon bi bi-person-fill-lock"></i>
                   <p class="ml-2">Admin</p>
                 </a>
               </li>
               <li class="nav-item">
-                <a href="../admin/customer_acc.php" class="nav-link">
+                <a href="../admin/customer-account.php" class="nav-link">
                 <i class="nav-icon bi bi-person-lines-fill"></i>
                   <p class="ml-2">Customers</p>
                 </a>
               </li>
               <li class="nav-item">
-                <a href="../admin/dept_acc.php" class="nav-link">
+                <a href="../admin/department-account.php" class="nav-link">
                 <i class="nav-icon bi bi-person-lines-fill"></i>
                   <p class="ml-2">Department</p>
                 </a>
               </li>
               <li class="nav-item">
-                <a href="../admin/approver_acc.php" class="nav-link">
+                <a href="../admin/approver-account.php" class="nav-link">
                 <i class="nav-icon bi bi-person-check-fill"></i>
                   <p class="ml-2">Approvers</p>
                 </a>
