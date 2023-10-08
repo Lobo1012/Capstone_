@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($booking_error > 0) {
         // Redirect to the booking page with an error message.
-        messageRedirect(strval($booking_error), "../../../../customers/book.php");
+        messageRedirect(strval($booking_error), "../../../../customer/book.php");
     } else {
         if (empty($id)) {
             try {
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 if ($success === true) {
                     // Redirect to the booking page after successful book a schedule.
-                    redirect('../../../../customers/book.php');
+                    redirect('../../../../customer/book.php');
                 }
             } catch(Exception $e) {
                 // throw and error message if the booking fails.

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Login in admin admin.
+ * Login the admin .
  *
  * @param object $pdo The database connection.
  * @param string $username The username input.
@@ -22,7 +22,7 @@ function adminLogin(object $pdo, string $username, string $password): bool {
         if ($admin && password_verify($password, $admin['password'])) {
             session_regenerate_id();
             $_SESSION['admin_id'] = $admin['id'];
-            $_SESSION['admin_name'] = $admin['username'];
+            $_SESSION['admin_username'] = $admin['username'];
             return true;
         }
         return false;
@@ -34,7 +34,7 @@ function adminLogin(object $pdo, string $username, string $password): bool {
 /**
  * Logout the admin.
  *
- * This method logs out the user by clearing all session variables,
+ * This method logs out the admin by clearing all session variables,
  * destroying the session cookie and session itself.
  */
 function adminLogout(): void {

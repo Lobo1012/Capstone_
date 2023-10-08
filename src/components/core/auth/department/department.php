@@ -27,7 +27,7 @@ function departmentRegister(
         $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         
         $signup_query = <<<'SQL'
-            INSERT INTO department_user (first_name, last_name, email, phone, password)
+            INSERT INTO department_users (first_name, last_name, email, phone, password)
             VALUES (:first_name, :last_name, :email, :phone, :password);
         SQL;
 
@@ -59,7 +59,7 @@ function departmentRegister(
  */
 function departmentLogin(object $pdo, string $email, string $password): bool {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM department_user WHERE email = :email;');
+        $stmt = $pdo->prepare('SELECT * FROM department_users WHERE email = :email;');
         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
         $department = $stmt->fetch(PDO::FETCH_ASSOC);

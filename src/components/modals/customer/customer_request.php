@@ -6,7 +6,7 @@
                 <h4 class="modal-title"><b>Request new</b></h4>
             </div>
             <div class="modal-body">
-                <form action="../components/core/admin/approval/approval_create.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
+                <form action="../components/core/admin/approval/approval_request.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
                     <!-- Organization -->

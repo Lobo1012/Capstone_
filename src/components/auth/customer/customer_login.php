@@ -1,22 +1,25 @@
-<!-- Login content -->
+<!-- Customer Login Content -->
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center mt-4">
             <h4 class="text-gray-900 mt-4"><strong>Sign</strong> In.</h4>
         </div>
+
         <div class="card-body login-card-body rounded-lg">
             <form action="../components/core/auth/customer/customer_login.php" id="login-form" method="post" autocomplete="on">
-                <!-- Email -->
+                <!-- Email Input -->
                 <div class="mb-3">
                     <label for="email">Email</label>
                     <input type="email" class="form-control" name="login-email" id="email">
                 </div>
-                <!-- Password -->
+
+                <!-- Password Input -->
                 <div class="mb-3">
                     <label for="password">Password</label>
                     <input type="password" class="form-control" name="login-password" id="password">
                 </div>
-                <!-- Show password -->
+
+                <!-- Show Password Checkbox -->
                 <div class="row">
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
@@ -25,17 +28,21 @@
                         </div>
                     </div>
                 </div>
-                <!-- Login button -->
+
+                <!-- Login Button -->
                 <div class="text-center mt-2 mb-3">
                     <button class="btn btn-block btn-primary">LOGIN</button>
                 </div>
             </form>
+
             <hr>
-            <!-- Link to forgot password -->
+
+            <!-- Forgot Password Link -->
             <p class="text-center">
-                <a href="../customer/forgot_pass.php">Forgot password?</a>
+                <a href="../customer/forgot-password.php">Forgot password?</a>
             </p>
-            <!-- Link to register -->
+
+            <!-- register Link -->
             <p class="text-center">Don't have an Account? <a href="../customer/register.php">Register!</a></p>
         </div>
     </div>
