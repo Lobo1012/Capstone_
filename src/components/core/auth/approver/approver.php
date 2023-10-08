@@ -1,0 +1,100 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Register the approver.
+ *
+ * @param object $pdo The database connection.
+ * @param string $username The username input.
+ * @param string $email The email input.
+ * @param string $phone The phone input.
+ * @param string $password The password input.
+ * 
+ * @return bool Return true if register successful, else return false.
+ * @throws Exception If there was an error querying the database.
+ */
+function approverRegister(
+    object $pdo, 
+    string $username,
+    string $email, 
+    string $phone, 
+    string $password
+): bool {
+    try {
+        $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+        
+        $signup_query = <<<'SQL'
+            INSERT INTO approver (username, email, phone, password)
+            VALUES (:username, :email, :phone, :password);
+        SQL;
+
+        $stmt = $pdo->prepare($signup_query);
+        $stmt->bindParam(':username', $username, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+        $stmt->bindParam(':password', $hash, PDO::PARAM_STR);
+
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Register Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Login in the approver.
+ *
+ * @param object $pdo The database connection.
+ * @param string $username The username input.
+ * @param string $password The password input.
+ * 
+ * @return bool Return true if login successful, else return false.
+ * @throws Exception If there was an error querying the database.
+ */
+function approverLogin(object $pdo, string $username, string $password): bool {
+    try {
+        $stmt = $pdo->prepare('SELECT * FROM approver WHERE username = :username;');
+        $stmt->bindValue(':username', $username, PDO::PARAM_STR);
+        $stmt->execute();
+        $approver = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($approver && password_verify($password, $approver['password'])) {
+            session_regenerate_id();
+            $_SESSION['approver_id'] = $approver['id'];
+            $_SESSION['approver_username'] = $approver['username'];
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Sign In Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Logout the approver.
+ *
+ * This method logs out the approver by clearing all session variables,
+ * destroying the session cookie and session itself.
+ */
+function approverLogout(): void {
+    // Clear all session variables
+    $_SESSION = [];
+
+    // Destroy the session cookie
+    if (ini_get("session.use_cookies")) {
+        $params = session_get_cookie_params();
+        setcookie(
+            session_name(),
+            '',
+            time() - 42000,
+            $params["path"],
+            $params["domain"],
+            $params["secure"],
+            $params["httponly"]
+        );
+    }
+    session_destroy();
+}
