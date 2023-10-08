@@ -152,7 +152,7 @@
                 <h4 class="modal-title"><b>Request new</b></h4>
             </div>
             <div class="modal-body">
-                <form class="form-horizontal" method="POST" action="positions_edit.php">
+                <form class="form-horizontal" method="POST" action="payment.php">
                     <input type="hidden" class="id" name="id">
 
                     <!-- Organization -->
@@ -201,6 +201,7 @@
             <div class="modal-header">
                 <h4 class="modal-title"><b>Book new</b></h4>
             </div>
+
             <div class="modal-body">
                 <form class="form-horizontal" method="POST" action="positions_edit.php">
                     <input type="hidden" class="id" name="id">
@@ -344,6 +345,146 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default btn-sm pull-left" data-dismiss="modal"> Close</button>
                     <a class="btn btn-primary btn-sm" href="">submit</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- detail Account -->
+<div class="modal fade" id="detail_acc">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Account Detail</h4>
+            </div>
+
+            <!-- Details -->
+            <div class="modal-body">
+                <div class="container-fluid">
+                    <dl>
+                        <dt class="text-muted">Id</dt>
+                        <dd id="event-name" class="fw-bold fs-4"></dd>
+
+                        <dt class="text-muted">Name</dt>
+                        <dd id="description"></dd>
+
+                        <dt class="text-muted">Email</dt>
+                        <dd id="venue"></dd>
+
+                        <dt class="text-muted">Contact</dt>
+                        <dd id="start"></dd>
+
+                        <dt class="text-muted">Role</dt>
+                        <dd id="end"></dd>
+                    </dl>
+                </div>
+            </div>
+
+            <!-- Close Button -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit account -->
+<div class="modal fade" id="edit_acc">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><b>Edit Account</b></h4>
+            </div>
+            <div class="modal-body">
+                <form class="form-horizontal" method="POST" action="edit_acc.php">
+                    <input type="hidden" class="id" name="id">
+
+                    <!-- Firstname -->
+                    <div class="form-group">
+                        <label for="edit_acc_first" class="col-sm-3 control-label">Firstname</label>
+                        <div class="col-sm-12">
+                            <input type="text" class="form-control" id="edit_acc_first" name="edit_acc_first">
+                        </div>
+                    </div>
+
+                    <!-- Last name -->
+                    <div class="form-group">
+                        <label for="edit_acc_last" class="col-sm-3 control-label">Lastname</label>
+                        <div class="col-sm-12">
+                            <input type="text" class="form-control" id="edit_acc_last" name="edit_acc_last">
+                        </div>
+                    </div>
+
+
+                    <!-- Role -->
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <label>Select Role</label>
+                            <select data-placeholder="Choose role" data-allow-clear="1">
+                                <option></option> 
+                                <option>Admin</option>
+                                <option>Dept head</option>
+                                <option>Approver</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="edit_acc_email" class="col-sm-3 control-label">Email</label>
+                        <div class="col-sm-12">
+                            <input type="email" class="form-control" id="edit_acc_email" name="edit_acc_email" required>
+                        </div>
+                    </div>
+
+                    <!-- Number -->
+                    <div class="form-group">
+                        <label for="edit_acc_contact" class="col-sm-3 control-label">Contact No.</label>
+                        <div class="col-sm-12">
+                            <input type="number" class="form-control" id="edit_acc_contact" name="edit_acc_contact">
+                        </div>
+                    </div>
+
+                    <!-- Photo -->
+                    <div class="form-group">
+                        <label for="edit_acc_contact" class="col-sm-3 control-label">Profile Photo</label>
+                        <div class="col-sm-12">
+                        <input type="file" name="file" />
+                        </div>
+                    </div>
+                </div>
+
+
+                <!--Button -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary btn-sm" name="edit"> Update</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- delete account -->
+<div class="modal fade" id="delete_acc">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><b>Delete?</b></h4>
+            </div>
+            <div class="modal-body">
+                <form class="form-horizontal" method="POST" action="delect_acc.php">
+                    <input type="hidden" class="id" name="id">
+                    <div class="text-center">
+                        <h3 class="bold description"></h3>
+                    </div>
+                </div>
+
+                <!-- Update Button -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default btn-sm pull-left" data-dismiss="modal"> Close</button>
+                    <a class="btn btn-danger btn-sm" href="">Delete</a>
                 </form>
             </div>
         </div>
