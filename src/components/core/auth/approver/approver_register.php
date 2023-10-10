@@ -8,13 +8,14 @@ require_once __DIR__ . '/approver.php';
 
 // Approver register form handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $username = $_POST['register-username'];
+    $first_name = $_POST['register-firstname'];
+    $last_name = $_POST['register-lastname'];
     $email = $_POST['register-email'];
     $phone = $_POST['register-phone'];
     $password = $_POST['register-password'];
 
     // Validate approver input and check for registration errors.
-    $error = approverRegisterValidator($pdo, $username, $email, $phone, $password);
+    $error = approverRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $password);
 
     if ($error > 0) {
         // Redirect to the registration page with an error message.
@@ -22,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to register the approver if validation passes.
-            $success = approverRegister($pdo, $username, $email, $phone, $password);
+            $success = approverRegister($pdo, $first_name, $last_name, $email, $phone, $password);
 
             if ($success === true) {
                 // Redirect to the login page after successful registration.

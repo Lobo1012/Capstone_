@@ -45,7 +45,7 @@ CREATE TABLE approval (
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP,
   time_rejected TIMESTAMP,
-  time_cancelled TIMESTAMP
+  countdown TIMESTAMP NOT NULL
 );
 
 CREATE TABLE booking (
