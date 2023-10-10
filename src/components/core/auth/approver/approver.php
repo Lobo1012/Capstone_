@@ -6,7 +6,8 @@ declare(strict_types=1);
  * Register the approver.
  *
  * @param object $pdo The database connection.
- * @param string $username The username input.
+ * @param string $first_name The first name input.
+ * @param string $last_name The last name input.
  * @param string $email The email input.
  * @param string $phone The phone input.
  * @param string $password The password input.
@@ -16,7 +17,8 @@ declare(strict_types=1);
  */
 function approverRegister(
     object $pdo, 
-    string $username,
+    string $first_name,
+    string $last_name,
     string $email, 
     string $phone, 
     string $password
@@ -25,12 +27,13 @@ function approverRegister(
         $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         
         $signup_query = <<<'SQL'
-            INSERT INTO approver (username, email, phone, password)
-            VALUES (:username, :email, :phone, :password);
+            INSERT INTO approver (first_name, last_name, email, phone, password)
+            VALUES (:first_name, :last_name, :email, :phone, :password);
         SQL;
 
         $stmt = $pdo->prepare($signup_query);
-        $stmt->bindParam(':username', $username, PDO::PARAM_STR);
+        $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
+        $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':password', $hash, PDO::PARAM_STR);
@@ -48,23 +51,23 @@ function approverRegister(
  * Login in the approver.
  *
  * @param object $pdo The database connection.
- * @param string $username The username input.
+ * @param string $email The email input.
  * @param string $password The password input.
  * 
  * @return bool Return true if login successful, else return false.
  * @throws Exception If there was an error querying the database.
  */
-function approverLogin(object $pdo, string $username, string $password): bool {
+function approverLogin(object $pdo, string $email, string $password): bool {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM approver WHERE username = :username;');
-        $stmt->bindValue(':username', $username, PDO::PARAM_STR);
+        $stmt = $pdo->prepare('SELECT * FROM approver WHERE email = :email;');
+        $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
         $approver = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($approver && password_verify($password, $approver['password'])) {
             session_regenerate_id();
             $_SESSION['approver_id'] = $approver['id'];
-            $_SESSION['approver_username'] = $approver['username'];
+            $_SESSION['approver_name'] = $approver['first_name'] . ' ' . $approver['last_name'];
             return true;
         }
         return false;
@@ -76,7 +79,7 @@ function approverLogin(object $pdo, string $username, string $password): bool {
 /**
  * Logout the approver.
  *
- * This method logs out the approver by clearing all session variables,
+ * This method logs out the user by clearing all session variables,
  * destroying the session cookie and session itself.
  */
 function approverLogout(): void {
