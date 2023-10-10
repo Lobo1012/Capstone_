@@ -53,7 +53,7 @@ function validateCustomerInputs(string $firstname, string $lastname, string $ema
  */
 function validateCustomerEmail(object $pdo, string $email): string {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM customers WHERE email = :email AND id != :id;');
+        $stmt = $pdo->prepare('SELECT * FROM customer WHERE email = :email AND id != :id;');
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
@@ -84,7 +84,7 @@ function validatePhone( object $pdo, string $phone, int $id): string {
         return 'Phone number can only contain digits.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT * FROM customers WHERE phone = :phone AND id != :id;');
+            $stmt = $pdo->prepare('SELECT * FROM customer WHERE phone = :phone AND id != :id;');
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
             $stmt->bindParam(':id', $id, PDO::PARAM_INT);
             $stmt->execute();

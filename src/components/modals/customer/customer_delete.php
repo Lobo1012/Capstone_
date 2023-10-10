@@ -13,15 +13,15 @@
                     <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" id="delete_id">
                     <!-- Hidden first name -->
-                    <input type="hidden" name="fname" id="fname">
+                    <input type="hidden" name="fname" id="delete_fname">
                     <!-- Hidden last name -->
-                    <input type="hidden" name="lname" id="lname">
+                    <input type="hidden" name="lname" id="delete_lname">
                     <!-- Hidden email -->
-                    <input type="hidden" name="email" id="email">
+                    <input type="hidden" name="email" id="delete_email">
                     <!-- Hidden contact -->
-                    <input type="hidden" name="contact" id="contact">
+                    <input type="hidden" name="contact" id="delete_contact">
                     <!-- Hidden password -->
-                    <input type="hidden" name="password" id="password">
+                    <input type="hidden" name="password" id="delete_password">
                     <h4> Do you want to delete this Data? </h4>
                 </div>
                 <div class="modal-footer">
