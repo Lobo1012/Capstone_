@@ -8,19 +8,11 @@
         <div class="card-body login-card-body rounded-lg">
             <form action="../components/core/auth/approver/approver_register.php" id="register-form" method="post" autocomplete="on">
                 <div class="row">
-                    <!-- Firstname Input -->
+                    <!-- Username Input -->
                     <div class="col">
                         <div class="mb-2">
-                            <label for="firstname">First name</label>
-                            <input type="text" class="form-control" name="register-firstname" id="firstname">
-                        </div>
-                    </div>
-
-                    <!-- Lastname Input -->
-                    <div class="col">
-                        <div class="mb-2">
-                            <label for="lastname">Last name</label>
-                            <input type="text" class="form-control" name="register-lastname" id="lastname">
+                            <label for="username">Username</label>
+                            <input type="text" class="form-control" name="register-username" id="username">
                         </div>
                     </div>
                 </div>

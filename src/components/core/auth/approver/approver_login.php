@@ -8,11 +8,11 @@ require_once __DIR__ . '/approver.php';
 
 // Approver login form handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $email = $_POST['login-email'];
+    $username = $_POST['login-username'];
     $password = $_POST['login-password'];
 
     // Validate approver input and check for login errors.
-    $error = approvalLoginValidator($pdo, $email, $password);
+    $error = approverLoginValidator($pdo, $username, $password);
 
     if ($error > 0) {
         // Redirect to the login page with an error message.
@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to login the approver if validation passes.
-            $success = approverLogin($pdo, $email, $password);
+            $success = approverLogin($pdo, $username, $password);
 
             if ($success === true) {
                 // Redirect to the home page after successful login.

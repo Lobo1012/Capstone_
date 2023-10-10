@@ -6,8 +6,7 @@ declare(strict_types=1);
  * Validate all approver register inputs.
  *
  * @param object $pdo The database connection.
- * @param string $first_name The first name input.
- * @param string $last_name The last name input.
+ * @param string $username The username input.
  * @param string $email The email input.
  * @param string $phone The phone input.
  * @param string $password The password input.
@@ -16,16 +15,15 @@ declare(strict_types=1);
  */
 function approverRegisterValidator(
     object $pdo,
-    string $first_name,
-    string $last_name,
+    string $username,
     string $email, 
     string $phone, 
     string $password
 ): string {
-    if ($inputs_error = validateregisterInputs($first_name, $last_name, $email, $phone, $password)) {
+    if ($inputs_error = validateregisterInputs($username, $email, $phone, $password)) {
         return $inputs_error;
-    } elseif ($fullname_error = validateregisterFullname($first_name, $last_name)) {
-        return $fullname_error;
+    } elseif ($username_error = validateregisterUsername($pdo, $username)) {
+        return $username_error;
     } elseif ($email_error = validateregisterEmail($pdo, $email)) {
         return $email_error;
     } elseif ($phone_error = validateregisterPhone($pdo, $phone)) {
@@ -39,8 +37,7 @@ function approverRegisterValidator(
 /**
  * Validate input fields.
  * 
- * @param string $first_name The first name input.
- * @param string $last_name The last name input.
+ * @param string $username The username input.
  * @param string $email The email input.
  * @param string $phone The phone input.
  * @param string $password The password input.
@@ -48,15 +45,13 @@ function approverRegisterValidator(
  * @return string An error message if there is an empty inputs, else return an empty string.
  */
 function validateRegisterInputs(
-    string $first_name,
-    string $last_name,
+    string $username,
     string $email,
     string $phone,
     string $password
 ): string {
     if (
-        empty($first_name) || 
-        empty($last_name) || 
+        empty($username) ||  
         empty($email) || 
         empty($phone) || 
         empty($password)
@@ -74,19 +69,24 @@ function validateRegisterInputs(
  *
  * @return string An error message if the input is invalid, else return empty string.
  */
-function validateRegisterFullname(string $first_name,string $last_name): string {
-    if (strlen($first_name) < 2) {
-        return 'First name is too short.';
-    } elseif (strlen($first_name) > 50) {
-        return 'First name is too long.';
-    } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $first_name)) {
-        return 'Please enter a valid first name.';
-    } elseif (strlen($last_name) < 2) {
-        return 'Last name is too short.';
-    } elseif (strlen($last_name) > 50) {
-        return 'Last name is too long.';
-    } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $last_name)) {
-        return 'Please enter a valid last name.';
+function validateRegisterUsername(object $pdo, string $username): string {
+    if (strlen($username) < 2) {
+        return 'Username is too short.';
+    } elseif (strlen($username) > 50) {
+        return 'Username is too long.';
+    } else {
+        try {
+            $stmt = $pdo->prepare('SELECT * FROM approver WHERE username = :username;');
+            $stmt->bindParam(':username', $username, PDO::PARAM_STR);
+            $stmt->execute();
+
+            if ($stmt->rowCount() > 0) {
+                return 'Username is already exist.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Username Validate Query Failed. Error: ' . $e->getMessage());
+        }
     }
     return '';
 }
@@ -172,20 +172,20 @@ function validateRegisterPassword(string $password): string {
 }
 
 /**
- * Validate all customer login inputs.
+ * Validate all approver login inputs.
  *
  * @param object $pdo The database connection.
- * @param string $email The email input.
+ * @param string $username The username input.
  * @param string $password The password input.
  * 
  * @return array An array of error messages for each input.
  */
-function approvalLoginValidator(object $pdo, string $email, string $password): string {
-    if ($input_error = validateloginInputs($email, $password)) {
+function approverLoginValidator(object $pdo, string $username, string $password): string {
+    if ($input_error = validateloginInputs($username, $password)) {
         return $input_error;
-    } elseif ($email_error = validateloginEmail($pdo, $email)) {
-        return $email_error;
-    } elseif ($password_error = validateloginPassword($pdo, $email, $password)) {
+    } elseif ($username_error = validateloginUsername($pdo, $username)) {
+        return $username_error;
+    } elseif ($password_error = validateloginPassword($pdo, $username, $password)) {
         return $password_error;
     }
     return '';
@@ -194,43 +194,39 @@ function approvalLoginValidator(object $pdo, string $email, string $password): s
 /**
  * Validate input fields.
  * 
- * @param string $email The email input.
+ * @param string $username The username input.
  * @param string $password The password input.
  *
  * @return string An error message if there is an empty inputs, else return an empty string.
  */
-function validateLoginInputs(string $email, string $password): string {
-    if (empty($email) || empty($password)) {
+function validateLoginInputs(string $username, string $password): string {
+    if (empty($username) || empty($password)) {
         return 'Fill all input fields.';
     }
     return '';
 }
 
 /**
- * Validate the email address if it is not registered in the database.
+ * Validate the username if it is not registered in the database, check using email.
  *
  * @param object $pdo The database connection.
  * @param string $email The email input.
  * 
- * @return string An error message if the email is not registered, else return an empty string.
+ * @return string An error message if the usename is not registered, else return an empty string.
  * @throws Exception If there was an error querying the database.
  */
-function validateLoginEmail(object $pdo, string $email): string {
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        return 'Please enter a valid email.';
-    } else {
-        try {
-            $stmt = $pdo->prepare('SELECT * FROM approver WHERE email = :email;');
-            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-            $stmt->execute();
+function validateLoginUsername(object $pdo, string $username): string {
+    try {
+        $stmt = $pdo->prepare('SELECT * FROM approver WHERE (username = :username);');
+        $stmt->bindParam(':username', $username, PDO::PARAM_STR);
+        $stmt->execute();
 
-            if ($stmt->rowCount() === 0) {
-                return 'Email is not registered.';
-            }
-            return '';
-        } catch (Exception $e) {
-            throw new Exception('Email Validate Query Failed. Error: ' . $e->getMessage());
+        if ($stmt->rowCount() === 0) {
+            return 'Username is not registered.';
         }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Username Validate Query Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -238,17 +234,17 @@ function validateLoginEmail(object $pdo, string $email): string {
  * Check if the provided password matches the hashed password in the database.
  *
  * @param object $pdo The database connection.
- * @param string $email The email input.
+ * @param string $username The username input.
  * @param string $password The password input.
  * 
  * @return string An error message if the password doesn't match, else return an empty string.
  * @throws Exception If there was an error querying the database.
  */
-function validateLoginPassword(object $pdo, string $email, string $password): string {
+function validateLoginPassword(object $pdo, string $username, string $password): string {
     try {
-        $query = 'SELECT password FROM approver WHERE email = :email;';
+        $query = 'SELECT password FROM approver WHERE username = :username;';
         $stmt = $pdo->prepare($query);
-        $stmt->bindValue(':email', $email, PDO::PARAM_STR);
+        $stmt->bindValue(':username', $username, PDO::PARAM_STR);
         $stmt->execute();
         $hashed_password = (string) $stmt->fetchColumn();
 

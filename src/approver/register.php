@@ -1,6 +1,6 @@
 <?php
 
-$title = 'Approver Register';
+$title = 'Login';
 
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/approver/approver_logged_in.php";

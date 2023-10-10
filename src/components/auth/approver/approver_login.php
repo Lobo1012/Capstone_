@@ -7,10 +7,10 @@
 
         <div class="card-body login-card-body rounded-lg">
             <form action="../components/core/auth/approver/approver_login.php" id="login-form" method="post" autocomplete="on">
-                <!-- Email Input -->
+                <!-- Username Input -->
                 <div class="mb-3">
-                    <label for="email">Email</label>
-                    <input type="email" class="form-control" name="login-email" id="email">
+                    <label for="username">Username</label>
+                    <input type="text" class="form-control" name="login-username" id="username">
                 </div>
 
                 <!-- Password Input -->
