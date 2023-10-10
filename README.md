@@ -2,4 +2,4 @@
 Project 
 
 
-alerts will be added soon
+alerts and session is on alerts.php
