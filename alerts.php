@@ -79,7 +79,7 @@ showConfirmButton: true,
 
 
 
-// Sessions bootstrap //
+// Sessions bootstrap 4.6.0 //
 
 // Danger Session //
 <div class='alert alert-danger alert-dismissible'>
