@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
-require_once __DIR__ . '/customer.php';
+require_once __DIR__ . '/../../auth/customer/customer_auth.php';
 
 // Delete customer handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -18,9 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Delete the user.
     $success = archiveDeletedCustomer($pdo, $user_id, $first_name, $last_name, $email, $phone, $password);
     if ($success) {
-        messageRedirect('Customer deleted successfully.', '../../../../admin/customer-account.php');
+        messageRedirect('Customer deleted successfully.', '../../../../admin/customers.php');
     }
-    messageRedirect('Customer deletion failed.', '../../../../admin/customer-account.php');
+    messageRedirect('Customer deletion failed.', '../../../../admin/customers.php');
 
     // Close the database connection.
     $pdo = null;

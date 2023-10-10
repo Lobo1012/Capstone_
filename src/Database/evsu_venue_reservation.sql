@@ -97,9 +97,6 @@ CREATE TABLE `customers` (
   `email` varchar(100) NOT NULL,
   `phone` varchar(30) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `profile` varchar(255) ,
-  `role` varchar(255) , 
-  `status` varchar(255) ,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 

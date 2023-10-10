@@ -21,16 +21,14 @@ function customerRegister(
     string $last_name,
     string $email, 
     string $phone, 
-    string $password,
-    string $role,
-    string $status
+    string $password
 ): bool {
     try {
         $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         
         $signup_query = <<<'SQL'
-            INSERT INTO customer (first_name, last_name, email, phone, password, role, status)
-            VALUES (:first_name, :last_name, :email, :phone, :password, :role, :status);
+            INSERT INTO customers (first_name, last_name, email, phone, password)
+            VALUES (:first_name, :last_name, :email, :phone, :password);
         SQL;
 
         $stmt = $pdo->prepare($signup_query);
@@ -39,8 +37,6 @@ function customerRegister(
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':password', $hash, PDO::PARAM_STR);
-        $stmt->bindParam(':role', $role, PDO::PARAM_STR);
-        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
 
         if ($stmt->execute()) {
             return true;
@@ -63,7 +59,7 @@ function customerRegister(
  */
 function customerLogin(object $pdo, string $email, string $password): bool {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM customer WHERE email = :email;');
+        $stmt = $pdo->prepare('SELECT * FROM customers WHERE email = :email;');
         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
         $customer = $stmt->fetch(PDO::FETCH_ASSOC);
