@@ -52,6 +52,8 @@
                         </div>
                     </div>
                 </div>
+                <input type="hidden" class="form-control" name="register-role" id="role" value="outsider-renter">
+                <input type="hidden" class="form-control" name="register-status" id="status" value="active">
 
                 <!-- Register button -->
                 <div class="text-center mt-2 mb-3">
