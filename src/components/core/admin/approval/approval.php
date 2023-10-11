@@ -17,8 +17,8 @@ function createApprovalRequest(object $pdo, string $organization, string $venue,
     try {
         // Heredoc syntax
         $insert_query = <<<'SQL'
-            INSERT INTO approval (organization, venue, purpose)
-            VALUES (:organization, :venue, :purpose);
+            INSERT INTO approval (organization, venue, purpose, countdown)
+            VALUES (:organization, :venue, :purpose, NOW() + INTERVAL 48 HOUR);
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
@@ -102,5 +102,23 @@ function DeleteApprovalRequest(object $pdo, int $id): bool {
         return false;
     } catch (Exception $e) {
         throw new Exception('Delete Approval Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Get the countdown value.
+ *
+ * @return bool Returns true if there is a countdown value, otherwise 0.
+ * @throws Exception If there was an error querying the database.
+ */
+function getCountdownValue(): bool {
+    try {
+        $sql = 'SELECT countdown FROM approval WHERE id = :id;';
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':id', $_SESSION['approval_id'], PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetchColumn();
+    } catch (Exception $e) {
+        throw new Exception('Fetch Countdown Query Failed. Error: ' . $e->getMessage());
     }
 }
