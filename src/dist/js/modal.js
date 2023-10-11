@@ -26,21 +26,35 @@ $(function() {
             $('#contact').val(data[4]);
     });
 
-    // Delete Customer Modal //
-    $(document).on('click', '.deleteCustomer_acc', function(e) {
-        e.preventDefault();
-        $('#deletemodal').modal('show');
-            $tr = $(this).closest('tr');
-            var data = $tr.children("td").map(function () {
-                return $(this).text();
-            }).get();
-            console.log(data);
-            $('#update_id').val(data[0]);
-            $('#fname').val(data[1]);
-            $('#lname').val(data[2]);
-            $('#email').val(data[3]);
-            $('#contact').val(data[4]);
-    });
+    // // Delete Customer Modal //
+    // $(document).on('click', '.deleteCustomer_acc', function(e) {
+    //     e.preventDefault();
+    //     $('#deletemodal').modal('show');
+    //         $tr = $(this).closest('tr');
+    //         var data = $tr.children("td").map(function () {
+    //             return $(this).text();
+    //         }).get();
+    //         console.log(data);
+    //         $('#delete_id').val(data[0]);
+            
+    // });
+    
+    // //Customer Data display//
+    // $(document).on('click', '.customer_details', function(e) {
+    //     e.preventDefault();
+    //     $('#displayCustomer').modal('show');
+    //         $tr = $(this).closest('tr');
+    //         var data = $tr.children("td").map(function () {
+    //             return $(this).text();
+    //         }).get();
+    //         console.log(data);
+    //         $('#display_id').val(data[0]);
+    //         $('#display_fname').val(data[1]);
+    //         $('#display_lname').val(data[2]);
+    //         $('#display_email').val(data[3]);
+    //         $('#display_contact').val(data[4]);
+    //         $('#display_role').val(data[6]);
+    //         $('#display_status').val(data[7]);
     
     // Delete Modal //
     $(document).on('click', '.delete', function(e) {

@@ -3,8 +3,8 @@
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../Database/conn.php';
-require_once __DIR__ . '/../../admin/customer/customer.php';
-require_once __DIR__ . '/../../admin/customer/customer_validate.php';
+require_once __DIR__ . '/customer.php';
+require_once __DIR__ . '/customer_validate.php';
 
 // Edit customer handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the edit customer page with an error message.
-        messageRedirect(strval($error), '../../../../admin/customers.php');
+        messageRedirect(strval($error), '../../../../admin/customer-account.php');
     } else {
         try {
             // Attempt to edit customer the user if validation passes.
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the home page after successful edit customer.
-                messageRedirect('Update Success.','../../../../admin/customers.php');
+                messageRedirect(strval($error), '../../../../admin/customer-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if edit customer fails.
