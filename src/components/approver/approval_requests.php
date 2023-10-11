@@ -40,9 +40,7 @@
                             </thead>
                             <tbody>
                                 <?php
-
                                 function fetchApprovalResult($pdo) {
-                                    $countdown = 48;
                                     foreach(displayApprovalRequest($pdo) as $approval) { ?>
                                     <tr>
                                         <td><?= $approval['organization'] ?></td>

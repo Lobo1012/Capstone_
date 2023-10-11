@@ -42,10 +42,11 @@ CREATE TABLE approval (
   venue VARCHAR(50) NOT NULL,
   purpose VARCHAR(255) NOT NULL,
   status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
+  request_duration TIMESTAMP NOT NULL,
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP,
   time_rejected TIMESTAMP,
-  countdown TIMESTAMP NOT NULL
+  approver VARCHAR(50) NOT NULL
 );
 
 CREATE TABLE booking (

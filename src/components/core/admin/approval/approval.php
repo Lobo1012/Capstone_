@@ -17,14 +17,15 @@ function createApprovalRequest(object $pdo, string $organization, string $venue,
     try {
         // Heredoc syntax
         $insert_query = <<<'SQL'
-            INSERT INTO approval (organization, venue, purpose, countdown)
+            INSERT INTO approval (organization, venue, purpose, request_duration)
             VALUES (:organization, :venue, :purpose, NOW() + INTERVAL 48 HOUR);
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
-        $stmt->bindParam(':organization',  $organization, PDO::PARAM_STR);
+        $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
         $stmt->bindParam(':venue', $venue, PDO::PARAM_STR);
         $stmt->bindParam(':purpose', $purpose, PDO::PARAM_STR);
+        $stmt->bindParam(':request_duration', $request_duration, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
             return true;
