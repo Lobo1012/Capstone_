@@ -14,21 +14,21 @@
 
                 <!-- Home Link -->
                 <li class="nav-item">
-                    <a href="../approver/home.php" class="nav-link">
+                    <a href="home.php" class="nav-link">
                         <i class="nav-icon bi bi-tv-fill"></i><p class="ml-2">Calendar</p>
                     </a>
                 </li>
 
                 <!-- Bookings Link -->
                 <li class="nav-item">
-                    <a href="../approver/requests.php" class="nav-link">
+                    <a href="requests.php" class="nav-link">
                         <i class="nav-icon bi bi-book-fill"></i><p class="ml-2">Approval Requests</p>
                     </a>
                 </li>
 
                 <!-- Approver Account Link -->
                 <li class="nav-item">
-                    <a href="../approver/my-account.php" class="nav-link">
+                    <a href="my-account.php" class="nav-link">
                         <i class="nav-icon bi bi-person-fill"></i><p class="ml-2">Account Settings</p>
                     </a>
                 </li>

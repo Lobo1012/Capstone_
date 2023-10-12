@@ -14,16 +14,16 @@ declare(strict_types=1);
  * @return string An error messages for each input.
  */
 function bookingValidate(
-    string $event, 
+    string $event_name, 
     string $organization, 
     string $description, 
-    string $venue, 
+    string $venue_name, 
     string $event_started, 
     string $event_ended
 ): string {
-    if ($inputs_error = validateBookingFields($event, $organization, $description, $venue, $event_started, $event_ended)) {
+    if ($inputs_error = validateBookingFields($event_name, $organization, $description, $venue_name, $event_started, $event_ended)) {
         return $inputs_error;
-    } elseif ($event_error = validateBookingEvent($event)) {
+    } elseif ($event_error = validateBookingEvent($event_name)) {
         return $event_error;
     } elseif ($oragnization_error = validateBookingOrganization($organization)) {
         return $oragnization_error;
@@ -38,27 +38,27 @@ function bookingValidate(
 /**
  * Validate input fields.
  * 
- * @param string $event The event input.
+ * @param string $event_name The event input.
  * @param string $organization The organization input.
  * @param string $description The description input.
- * @param string $venue The venue input.
+ * @param string $venue_name The venue input.
  * @param string $event_started The event_started input.
  * @param string $event_ended The event_ended input.
  *
  * @return string An error message if there is an empty inputs, otherwise empty string.
  */
 function validateBookingFields(
-        string $event,
+        string $event_name,
         string $organization,
         string $description,
-        string $venue,
+        string $venue_name,
         string $event_started,
         string $event_ended
 ): string {
-    if (empty($event) ||
+    if (empty($event_name) ||
         empty($organization) ||
         empty($description) ||
-        empty($venue) ||
+        empty($venue_name) ||
         empty($event_started) ||
         empty($event_ended)
     ) {
@@ -74,10 +74,10 @@ function validateBookingFields(
  * 
  * @return string Returns an error message if the $event is invalid, otherwise empty string.
  */
-function validateBookingEvent(string $event): string {
-    if (strlen($event) < 2) {
+function validateBookingEvent(string $event_name): string {
+    if (strlen($event_name) < 2) {
         return 'Event name is too short.';
-    } elseif (strlen($event) > 50) {
+    } elseif (strlen($event_name) > 50) {
         return 'Event name is too long.';
     }
     return '';

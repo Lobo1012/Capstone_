@@ -22,13 +22,11 @@
         <div class="row">
             <div class="col-12">
                 <div class="box">
-                    <div class="card card-outline card-dark shadow">
-                        <div class="card-header">
-                            <h3 class="card-title">Approved by $name</h3>
-                        </div>
+                    <div class="card card-outline card-dark shadow">                        
                         <div class="card-header ">
                             <button class='btn btn-primary btn-sm request'><i class="bi bi-plus-lg"></i> Request</button>
                         </div>
+
                         <div class="card-body">
                             <table id="example" class="table">
                                 <thead>
@@ -37,31 +35,14 @@
                                         <th>Venue</th>
                                         <th>Purpose</th>
                                         <th>Status</th>
+                                        <th>Request Duration</th>
                                         <th>Time Requested</th>
                                         <th>Time Approved</th>
                                         <th>Time Rejected</th>
-                                        <th>Time Cancelled</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php
-                                        function fetchApprovalResult($pdo) {
-                                            foreach(displayApprovalRequest($pdo) as $approval) {
-                                                echo "<tr>";
-                                                echo "<td>{$approval['organization']}</td>";
-                                                echo "<td>{$approval['venue']}</td>";
-                                                echo "<td>{$approval['purpose']}</td>";
-                                                echo "<td><span class=\"badge badge-primary p-2\">{$approval['status']}</span></td>";
-                                                echo "<td>{$approval['time_requested']}</td>";
-                                                echo "<td>{$approval['time_approved']}</td>";
-                                                echo "<td>{$approval['time_rejected']}</td>";
-                                                echo "<td>{$approval['time_cancelled']}</td>";
-                                                echo "</tr>";
-                                            }
-                                        }
-
-                                        fetchApprovalResult($pdo);
-                                    ?>
+                                    <?php displayRequestToUser($pdo) ?>
                                 </tbody>
                             </table>
                         </div>

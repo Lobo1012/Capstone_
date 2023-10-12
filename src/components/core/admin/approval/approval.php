@@ -16,16 +16,15 @@ declare(strict_types=1);
 function createApprovalRequest(object $pdo, string $organization, string $venue, string $purpose): bool {
     try {
         // Heredoc syntax
-        $insert_query = <<<'SQL'
-            INSERT INTO approval (organization, venue, purpose, request_duration)
-            VALUES (:organization, :venue, :purpose, NOW() + INTERVAL 48 HOUR);
+        $sql = <<<'SQL'
+            INSERT INTO approvals (organization, venue_name, purpose)
+            VALUES (:organization, :venue_name, :purpose);
         SQL;
 
-        $stmt = $pdo->prepare($insert_query);
+        $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
-        $stmt->bindParam(':venue', $venue, PDO::PARAM_STR);
+        $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->bindParam(':purpose', $purpose, PDO::PARAM_STR);
-        $stmt->bindParam(':request_duration', $request_duration, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
             return true;
@@ -46,8 +45,8 @@ function createApprovalRequest(object $pdo, string $organization, string $venue,
  */
 function displayApprovalRequest(object $pdo): array {
     try {
-        $read_query = 'SELECT * FROM approval;';
-        $stmt = $pdo->prepare($read_query);
+        $sql = 'SELECT * FROM approvals;';
+        $stmt = $pdo->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
@@ -67,8 +66,8 @@ function displayApprovalRequest(object $pdo): array {
  */
 function UpdateApprovalStatus(object $pdo, int $id, string $new_status): bool {
     try {
-        $update_query = 'UPDATE approval SET status = :new_status WHERE id = :id;';
-        $stmt = $pdo->prepare($update_query);
+        $sql = 'UPDATE approvals SET status = :new_status WHERE id = :id;';
+        $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':new_status',  $new_status, PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
@@ -92,8 +91,8 @@ function UpdateApprovalStatus(object $pdo, int $id, string $new_status): bool {
  */
 function DeleteApprovalRequest(object $pdo, int $id): bool {
     try {
-        $delete_query = 'DELETE FROM approval WHERE id = :id;';
-        $stmt = $pdo->prepare($delete_query);
+        $sql = 'DELETE FROM approvals WHERE id = :id;';
+        $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
@@ -114,12 +113,108 @@ function DeleteApprovalRequest(object $pdo, int $id): bool {
  */
 function getCountdownValue(): bool {
     try {
-        $sql = 'SELECT countdown FROM approval WHERE id = :id;';
+        $sql = 'SELECT countdown FROM approvals WHERE id = :id;';
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':id', $_SESSION['approval_id'], PDO::PARAM_INT);
         $stmt->execute();
         return $stmt->fetchColumn();
     } catch (Exception $e) {
         throw new Exception('Fetch Countdown Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Displays approval requests for the approver.
+ *
+ * @param object $pdo The database connection.
+ *
+ * @return void
+ * @throws Exception If there was an error querying the database.
+ */
+function displayRequestToApprover(object $pdo): void {
+    try {
+        // Iterates over the approval requests and displays them in a table.
+        foreach (displayApprovalRequest($pdo) as $approval) {
+            echo '<tr>';
+            echo '<td>' . $approval['organization'] . '</td>';
+            echo '<td>' . $approval['venue_name'] . '</td>';
+            echo '<td>' . $approval['purpose'] . '</td>';
+
+            // Checks the status of the approval and displays a badge with the corresponding color.
+            if ($approval['status'] === 'pending') {
+                echo '<td><span class=\'badge badge-warning\'>' . $approval['status'] . '</span></td>';
+            } elseif ($approval['status'] === 'approved') {
+                echo '<td><span class=\'badge badge-success\'>' . $approval['status'] . '</span></td>';
+            } elseif ($approval['status'] === 'rejected') {
+                echo '<td><span class=\'badge badge-danger\'>' . $approval['status'] . '</span></td>';
+            }
+
+            echo '<td>' . '2 days' . '</td>';
+            echo '<td>' . date('m/d/Y g:i A', strtotime($approval['time_requested'])) . '</td>';
+
+            // Checks if the time_approved and time_rejected columns are not null before passing to the function.
+            if ($approval['time_approved'] && $approval['time_rejected'] !== null) {
+                echo '<td>' . date('m/d/Y g:i A', strtotime($approval['time_approved'])) . '</td>';
+                echo '<td>' . date('m/d/Y g:i A', strtotime($approval['time_rejected'])) . '</td>';
+            } else {
+                echo '<td></td>';
+                echo '<td></td>';
+            }
+
+            echo '<td>' . 'Allester Corton' . '</td>';
+            echo '<td>
+                <span><button>Approve</button></span>
+                <span><button>Dissapprove</button></span>
+            </td>';
+
+            echo '</tr>';
+        }
+    } catch (Exception $e) {
+        throw new Exception('Fetch Approval Data Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Displays approval requests for the user.
+ *
+ * @param object $pdo The database connection.
+ *
+ * @return void
+ * @throws Exception If there was an error querying the database.
+ */
+function displayRequestToUser(object $pdo): void {
+    try {
+        // Iterates over the approval requests and displays them in a table.
+        foreach (displayApprovalRequest($pdo) as $approval) {
+            echo '<tr>';
+            echo '<td>' . $approval['organization'] . '</td>';
+            echo '<td>' . $approval['venue_name'] . '</td>';
+            echo '<td>' . $approval['purpose'] . '</td>';
+
+            // Checks the status of the approval and displays a badge with the corresponding color.
+            if ($approval['status'] === 'pending') {
+                echo '<td><span class=\'badge badge-warning\'>' . $approval['status'] . '</span></td>';
+            } elseif ($approval['status'] === 'approved') {
+                echo '<td><span class=\'badge badge-success\'>' . $approval['status'] . '</span></td>';
+            } elseif ($approval['status'] === 'rejected') {
+                echo '<td><span class=\'badge badge-danger\'>' . $approval['status'] . '</span></td>';
+            }
+
+            echo '<td>' . '2 days' . '</td>';
+            echo '<td>' . date('m/d/Y g:i A', strtotime($approval['time_requested'])) . '</td>';
+
+            // Checks if the time_approved and time_rejected columns are not null before passing to the function.
+            if ($approval['time_approved'] && $approval['time_rejected'] !== null) {
+                echo '<td>' . date('m/d/Y g:i A', strtotime($approval['time_approved'])) . '</td>';
+                echo '<td>' . date('m/d/Y g:i A', strtotime($approval['time_rejected'])) . '</td>';
+            } else {
+                echo '<td></td>';
+                echo '<td></td>';
+            }
+
+            echo '</tr>';
+        }
+    } catch (Exception $e) {
+        throw new Exception('Fetch Approval Data Failed. Error: ' . $e->getMessage());
     }
 }
