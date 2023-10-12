@@ -19,11 +19,11 @@ $(function() {
                 return $(this).text();
             }).get();
             console.log(data);
-            $('#update_id').val(data[0]);
-            $('#fname').val(data[1]);
-            $('#lname').val(data[2]);
-            $('#email').val(data[3]);
-            $('#contact').val(data[4]);
+            $('#editCustomer_id').val(data[0]);
+            $('#editCustomer_fname').val(data[1]);
+            $('#editCustomer_lname').val(data[2]);
+            $('#editCustomer_email').val(data[3]);
+            $('#editCustomer_contact').val(data[4]);
     });
 
     // // Delete Customer Modal //
@@ -40,22 +40,22 @@ $(function() {
     // });
     
     // //Customer Data display//
-    // $(document).on('click', '.customer_details', function(e) {
-    //     e.preventDefault();
-    //     $('#displayCustomer').modal('show');
-    //         $tr = $(this).closest('tr');
-    //         var data = $tr.children("td").map(function () {
-    //             return $(this).text();
-    //         }).get();
-    //         console.log(data);
-    //         $('#display_id').val(data[0]);
-    //         $('#display_fname').val(data[1]);
-    //         $('#display_lname').val(data[2]);
-    //         $('#display_email').val(data[3]);
-    //         $('#display_contact').val(data[4]);
-    //         $('#display_role').val(data[6]);
-    //         $('#display_status').val(data[7]);
-    
+    $(document).on('click', '.customer_details', function(e) {
+        e.preventDefault();
+        $('#displayCustomer').modal('show');
+            $tr = $(this).closest('tr');
+            var data = $tr.children("td").map(function () {
+                return $(this).text();
+            }).get();
+            console.log(data);
+            $('#display_fname').text(data[1]);
+            $('#display_lname').text(data[2]);
+            $('#display_email').text(data[3]);
+            $('#display_contact').text(data[4]);
+            $('#display_role').text(data[6]);
+            $('#display_status').text(data[7]);
+    });
+
     // Delete Modal //
     $(document).on('click', '.delete', function(e) {
         e.preventDefault();

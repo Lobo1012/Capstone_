@@ -8,7 +8,7 @@ require_once __DIR__ . '/customer_validate.php';
 
 // Edit customer handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id = $_POST['update_id'];
+    $id = $_POST['id'];
     $firstname = $_POST['fname'];
     $lastname = $_POST['lname'];
     $email = $_POST['email'];
@@ -19,7 +19,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the edit customer page with an error message.
-        messageRedirect(strval($error), '../../../../admin/customer-account.php');
+        $_SESSION['error'] = 'Error Try Again!';
+        header('location: ../../../../admin/customer-account.php');
     } else {
         try {
             // Attempt to edit customer the user if validation passes.
@@ -27,7 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the home page after successful edit customer.
-                messageRedirect(strval($error), '../../../../admin/customer-account.php');
+                $_SESSION['success'] = 'Successfully Updated';
+                header('location: ../../../../admin/customer-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if edit customer fails.

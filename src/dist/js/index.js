@@ -13,4 +13,12 @@ const navLinks = document.querySelectorAll('.nav-link');
 });
 
 // uibutton //
-$.widget.bridge('uibutton', $.ui.button)
+$.widget.bridge('uibutton', $.ui.button);
+
+
+
+window.setTimeout(function() {
+  $(".alert").fadeTo(500, 0).slideUp(500, function(){
+      $(this).remove(); 
+  });
+}, 4000);

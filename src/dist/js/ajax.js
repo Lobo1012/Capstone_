@@ -16,21 +16,20 @@ function getRow(id) {
 }
 
 // Get Data Customer-list 
-// function getCustomerRow(id) {
-//     $.ajax({
-//       type: 'POST',
-//       url: 'voters_row.php',
-//       data: {
-//         id: id
-//       },
-//       dataType: 'json',
-//       success: function(response) {
-//         $('.id').val(response.id);
-//         $('#edit_firstname').val(response.firstname);
-//         $('#edit_lastname').val(response.lastname);
-//         $('#edit_email').val(response.email);
-//         $('#edit_password').val(response.password);
-//         $('.fullname').html(response.firstname + ' ' + response.lastname);
-//       }
-//     });
-//   }
+function getCustomerRow(id) {
+    $.ajax({
+        type: 'POST',
+        url: '../components/core/admin/customer/customer.php',
+        data: {
+            id: id
+        },
+        dataType: 'json',
+        success: function(response) {
+            $('#update_id').val(response.id);
+            $('#edit_firstname').val(response.first_name);
+            $('#edit_lastname').val(response.last_name);
+            $('#edit_email').val(response.email);
+            $('#edit_contact').val(response.phone);
+        }
+    });
+}
