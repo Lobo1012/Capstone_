@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the registration page with an error message.
-        messageRedirect(strval($error), '../../../../customer/register.php');
+        redirectWithMessage('error', strval($error), '../../../../customer/register.php');
     } else {
         try {
             // Attempt to register the customer if validation passes.
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the login page after successful registration.
-                messageRedirect('Register Success.', '../../../../customer/index.php');
+                redirectWithMessage('success', 'Register Success!', '../../../../customer/index.php');
             }
         } catch(Exception $e) {
             // throw and error message if registration fails.

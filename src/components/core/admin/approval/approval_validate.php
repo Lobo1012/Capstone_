@@ -31,7 +31,7 @@ function approvalValidate(string $organization, string $purpose): string {
  */
 function validateApprovalEmptyFields(string $organization, string $purpose): string {
     if (empty($organization) || empty($purpose)) {
-        return 'Fill all input fields.';
+        return 'Fill all input fields!';
     }
     return '';
 }
@@ -45,9 +45,9 @@ function validateApprovalEmptyFields(string $organization, string $purpose): str
  */
 function validateApprovalOrganization(string $organization): string {
     if (strlen($organization) < 4) {
-        return 'Organization is too short.';
+        return 'Organization is too short!';
     } elseif (strlen($organization) > 50) {
-        return 'Organization is too long.';
+        return 'Organization is too long!';
     }
     return '';
 }
@@ -61,9 +61,9 @@ function validateApprovalOrganization(string $organization): string {
  */
 function validateApprovalPurpose(string $purpose): string {
     if (strlen($purpose) < 4) {
-        return 'Purpose is too short.';
+        return 'Purpose is too short!';
     } elseif (strlen($purpose) > 200) {
-        return 'Purpose is too long.';
+        return 'Purpose is too long!';
     }
     return '';
 }

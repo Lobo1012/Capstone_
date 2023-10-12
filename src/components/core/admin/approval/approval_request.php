@@ -14,19 +14,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $purpose = $_POST['purpose'];
 
     // Validate user input and check for request errors.
-    $approval_error = approvalValidate($organization, $purpose);
+    $error = approvalValidate($organization, $purpose);
 
-    if ($approval_error > 0) {
+    if ($error > 0) {
         // Redirect to the request page with an error message.
-        messageRedirect(strval($approval_error), '../../../../customer/request.php');
+        redirectWithMessage('error', strval($error), '../../../../customer/request.php');
     } else {
         try {
             // Attempt to create a request if validation passes.
             $success = createApprovalRequest($pdo, $organization, $venue, $purpose);
 
             if ($success === true) {
-                // Redirect to the login page after successful registration.
-                redirect('../../../../customer/request.php');
+                // Redirect to the login page after successful registration.;
+                redirectWithMessage('success', 'Request Sent!', '../../../../customer/request.php');
             }
         } catch(Exception $e) {
             // throw and error message if the request fails.

@@ -5,20 +5,23 @@ require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../Database/conn.php';
 require_once __DIR__ . '/venue.php';
 
-// Delete customer handler.
+// Delete venue name handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Get the user id from the form.
     $venue_id = $_POST['delete_id'];
 
-    // Delete the user.
-    $success = deleteVenueName($pdo, $venue_id);
-    if ($success) {
-        $_SESSION['success'] = 'Venue Deleted Successfully!';
-        header('location: ../../../../admin/manage_venue.php');
-    }else{
-    $_SESSION['error'] = 'Venue Deletion Failed!';
-        header('location: ../../../../admin/manage_venue.php');
+    try {
+        // Delete the venue name.
+        $success = deleteVenueName($pdo, $venue_id);
+
+        if ($success === true) {
+            redirectWithMessage('success', 'Venue Deleted Successfully!', '../../../../admin/manage_venue.php');
+        }
+    } catch(Exception $e) {
+        // throw and error message if venue deletion fails.
+        throw new Exception('Delete Venue Failed. Error: ' . $e->getMessage());
     }
+
     // Close the database connection.
     $pdo = null;
 }

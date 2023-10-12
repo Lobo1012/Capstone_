@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the login page with an error message.
-        messageRedirect(strval($error), '../../../../admin/index.php');
+        redirectWithMessage('error', strval($error), '../../../../admin/index.php');
     } else {
         try {
             // Attempt to login the admin if validation passes.
@@ -25,12 +25,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the home page after successful login.
-                $_SESSION['success'] = 'Logined Successfully';
-                header('location: ../../../../admin/home.php');
+                redirect('../../../../admin/home.php');
             }
         } catch(Exception $e) {
             // throw and error message if login fails.
-            throw new Exception('Login Failed. Error: ' . $e->getMessage());
+            throw new Exception('Admin Login Failed. Error: ' . $e->getMessage());
         }
     }
 

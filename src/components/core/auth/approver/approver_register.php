@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the registration page with an error message.
-        messageRedirect(strval($error), '../../../../approver/register.php');
+        redirectWithMessage('error', strval($error), '../../../../approver/register.php');
     } else {
         try {
             // Attempt to register the approver if validation passes.
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the login page after successful registration.
-                messageRedirect('Register Success.', '../../../../approver/index.php');
+                redirectWithMessage('success', 'Register Success!', '../../../../approver/index.php');
             }
         } catch(Exception $e) {
             // throw and error message if registration fails.

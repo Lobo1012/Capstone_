@@ -1,11 +1,11 @@
 <?php
 
 try {
-    $booking = $pdo->prepare('SELECT * FROM bookings;');
-    $booking->execute();
+    $bookings = $pdo->prepare('SELECT * FROM bookings;');
+    $bookings->execute();
     $sched_res = [];
 
-    while ($row = $booking->fetch(PDO::FETCH_ASSOC)) {
+    while ($row = $bookings->fetch(PDO::FETCH_ASSOC)) {
         $row['sdate'] = date('F d, Y h:i A', strtotime($row['event_started']));
         $row['edate'] = date('F d, Y h:i A', strtotime($row['event_ended']));
         $sched_res[$row['id']] = $row;

@@ -37,7 +37,7 @@ function editCustomerValidator(object $pdo, int $id,  string $firstname, string 
  */
 function validateCustomerInputs(string $firstname, string $lastname, string $email, string $phone): string {
     if (empty($firstname) || empty($lastname) || empty($email) || empty($phone)) {
-        return 'Fill all input fields.';
+        return 'Fill all input fields!';
     }
     return '';
 }
@@ -53,13 +53,15 @@ function validateCustomerInputs(string $firstname, string $lastname, string $ema
  */
 function validateCustomerEmail(object $pdo, string $email): string {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM customer WHERE email = :email AND id != :id;');
+        $fetch_query = 'SELECT * FROM customers WHERE email = :email AND id != :id;';
+
+        $stmt = $pdo->prepare($fetch_query);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'Email already used by other customers.';
+            return 'Email already being used!.';
         }
         return '';
     } catch (Exception $e) {
@@ -79,20 +81,21 @@ function validateCustomerEmail(object $pdo, string $email): string {
  */
 function validatePhone( object $pdo, string $phone, int $id): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits.';
+        return 'Phone number must be 11 digits!';
     } elseif (!preg_match('@^\d+$@', $phone)) {
-        return 'Phone number can only contain digits.';
+        return 'Phone number can only contain digits!';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT * FROM customer WHERE phone = :phone AND id != :id;');
+            $fetch_query = 'SELECT * FROM customers WHERE phone = :phone AND id != :id;';
+
+            $stmt = $pdo->prepare($fetch_query);
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
             $stmt->bindParam(':id', $id, PDO::PARAM_INT);
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Phone number is already used by other customers.';
+                return 'Phone number is already being used!';
             }
-
             return '';
         } catch (Exception $e) {
             throw new Exception('Phone Validation Query Failed. Error: ' . $e->getMessage());

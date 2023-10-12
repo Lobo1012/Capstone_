@@ -27,7 +27,7 @@ function approverRegister(
         $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         
         $signup_query = <<<'SQL'
-            INSERT INTO approver (first_name, last_name, email, phone, password)
+            INSERT INTO approvers (first_name, last_name, email, phone, password)
             VALUES (:first_name, :last_name, :email, :phone, :password);
         SQL;
 
@@ -59,7 +59,9 @@ function approverRegister(
  */
 function approverLogin(object $pdo, string $email, string $password): bool {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM approver WHERE email = :email;');
+        $fetch_query = 'SELECT * FROM approvers WHERE email = :email;';
+        
+        $stmt = $pdo->prepare($fetch_query);
         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
         $approver = $stmt->fetch(PDO::FETCH_ASSOC);

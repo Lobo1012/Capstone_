@@ -28,7 +28,7 @@ function venueValidate(object $pdo, string $venue): string {
  */
 function validateVenueEmptyFields(string $venue): string {
     if (empty($venue)) {
-        return 'Fill venue name field.';
+        return 'Fill the venue name field!';
     }
     return '';
 }
@@ -44,12 +44,12 @@ function validateVenueEmptyFields(string $venue): string {
  */
 function checkVenueDuplicate(object $pdo, string $venue): string {   
     try {
-        $stmt = $pdo->prepare('SELECT * FROM venue WHERE venue_name = :venue_name;');
+        $stmt = $pdo->prepare('SELECT * FROM venues WHERE venue_name = :venue_name;');
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'Venue name is already exist.';
+            return 'Venue name is already exist!';
         }
         return '';
     } catch (Exception $e) {

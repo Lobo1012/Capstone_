@@ -15,12 +15,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone = $_POST['contact'];
     $password = $_POST['password'];
 
-    // Delete the user.
-    $success = archiveDeletedCustomer($pdo, $user_id, $first_name, $last_name, $email, $phone, $password);
-    if ($success) {
-        messageRedirect('Customer deleted successfully.', '../../../../admin/customer-account.php');
+    // Delete the customer and archive.
+    try {
+        $success = archiveDeletedCustomer($pdo, $user_id, $first_name, $last_name, $email, $phone, $password);
+
+        if ($success === true) {
+            redirectWithMessage('success', 'Deleted Successfully!', '../../../../admin/customer-account.php');
+        }
+    } catch(Exception $e) {
+        // throw and error message if the request fails.
+        throw new Exception('Archive Customer Failed. Error: ' . $e->getMessage());
     }
-    messageRedirect('Customer deletion failed.', '../../../../admin/customer-account.php');
 
     // Close the database connection.
     $pdo = null;

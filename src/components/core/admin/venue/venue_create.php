@@ -15,21 +15,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the venue creation page with an error message.
-        $_SESSION['error'] = 'Venue Create Error!';
-        header('location: ../../../../admin/manage_venue.php');
+        messageRedirect('error', strval( $error), '../../../../admin/manage_venue.php');
     } else {
         try {
             // Attempt to add the venue if validation passes.
             $success = creatVenueName($pdo, $venue_name);
+            
             if ($success === true) {
                 // Redirect to the manage venue page after successful venue creation.
-                $_SESSION['success'] = 'Venue Added Successfully!';
-                header('location: ../../../../admin/manage_venue.php');
-                
+                messageRedirect('success', 'Venue Created Successfully!', '../../../../admin/manage_venue.php');
             }
         } catch(Exception $e) {
             // throw and error message if venue creation fails.
-            throw new Exception('addVenue Failed. Error: ' . $e->getMessage());
+            throw new Exception('Create Venue Failed. Error: ' . $e->getMessage());
         }
     }
 

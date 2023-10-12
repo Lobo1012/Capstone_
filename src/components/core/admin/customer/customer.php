@@ -12,8 +12,9 @@ declare(strict_types=1);
  */
 function displayCustomer(object $pdo): array {
     try {
-        $query = 'SELECT * FROM customer;';
-        $stmt = $pdo->prepare($query);
+        $fetch_query = 'SELECT * FROM customers;';
+
+        $stmt = $pdo->prepare($fetch_query);
         $stmt->execute();
         
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -38,7 +39,7 @@ function displayCustomer(object $pdo): array {
 function updateCustomer(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone): bool {
     try {
         $update_query = <<<'SQL'
-            UPDATE customer
+            UPDATE customers
             SET first_name = :first_name, last_name = :last_name, email = :email, phone = :phone
             WHERE id = :id;
         SQL;
@@ -79,10 +80,15 @@ function archiveDeletedCustomer(
     string $email, 
     string $phone, 
     string $password
-): string {
+): bool {
     try {
+        $create_query = <<<'SQL'
+            INSERT INTO deleted_users (first_name, last_name, email, phone, password)
+            VALUES (:first_name, :last_name, :email, :phone, :password);
+        SQL;
+
         // Insert the user information into the deleted_users table.
-        $stmt = $pdo->prepare('INSERT INTO deleted_users (first_name, last_name, email, phone, password) VALUES (:first_name, :last_name, :email, :phone, :password);');
+        $stmt = $pdo->prepare($create_query);
         $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
         $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
@@ -90,15 +96,17 @@ function archiveDeletedCustomer(
         $stmt->bindParam(':password', $password, PDO::PARAM_STR);
         $stmt->execute();
 
+        $delete_query = 'DELETE FROM customer WHERE id = :id;';
+
         // Delete the user from the users table.
-        $stmt = $pdo->prepare('DELETE FROM customer WHERE id = :id;');
+        $stmt = $pdo->prepare($delete_query);
         $stmt->bindParam(':id', $user_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {
-            return 'User deleted successfully.';
+            return true;
         }
-        return 'User deletion failed.';
+        return false;
     } catch (Exception $e) {
         throw new Exception('Delete User Query Failed. Error: ' . $e->getMessage());
     }

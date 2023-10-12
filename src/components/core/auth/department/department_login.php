@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the login page with an error message.
-        messageRedirect(strval($error), '../../../../department/index.php');
+       redirectWithMessage('error', strval($error), '../../../../department/index.php');
     } else {
         try {
             // Attempt to login the department if validation passes.

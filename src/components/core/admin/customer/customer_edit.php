@@ -14,22 +14,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'];
     $phone = $_POST['contact'];
 
-    // Validate user input and check for edit customer errors.
+    // Validate customer input and check for edit customer errors.
     $error = editCustomerValidator($pdo, $id, $firstname, $lastname, $email, $phone);
 
     if ($error > 0) {
         // Redirect to the edit customer page with an error message.
-        $_SESSION['error'] = 'Error Try Again!';
-        header('location: ../../../../admin/customer-account.php');
+        redirectWithMessage('error', strval($error), '../../../../admin/customer-account.php');
     } else {
         try {
-            // Attempt to edit customer the user if validation passes.
+            // Attempt to edit customer if validation passes.
             $success = updateCustomer($pdo, $id, $firstname, $lastname, $email, $phone);
 
             if ($success === true) {
                 // Redirect to the home page after successful edit customer.
-                $_SESSION['success'] = 'Successfully Updated';
-                header('location: ../../../../admin/customer-account.php');
+                redirectWithMessage('success', 'Updated Successfully!', '../../../../admin/customer-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if edit customer fails.

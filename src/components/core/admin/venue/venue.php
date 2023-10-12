@@ -13,7 +13,7 @@ declare(strict_types=1);
  */
 function creatVenueName(object $pdo, string $venue_name): bool {
     try {
-        $stmt = $pdo->prepare('INSERT INTO venue (venue_name) VALUES (:venue_name);');
+        $stmt = $pdo->prepare('INSERT INTO venues (venue_name) VALUES (:venue_name);');
         $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
         
         if ($stmt->execute()) {
@@ -35,7 +35,7 @@ function creatVenueName(object $pdo, string $venue_name): bool {
  */
 function displayVenueNames(object $pdo): array {
     try {
-        $query = 'SELECT * FROM venue;';
+        $query = 'SELECT * FROM venues;';
         $stmt = $pdo->prepare($query);
         $stmt->execute();
         
@@ -58,7 +58,7 @@ function displayVenueNames(object $pdo): array {
  */
 function updateVenue(object $pdo, int $id, string $venue_name): bool {
     try {
-        $stmt = $pdo->prepare('UPDATE venue SET venue_name = :venue_name WHERE id = :id;');
+        $stmt = $pdo->prepare('UPDATE venues SET venue_name = :venue_name WHERE id = :id;');
         $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
@@ -84,7 +84,7 @@ function updateVenue(object $pdo, int $id, string $venue_name): bool {
  */
 function deleteVenueName(object $pdo, string $venue_id): bool {
     try {
-        $query = 'DELETE FROM venue WHERE id = :venue_id;';
+        $query = 'DELETE FROM venues WHERE id = :venue_id;';
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':venue_id', $venue_id, PDO::PARAM_INT);
         $stmt->execute();

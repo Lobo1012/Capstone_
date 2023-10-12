@@ -1,20 +1,32 @@
 <?php
 
+declare(strict_types=1);
+
 require_once __DIR__ . '/redirect.php';
 
 /**
- * function to check if the session is set
+ * Checks if the session is set.
+ *
+ * @param string $id The session ID.
+ * @param string $path The path to redirect to if the session is set.
+ *
+ * @return void
  */
-function loggedIn($id, $path) {
+function loggedIn(int $id, string $path): void {
     if (isset($_SESSION[$id])) {
         redirect($path);
     }
 }
 
 /**
- * function to check if the session is not set.
+ * Checks if the session is not set.
+ *
+ * @param string $id The session ID.
+ * @param string $path The path to redirect to if the session is not set.
+ *
+ * @return void
  */
-function notLoggedIn($id, $path) {
+function notLoggedIn(int $id, string $path): void {
     if (!isset($_SESSION[$id])) {
         redirect($path);
     }

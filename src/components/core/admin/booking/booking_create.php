@@ -17,11 +17,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $event_ended = $_POST['event_ended'];
 
     // Validate user input and check for request errors.
-    $booking_error = bookingValidate($event_name, $organization, $description, $venue_name, $event_started, $event_ended);
+    $error = bookingValidate($event_name, $organization, $description, $venue_name, $event_started, $event_ended);
 
-    if ($booking_error > 0) {
+    if ($error > 0) {
         // Redirect to the booking page with an error message.
-        messageRedirect(strval($booking_error), "../../../../customer/booking.php");
+        redirectWithMessage('error', strval($error), "../../../../customer/booking.php");
     } else {
         if (empty($id)) {
             try {
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 if ($success === true) {
                     // Redirect to the booking page after successful book a schedule.
-                    redirect('../../../../customer/booking.php');
+                    redirectWithMessage('success', 'Booked Successfully!', "../../../../customer/booking.php");
                 }
             } catch(Exception $e) {
                 // throw and error message if the booking fails.

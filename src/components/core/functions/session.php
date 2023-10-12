@@ -2,9 +2,10 @@
 
 /**
  * Start the session.
- *
+ * 
+ * @return void.
  */
-function startSession() {
+function startSession(): void {
   ini_set('session.use_only_cookies', 1);
   ini_set('session.use_strict_mode', 1);
 
@@ -30,14 +31,22 @@ function startSession() {
   return true;
 }
 
-// Checks if the session ID should be regenerated.
-function shouldRegenerateSessionId() {
+/**
+ * Checks if the session ID should be regenerated.
+ * 
+ * @return void.
+ */
+function shouldRegenerateSessionId(): void {
   $interval = 60 * 30;
   return (time() - $_SESSION['last_regeneration']) >= $interval;
 }
 
-// Regenerates the session ID.
-function regenerateSessionId() {
+/**
+ * Regenerates the session ID.
+ * 
+ * @return void.
+ */
+function regenerateSessionId(): void {
   session_regenerate_id();
   $_SESSION['last_regeneration'] = time();
 }
