@@ -23,9 +23,6 @@
             <div class="col-12">
                 <div class="box">
                     <div class="card card-outline card-dark shadow">
-                        <div class="card-header">
-                            <h3 class="card-title">Approved by <?= '$name' ?></h3>
-                        </div>
                         <div class="card-header ">
                             <button class='btn btn-primary btn-sm book'><i class="bi bi-plus-lg"></i> Book</button>
                         </div>
@@ -42,22 +39,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php
-                                        function fetchBookingResult($pdo) {
-                                            foreach(displayBookings($pdo) as $booking) {
-                                                echo "<tr>";
-                                                echo "<td>{$booking['event']}</td>";
-                                                echo "<td>{$booking['organization']}</td>";
-                                                echo "<td>{$booking['description']}</td>";
-                                                echo "<td>{$booking['venue']}</td>";
-                                                echo "<td>{$booking['event_started']}</td>";
-                                                echo "<td>{$booking['event_ended']}</td>";
-                                                echo "</tr>";
-                                            }
-                                        }
-
-                                        fetchBookingResult($pdo);
-                                    ?>
+                                    <?php displayUserBookings($pdo) ?>
                                 </tbody>
                             </table>
                         </div>
@@ -65,5 +47,5 @@
                 </div>
             </div>
         </div>
-    </div>    
+    </div> 
 </section>

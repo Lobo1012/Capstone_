@@ -12,7 +12,7 @@ require_once __DIR__ . "/../components/alerts/alerts.php";
 require_once __DIR__ . "/../components/approver/wrapper_open.php";
 require_once __DIR__ . "/../components/approver/navbar.php";
 require_once __DIR__ . "/../components/approver/sidebar.php";
-require_once __DIR__ . "/../components/approver/approval_requests.php";
+require_once __DIR__ . "/../components/approver/requests.php";
 require_once __DIR__ . "/../components/modals/approver/approver_logout.php";
 require_once __DIR__ . "/../components/approver/footer.php";
 require_once __DIR__ . "/../components/approver/wrapper_close.php";

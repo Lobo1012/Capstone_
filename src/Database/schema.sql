@@ -36,30 +36,28 @@ CREATE TABLE admin (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE approval (
+CREATE TABLE approvals (
   id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   organization VARCHAR(100) NOT NULL,
-  venue VARCHAR(50) NOT NULL,
+  venue_name VARCHAR(50) NOT NULL,
   purpose VARCHAR(255) NOT NULL,
   status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
-  request_duration TIMESTAMP NOT NULL,
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP,
-  time_rejected TIMESTAMP,
-  approver VARCHAR(50) NOT NULL
+  time_rejected TIMESTAMP
 );
 
-CREATE TABLE booking (
+CREATE TABLE bookings (
   id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  event VARCHAR(100) NOT NULL,
+  event_name VARCHAR(100) NOT NULL,
   organization VARCHAR(100) NOT NULL,
   description TEXT NOT NULL,
-  venue VARCHAR(100) NOT NULL,
+  venue_name VARCHAR(100) NOT NULL,
   event_started DATETIME NOT NULL,
   event_ended DATETIME DEFAULT NULL
 );
 
-CREATE TABLE venue (
+CREATE TABLE venues (
   id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   venue_name VARCHAR(100) UNIQUE NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP

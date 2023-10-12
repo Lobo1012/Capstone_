@@ -9,15 +9,15 @@ require_once __DIR__ . '/booking.php';
 // Create booking form handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)$_POST['id'];
-    $event = $_POST['event'];
+    $event_name = $_POST['event'];
     $organization = $_POST['organization'];
     $description = $_POST['description'];
-    $venue = $_POST['venue'];
+    $venue_name = $_POST['venue'];
     $event_started = $_POST['event_started'];
     $event_ended = $_POST['event_ended'];
 
     // Validate user input and check for request errors.
-    $booking_error = bookingValidate($event, $organization, $description, $venue, $event_started, $event_ended);
+    $booking_error = bookingValidate($event_name, $organization, $description, $venue_name, $event_started, $event_ended);
 
     if ($booking_error > 0) {
         // Redirect to the booking page with an error message.
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($id)) {
             try {
                 // Attempt to book a schedule if validation passes.
-                $success = createBooking($pdo, $event, $organization, $description, $venue, $event_started, $event_ended);
+                $success = createBooking($pdo, $event_name, $organization, $description, $venue_name, $event_started, $event_ended);
 
                 if ($success === true) {
                     // Redirect to the booking page after successful book a schedule.

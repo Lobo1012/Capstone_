@@ -1,7 +1,7 @@
 <?php
 
 try {
-    $booking = $pdo->prepare('SELECT * FROM booking;');
+    $booking = $pdo->prepare('SELECT * FROM bookings;');
     $booking->execute();
     $sched_res = [];
 
@@ -21,5 +21,3 @@ try {
     // fetch schedule data
     const scheds = JSON.parse('<?php echo json_encode($sched_res); ?>');
 </script>
-
-
