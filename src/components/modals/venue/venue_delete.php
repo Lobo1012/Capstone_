@@ -1,4 +1,4 @@
-<div class="modal fade" id="deletemodal" tabindex="-1" role="dialog" aria-labelledby="DeleteVenue" aria-hidden="true">
+<div class="modal fade" id="deleteVenuemodal" tabindex="-1" role="dialog" aria-labelledby="DeleteVenue" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -10,7 +10,7 @@
             <div class="modal-body">
                 <form action="../components/core/admin/venue/venue_delete.php" id="venue_delete" method="POST">
                     <!-- Hidden ID -->
-                    <input type="hidden" name="delete_id" id="delete_id">
+                    <input type="hidden" name="delete_id" id="deleteVenue_id">
                     <h4> Do you want to Delete this Venue? </h4>
                 </form>
             </div>

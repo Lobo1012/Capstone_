@@ -8,13 +8,18 @@ require_once __DIR__ . "/../Database/conn.php";
 require_once __DIR__ . "/../components/core/admin/venue/venue.php";
 require_once __DIR__ . "/../components/admin/head.php";
 
-require_once __DIR__ . "/../components/alerts/alerts.php";
 require_once __DIR__ . "/../components/admin/wrapper_open.php";
 require_once __DIR__ . "/../components/admin/navbar.php";
 require_once __DIR__ . "/../components/admin/sidebar.php";
-// venues here
+
+require_once __DIR__ . "/../components/alerts/alerts.php";
+require_once __DIR__ . "/../components/admin/venue_lists.php";
+
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
 // venue list modal here
+require_once __DIR__ . "/../components/modals/venue/venue_create.php";
+require_once __DIR__ . "/../components/modals/venue/venue_delete.php";
+require_once __DIR__ . "/../components/modals/venue/venue_edit.php";
 require_once __DIR__ . "/../components/admin/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
 

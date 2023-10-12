@@ -1,0 +1,61 @@
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Manage Venue</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="dashboard.php">Home</a></li>
+                        <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
+                        <li class="breadcrumb-item active">Manage Venue</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card card-outline card-dark shadow">
+                        <div class="card-header">
+                            <h3 class="card-title"></h3>
+                            <button type="button" class="btn btn-primary" id="addVenueBtn">Add Venue</button>
+                        </div>
+                        <!-- /.card-header -->
+                        <div class="card-body">
+                            <table id="myTable" class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Venue Name</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                <?php foreach (displayVenueNames($pdo) as $venue) : ?>
+                                <tr>
+                                    <td><?= $venue['id'] ?></td>
+                                    <td><?= $venue['venue_name'] ?></td>
+                                    <td>
+                                        <button class='btn btn-primary btn-sm editVenuebtn'><i class="bi bi-pen-fill"></i> Edit</button>
+                                        <button class='btn btn-danger btn-sm deleteVenuebtn'><i class="bi bi-trash-fill"></i> Delete</button>
+                                    </td>
+                                </tr>
+                                <?php endforeach ?>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- /.card-body -->
+                    </div>
+                    <!-- /.card -->
+                </div>
+                <!-- /.col -->
+            </div>
+            <!-- /.row -->
+        </div>
+        <!-- /.container-fluid -->
+    </section>

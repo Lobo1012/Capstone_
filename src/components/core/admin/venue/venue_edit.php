@@ -16,14 +16,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the Venue page with an error message.
-        messageRedirect(strval($error), '../../../../admin/manage_venue.php');
+        $_SESSION['error'] = 'Venue Update Error!';
+        header('location: ../../../../admin/manage_venue.php');
+        
     } else {
         try {
             // Attempt to update the venue name if validation passes.
             $success = updateVenue($pdo, $id, $venue_name);
             if ($success === true) {
                 // Redirect to the home page after successful editVenue.
-                messageRedirect('Update Success.', '../../../../admin/manage_venue.php');
+                $_SESSION['success'] = 'Venue Successfully Updated';
+                header('location: ../../../../admin/manage_venue.php');
             }
         } catch(Exception $e) {
             // throw and error message if editVenue fails.

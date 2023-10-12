@@ -39,7 +39,7 @@ $(function() {
             
     // });
     
-    // //Customer Data display//
+    //Customer Data display//
     $(document).on('click', '.customer_details', function(e) {
         e.preventDefault();
         $('#displayCustomer').modal('show');
@@ -118,4 +118,35 @@ $(function() {
         const id = $(this).data('id');
         getRow(id);
     });
+
+
+    // Add Venue //
+    $(document).on('click', '#addVenueBtn', function () {
+        $('#addVenuemodal').modal('show');
+    });
+    // Edit Venue //
+    $(document) .on('click', '.editVenuebtn', function(e) {
+        e.preventDefault();
+        $('#editVenuemodal').modal('show');
+            $tr = $(this).closest('tr');
+            var data = $tr.children("td").map(function () {
+                return $(this).text();
+            }).get();
+            console.log(data);
+            $('#editVenue_id').val(data[0]);
+            $('#editVenue_name').val(data[1]);
+    }); 
+    // Delete Venue //
+    $(document) .on('click', '.deleteVenuebtn', function(e) {
+        e.preventDefault();
+        $('#deleteVenuemodal').modal('show');
+            $tr = $(this).closest('tr');
+            var data = $tr.children("td").map(function () {
+                return $(this).text();
+            }).get();
+            console.log(data);
+            $('#deleteVenue_id').val(data[0]);
+    }); 
+
+
 });

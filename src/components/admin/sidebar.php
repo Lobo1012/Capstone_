@@ -45,6 +45,12 @@
             <li class="nav-header">Customize</li>
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-building-fill"></i><p class="ml-2">Venue Settings<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
+            <li class="nav-item">
+                <a href="../admin/manage_venue.php" class="nav-link">
+                <i class="nav-icon bi bi-map-fill"></i>
+                  <p class="ml-2">Manage Venue</p>
+                </a>
+              </li>
               <li class="nav-item">
                 <a href="pages/UI/general.html" class="nav-link">
                 <i class="nav-icon bi bi-lightbulb-fill"></i>

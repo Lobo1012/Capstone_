@@ -82,7 +82,7 @@ function updateVenue(object $pdo, int $id, string $venue_name): bool {
  * @return string Returns true if the venue is deleted successfully, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function deleteVenueName(object $pdo, int $venue_id): bool {
+function deleteVenueName(object $pdo, string $venue_id): bool {
     try {
         $query = 'DELETE FROM venue WHERE id = :venue_id;';
         $stmt = $pdo->prepare($query);
