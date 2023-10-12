@@ -13,6 +13,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['register-email'];
     $phone = $_POST['register-phone'];
     $password = $_POST['register-password'];
+    $role = $_POST['register-role'];
+    $status = $_POST['register-status'];
 
     // Validate customer input and check for registration errors.
     $error = customerRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $password);
@@ -23,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to register the customer if validation passes.
-            $success = customerRegister($pdo, $first_name, $last_name, $email, $phone, $password);
+            $success = customerRegister($pdo, $first_name, $last_name, $email, $phone, $password, $role, $status);
 
             if ($success === true) {
                 // Redirect to the login page after successful registration.

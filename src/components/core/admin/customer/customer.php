@@ -12,7 +12,7 @@ declare(strict_types=1);
  */
 function displayCustomer(object $pdo): array {
     try {
-        $query = 'SELECT * FROM customers;';
+        $query = 'SELECT * FROM customer;';
         $stmt = $pdo->prepare($query);
         $stmt->execute();
         
@@ -38,7 +38,7 @@ function displayCustomer(object $pdo): array {
 function updateCustomer(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone): bool {
     try {
         $update_query = <<<'SQL'
-            UPDATE customers
+            UPDATE customer
             SET first_name = :first_name, last_name = :last_name, email = :email, phone = :phone
             WHERE id = :id;
         SQL;
@@ -91,7 +91,7 @@ function archiveDeletedCustomer(
         $stmt->execute();
 
         // Delete the user from the users table.
-        $stmt = $pdo->prepare('DELETE FROM users WHERE id = :id;');
+        $stmt = $pdo->prepare('DELETE FROM customer WHERE id = :id;');
         $stmt->bindParam(':id', $user_id, PDO::PARAM_INT);
         $stmt->execute();
 

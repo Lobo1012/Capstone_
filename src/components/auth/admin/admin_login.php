@@ -5,6 +5,14 @@
             <h4 class="text-gray-900 mt-4"><strong>Sign</strong> in.</h4>
         </div>
         <div class="card-body login-card-body rounded-lg">
+            <?php
+				if (isset($_SESSION['error'])) {
+                    echo '<div class="alert alert-danger mt-20">';
+                    echo '<p>' . $_SESSION['error'] . '</p>';
+                    echo '</div>';
+                    unset($_SESSION['error']);
+				}
+			?>
             <form action="../components/core/auth/admin/admin_login.php" method="post">
                 <!-- Username -->
                 <div class="mb-3">
