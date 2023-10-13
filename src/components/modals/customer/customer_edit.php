@@ -8,30 +8,36 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
+
             <div class="modal-body">
                 <form action="../components/core/admin/customer/customer_edit.php" method="POST">
                     <!-- Hiddent ID -->
                     <input type="hidden" name="id" id="editCustomer_id">
+
                     <!-- First name -->
                     <div class="form-group">
                         <label> First Name </label>
                         <input type="text" name="fname" id="editCustomer_fname" class="form-control" placeholder="Enter First Name">
                     </div>
+
                     <!-- Last name -->
                     <div class="form-group">
                         <label> Last Name </label>
                         <input type="text" name="lname" id="editCustomer_lname" class="form-control" placeholder="Enter Last Name">
                     </div>
+
                     <!-- Email -->
                     <div class="form-group">
                         <label> Email </label>
                         <input type="text" name="email" id="editCustomer_email" class="form-control" placeholder="Enter Email">
                     </div>
+
                     <!-- Phone Number -->
                     <div class="form-group">
                         <label> Contact Number </label>
                         <input type="text" name="contact" id="editCustomer_contact" class="form-control" placeholder="Enter Phone Number">
-                        </div>
+                    </div>
+
                     <div class="modal-footer">
                         <!-- Close button -->
                         <button class="btn btn-secondary" data-dismiss="modal">Close</button>
@@ -45,14 +51,13 @@
 </div>
 
 <!-- Customer account Display -->
-
-
 <div class="modal fade" id="displayCustomer">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title">Display Customer Data </h4>
             </div>
+
             <!-- Details -->
             <div class="modal-body">
                 <div class="container-fluid">
@@ -77,6 +82,7 @@
                     </dl>
                 </div>
             </div>
+            
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-secondary" data-dismiss="modal">Close</button>

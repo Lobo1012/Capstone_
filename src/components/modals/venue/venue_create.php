@@ -7,6 +7,7 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
+
             <div class="modal-body">
                 <form action="../components/core/admin/venue/venue_create.php" id="venue_create" method="POST">
                     <!-- Venue name -->
@@ -14,6 +15,7 @@
                         <label> Venue Name </label>
                         <input type="text" name="venue_name" id="venue_name" class="form-control" placeholder="Enter Venue Name">
                     </div>
+                    
                     <div class="modal-footer">
                         <!-- Close button -->
                         <button class="btn btn-secondary" data-dismiss="modal">Close</button>

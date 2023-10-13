@@ -5,10 +5,12 @@
             <div class="modal-header">
                 <h4 class="modal-title"><b>Request new</b></h4>
             </div>
+
             <div class="modal-body">
                 <form action="../components/core/admin/approval/approval_create.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
+
                     <!-- Organization -->
                     <div class="form-group">
                         <div class="col-sm-12">
@@ -16,24 +18,18 @@
                             <input type="text" name="organization" class="form-control" id="organization">
                         </div>
                     </div>
+
                     <!-- Venue -->
                     <div class="form-group">
                         <div class="col-sm-12">
                             <label for="venue" class="col-sm-3 control-label">Select Venue</label>
                             <select name="venue" class="form-select" id="venue">
                                 <option value="">None</option>
-                                <?php                                
-                                    function fetchVenueResult($pdo) {
-                                        foreach (displayVenueNames($pdo) as $venue) {
-                                            echo "<option value=\"" . ucfirst($venue['venue_name']) . "\">" . ucfirst($venue['venue_name']) . "</option>";
-                                        }
-                                    }
-
-                                    fetchVenueResult($pdo);
-                                ?>
+                                <?php iterateVenues($pdo) ?>
                             </select>
                         </div>
                     </div>
+
                     <!-- Purpose -->
                     <div class="form-group">
                         <div class="col-sm-12">
@@ -43,6 +39,7 @@
                     </div>
                 </form>
             </div>
+            
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>

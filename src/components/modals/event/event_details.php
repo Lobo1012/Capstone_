@@ -4,9 +4,11 @@
             <div class="modal-header">
                 <h4 class="modal-title"><b>Full Details?</b></h4>
             </div>
+
             <div class="modal-body">
                 <p id="desc"></p>
             </div>
+            
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default pull-left" data-dismiss="modal"> Close</button>

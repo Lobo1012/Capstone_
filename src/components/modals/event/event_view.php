@@ -4,6 +4,7 @@
             <div class="modal-header">
                 <h4 class="modal-title">Event Details</h4>
             </div>
+
             <div class="modal-body">
                 <div class="container-fluid">
                     <dl>
@@ -25,6 +26,7 @@
                     </dl>
                 </div>
             </div>
+            
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>

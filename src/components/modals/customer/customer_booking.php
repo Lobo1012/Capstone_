@@ -5,10 +5,12 @@
             <div class="modal-header">
                 <h4 class="modal-title"><b>Book new</b></h4>
             </div>
+
             <div class="modal-body">
                 <form action="../components/core/admin/booking/booking_create.php" class="form-horizontal" id="book-form" method="post" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id" value="">
+
                     <!-- Event Name -->
                     <div class="form-group">
                         <label for="event" class="col-sm-3 control-label">Event Name</label>
@@ -16,6 +18,7 @@
                             <input type="text" name="event" class="form-control" id="event">
                         </div>
                     </div>
+
                     <!-- Organization -->
                     <div class="form-group">
                         <label for="organization" class="col-sm-3 control-label">Organization</label>
@@ -23,6 +26,7 @@
                             <input type="text" name="organization" class="form-control" id="organization">
                         </div>
                     </div>
+
                     <!-- Description -->
                     <div class="form-group">
                         <div class="col-sm-12">
@@ -30,24 +34,18 @@
                             <textarea type="text" name="description" class="form-control" id="description"></textarea>
                         </div>
                     </div>
+
                     <!-- Selected Venue Based on Request Venue -->
                     <div class="form-group">
                         <label for="venue" class="col-sm-3 control-label">Select Venue</label>
                         <div class="col-sm-12">
                             <select name="venue" class="form-select" id="venue">
                                 <option value="">None</option>
-                                <?php
-                                    function fetchVenueResult($pdo) {
-                                        foreach (displayVenueNames($pdo) as $venue) {
-                                            echo "<option value=\"" . ucfirst($venue['venue_name']) . "\">" . ucfirst($venue['venue_name']) . "</option>";
-                                        }
-                                    }
-
-                                    fetchVenueResult($pdo);
-                                ?>
+                                <?php iterateVenues($pdo) ?>
                             </select>
                         </div>
                     </div>
+
                     <!-- Event Start -->
                     <div class="form-group">
                         <label for="event_started" class="col-sm-3 control-label">Event Started</label>
@@ -62,6 +60,7 @@
                             </div>
                         </div>
                     </div>
+
                     <!-- Event End -->
                     <div class="form-group">
                         <label for="event_ended" class="col-sm-3 control-label">Event Ended</label>
@@ -78,6 +77,7 @@
                     </div>
                 </form>
             </div>
+            
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>

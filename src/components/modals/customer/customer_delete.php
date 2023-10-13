@@ -8,6 +8,7 @@
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
+
             <form action="../components/core/admin/customer/customer_delete.php" method="POST">
                 <div class="modal-body">
                     <!-- Hidden ID -->
@@ -15,6 +16,7 @@
                     
                     <h4> Do you want to delete this Data? </h4>
                 </div>
+                
                 <div class="modal-footer">
                     <!-- No button -->
                     <button class="btn btn-secondary" data-dismiss="modal"> NO </button>

@@ -100,3 +100,16 @@ function deleteVenueName(object $pdo, string $venue_id): bool {
         throw new Exception('Delete Venue Query Failed. Error: ' . $e->getMessage());
     }
 }
+
+/**
+ * Delete the venue name.
+ *
+ * @param object $pdo The database connection.
+ * 
+ * @return void.
+ */
+function iterateVenues(object $pdo): void {
+    foreach (displayVenueNames($pdo) as $venue) {
+        echo '<option value=\'' . ucfirst($venue['venue_name']) . '\'>' . ucfirst($venue['venue_name']) . '</option>';
+    }
+}
