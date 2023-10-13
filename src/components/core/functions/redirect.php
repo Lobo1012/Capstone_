@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * Redirects to the specified URL.
  *
@@ -9,7 +7,7 @@ declare(strict_types=1);
  * 
  * @return void.
  */
-function redirect(string $url): void {
+function redirect($url) {
     header("Location: {$url}");
     exit();
 }
@@ -24,7 +22,7 @@ function redirect(string $url): void {
  * 
  * @return void.
  */
-function redirectWithMessage(string $status, string $message, string $url): void{
+function redirectWithMessage($status, $message, $url) {
     $_SESSION[$status] = $message;
     header("Location: {$url}");
     exit();
