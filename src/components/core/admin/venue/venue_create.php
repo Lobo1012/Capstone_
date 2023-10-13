@@ -11,11 +11,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $venue_name = $_POST['venue_name'];
 
     // Validate venue input and check for venue creation errors.
-    $error = venueValidate($pdo, $venue_name);
+    $error = venueCreateValidate($pdo, $venue_name);
 
     if ($error > 0) {
         // Redirect to the venue creation page with an error message.
-        messageRedirect('error', strval( $error), '../../../../admin/manage_venue.php');
+        $_SESSION['error'] = $_SESSION['venue-error-msg'];
+        header('location: ../../../../admin/manage_venue.php');
     } else {
         try {
             // Attempt to add the venue if validation passes.
@@ -23,7 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             if ($success === true) {
                 // Redirect to the manage venue page after successful venue creation.
-                messageRedirect('success', 'Venue Created Successfully!', '../../../../admin/manage_venue.php');
+                $_SESSION['success'] = $_SESSION['venue-success-msg'];
+                header('location: ../../../../admin/manage_venue.php');
             }
         } catch(Exception $e) {
             // throw and error message if venue creation fails.

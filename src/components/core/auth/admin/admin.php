@@ -55,4 +55,5 @@ function adminLogout(): void {
         );
     }
     session_destroy();
+    
 }

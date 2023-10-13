@@ -28,7 +28,6 @@ function startSession(): void {
     session_id(uniqid('', true));
   }
 
-  return true;
 }
 
 /**
@@ -36,7 +35,7 @@ function startSession(): void {
  * 
  * @return void.
  */
-function shouldRegenerateSessionId(): void {
+function shouldRegenerateSessionId(){
   $interval = 60 * 30;
   return (time() - $_SESSION['last_regeneration']) >= $interval;
 }

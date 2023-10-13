@@ -17,6 +17,7 @@ function creatVenueName(object $pdo, string $venue_name): bool {
         $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
         
         if ($stmt->execute()) {
+            $_SESSION['venue-success-msg'] =  'New Venue named "'.$venue_name.'" has been created successfully.';
             return true;
         }
         return false;
@@ -63,6 +64,7 @@ function updateVenue(object $pdo, int $id, string $venue_name): bool {
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
+            $_SESSION['venue-success-msg'] =  'The name of Venue number '.$id.'  has been updated successfully.';
             return true;
         }
 
@@ -90,6 +92,7 @@ function deleteVenueName(object $pdo, string $venue_id): bool {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
+            $_SESSION['venue-success-msg'] =  'The Venue number '.$venue_id.' has been deleted successfully.';
             return true;
         }
         return false;
