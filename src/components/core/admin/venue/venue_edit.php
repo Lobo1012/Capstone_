@@ -16,8 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the Venue page with an error message.
-        $_SESSION['error'] = $_SESSION['venue-error-msg'];
-                header('location: ../../../../admin/manage_venue.php');
+        redirectWithMessage('error', strval($error), '../../../../admin/manage_venue.php');
+                
     } else {
         try {
             // Attempt to update the venue name if validation passes.
@@ -25,8 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the manage venue page after successful edit the venue.
-                $_SESSION['success'] = $_SESSION['venue-success-msg'];
-                header('location: ../../../../admin/manage_venue.php');
+                redirectWithMessage('success', ' Venue number "'.$id.'" has been updated successfully.', '../../../../admin/manage_venue.php');
                 
             }
         } catch(Exception $e) {

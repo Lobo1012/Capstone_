@@ -16,8 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = adminLoginValidator($pdo, $username, $password);
     if ($error > 0) {
         // Redirect to the login page with an error message.
-            $_SESSION['error'] = $_SESSION['login-msg'];
-            header('location: ../../../../admin/index.php');
+            redirectWithMessage('error', strval($error), '../../../../admin/index.php');
             
     } else {
         try {
@@ -26,8 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the home page after successful login.
-                $_SESSION['success'] = "Login Success";
-                header('location: ../../../../admin/home.php');
+                redirectWithMessage('success', 'Login Success', '../../../../admin/home.php');
             }
         } catch(Exception $e) {
             // throw and error message if login fails.

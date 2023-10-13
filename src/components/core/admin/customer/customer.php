@@ -54,7 +54,6 @@ function updateCustomer(object $pdo, int $id, string $firstname, string $lastnam
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            $_SESSION['customer-success'] =  'The data for ID number '.$id.' has been updated successfully.';
             return true;
         }
         return false;
