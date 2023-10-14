@@ -111,3 +111,35 @@ function archiveDeletedCustomer(
         throw new Exception('Delete User Query Failed. Error: ' . $e->getMessage());
     }
 }
+
+
+function displayCustomersInfo(object $pdo): void {
+    try {
+        // Iterates over the approval requests and displays them in a table.
+        foreach (displayCustomer($pdo) as $customer) {
+            echo '<tr>';
+            echo '<td>' . $customer['id'] . '</td>';
+            echo '<td>' . $customer['first_name'] . '</td>';
+            echo '<td>' . $customer['last_name'] . '</td>';
+            echo '<td>' . $customer['email'] . '</td>';
+            echo '<td>' . $customer['phone'] . '</td>';
+            echo '<td><img src="../assets/image/' . $customer['profile'] . '" w-15 h-15/></td>';
+            echo '<td>' . $customer['role'] . '</td>';
+
+            // Checks the status of the approval and displays a badge with the corresponding color.
+            if ($customer['status'] === 'active') {
+                echo '<td><span class=\'badge badge-success\'>' . $customer['status'] . '</span></td>';
+            }elseif ($customer['status'] === 'inactive') {
+                echo '<td><span class=\'badge badge-danger\'>' . $customer['status'] . '</span></td>';
+            }
+            echo '<td>
+                    <button class="btn btn-secondary btn-sm customer_details"><i class="bi bi-search"></i></button>
+                    <button class="btn btn-primary btn-sm editCustomerbtn"><i class="bi bi-pen-fill"></i></button>
+                    <button class="btn btn-danger btn-sm deleteCustomer_acc"><i class="bi bi-trash-fill"></i></button>
+                </td>';
+            echo '</tr>';
+        }
+    } catch (Exception $e) {
+        throw new Exception('Fetch Customer Data Failed. error: ' . $e->getMessage());
+    }
+}

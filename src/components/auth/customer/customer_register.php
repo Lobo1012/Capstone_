@@ -42,7 +42,6 @@
                     <label for="password">Password</label>
                     <input type="password" class="form-control" name="register-password" id="password">
                 </div>
-
                 <!-- Show Password Checkbox-->
                 <div class="row">
                     <div class="col-6 d-flex align-items-center">

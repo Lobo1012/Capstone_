@@ -54,3 +54,37 @@ if (isset($_SESSION['error'])) {
   unset($_SESSION['error']);
 }
 ?>
+
+<?php
+if (isset($_SESSION['register-error'])) {
+  echo "
+  <script>
+    Swal.fire({
+        icon: 'error',
+        title: 'Register Failed',
+        text: '{$_SESSION['register-error']}',
+        showConfirmButton: true,
+    });
+</script>
+  ";
+
+  unset($_SESSION['register-error']);
+}
+?>
+
+<?php
+if (isset($_SESSION['register-success'])) {
+  echo "
+  <script>
+    Swal.fire({
+        icon: 'success',
+        title: '{$_SESSION['register-success']}',
+        showConfirmButton: true,
+    });
+</script>
+  ";
+
+  unset($_SESSION['register-success']);
+}
+?>
+
