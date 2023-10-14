@@ -1,6 +1,5 @@
 // alerts sweetalert2 //
 
-// Cdn script sweetalert2 //
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
@@ -79,7 +78,7 @@ showConfirmButton: true,
 
 
 
-// Sessions bootstrap 4.6.0 //
+// Sessions bootstrap //
 
 // Danger Session //
 <div class='alert alert-danger alert-dismissible'>
@@ -141,3 +140,148 @@ if (isset($_SESSION['success'])) {
     unset($_SESSION['success']);
 }
 ?>
+
+// Toast Alert //
+<script>
+
+// Success //
+const Toast = Swal.mixin({
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 3000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer)
+        toast.addEventListener('mouseleave', Swal.resumeTimer)
+    }
+})
+
+Toast.fire({
+    icon: 'success',
+    title: 'Signed in successfully'
+})
+
+// Failed //
+
+const Toast = Swal.mixin({
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 3000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer)
+        toast.addEventListener('mouseleave', Swal.resumeTimer)
+    }
+})
+
+Toast.fire({
+    icon: 'error',
+    title: 'error adding data'
+})
+
+// Info //
+const Toast = Swal.mixin({
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 3000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer)
+        toast.addEventListener('mouseleave', Swal.resumeTimer)
+    }
+})
+
+Toast.fire({
+    icon: 'info',
+    title: '!!!'
+})
+
+
+// Warning //
+const Toast = Swal.mixin({
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 3000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer)
+        toast.addEventListener('mouseleave', Swal.resumeTimer)
+    }
+})
+
+Toast.fire({
+    icon: 'warning',
+    title: 'conflict data'
+})
+
+// Question //
+
+const Toast = Swal.mixin({
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 3000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer)
+        toast.addEventListener('mouseleave', Swal.resumeTimer)
+    }
+})
+
+Toast.fire({
+    icon: 'question',
+    title: '??'
+})
+</script>
+
+
+
+
+// how to apply this toast in php? // example code // new update //
+
+echo "
+<script>
+    const Toast = Swal.mixin({
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 3000,  // 3secs // or 3000ms //
+    timerProgressBar: true,
+    didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer)
+        toast.addEventListener('mouseleave', Swal.resumeTimer)
+    }
+})
+
+Toast.fire({
+    icon: 'success',
+    title: 'Signed in successfully'
+})
+</script>";
+exit;
+
+} else {
+echo "
+<script>
+    const Toast = Swal.mixin({
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 3000,
+    timerProgressBar: true,
+    didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer)
+        toast.addEventListener('mouseleave', Swal.resumeTimer)
+    }
+})
+
+Toast.fire({
+    icon: 'error',
+    title: 'error adding data'
+})
+</script>";
+exit;
