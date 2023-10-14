@@ -19,16 +19,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the edit customer page with an error message.
-        $_SESSION['error'] = $_SESSION['customer-msg'];
-        header('location: ../../../../admin/customer-account.php');
+        redirectWithMessage('error', strval($error), '../../../../admin/customer-account.php');
     } else {
         try {
             // Attempt to edit customer if validation passes.
             $success = updateCustomer($pdo, $id, $firstname, $lastname, $email, $phone);
             if ($success === true) {
                 // Redirect to the home page after successful edit customer.
-                $_SESSION['success'] = $_SESSION['customer-success'];
-                header('location: ../../../../admin/customer-account.php');
+                redirectWithMessage('success', 'The data for ID number '.$id.' has been updated successfully.', '../../../../admin/customer-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if edit customer fails.
