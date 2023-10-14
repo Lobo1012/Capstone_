@@ -43,7 +43,7 @@ function venueCreateValidate(object $pdo, string $venue_name): string {
  */
 function validateVenueEmptyFields(string $venue): string {
     if (empty($venue)) {
-        return 'Fill the venue name field!';
+        return $_SESSION['venue-error-msg'] = 'Fill the venue name field!';
     }
     return '';
 }
@@ -64,7 +64,7 @@ function checkVenueDuplicate(object $pdo, string $id, string $venue): string {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The venue name of Id number '.$id.' could not be updated because it is already exist.';
+            return $_SESSION['venue-error-msg'] = 'The venue name of Id number '.$id.' could not be updated because it is already exist.';
         }
         return '';
     } catch (Exception $e) {
@@ -79,7 +79,7 @@ function checkCreateVenueDuplicate(object $pdo, string $venue): string {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The venue '.$venue.' is already exist.';
+            return $_SESSION['venue-error-msg'] = 'The venue '.$venue.' is already exist.';
         }
         return '';
     } catch (Exception $e) {

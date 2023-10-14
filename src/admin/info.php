@@ -13,6 +13,4 @@ require_once __DIR__ . "/../components/admin/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
 
 require_once __DIR__ . "/../components/scripts/scripts.php";
-
-require_once __DIR__ . "/../components/alerts/alerts.php";
 require_once __DIR__ . "/../components/admin/foot.php";

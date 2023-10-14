@@ -39,7 +39,7 @@ function editCustomerValidator(object $pdo, int $id,  string $firstname, string 
  */
 function validateCustomerInputs(string $firstname, string $lastname, string $email, string $phone): string {
     if (empty($firstname) || empty($lastname) || empty($email) || empty($phone)) {
-        return 'Fill all input fields!';
+        return $_SESSION['customer-msg'] =  'Fill all input fields!';
     }
     return '';
 }
@@ -63,7 +63,7 @@ function validateCustomerEmail(object $pdo, string $email): string {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The email address of Customer Id number '.$id.' could not be updated because it is already in use by another account.';
+            return $_SESSION['customer-msg'] =  'The email address of Customer Id number '.$id.' could not be updated because it is already in use by another account.';
         }
         return '';
     } catch (Exception $e) {
@@ -83,9 +83,9 @@ function validateCustomerEmail(object $pdo, string $email): string {
  */
 function validatePhone( object $pdo, string $phone, int $id): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits!';
+        return $_SESSION['customer-msg'] =  'Phone number must be 11 digits!';
     } elseif (!preg_match('@^\d+$@', $phone)) {
-        return 'Phone number can only contain digits!';
+        return $_SESSION['customer-msg'] =  'Phone number can only contain digits!';
     } else {
         try {
             $fetch_query = 'SELECT * FROM customers WHERE phone = :phone AND id != :id;';
@@ -96,7 +96,7 @@ function validatePhone( object $pdo, string $phone, int $id): string {
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'The phone number of Customer Id number '.$id.' could not be updated because it is already in use by another account.';
+                return $_SESSION['customer-msg'] =  'The phone number of Customer Id number '.$id.' could not be updated because it is already in use by another account.';
             }
             return '';
         } catch (Exception $e) {
@@ -119,7 +119,7 @@ function checkIfDataChanged(object $pdo, int $id, string $firstname, string $las
         $currentCustomer['phone'] === $phone) {
 
         // No changes were made to the data.
-        return 'No changes were made to the data for Customer Id number '.$id.'.';
+        return $_SESSION['customer-msg'] = 'No changes were made to the data for Customer Id number '.$id.'.';
     } else {
         // Data has changed.
         return '';

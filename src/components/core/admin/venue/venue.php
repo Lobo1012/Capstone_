@@ -17,6 +17,7 @@ function creatVenueName(object $pdo, string $venue_name): bool {
         $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
         
         if ($stmt->execute()) {
+            $_SESSION['venue-success-msg'] =  'New Venue named "'.$venue_name.'" has been created successfully.';
             return true;
         }
         return false;
