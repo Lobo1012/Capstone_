@@ -94,7 +94,7 @@ function approverLogout(): void {
         setcookie(
             session_name(),
             '',
-            time() - 3600, // Set the expiration time to a moment in the past
+            time() - 42000,
             $params["path"],
             $params["domain"],
             $params["secure"],
