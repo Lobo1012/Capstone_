@@ -17,7 +17,7 @@ declare(strict_types=1);
 function editCustomerValidator(object $pdo, int $id,  string $firstname, string $lastname, string $email, string $phone): string {
     if ($input_error = validateCustomerInputs($firstname, $lastname, $email, $phone)) {
         return $input_error;
-    } elseif ($email_error = validateCustomerEmail($pdo, $email, $id)) {
+    } elseif ($email_error = validateCustomerEmail($pdo, $id, $email)) {
         return $email_error;
     } elseif ($phone_error = validatePhone($pdo, $phone, $id)) {
         return $phone_error;
@@ -53,7 +53,7 @@ function validateCustomerInputs(string $firstname, string $lastname, string $ema
  * @return string An error message if the email is already registered, else return an empty string.
  * @throws Exception If there was an error querying the database.
  */
-function validateCustomerEmail(object $pdo, string $email): string {
+function validateCustomerEmail(object $pdo, int $id, string $email): string {
     try {
         $fetch_query = 'SELECT * FROM customers WHERE email = :email AND id != :id;';
 
