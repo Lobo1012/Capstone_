@@ -106,24 +106,6 @@ function DeleteApprovalRequest(object $pdo, int $id): bool {
 }
 
 /**
- * Get the countdown value.
- *
- * @return bool Returns true if there is a countdown value, otherwise 0.
- * @throws Exception If there was an error querying the database.
- */
-function getCountdownValue(): bool {
-    try {
-        $sql = 'SELECT countdown FROM approvals WHERE id = :id;';
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':id', $_SESSION['approval_id'], PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetchColumn();
-    } catch (Exception $e) {
-        throw new Exception('Fetch Countdown Query Failed. Error: ' . $e->getMessage());
-    }
-}
-
-/**
  * Displays approval requests for the approver.
  *
  * @param object $pdo The database connection.

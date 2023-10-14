@@ -47,7 +47,7 @@ function adminLogout(): void {
         setcookie(
             session_name(),
             '',
-            time() - 42000,
+            time() - 3600, // Set the expiration time to a moment in the past
             $params["path"],
             $params["domain"],
             $params["secure"],
@@ -55,5 +55,4 @@ function adminLogout(): void {
         );
     }
     session_destroy();
-    
 }
