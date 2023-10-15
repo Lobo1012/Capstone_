@@ -1,5 +1,5 @@
 CREATE TABLE customers (
-  id INT AUTO_INCREMENT PRIMARY KEY,
+  customer_id INT AUTO_INCREMENT PRIMARY KEY,
   first_name VARCHAR(60) NOT NULL,
   last_name VARCHAR(60) NOT NULL,
   email VARCHAR(100) UNIQUE NOT NULL,
@@ -54,6 +54,22 @@ CREATE TABLE approvals (
   time_rejected TIMESTAMP,
   approver VARCHAR(50),
 );
+
+CREATE TABLE customer_requests (
+    request_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+    customer_id INT,
+    organization VARCHAR(100) NOT NULL,
+    venue_name VARCHAR(50) NOT NULL,
+    purpose VARCHAR(255) NOT NULL,
+    status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
+    time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    approver VARCHAR(50),
+);
+
+ALTER TABLE `customer_requests`
+ADD CONSTRAINT FK_CustomerRequests
+FOREIGN KEY (`customer_id`) REFERENCES `customers`(`customer_id`);
+
 
 CREATE TABLE bookings (
   id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,

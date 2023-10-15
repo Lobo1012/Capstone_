@@ -104,20 +104,29 @@ $(function() {
     });
 
     // Approved //
-    $(document).on('click', '.approve', function(e) {
+    $(document).on('click', '.approveBtn', function(e) {
         e.preventDefault();
-        $('#approve').modal('show');
-        const id = $(this).data('id');
-        getRow(id);
+        $('#approveModal').modal('show');
+            $tr = $(this).closest('tr');
+            var data = $tr.children("td").map(function () {
+                return $(this).text();
+            }).get();
+            console.log(data);
+            $('#approve_id').val(data[0]);
     });
 
     // Disapproved //
-    $(document).on('click', '.disapprove', function(e) {
+    $(document).on('click', '.disapproveBtn', function(e) {
         e.preventDefault();
-        $('#disapprove').modal('show');
-        const id = $(this).data('id');
-        getRow(id);
+        $('#disapproveModal').modal('show');
+            $tr = $(this).closest('tr');
+            var data = $tr.children("td").map(function () {
+                return $(this).text();
+            }).get();
+            console.log(data);
+            $('#disapprove_id').val(data[0]);
     });
+    
 
 
     // Add Venue //

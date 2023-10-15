@@ -37,12 +37,10 @@
                                         <th>Status</th>
                                         <th>Request Duration</th>
                                         <th>Time Requested</th>
-                                        <th>Time Approved</th>
-                                        <th>Time Rejected</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php displayRequestToUser($pdo) ?>
+                                    <?php displayRequestToCustomers($pdo) ?>
                                 </tbody>
                             </table>
                         </div>

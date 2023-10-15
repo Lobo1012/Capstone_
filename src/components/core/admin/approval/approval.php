@@ -13,28 +13,59 @@ declare(strict_types=1);
  * @return bool Returns true if the approval creation is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function createApprovalRequest(object $pdo, string $organization, string $venue, string $purpose): bool {
-    try {
-        // Heredoc syntax
-        $sql = <<<'SQL'
-            INSERT INTO approvals (organization, venue_name, purpose)
-            VALUES (:organization, :venue_name, :purpose);
-        SQL;
 
+function createCustomerApprovalRequest(object $pdo, string $organization, string $venue, string $purpose , int $customer_id): bool {
+    try {
+      // Start a new transaction
+        $pdo->beginTransaction();
+    
+        // Insert into the customer_requests table
+        $sql = <<<'SQL'
+            INSERT INTO customer_requests (organization, venue_name, purpose, customer_id)
+            VALUES (:organization, :venue_name, :purpose, :customer_id);
+        SQL;
+    
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->bindParam(':purpose', $purpose, PDO::PARAM_STR);
-
-        if ($stmt->execute()) {
-            return true;
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_STR);
+    
+        if (!$stmt->execute()) {
+            // Roll back the transaction
+            $pdo->rollback();
+            return false;
         }
-        return false;
-    } catch (Exception $e) {
+    
+        // Insert into the approvals table
+        $sql = <<<'SQL'
+            INSERT INTO approvals (organization, venue_name, purpose)
+            VALUES (:organization, :venue_name, :purpose);
+        SQL;
+    
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
+        $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
+        $stmt->bindParam(':purpose', $purpose, PDO::PARAM_STR);
+    
+        if (!$stmt->execute()) {
+            // Roll back the transaction
+            $pdo->rollback();
+            return false;
+        }
+    
+        // Commit the transaction
+        $pdo->commit();
+    
+        return true;
+        } catch (Exception $e) {
+        // Roll back the transaction
+        $pdo->rollback();
+    
         throw new Exception('Create Approval Query Failed. Error: ' . $e->getMessage());
+        }
     }
-}
-
+    
 /**
  * Fetch approval request.
  *
@@ -44,6 +75,18 @@ function createApprovalRequest(object $pdo, string $organization, string $venue,
  * @throws Exception If there was an error querying the database.
  */
 function displayApprovalRequest(object $pdo): array {
+    try {
+        $sql = 'SELECT * FROM approvals where status = "pending";';
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        throw new Exception('Read Approval Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+
+function displayApprovals(object $pdo): array {
     try {
         $sql = 'SELECT * FROM approvals;';
         $stmt = $pdo->prepare($sql);
@@ -203,10 +246,22 @@ function displayRequestToApprover(object $pdo): void {
  * @return void
  * @throws Exception If there was an error querying the database.
  */
-function displayRequestToUser(object $pdo): void {
+function displayCustomerRequests(object $pdo): array {
+    try {
+        $sql = 'SELECT * FROM customer_requests where customer_id = "'.$_SESSION['customer_id'].'";';
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        throw new Exception('Read Approval Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+
+function displayRequestToCustomers(object $pdo): void {
     try {
         // Iterates over the approval requests and displays them in a table.
-        foreach (displayApprovalRequest($pdo) as $approvalRequest) {
+        foreach (displayCustomerRequests($pdo) as $approvalRequest) {
             echo '<tr>';
             echo '<td>' . htmlspecialchars($approvalRequest['organization']) . '</td>';
             echo '<td>' . htmlspecialchars($approvalRequest['venue_name']) . '</td>';
@@ -224,15 +279,6 @@ function displayRequestToUser(object $pdo): void {
             echo '<td>' . '2 days' . '</td>';
             echo '<td>' . date('m/d/Y g:i A', strtotime($approvalRequest['time_requested'])) . '</td>';
 
-            // Checks if the time_approved and time_rejected columns are not null before passing to the function.
-            if ($approvalRequest['time_approved'] && $approvalRequest['time_rejected'] !== null) {
-                echo '<td>' . date('m/d/Y g:i A', strtotime($approvalRequest['time_approved'])) . '</td>';
-                echo '<td>' . date('m/d/Y g:i A', strtotime($approvalRequest['time_rejected'])) . '</td>';
-            } else {
-                echo '<td></td>';
-                echo '<td></td>';
-            }
-
             echo '</tr>';
         }
     } catch (Exception $e) {
@@ -240,10 +286,10 @@ function displayRequestToUser(object $pdo): void {
     }
 }
 
-function displayRequestToAdmin(object $pdo): void {
+function displayApprovalsToAdmin(object $pdo): void {
     try {
         // Iterates over the approval requests and displays them in a table.
-        foreach (displayApprovalRequest($pdo) as $approval) {
+        foreach (displayApprovals($pdo) as $approval) {
             echo '<tr>';
             echo '<td>' . $approval['organization'] . '</td>';
             echo '<td>' . $approval['venue_name'] . '</td>';

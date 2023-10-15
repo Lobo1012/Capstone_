@@ -68,7 +68,7 @@ function customerLogin(object $pdo, string $email, string $password): bool {
 
         if ($customer && password_verify($password, $customer['password'])) {
             session_regenerate_id();
-            $_SESSION['customer_id'] = $customer['id'];
+            $_SESSION['customer_id'] = $customer['customer_id'];
             $_SESSION['customer_name'] = $customer['first_name'] . ' ' . $customer['last_name'];
             return true;
         }

@@ -43,7 +43,8 @@
                             <tbody>
                                 <tr>
                                     <td>0</td>
-                                    <td>Michael Lobo</td>
+                                    <td>Michael</td>
+                                    <td>Lobo</td>
                                     <td>denniskate143@gmail.com</td>
                                     <td>09123456789</td>
                                     <td>$image</td>
