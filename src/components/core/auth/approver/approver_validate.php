@@ -232,6 +232,7 @@ function validateLoginEmail(object $pdo, string $email): string {
     }
 }
 
+
 /**
  * Check if the provided password matches the hashed password in the database.
  *
@@ -247,7 +248,7 @@ function validateLoginPassword(object $pdo, string $email, string $password): st
         $fetch_query = 'SELECT password FROM approvers WHERE email = :email;';
 
         $stmt = $pdo->prepare($fetch_query);
-        $stmt->bindValue(':email', $email, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
         $hashed_password = (string) $stmt->fetchColumn();
 

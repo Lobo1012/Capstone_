@@ -26,6 +26,20 @@
                     </a>
                 </li>
 
+                <!-- Bookings Link -->
+                <li class="nav-item">
+                    <a href="approved.php" class="nav-link">
+                        <i class="bi bi-hand-thumbs-up-fill"></i><p class="ml-2">Approved Requests</p>
+                    </a>
+                </li>
+
+                 <!-- Bookings Link -->
+                 <li class="nav-item">
+                    <a href="disapproved.php" class="nav-link">
+                        <i class="bi bi-hand-thumbs-down-fill"></i><p class="ml-2">Disapproved Requests</p>
+                    </a>
+                </li>
+
                 <!-- Approver Account Link -->
                 <li class="nav-item">
                     <a href="my-account.php" class="nav-link">

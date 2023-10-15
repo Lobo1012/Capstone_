@@ -80,31 +80,8 @@ function DeleteApprovalRequest(object $pdo, int $id): bool {
 }
 
 /**
-<<<<<<< HEAD
  * Approving a request
  * 
-=======
- * Get the countdown value.
- *
- * @return bool Returns true if there is a countdown value, otherwise 0.
- * @throws Exception If there was an error querying the database.
- */
-function getCountdownValue(): bool {
-    try {
-        $sql = 'SELECT countdown FROM approvals WHERE id = :id;';
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':id', $_SESSION['approval_id'], PDO::PARAM_INT);
-        $stmt->execute();
-        return $stmt->fetchColumn();
-    } catch (Exception $e) {
-        throw new Exception('Fetch Countdown Query Failed. Error: ' . $e->getMessage());
-    }
-}
-
-/**
- * Displays approval requests for the approver.
- *
->>>>>>> f26a3c9b52fe5d7e1ef09a05d8431db5da2fb003
  * @param object $pdo The database connection.
  * @param string $new_status The hidden status input.
  * @param int $approve_id The hidden id input.
@@ -169,6 +146,51 @@ function dissapproveRequest(object $pdo, int $dissapprove_id): bool {
         return false;
     } catch (Exception $e) {
         throw new Exception('Approving Approval Request Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Displays approval requests for the approver.
+ *
+ * @param object $pdo The database connection.
+ *
+ * @return void
+ * @throws Exception If there was an error querying the database.
+ */
+function displayRequestToApprover(object $pdo): void {
+    try {
+        // Iterates over the approval requests and displays them in a table.
+        foreach (displayApprovalRequest($pdo) as $approval) {
+            echo '<tr>';
+            echo '<td>' . $approval['id'] . '</td>';
+            echo '<td>' . $approval['organization'] . '</td>';
+            echo '<td>' . $approval['venue_name'] . '</td>';
+            echo '<td>' . $approval['purpose'] . '</td>';
+
+            // Checks the status of the approval and displays a badge with the corresponding color.
+            if ($approval['status'] === 'pending') {
+                echo '<td><span class=\'badge badge-warning\'>' . $approval['status'] . '</span></td>';
+            } elseif ($approval['status'] === 'approved') {
+                echo '<td><span class=\'badge badge-success\'>' . $approval['status'] . '</span></td>';
+            } elseif ($approval['status'] === 'rejected') {
+                echo '<td><span class=\'badge badge-danger\'>' . $approval['status'] . '</span></td>';
+            }
+
+            echo '<td>' . '2 days' . '</td>';
+            echo '<td>' . date('m/d/Y g:i A', strtotime($approval['time_requested'])) . '</td>';
+
+            
+
+            echo '<td>' .$_SESSION['approver'] = $_SESSION['approver_name']. '</td>';
+            echo '<td>
+            <button type="submit" class="btn btn-success btn-sm approve mx-1 approveBtn" title="Approve"><i class="bi bi-hand-thumbs-up-fill"></i></button>
+            <button type="submit" class="btn btn-danger btn-sm approve mx-1 disapproveBtn" title="Dissapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
+            </td>';
+
+            echo '</tr>';
+        }
+    } catch (Exception $e) {
+        throw new Exception('Fetch Approval Data Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -247,7 +269,7 @@ function displayRequestToAdmin(object $pdo): void {
                 echo '<td></td>';
             }
 
-            echo '<td>' . 'Allester Corton' . '</td>';
+            echo '<td>' . $approval['approver'] . '</td>';
            
 
             echo '</tr>';
