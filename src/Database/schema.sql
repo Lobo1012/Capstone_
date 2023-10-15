@@ -5,19 +5,24 @@ CREATE TABLE customers (
   email VARCHAR(100) UNIQUE NOT NULL,
   phone VARCHAR(30) UNIQUE NOT NULL,
   password VARCHAR(255) NOT NULL,
+  role ENUM('admin', 'approver', 'department-head' 'outsider-renter') NOT NULL DEFAULT 'outsider-renter',
+  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE department_users (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  first_name VARCHAR(60) NOT NULL,
-  last_name VARCHAR(60) NOT NULL,
-  email VARCHAR(100) UNIQUE NOT NULL,
-  phone VARCHAR(30) UNIQUE NOT NULL,
-  password VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
+CREATE TABLE department_users ( 
+  id INT AUTO_INCREMENT PRIMARY KEY, 
+  first_name VARCHAR(60) NOT NULL, 
+  last_name VARCHAR(60) NOT NULL, 
+  email VARCHAR(100) UNIQUE NOT NULL, 
+  phone VARCHAR(30) UNIQUE NOT NULL, 
+  password VARCHAR(255) NOT NULL, 
+  department_name VARCHAR(255) NOT NULL, 
+  role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'department-head', 
+  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', created_at TIMESTAMP 
+  );
 
+<<<<<<< HEAD
 CREATE TABLE approvers (
   id INT AUTO_INCREMENT PRIMARY KEY,
   first_name VARCHAR(60) NOT NULL,
@@ -27,6 +32,17 @@ CREATE TABLE approvers (
   password VARCHAR(255) NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+=======
+CREATE TABLE approvers ( 
+id INT AUTO_INCREMENT PRIMARY KEY, 
+first_name VARCHAR(60) NOT NULL, 
+last_name VARCHAR(60) NOT NULL, 
+email VARCHAR(100) UNIQUE NOT NULL, 
+phone VARCHAR(30) UNIQUE NOT NULL, 
+password VARCHAR(255) NOT NULL, 
+role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'approver', 
+status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', created_at TIMESTAMP );
+>>>>>>> f26a3c9b52fe5d7e1ef09a05d8431db5da2fb003
 
 CREATE TABLE admin (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -34,6 +50,8 @@ CREATE TABLE admin (
   email VARCHAR(100) UNIQUE NOT NULL,
   phone VARCHAR(30) UNIQUE NOT NULL,
   password VARCHAR(255) NOT NULL,
+  role ENUM('admin', 'approver', 'department-head' 'outsider-renter') NOT NULL DEFAULT 'admin',
+  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

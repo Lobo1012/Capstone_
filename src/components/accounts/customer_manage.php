@@ -40,24 +40,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (displayCustomer($pdo) as $customer) :
-                                    ?>
-                                <tr>
-                                <td><?= $customer['id'] ?></td>
-                                    <td><?= $customer['first_name'] ?></td>
-                                    <td><?= $customer['last_name'] ?></td>
-                                    <td><?= $customer['email'] ?></td>
-                                    <td><?= $customer['phone'] ?></td>
-                                    <td>$image</td>
-                                    <td><?= $customer['role'] ?></td>
-                                    <td><span class="badge badge-success"><?= $customer['status'] ?></span></td>
-                                    <td>
-                                    <button class='btn btn-secondary btn-sm customer_details'><i class="bi bi-search"></i> Details</button>
-                                        <button class='btn btn-primary btn-sm editCustomerbtn'><i class="bi bi-pen-fill"></i> Edit</button>
-                                        <button class='btn btn-danger btn-sm deleteCustomer_acc'><i class="bi bi-trash-fill"></i> Delete</button>
-                                    </td>
-                                </tr>
-                                <?php endforeach ?>
+                                <?php displayCustomersInfo($pdo) ?>
                             </tbody>
                         </table>
                     </div>

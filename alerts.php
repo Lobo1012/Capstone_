@@ -58,11 +58,9 @@ echo "
 <script>
     Swal.fire({
         icon: 'error',
-        title: 'Login Failed',
-        text: 'Your id or password do not match',
-        showConfirmButton: true,
-    }).then(function () {
-        window.location.href = 'index.php';
+        title: 'Register Failed',
+        text: '{$_SESSION['register-error']}',
+        button: 'Ok',
     });
 </script>";
 exit;

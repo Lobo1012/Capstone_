@@ -30,29 +30,19 @@
                             <thead>
                                 <tr>
                                     <th>Id</th>
-                                    <th>Name</th>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
                                     <th>Email</th>
                                     <th>Contact</th>
                                     <th>Profile</th>
+                                    <th>Department Name</th>
                                     <th>Role</th>
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>0</td>
-                                    <td>Michael Lobo</td>
-                                    <td>denniskate143@gmail.com</td>
-                                    <td>09123456789</td>
-                                    <td>$image</td>
-                                    <td>Dept head</td>
-                                    <td><span class="badge badge-success">Active</span></td>
-                                    <td><button class='btn btn-secondary btn-sm details_acc'><i class="bi bi-search"></i> Details</button>
-                                        <button class='btn btn-primary btn-sm edit_acc'><i class="bi bi-pen-fill"></i> Edit</button>
-                                        <button class='btn btn-danger btn-sm delete_acc'><i class="bi bi-trash-fill"></i> Delete</button>
-                                    </td>
-                                </tr>
+                                <?php displayDepartmentsInfo($pdo) ?>
                             </tbody>
                         </table>
                     </div>
