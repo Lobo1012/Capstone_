@@ -1,5 +1,5 @@
 <!-- Main sidebar container -->
-<aside data-overlayscrollbars-initialize class="main-sidebar sidebar-dark-primary sidebar-no-expand">
+<aside data-overlayscrollbars-initialize class="main-sidebar sidebar-dark-primary">
     <!-- Brand logo -->
     <a href="home.php" class="brand-link">
         <i class="fa-brands fa-react"></i>
@@ -9,7 +9,7 @@
     <!-- Sidebar menu links -->
     <div id="target" class="sidebar overlayscrollbars" data-overlayscrollbars-initialize>
         <nav class="mt-2">
-            <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent nav-legacy" data-widget="treeview" role="menu" data-accordion="false">
+            <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
                 <li class="nav-header">Monitor</li>
 
                 <!-- Home Link -->
