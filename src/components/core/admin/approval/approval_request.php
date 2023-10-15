@@ -25,7 +25,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $success = createApprovalRequest($pdo, $organization, $venue, $purpose);
 
             if ($success === true) {
-                // Redirect to the login page after successful registration.;
+                // Calculate the end time for the countdown (172800 seconds = 48 hours).
+                $countdown_end_time = time() + 172800;
+                
+                // Set the session variable for the countdown end time.
+                $_SESSION['countdown_end_time'] = $countdown_end_time;
+
+                // Redirect to the login page after successful registration.
                 redirectWithMessage('success', 'Request Sent!', '../../../../customer/request.php');
             }
         } catch(Exception $e) {

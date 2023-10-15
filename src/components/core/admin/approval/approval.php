@@ -89,7 +89,7 @@ function DeleteApprovalRequest(object $pdo, int $id): bool {
  * @return bool Returns true if there is a countdown value, otherwise 0.
  * @throws Exception If there was an error querying the database.
  */
-function getCountdownValue(): bool {
+function getCountdownValue(object $pdo): bool {
     try {
         $sql = 'SELECT countdown FROM approvals WHERE id = :id;';
         $stmt = $pdo->prepare($sql);
