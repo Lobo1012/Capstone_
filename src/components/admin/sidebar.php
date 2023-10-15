@@ -1,5 +1,5 @@
 <!-- Main sidebar container -->
-<aside data-overlayscrollbars-initialize class="main-sidebar sidebar-dark-primary sidebar-no-expand">
+<aside data-overlayscrollbars-initialize class="main-sidebar sidebar-dark-primary">
     <!-- Brand Logo -->
     <a href="home.php" class="brand-link">
         <i class="fa-brands fa-react"></i>
@@ -8,7 +8,7 @@
     <div id="target" class="sidebar overlayscrollbars" data-overlayscrollbars-initialize>
         <!-- Sidebar Menu -->
         <nav class="mt-2">
-            <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent nav-legacy" data-widget="treeview" role="menu" data-accordion="false">
+            <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
             <li class="nav-header">Monitor</li>
             <li class="nav-item"><a href="../admin/home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i><p class="ml-2">Dashboard</p></a></li>
             <li class="nav-item"><a href="../admin/approvals.php" class="nav-link"><i class="nav-icon bi bi-clipboard2-check-fill"></i><p class="ml-2">Approved-List</p></a></li>
