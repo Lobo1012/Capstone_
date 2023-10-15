@@ -1,9 +1,9 @@
 <!-- Main sidebar container -->
 <aside data-overlayscrollbars-initialize class="main-sidebar sidebar-dark-primary">
-    <!-- Brand logo -->
-    <a href="home.php" class="brand-link">
-        <i class="fa-brands fa-react"></i>
-        <span class="brand-text font-weight-light"><?= $_SESSION['approver_name'] ?></span>
+    <!-- Profile Sidebar -->
+    <a href="dashboard.php" class="brand-link">
+    <img src="../assets/image/4.png" alt="Profile Admin" class="brand-image img-circle elevation-3" style="opacity: .8">
+        <span class="brand-text font-weight-light">$name</span>
     </a>
 
     <!-- Sidebar menu links -->
