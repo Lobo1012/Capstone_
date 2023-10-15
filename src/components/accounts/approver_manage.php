@@ -41,7 +41,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php displayCustomersInfo($pdo) ?>
+                                <?php displayApproversInfo($pdo) ?>
                             </tbody>
                         </table>
                     </div>

@@ -13,6 +13,7 @@ require_once __DIR__ . "/../components/admin/sidebar.php";
 require_once __DIR__ . "/../components/admin/calendar.php";
 require_once __DIR__ . "/../components/core/admin/booking/booking_display.php";
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
+require_once __DIR__ . "/../components/modals/modal.php";
 require_once __DIR__ . "/../components/admin/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
 

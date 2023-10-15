@@ -42,21 +42,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>0</td>
-                                    <td>Michael</td>
-                                    <td>Lobo</td>
-                                    <td>denniskate143@gmail.com</td>
-                                    <td>09123456789</td>
-                                    <td>$image</td>
-                                    <td>Computer Studies Department</td>
-                                    <td>Dept head</td>
-                                    <td><span class="badge badge-success">Active</span></td>
-                                    <td><button class='btn btn-secondary btn-sm details_acc'><i class="bi bi-search"></i></button>
-                                        <button class='btn btn-primary btn-sm edit_acc'><i class="bi bi-pen-fill"></i></button>
-                                        <button class='btn btn-danger btn-sm delete_acc'><i class="bi bi-trash-fill"></i></button>
-                                    </td>
-                                </tr>
+                                <?php displayDepartmentsInfo($pdo) ?>
                             </tbody>
                         </table>
                     </div>

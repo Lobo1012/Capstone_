@@ -12,8 +12,8 @@ document.addEventListener('DOMContentLoaded', function() {
             events.push({
                 id: row.id,
                 title: row.event_name,
-                start: row.start_datetime,
-                end: row.end_datetime,
+                start: row.event_started,
+                end: row.event_ended,
             });
         });
     }
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const eventData = scheds[id];
                 details.find('#event-name').text(eventData.event_name);
                 details.find('#description').text(eventData.description);
-                details.find('#venue').text(eventData.venue);
+                details.find('#venue').text(eventData.venue_name);
                 details.find('#start').text(eventData.sdate);
                 details.find('#end').text(eventData.edate);
                 details.find('#edit,#delete').attr('data-id', id);
@@ -68,9 +68,9 @@ document.addEventListener('DOMContentLoaded', function() {
             form.find('[name="id"]').val(id);
             form.find('[name="event_name"]').val(eventData.event_name);
             form.find('[name="description"]').val(eventData.description);
-            form.find('[name="venue"]').val(eventData.venue);
-            form.find('[name="start_datetime"]').val(String(eventData.start_datetime).replace(' ', 'T'));
-            form.find('[name="end_datetime"]').val(String(eventData.end_datetime).replace(' ', 'T'));
+            form.find('[name="venue"]').val(eventData.venue_name);
+            form.find('[name="event_started"]').val(String(eventData.event_started).replace(' ', 'T'));
+            form.find('[name="event_ended"]').val(String(eventData.event_ended).replace(' ', 'T'));
             details.modal('hide');
             form.find('[name="event_name"]').focus();
         } else {

@@ -35,23 +35,11 @@
                                     <th>Venue</th>
                                     <th>Event Started</th>
                                     <th>Event Ended</th>
-                                    <th>Tools</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>Tournament Evsu</td>
-                                    <td>Dsds</td>
-                                    <td>Tournament Basketball</td>
-                                    <td>Court</td>
-                                    <td>2023-31-8 21:39:20</td>
-                                    <td>2023-2-9 09:00:32</td>
-                                    <td>
-                                        <button class='btn btn-secondary btn-sm details'><i class="bi bi-search"></i> Details</button>
-                                        <button class='btn btn-primary btn-sm edit'><i class="bi bi-pen-fill"></i> Edit</button>
-                                        <button class='btn btn-danger btn-sm delete'><i class="bi bi-trash-fill"></i> Delete</button>
-                                    </td>
-                                </tr>
+                                    <?php displayUserBookingsToAdmin($pdo) ?>
                             </tbody>
                         </table>
                     </div>

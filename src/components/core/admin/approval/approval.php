@@ -250,10 +250,7 @@ function displayRequestToAdmin(object $pdo): void {
             }
 
             echo '<td>' . 'Allester Corton' . '</td>';
-            echo '<td>
-                <button class="btn btn-primary btn-sm approveBtntn"><i class="bi bi-pen-fill"></i> Edit</button>,
-                <button class="btn btn-danger btn-sm disapproveBtn"><i class="bi bi-trash-fill"></i> Delete</button>
-            </td>';
+           
 
             echo '</tr>';
         }
