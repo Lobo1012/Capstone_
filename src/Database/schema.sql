@@ -22,17 +22,6 @@ CREATE TABLE department_users (
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', created_at TIMESTAMP 
   );
 
-<<<<<<< HEAD
-CREATE TABLE approvers (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  first_name VARCHAR(60) NOT NULL,
-  last_name VARCHAR(60) NOT NULL,
-  email VARCHAR(100) UNIQUE NOT NULL,
-  phone VARCHAR(30) UNIQUE NOT NULL,
-  password VARCHAR(255) NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-=======
 CREATE TABLE approvers ( 
 id INT AUTO_INCREMENT PRIMARY KEY, 
 first_name VARCHAR(60) NOT NULL, 
@@ -42,7 +31,6 @@ phone VARCHAR(30) UNIQUE NOT NULL,
 password VARCHAR(255) NOT NULL, 
 role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'approver', 
 status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', created_at TIMESTAMP );
->>>>>>> f26a3c9b52fe5d7e1ef09a05d8431db5da2fb003
 
 CREATE TABLE admin (
   id INT AUTO_INCREMENT PRIMARY KEY,
@@ -63,7 +51,8 @@ CREATE TABLE approvals (
   status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP,
-  time_rejected TIMESTAMP
+  time_rejected TIMESTAMP,
+  approver VARCHAR(50),
 );
 
 CREATE TABLE bookings (
