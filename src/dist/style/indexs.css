@@ -12461,9 +12461,9 @@ body:not(.layout-fixed) .main-sidebar .sidebar {
 .brand-link {
   display: block;
   font-size: 1.5rem;
-  line-height: 1.5rem;
   font-weight: 400;
-  padding: 0.8125rem 1.6rem;
+  margin-top: 2px;
+  padding: 0.8125rem 1.4rem;
   transition: width 0.3s ease-in-out;
   white-space: nowrap;
 }
@@ -12519,9 +12519,8 @@ body:not(.layout-fixed) .main-sidebar .sidebar {
 .brand-link .brand-image {
   float: left;
   line-height: .8;
-  margin-left: .8rem;
   margin-right: .5rem;
-  margin-top: -3px;
+  margin-top: 2px;
   max-height: 33px;
   width: auto;
 }
