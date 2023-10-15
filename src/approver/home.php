@@ -7,7 +7,6 @@ require_once __DIR__ . "/../components/core/auth/approver/approver_not_logged_in
 require_once __DIR__ . "/../Database/conn.php";
 require_once __DIR__ . "/../components/approver/head.php";
 
-require_once __DIR__ . "/../components/alerts/alerts.php";
 require_once __DIR__ . "/../components/approver/wrapper_open.php";
 require_once __DIR__ . "/../components/approver/navbar.php";
 require_once __DIR__ . "/../components/approver/sidebar.php";
@@ -18,4 +17,6 @@ require_once __DIR__ . "/../components/approver/footer.php";
 require_once __DIR__ . "/../components/approver/wrapper_close.php";
 
 require_once __DIR__ . "/../components/scripts/scripts.php";
+
+require_once __DIR__ . "/../components/alerts/alerts.php";
 require_once __DIR__ . "/../components/approver/foot.php";

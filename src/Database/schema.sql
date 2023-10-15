@@ -20,7 +20,8 @@ CREATE TABLE department_users (
 
 CREATE TABLE approvers (
   id INT AUTO_INCREMENT PRIMARY KEY,
-  username VARCHAR(60) UNIQUE NOT NULL,
+  first_name VARCHAR(60) NOT NULL,
+  last_name VARCHAR(60) NOT NULL,
   email VARCHAR(100) UNIQUE NOT NULL,
   phone VARCHAR(30) UNIQUE NOT NULL,
   password VARCHAR(255) NOT NULL,

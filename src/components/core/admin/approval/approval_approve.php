@@ -1,0 +1,27 @@
+<?php
+
+require_once __DIR__ . '/../../functions/session.php';
+require_once __DIR__ . '/../../../../Database/conn.php';
+require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/approval.php';
+
+// Approving request handler
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $approve_id = (int)$_POST['approve_id'];
+
+    try {
+        // Attempt to approve a request.
+        $success = approveRequest($pdo, $approve_id);
+
+        if ($success === true) {
+            // Redirect back to the request approval page if approving success.;
+            redirectWithMessage('success', 'Request Approved!', '../../../../approver/requests.php');
+        }
+    } catch(Exception $e) {
+        // throw and error message if approving request fails.
+        throw new Exception('Approving Request Failed. Error: ' . $e->getMessage());
+    }
+
+    // Close the database connection.
+    $pdo = null;
+}

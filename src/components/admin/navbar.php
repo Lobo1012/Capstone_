@@ -2,7 +2,7 @@
 <nav class="main-header navbar navbar-expand navbar-white navbar-light border-0">
     <!-- Left navbar links -->
     <ul class="navbar-nav">
-        <li class="nav-item">
+        <li class="nav-item" title="Menu">
             <a class="nav-link" data-widget="pushmenu" href="#" role="button">
         <h5><i class="bi bi-list"></i></h5><a>
     </ul>
@@ -11,7 +11,7 @@
     <ul class="navbar-nav ml-auto">
         <!-- Notifications Dropdown Menu -->
         <li class="nav-item dropdown">
-            <a class="nav-link" data-toggle="dropdown" href="#">
+            <a class="nav-link" data-toggle="dropdown" href="#" title="Notifications">
             <h5><i class="bi bi-bell-fill"></i></h5>
             </a>
             <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
@@ -37,7 +37,7 @@
         </li>
         <!-- logout -->
         <li class="nav-item">
-            <a class="nav-link" data-widget="control-sidebar" data-controlsidebar-slide="true" href="#" role="button">
+            <a class="nav-link" data-widget="control-sidebar" data-controlsidebar-slide="true" href="#" role="button" title="Log Out">
                 <h5><i class="bi bi-box-arrow-right logout"></i></h5>
             <a>
         </li>

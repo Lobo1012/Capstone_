@@ -129,7 +129,7 @@ function validateRegisterPhone(object $pdo, string $phone): string {
         try {
             $fetch_query = 'SELECT * FROM approvers WHERE phone = :phone;';
 
-            $stmt = $pdo->prepare();
+            $stmt = $pdo->prepare($fetch_query);
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
             $stmt->execute();
 

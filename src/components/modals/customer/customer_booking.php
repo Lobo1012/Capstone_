@@ -41,7 +41,7 @@
                         <div class="col-sm-12">
                             <select name="venue" class="form-select" id="venue">
                                 <option value="">None</option>
-                                <?php iterateVenues($pdo) ?>
+                                <?php displayVenueOptions($pdo) ?>
                             </select>
                         </div>
                     </div>

@@ -38,7 +38,7 @@ function displayVenueNames(object $pdo): array {
         $query = 'SELECT * FROM venues;';
         $stmt = $pdo->prepare($query);
         $stmt->execute();
-        
+
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
         throw new Exception('Fetch Venue Query Failed. Error: ' . $e->getMessage());
@@ -107,8 +107,8 @@ function deleteVenueName(object $pdo, string $venue_id): bool {
  * 
  * @return void.
  */
-function iterateVenues(object $pdo): void {
+function displayVenueOptions(object $pdo): void {
     foreach (displayVenueNames($pdo) as $venue) {
-        echo '<option value=\'' . ucfirst($venue['venue_name']) . '\'>' . ucfirst($venue['venue_name']) . '</option>';
-    }
+        echo '<option value=\'' . htmlspecialchars(ucfirst($venue['venue_name'])) . '\'>' . htmlspecialchars(ucfirst($venue['venue_name'])) . '</option>';
+    } 
 }

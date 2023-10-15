@@ -25,7 +25,7 @@
                             <label for="venue" class="col-sm-3 control-label">Select Venue</label>
                             <select name="venue" class="form-select" id="venue">
                                 <option value="">None</option>
-                                <?php iterateVenues($pdo) ?>
+                                <?php displayVenueOptions($pdo) ?>
                             </select>
                         </div>
                     </div>

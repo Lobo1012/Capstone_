@@ -1,9 +1,9 @@
 <!-- Main sidebar container -->
 <aside data-overlayscrollbars-initialize class="main-sidebar sidebar-dark-primary sidebar-no-expand">
     <!-- Brand Logo -->
-    <a href="dashboard.php" class="brand-link">
+    <a href="home.php" class="brand-link">
         <i class="fa-brands fa-react"></i>
-        <span class="brand-text font-weight-light">Venue Reservation</span>
+        <span class="brand-text font-weight-light"><?= $_SESSION['admin_username'] ?></span>
     </a>
     <div id="target" class="sidebar overlayscrollbars" data-overlayscrollbars-initialize>
         <!-- Sidebar Menu -->
