@@ -40,7 +40,24 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php displayRequestToCustomers($pdo) ?>
+                                    <?php foreach (displayApprovals($pdo) as $approvals): ?>
+                                        <tr>
+                                            <td><?= htmlspecialchars($approvals['organization']) ?></td>
+                                            <td><?= htmlspecialchars($approvals['venue_name']) ?></td>
+                                            <td><?= htmlspecialchars($approvals['purpose']) ?></td>
+
+                                            <?php if ($approvals['status'] === 'pending'): ?>
+                                                <td><span class="badge badge-warning"><?= htmlspecialchars($approvals['status']) ?></span></td>
+                                            <?php elseif ($approvals['status'] === 'approved'): ?>
+                                                <td><span class="badge badge-success"><?= htmlspecialchars($approvals['status']) ?></span></td>
+                                            <?php elseif ($approvals['status'] === 'rejected'): ?>
+                                                <td><span class="badge badge-danger"><?= htmlspecialchars($approvals['status']) ?></span></td>
+                                            <?php endif; ?>
+
+                                            <td><?= '2 days' ?></td>
+                                            <td><?= date('m/d/Y g:i A', strtotime($approvals['time_requested'])) ?></td>
+                                        </tr>
+                                    <?php endforeach; ?>
                                 </tbody>
                             </table>
                         </div>

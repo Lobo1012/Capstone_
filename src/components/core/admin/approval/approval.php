@@ -125,7 +125,6 @@ function DeleteApprovalRequest(object $pdo, int $id): bool {
 /**
  * Displays approval requests for the approver.
  *
->>>>>>> f26a3c9b52fe5d7e1ef09a05d8431db5da2fb003
  * @param object $pdo The database connection.
  * @param string $new_status The hidden status input.
  * @param int $approve_id The hidden id input.
@@ -254,35 +253,6 @@ function displayCustomerRequests(object $pdo): array {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
         throw new Exception('Read Approval Query Failed. Error: ' . $e->getMessage());
-    }
-}
-
-
-function displayRequestToCustomers(object $pdo): void {
-    try {
-        // Iterates over the approval requests and displays them in a table.
-        foreach (displayCustomerRequests($pdo) as $approvalRequest) {
-            echo '<tr>';
-            echo '<td>' . htmlspecialchars($approvalRequest['organization']) . '</td>';
-            echo '<td>' . htmlspecialchars($approvalRequest['venue_name']) . '</td>';
-            echo '<td>' . htmlspecialchars($approvalRequest['purpose']) . '</td>';
-
-            // Checks the status of the approval and displays a badge with the corresponding color.
-            if ($approvalRequest['status'] === 'pending') {
-                echo '<td><span class=\'badge badge-warning\'>' . htmlspecialchars($approvalRequest['status']) . '</span></td>';
-            } elseif ($approvalRequest['status'] === 'approved') {
-                echo '<td><span class=\'badge badge-success\'>' . htmlspecialchars($approvalRequest['status']) . '</span></td>';
-            } elseif ($approvalRequest['status'] === 'rejected') {
-                echo '<td><span class=\'badge badge-danger\'>' . htmlspecialchars($approvalRequest['status']) . '</span></td>';
-            }
-
-            echo '<td>' . '2 days' . '</td>';
-            echo '<td>' . date('m/d/Y g:i A', strtotime($approvalRequest['time_requested'])) . '</td>';
-
-            echo '</tr>';
-        }
-    } catch (Exception $e) {
-        throw new Exception('Fetch Approval Request Data Failed. Error: ' . $e->getMessage());
     }
 }
 
