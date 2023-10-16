@@ -29,18 +29,44 @@
                             <thead>
                                 <tr>
                                     <th>Id</th>
-                                    <th>First Name</th>
-                                    <th>Last Name</th>
+                                    <th>Name</th>
                                     <th>Email</th>
                                     <th>Contact</th>
-                                    <th>Profile</th>
+                                    <!-- <th>Profile</th> -->
                                     <th>Role</th>
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php displayCustomersInfo($pdo) ?>
+                            <?php foreach (displayCustomer($pdo) as $customer) : ?>
+                            <tr>
+                                <td><?= $customer['customer_id'] ?></td>
+                                    <td><?= $customer['first_name'] ?> <?= $customer['last_name'] ?></td>
+                                    <td><?= $customer['email'] ?></td>
+                                    <td><?= $customer['phone'] ?></td>
+                                    <!-- <td><img src="../assets/image/<?= $customer['profile'] ?>" w-15 h-15/></td> -->
+                                    <td><?= $customer['role'] ?></td>
+
+                                    <!-- // Checks the status of the approval and displays a badge with the corresponding color. -->
+                                    <?php
+                                    if ($customer['status'] === 'active') 
+                                    {?>
+                                        <td><span class="badge badge-success"><?= $customer['status'] ?></span></td>
+                                    <?php
+                                    }elseif ($customer['status'] === 'inactive') 
+                                    {?>
+                                        <td><span class="badge badge-danger"><?= $customer['status'] ?></span></td>
+                                    <?php
+                                    }
+                                    ?>
+                                    <td>
+                                            <button class="btn btn-secondary btn-sm customer_details" data-id='<?= $customer['customer_id'] ?>'><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-primary btn-sm editCustomerbtn" data-id='<?= $customer['customer_id'] ?>'><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm deleteCustomer_acc" data-id='<?= $customer['customer_id'] ?>'><i class="bi bi-trash-fill"></i></button>
+                                        </td>
+                            </tr>
+                            <?php endforeach ?>
                             </tbody>
                         </table>
                     </div>

@@ -19,12 +19,21 @@
                     </a>
                 </li>
 
-                <!-- Bookings Link -->
+                <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-book-fill"></i><p class="ml-2">Approval Requests<i class="bi bi-chevron-left right"></i></p></a>
+                <ul class="nav nav-treeview">
                 <li class="nav-item">
-                    <a href="requests.php" class="nav-link">
-                        <i class="nav-icon bi bi-book-fill"></i><p class="ml-2">Approval Requests</p>
+                    <a href="customer_requests.php" class="nav-link">
+                    <i class="nav-icon bi bi-person-lines-fill"></i>
+                    <p class="ml-2">Customers</p>
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a href="department_requests.php" class="nav-link">
+                    <i class="nav-icon bi bi-person-lines-fill"></i>
+                    <p class="ml-2">Department</p>
+                    </a>
+                </li>
+                </ul>
 
                 <!-- Bookings Link -->
                 <li class="nav-item">

@@ -12,7 +12,7 @@
             <form action="../components/core/admin/customer/customer_delete.php" method="POST">
                 <div class="modal-body">
                     <!-- Hidden ID -->
-                    <input type="hidden" name="delete_id" id="delete_id">
+                    <input type="hidden" name="delete_id" class="id">
                     
                     <h4> Do you want to delete this Data? </h4>
                 </div>

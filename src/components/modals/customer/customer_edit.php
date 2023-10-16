@@ -12,30 +12,30 @@
             <div class="modal-body">
                 <form action="../components/core/admin/customer/customer_edit.php" method="POST">
                     <!-- Hiddent ID -->
-                    <input type="hidden" name="id" id="editCustomer_id">
+                    <input type="hidden" name="id" class="id">
 
                     <!-- First name -->
                     <div class="form-group">
                         <label> First Name </label>
-                        <input type="text" name="fname" id="editCustomer_fname" class="form-control" placeholder="Enter First Name">
+                        <input type="text" name="fname" id="fname" class="form-control" placeholder="Enter First Name">
                     </div>
 
                     <!-- Last name -->
                     <div class="form-group">
                         <label> Last Name </label>
-                        <input type="text" name="lname" id="editCustomer_lname" class="form-control" placeholder="Enter Last Name">
+                        <input type="text" name="lname" id="lname" class="form-control" placeholder="Enter Last Name">
                     </div>
 
                     <!-- Email -->
                     <div class="form-group">
                         <label> Email </label>
-                        <input type="text" name="email" id="editCustomer_email" class="form-control" placeholder="Enter Email">
+                        <input type="text" name="email" id="email" class="form-control" placeholder="Enter Email">
                     </div>
 
                     <!-- Phone Number -->
                     <div class="form-group">
                         <label> Contact Number </label>
-                        <input type="text" name="contact" id="editCustomer_contact" class="form-control" placeholder="Enter Phone Number">
+                        <input type="text" name="contact" id="contact" class="form-control" placeholder="Enter Phone Number">
                     </div>
 
                     <div class="modal-footer">

@@ -63,7 +63,7 @@ FOREIGN KEY (`customer_id`) REFERENCES `customers`(`customer_id`);
 
 ALTER TABLE `customer_requests`
 ADD CONSTRAINT FK_CustomerApprovers
-FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`id`);
+FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
 
 CREATE TABLE department_requests (
   request_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
@@ -84,7 +84,7 @@ FOREIGN KEY (`department_id`) REFERENCES `department_users`(`department_id`);
 
 ALTER TABLE `department_requests`
 ADD CONSTRAINT FK_DeptApprovers
-FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`id`);
+FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
 
 CREATE TABLE bookings (
   id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,

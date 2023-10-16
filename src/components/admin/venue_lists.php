@@ -41,8 +41,8 @@
                                     <td><?= $venue['id'] ?></td>
                                     <td><?= $venue['venue_name'] ?></td>
                                     <td>
-                                        <button class='btn btn-primary btn-sm editVenuebtn'><i class="bi bi-pen-fill"></i> Edit</button>
-                                        <button class='btn btn-danger btn-sm deleteVenuebtn'><i class="bi bi-trash-fill"></i> Delete</button>
+                                        <button class='btn btn-primary btn-sm editVenuebtn' data-id='<?= $venue['id'] ?>'><i class="bi bi-pen-fill"></i> Edit</button>
+                                        <button class='btn btn-danger btn-sm deleteVenuebtn' data-id='<?= $venue['id'] ?>'><i class="bi bi-trash-fill"></i> Delete</button>
                                     </td>
                                 </tr>
                                 <?php endforeach ?>

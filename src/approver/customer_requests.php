@@ -1,6 +1,6 @@
 <?php
 
-$title = 'Approval Requests';
+$title = 'Customers Request';
 
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/approver/approver_not_logged_in.php";

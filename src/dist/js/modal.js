@@ -10,52 +10,6 @@ $(function() {
         
     });
 
-    // Edit Customer Modal //
-    $(document).on('click', '.editCustomerbtn', function(e) {
-        e.preventDefault();
-        $('#editCustomer').modal('show');
-            $tr = $(this).closest('tr');
-            var data = $tr.children("td").map(function () {
-                return $(this).text();
-            }).get();
-            console.log(data);
-            $('#editCustomer_id').val(data[0]);
-            $('#editCustomer_fname').val(data[1]);
-            $('#editCustomer_lname').val(data[2]);
-            $('#editCustomer_email').val(data[3]);
-            $('#editCustomer_contact').val(data[4]);
-    });
-
-    // // Delete Customer Modal //
-    // $(document).on('click', '.deleteCustomer_acc', function(e) {
-    //     e.preventDefault();
-    //     $('#deletemodal').modal('show');
-    //         $tr = $(this).closest('tr');
-    //         var data = $tr.children("td").map(function () {
-    //             return $(this).text();
-    //         }).get();
-    //         console.log(data);
-    //         $('#delete_id').val(data[0]);
-            
-    // });
-    
-    //Customer Data display//
-    $(document).on('click', '.customer_details', function(e) {
-        e.preventDefault();
-        $('#displayCustomer').modal('show');
-            $tr = $(this).closest('tr');
-            var data = $tr.children("td").map(function () {
-                return $(this).text();
-            }).get();
-            console.log(data);
-            $('#display_fname').text(data[1]);
-            $('#display_lname').text(data[2]);
-            $('#display_email').text(data[3]);
-            $('#display_contact').text(data[4]);
-            $('#display_role').text(data[6]);
-            $('#display_status').text(data[7]);
-    });
-
     // Delete Modal //
     $(document).on('click', '.delete', function(e) {
         e.preventDefault();
@@ -127,35 +81,100 @@ $(function() {
             $('#disapprove_id').val(data[0]);
     });
     
+    
+});
 
+// Venue Function Jquery
+$(function() {
 
     // Add Venue //
     $(document).on('click', '#addVenueBtn', function () {
         $('#addVenuemodal').modal('show');
     });
-    // Edit Venue //
-    $(document) .on('click', '.editVenuebtn', function(e) {
+
+    // Edit venue Modal //
+    $(document).on('click', '.editVenuebtn', function(e) {
         e.preventDefault();
         $('#editVenuemodal').modal('show');
-            $tr = $(this).closest('tr');
-            var data = $tr.children("td").map(function () {
-                return $(this).text();
-            }).get();
-            console.log(data);
-            $('#editVenue_id').val(data[0]);
-            $('#editVenue_name').val(data[1]);
-    }); 
-    // Delete Venue //
-    $(document) .on('click', '.deleteVenuebtn', function(e) {
+        var id = $(this).data('id');
+        getVenueRow(id);
+    });
+    // Delete venue Modal //
+    $(document).on('click', '.deleteVenuebtn', function(e) {
         e.preventDefault();
         $('#deleteVenuemodal').modal('show');
-            $tr = $(this).closest('tr');
-            var data = $tr.children("td").map(function () {
-                return $(this).text();
-            }).get();
-            console.log(data);
-            $('#deleteVenue_id').val(data[0]);
-    }); 
+        var id = $(this).data('id');
+        getVenueRow(id);
+    });
 
+    function getVenueRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/venue/venue_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.id);
+                $('#venue_name').val(response.venue_name);
+            }
+        });
+    }
+
+});
+
+// Customers Function Jquery
+$(function() {
+
+    // Edit customer Modal //
+    $(document).on('click', '.editCustomerbtn', function(e) {
+        e.preventDefault();
+        $('#editCustomer').modal('show');
+        var id = $(this).data('id');
+        getCustomerRow(id);
+    });
+    // Display customer Modal //
+    $(document).on('click', '.customer_details', function(e) {
+        e.preventDefault();
+        $('#displayCustomer').modal('show');
+        var id = $(this).data('id');
+        getCustomerRow(id);
+    });
+    // Delete customer Modal //
+    $(document).on('click', '.deleteCustomer_acc', function(e) {
+        e.preventDefault();
+        $('#deletemodal').modal('show');
+        var id = $(this).data('id');
+        getCustomerRow(id);
+    });
+
+    function getCustomerRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/customer/customer_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.customer_id);
+                $('#fname').val(response.first_name);
+                $('#lname').val(response.last_name);
+                $('#email').val(response.email);
+                $('#contact').val(response.phone);
+                $('#image').val(response.profile);
+                $('#role').val(response.role);
+                $('#status').val(response.status);
+                $('#display_fname').text(response.first_name);
+                $('#display_lname').text(response.last_name);
+                $('#display_email').text(response.email);
+                $('#display_contact').text(response.phone);
+                $('#display_image').text(response.profile);
+                $('#display_role').text(response.role);
+                $('#display_status').text(response.status);
+            }
+        });
+    }
 
 });
