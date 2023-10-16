@@ -38,7 +38,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php displayRequestToAdmin($pdo) ?>
+                                <?php displayApprovalsToAdmin($pdo) ?>
                             </tbody>
                         </table>
                     </div>

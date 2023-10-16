@@ -315,9 +315,14 @@ function displayApprovalsToAdmin(object $pdo): void {
                 echo '<td></td>';
                 echo '<td></td>';
             }
-
-            echo '<td>' . $approval['approver'] . '</td>';
-           
+            // Display the approver name.
+            $approver_id = $approval['approver_id'];
+            if ($approver_id === null) {
+                $approver_name = 'N/A';
+            } else {
+                $approver_name = getApproverName($pdo, $approver_id);
+            }
+            echo '<td>' . $approver_name . '</td>';
 
             echo '</tr>';
         }
@@ -325,6 +330,21 @@ function displayApprovalsToAdmin(object $pdo): void {
         throw new Exception('Fetch Approval Data Failed. Error: ' . $e->getMessage());
     }
 }
+function getApproverName(object $pdo, int $approver_id): string {
+    try {
+        $fetch_query = 'SELECT name FROM approvers WHERE id = :approver_id;';
+    
+        $stmt = $pdo->prepare($fetch_query);
+        $stmt->bindParam(':approver_id', $approver_id);
+        $stmt->execute();
+    
+        $approver_name = $stmt->fetchColumn();
+    
+        return $approver_name;
+        } catch (Exception $e) {
+        throw new Exception('Fetch Approver Name Failed. Error: ' . $e->getMessage());
+        }
+    }
 
 function displayApprovers(object $pdo): array {
     try {

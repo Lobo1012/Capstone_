@@ -52,8 +52,12 @@ CREATE TABLE approvals (
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP,
   time_rejected TIMESTAMP,
-  approver VARCHAR(50),
+  approver_id INT,
 );
+
+ALTER TABLE `approvals`
+ADD CONSTRAINT FK_Approvers
+FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`id`);
 
 CREATE TABLE customer_requests (
     request_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
