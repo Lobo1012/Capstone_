@@ -1,22 +1,22 @@
-<!-- Approval List Header -->
+<!--Customer Approval List Header -->
 <section class="content-header">
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1>Approval List</h1>
+                <h1>Customer Approval List</h1>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="home.php">Home</a></li>
                     <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">Approval List</li>
+                    <li class="breadcrumb-item active">Customer Approval List</li>
                 </ol>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Approval List Content -->
+<!-- Customer Approval List Content -->
 <section class="content">
     <div class="container-fluid">
         <div class="row">
@@ -38,7 +38,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (displayApprovals($pdo) as $approval): ?>
+                                <?php foreach (getCustomerRequests($pdo) as $approval): ?>
                                     <tr>
                                         <td><?= htmlspecialchars($approval['organization']) ?></td>
                                         <td><?= htmlspecialchars($approval['venue_name']) ?></td>
@@ -63,8 +63,9 @@
                                             <td></td>
                                         <?php endif; ?>
 
-                                        <?php                                            
-                                            if ($approval['approver_id'] === null) {
+                                        <?php    
+                                            $approver_id = $approval['approver_id'];   
+                                            if ($approver_id === null) {
                                                 $approver_name = 'N/A';
                                             } else {
                                                 $approver_name = getApproverName($pdo, $approver_id);

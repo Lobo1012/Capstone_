@@ -165,18 +165,19 @@ function dissapproveCustomerRequest(object $pdo, int $dissapprove_id, int $appro
 function getCustomerRequestById(object $pdo): array {
     try {
         $customer_id = $_SESSION['customer_id'];
-
+    
         $sql = 'SELECT * FROM customer_requests WHERE customer_id = :customer_id;';
-        
+    
         $stmt = $pdo->prepare($sql);
-        $stmt = $pdo->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
         $stmt->execute();
-
+    
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } catch (Exception $e) {
+        } catch (Exception $e) {
         throw new Exception('Get Customer Request Query Failed. Error: ' . $e->getMessage());
+        }
     }
-}
+    
 
 /**
  * Get approver name.

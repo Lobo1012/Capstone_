@@ -40,7 +40,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php foreach (displayApprovals($pdo) as $approvals): ?>
+                                    <?php foreach (getCustomerRequestById($pdo) as $approvals): ?>
                                         <tr>
                                             <td><?= htmlspecialchars($approvals['organization']) ?></td>
                                             <td><?= htmlspecialchars($approvals['venue_name']) ?></td>

@@ -12,6 +12,24 @@
             <li class="nav-header">Monitor</li>
             <li class="nav-item"><a href="../admin/home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i><p class="ml-2">Dashboard</p></a></li>
             <li class="nav-item"><a href="../admin/bookings.php" class="nav-link"><i class="nav-icon bi bi-book-fill"></i><p class="ml-2">Book-List</p></a></li>
+            <!--Approavl List-->
+            <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-clipboard2-check-fill"></i><p class="ml-2">Approval List<i class="bi bi-chevron-left right"></i></p></a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="../admin/customer-approval.php" class="nav-link">
+                <i class="nav-icon bi bi-person-lines-fill"></i>
+                  <p class="ml-2">Customer </p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../admin/department-approval.php" class="nav-link">
+                <i class="nav-icon bi bi-person-lines-fill"></i>
+                  <p class="ml-2">Department </p>
+                </a>
+              </li>
+        
+            </ul>
+            <!-- Manage Accounts -->
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-people-fill"></i><p class="ml-2">Manage Accounts<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
@@ -40,39 +58,8 @@
               </li>
             </ul>
 
-            <!--Approavl List-->
-            <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-clipboard2-check-fill"></i><p class="ml-2">Approval List<i class="bi bi-chevron-left right"></i></p></a>
-            <ul class="nav nav-treeview">
-              <li class="nav-item">
-                <a href="../admin/admin-account.php" class="nav-link">
-                <i class="nav-icon bi bi-hourglass-split"></i>
-                  <p class="ml-2">Pending</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../admin/customer-account.php" class="nav-link">
-                <i class="nav-icon bi bi-check2-square"></i>
-                  <p class="ml-2">Approved</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../admin/department-account.php" class="nav-link">
-                <i class="nav-icon bi bi-clipboard2-x-fill"></i>
-                  <p class="ml-2">Disapproved</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../admin/approver-account.php" class="nav-link">
-                <i class="nav-icon bi bi-x-circle-fill"></i>
-                  <p class="ml-2">Cancelled</p>
-                </a>
-              </li>
-            </ul>
-
-
             <li class="nav-header">Schedule</li>
             <li class="nav-item"><a href="../admin/calendar.php" class="nav-link"><i class="nav-icon bi bi-calendar-date-fill"></i><p class="ml-2">Calendar</p></a></li>
-
 
             <li class="nav-header">Customize</li>
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-building-fill"></i><p class="ml-2">Venue Settings<i class="bi bi-chevron-left right"></i></p></a>

@@ -1,8 +1,8 @@
 <?php
 
-require_once __DIR__ . '/../../functions/session.php';
-require_once __DIR__ . '/../../../../Database/conn.php';
-require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../../functions/session.php';
+require_once __DIR__ . '/../../../../../Database/conn.php';
+require_once __DIR__ . '/../../../functions/redirect.php';
 require_once __DIR__ . '/approval_validate.php';
 require_once __DIR__ . '/approval.php';
 
@@ -19,11 +19,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the request page with an error message.
-        redirectWithMessage('error', strval($error), '../../../../customer/request.php');
+        redirectWithMessage('error', strval($error), '../../../../../customer/request.php');
     } else {
         try {
             // Attempt to create a request if validation passes.
-            $success = createCustomerApprovalRequest($pdo, $organization, $venue, $purpose, $customer_id);
+            $success = createCustomerRequest($pdo, $organization, $venue, $purpose, $customer_id);
 
             if ($success === true) {
                 // Calculate the end time for the countdown (172800 seconds = 48 hours).
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['countdown_end_time'] = $countdown_end_time;
 
                 // Redirect to the login page after successful registration.
-                redirectWithMessage('success', 'Request Sent!', '../../../../customer/request.php');
+                redirectWithMessage('success', 'Request Sent!', '../../../../../customer/request.php');
             }
         } catch(Exception $e) {
             // throw and error message if the request fails.

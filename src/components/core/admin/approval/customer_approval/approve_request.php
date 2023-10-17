@@ -1,8 +1,8 @@
 <?php
 
-require_once __DIR__ . '/../../functions/session.php';
-require_once __DIR__ . '/../../../../Database/conn.php';
-require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../../functions/session.php';
+require_once __DIR__ . '/../../../../../Database/conn.php';
+require_once __DIR__ . '/../../../functions/redirect.php';
 require_once __DIR__ . '/approval.php';
 
 // Approving request handler
@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
             // Redirect back to the request approval page if approving success.;
-            redirectWithMessage('success', 'Request Approved!', '../../../../approver/requests.php');
+            redirectWithMessage('success', 'Request Approved!', '../../../../../approver/customer_requests.php');
         }
     } catch(Exception $e) {
         // throw and error message if approving request fails.
