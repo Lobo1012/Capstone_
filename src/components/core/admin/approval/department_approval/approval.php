@@ -19,7 +19,7 @@ function createDepartmentRequest(object $pdo, string $organization, string $venu
     try {
         $create_sql = <<<'SQL'
             INSERT INTO department_requests (organization, venue_name, purpose, department_id)
-            VALUES (:organization, :venue_name, :purpose, :Department_id);
+            VALUES (:organization, :venue_name, :purpose, :department_id);
         SQL;
     
         $stmt = $pdo->prepare($create_sql);
@@ -163,20 +163,21 @@ function dissapproveDepartmentRequest(object $pdo, int $dissapprove_id, int $app
  * @throws Exception If there was an error querying the database.
  */
 function getDepartmentRequestById(object $pdo): array {
-    try {
-        $Department_id = $_SESSION['department_id'];
-
-        $sql = 'SELECT * FROM department_requests WHERE department_id = :department_id;';
-        
-        $stmt = $pdo->prepare($sql);
-        $stmt = $pdo->bindParam(':department_id', $department_id, PDO::PARAM_INT);
-        $stmt->execute();
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } catch (Exception $e) {
-        throw new Exception('Get Department Request Query Failed. Error: ' . $e->getMessage());
+        try {
+            $department_id = $_SESSION['department_id'];
+    
+            $sql = 'SELECT * FROM department_requests WHERE department_id = :department_id;';
+            
+            $stmt = $pdo->prepare($sql);
+            $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+            $stmt->execute();
+    
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Exception $e) {
+            throw new Exception('Get Department Request Query Failed. Error: ' . $e->getMessage());
+        }
     }
-}
+    
 
 /**
  * Get approver name.

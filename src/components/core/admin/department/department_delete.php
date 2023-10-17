@@ -3,9 +3,9 @@
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../Database/conn.php';
-require_once __DIR__ . '/customer.php';
+require_once __DIR__ . '/department.php';
 
-// Delete customer handler.
+// Delete department handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Get the user id from the form.
     $user_id = $_POST['delete_id'];
@@ -15,20 +15,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone = $_POST['contact'];
     $password = $_POST['password'];
 
-    // Delete the customer and archive.
+    // Delete the department and archive.
     try {
-        $success = archiveDeletedCustomer($pdo, $user_id, $first_name, $last_name, $email, $phone, $password);
+        $success = archiveDeletedDepartment($pdo, $user_id, $first_name, $last_name, $email, $phone, $password);
 
         if ($success === true) {
-            $_SESSION['success'] = "Customer Deleted Successfully!";
-                header('location: ../../../../admin/customer-account.php');
+            $_SESSION['success'] = "Department Deleted Successfully!";
+                header('location: ../../../../admin/department-account.php');
         }else{
-            $_SESSION['error'] = "Customer Deleted Failed!";
-                header('location: ../../../../admin/customer-account.php');
+            $_SESSION['error'] = "Department Deleted Failed!";
+                header('location: ../../../../admin/department-account.php');
         }
     } catch(Exception $e) {
         // throw and error message if the request fails.
-        throw new Exception('Archive Customer Failed. Error: ' . $e->getMessage());
+        throw new Exception('Archive department Failed. Error: ' . $e->getMessage());
     }
 
     // Close the database connection.

@@ -1,41 +1,41 @@
-<!-- Customer account edit -->
-<div class="modal fade" id="editCustomer" tabindex="-1" role="dialog" aria-labelledby="EditCustomer" aria-hidden="true">
+<!-- Approver account edit -->
+<div class="modal fade" id="editApprover" tabindex="-1" role="dialog" aria-labelledby="EditApprover" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="EditCustomer"> Edit Customer Data </h5>
+                <h5 class="modal-title" id="EditApprover"> Edit Approver Data </h5>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/customer/customer_edit.php" method="POST">
+                <form action="../components/core/admin/approver/approver_edit.php" method="POST">
                     <!-- Hiddent ID -->
-                    <input type="hidden" name="id" id="editCustomer_id">
+                    <input type="hidden" name="id" class="id">
 
                     <!-- First name -->
                     <div class="form-group">
                         <label> First Name </label>
-                        <input type="text" name="fname" id="editCustomer_fname" class="form-control" placeholder="Enter First Name">
+                        <input type="text" name="fname" id="fname" class="form-control" placeholder="Enter First Name">
                     </div>
 
                     <!-- Last name -->
                     <div class="form-group">
                         <label> Last Name </label>
-                        <input type="text" name="lname" id="editCustomer_lname" class="form-control" placeholder="Enter Last Name">
+                        <input type="text" name="lname" id="lname" class="form-control" placeholder="Enter Last Name">
                     </div>
 
                     <!-- Email -->
                     <div class="form-group">
                         <label> Email </label>
-                        <input type="text" name="email" id="editCustomer_email" class="form-control" placeholder="Enter Email">
+                        <input type="text" name="email" id="email" class="form-control" placeholder="Enter Email">
                     </div>
 
                     <!-- Phone Number -->
                     <div class="form-group">
                         <label> Contact Number </label>
-                        <input type="text" name="contact" id="editCustomer_contact" class="form-control" placeholder="Enter Phone Number">
+                        <input type="text" name="contact" id="contact" class="form-control" placeholder="Enter Phone Number">
                     </div>
 
                     <div class="modal-footer">
@@ -50,12 +50,12 @@
     </div>
 </div>
 
-<!-- Customer account Display -->
-<div class="modal fade" id="displayCustomer">
+<!-- Approver account Display -->
+<div class="modal fade" id="displayApprover">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">Display Customer Data </h4>
+                <h4 class="modal-title">Display Approver Data </h4>
             </div>
 
             <!-- Details -->

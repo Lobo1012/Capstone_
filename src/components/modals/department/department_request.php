@@ -1,4 +1,4 @@
-<!-- Department event request form -->
+<!-- Customer event request form -->
 <div class="modal fade" id="request">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -7,7 +7,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/approval/approval_create.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
+                <form action="../components/core/admin/approval/department_approval/create_request.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
 
