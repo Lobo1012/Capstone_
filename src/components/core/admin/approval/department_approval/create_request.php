@@ -1,8 +1,8 @@
 <?php
 
-require_once __DIR__ . '/../../functions/session.php';
-require_once __DIR__ . '/../../../../Database/conn.php';
-require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../../functions/session.php';
+require_once __DIR__ . '/../../../../../Database/conn.php';
+require_once __DIR__ . '/../../../functions/redirect.php';
 require_once __DIR__ . '/approval_validate.php';
 require_once __DIR__ . '/approval.php';
 
@@ -12,18 +12,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $organization = $_POST['organization'];
     $venue = $_POST['venue'];
     $purpose = $_POST['purpose'];
-    $customer_id = (int)$_SESSION['customer_id'];
+    $department_id = (int)$_SESSION['department_id'];
 
     // Validate user input and check for request errors.
     $error = approvalValidate($organization, $purpose);
 
     if ($error > 0) {
         // Redirect to the request page with an error message.
-        redirectWithMessage('error', strval($error), '../../../../customer/request.php');
+        redirectWithMessage('error', strval($error), '../../../../../department/request.php');
     } else {
         try {
             // Attempt to create a request if validation passes.
-            $success = createCustomerApprovalRequest($pdo, $organization, $venue, $purpose, $customer_id);
+            $success = createDepartmentRequest($pdo, $organization, $venue, $purpose, $department_id);
 
             if ($success === true) {
                 // Calculate the end time for the countdown (172800 seconds = 48 hours).
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['countdown_end_time'] = $countdown_end_time;
 
                 // Redirect to the login page after successful registration.
-                redirectWithMessage('success', 'Request Sent!', '../../../../customer/request.php');
+                redirectWithMessage('success', 'Request Sent!', '../../../../../department/request.php');
             }
         } catch(Exception $e) {
             // throw and error message if the request fails.

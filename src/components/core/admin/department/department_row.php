@@ -7,14 +7,14 @@ if (isset($_POST['id'])) {
     $id = $_POST['id'];
 
     try {
-        $query = "SELECT * FROM customers WHERE customer_id = '$id'";
+        $query = "SELECT * FROM department_users WHERE department_id = '$id'";
         $stmt = $pdo->prepare($query);
         $stmt->execute();
 
         $row = $stmt->fetch();
 
         if (!$row) {
-            throw new Exception('Customers not found');
+            throw new Exception('Department Users not found');
         }
 
         echo json_encode($row);

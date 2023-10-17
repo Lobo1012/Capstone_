@@ -3,30 +3,30 @@
 declare(strict_types=1);
 
 /**
- * Create customer request.
+ * Create Department request.
  * 
  * @param object $pdo The database connection.
  * @param string $organization The organization input.
  * @param string $venue The venue input.
  * @param string $purpose The purpose input.
- * @param string $customer_id The hidden Id input.
+ * @param string $Department_id The hidden Id input.
  *
- * @return bool Returns true if the customer request is successfully created, otherwise false.
+ * @return bool Returns true if the Department request is successfully created, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
 
-function createCustomerRequest(object $pdo, string $organization, string $venue, string $purpose , int $customer_id): bool{
+function createDepartmentRequest(object $pdo, string $organization, string $venue, string $purpose , int $department_id): bool{
     try {
         $create_sql = <<<'SQL'
-            INSERT INTO customer_requests (organization, venue_name, purpose, customer_id)
-            VALUES (:organization, :venue_name, :purpose, :customer_id);
+            INSERT INTO department_requests (organization, venue_name, purpose, department_id)
+            VALUES (:organization, :venue_name, :purpose, :Department_id);
         SQL;
     
         $stmt = $pdo->prepare($create_sql);
         $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->bindParam(':purpose', $purpose, PDO::PARAM_STR);
-        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_STR);
+        $stmt->bindParam(':department_id', $department_id, PDO::PARAM_STR);
 
         if ($stmt->execute()) {
             return true;
@@ -34,23 +34,23 @@ function createCustomerRequest(object $pdo, string $organization, string $venue,
         return false;
     } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Create Customer Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Create Department Request Query Failed. Error: ' . $e->getMessage());
     }
 }
     
 /**
- * Get customer pending requests.
+ * Get Department pending requests.
  *
  * @param object $pdo The database connection.
  * 
- * @return array|null Returns the customer pending requests data if the query is successful, otherwise null.
+ * @return array|null Returns the Department pending requests data if the query is successful, otherwise null.
  * @throws Exception If there was an error querying the database.
  */
-function getCustomerPendingRequests(object $pdo): array {
+function getDepartmentPendingRequests(object $pdo): array {
     try {
         $status = 'pending';
 
-        $get_sql = 'SELECT * FROM customer_requests where status = :status;';
+        $get_sql = 'SELECT * FROM department_requests where status = :status;';
 
         $stmt = $pdo->prepare($get_sql);
         $stmt = $pdo->bindParam(':status', $status, PDO::PARAM_STR);
@@ -58,50 +58,50 @@ function getCustomerPendingRequests(object $pdo): array {
         
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Get Customer Pending Requests Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get Department Pending Requests Query Failed. Error: ' . $e->getMessage());
     }
 }
 
 /**
- * Get customer requests.
+ * Get Department requests.
  *
  * @param object $pdo The database connection.
  * 
- * @return array|null Returns the customer requests data if the query is successful, otherwise null.
+ * @return array|null Returns the Department requests data if the query is successful, otherwise null.
  * @throws Exception If there was an error querying the database.
  */
-function getCustomerRequests(object $pdo): array {
+function getDepartmentRequests(object $pdo): array {
     try {
-        $get_sql = 'SELECT * FROM customer_requests;';
+        $get_sql = 'SELECT * FROM department_requests;';
         
         $stmt = $pdo->prepare($get_sql);
         $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Get Customer Requests Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get Department Requests Query Failed. Error: ' . $e->getMessage());
     }
 }
 
 /**
- * Approve customer request.
+ * Approve Department request.
  *
  * @param object $pdo The database connection.
  * @param int $approve_id The hidden Id input.
  * @param int $approve_id The pprover Id session.
  *
- * @return bool Returns true if customer request is approved, otherwise false.
+ * @return bool Returns true if Department request is approved, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id): bool {
+function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id): bool {
     try {
         $new_status = 'approved';
         $time_approved = 'CURRENT_TIMESTAMP';
 
         $sql = <<<'SQL'
-            UPDATE customer_requests
+            UPDATE dpartment_requests
             SET status = :new_status, time_approved = :time_approved, approver_id = :approver_id
-            WHERE customer_id = :approve_id;
+            WHERE department_id = :approve_id;
         SQL;
 
         $stmt = $pdo->prepare($sql);
@@ -115,28 +115,28 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id):
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Approve Customer Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Approve Department Request Query Failed. Error: ' . $e->getMessage());
     }
 }
 
 /**
- * Dissapprove customer request.
+ * Dissapprove Department request.
  * 
  * @param object $pdo The database connection.
  * @param int $dissapprove_id The hidden Id input.
  *
- * @return bool Returns true if customer request is rejected, otherwise false.
+ * @return bool Returns true if Department request is rejected, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function dissapproveCustomerRequest(object $pdo, int $dissapprove_id, int $approver_id): bool {
+function dissapproveDepartmentRequest(object $pdo, int $dissapprove_id, int $approver_id): bool {
     try {
         $new_status = 'rejected';
         $time_dissapproved = 'CURRENT_TIMESTAMP';
 
         $sql = <<<'SQL'
-            UPDATE customer_requests
+            UPDATE department_requests
             SET status = :new_status, time_rejected = :time_rejected, approver_id = :approver_id
-            WHERE customer_id = :id;
+            WHERE department_id = :id;
         SQL;
 
         $stmt = $pdo->prepare($sql);
@@ -150,31 +150,31 @@ function dissapproveCustomerRequest(object $pdo, int $dissapprove_id, int $appro
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Reject Customer Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Reject Department Request Query Failed. Error: ' . $e->getMessage());
     }
 }
 
 /**
- * Get customer request by Id.
+ * Get Department request by Id.
  *
  * @param object $pdo The database connection.
  *
  * @return void
  * @throws Exception If there was an error querying the database.
  */
-function getCustomerRequestById(object $pdo): array {
+function getDepartmentRequestById(object $pdo): array {
     try {
-        $customer_id = $_SESSION['customer_id'];
+        $Department_id = $_SESSION['department_id'];
 
-        $sql = 'SELECT * FROM customer_requests WHERE customer_id = :customer_id;';
+        $sql = 'SELECT * FROM department_requests WHERE department_id = :department_id;';
         
         $stmt = $pdo->prepare($sql);
-        $stmt = $pdo->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $stmt = $pdo->bindParam(':department_id', $department_id, PDO::PARAM_INT);
         $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Get Customer Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get Department Request Query Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -189,7 +189,7 @@ function getCustomerRequestById(object $pdo): array {
  */
 function getApproverName(object $pdo, int $approver_id): string {
     try {
-        $fetch_query = 'SELECT first_name, last_name FROM customer_requests WHERE id = :approver_id;';
+        $fetch_query = 'SELECT first_name, last_name FROM department_users WHERE id = :approver_id;';
 
         $stmt = $pdo->prepare($fetch_query);
         $stmt->bindParam(':approver_id', $approver_id);
