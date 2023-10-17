@@ -18,9 +18,8 @@
     </div>
   </div>
 </section>
-
 <!-- Customer profile content -->
-<section class="content">
+<section class="content" id="customerProfile">
   <div class="container-fluid">
     <div class="row gutters">
       <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-12">
@@ -49,7 +48,7 @@
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
                   <label for="fname">Firstname</label>
-                  <input type="text" class="form-control" id="fname">
+                  <input type="text" class="form-control" id="fname" value="<?= $_SESSION['customer_fname'] ?>" required>
                 </div>
               </div>
 
@@ -57,7 +56,7 @@
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
                   <label>Lastname</label>
-                  <input type="text" class="form-control" id="lname" required>
+                  <input type="text" class="form-control" id="lname" value="<?= $_SESSION['customer_lname'] ?>" required>
                 </div>
               </div>
 
@@ -65,7 +64,7 @@
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
                   <label>Email</label>
-                  <input type="email" class="form-control" id="email" required>
+                  <input type="email" class="form-control" id="email" value="<?= $_SESSION['customer_email'] ?>" required>
                 </div>
               </div>
 
@@ -73,7 +72,7 @@
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
                   <label>Phone number</label>
-                  <input type="number" class="form-control" id="number" required>
+                  <input type="number" class="form-control" id="number" value="<?= $_SESSION['customer_contact'] ?>" required>
                 </div>
               </div>
             </div>
