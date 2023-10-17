@@ -54,8 +54,8 @@
                                                 <td><span class="badge badge-danger"><?= htmlspecialchars($approvals['status']) ?></span></td>
                                             <?php endif; ?>
 
-                                            <td><?= '2 days' ?></td>
-                                            <td><?= date('m/d/Y g:i A', strtotime($approvals['time_requested'])) ?></td>
+                                            <td><?= htmlspecialchars('2 days') ?></td>
+                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approvals['time_requested']))) ?></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>

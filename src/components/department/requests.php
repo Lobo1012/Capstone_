@@ -28,7 +28,7 @@
                         </div>
 
                         <div class="card-body">
-                            <table id="example" class="table">
+                        <table id="example" class="table">
                                 <thead>
                                     <tr>
                                         <th>Organization</th>
@@ -37,12 +37,27 @@
                                         <th>Status</th>
                                         <th>Request Duration</th>
                                         <th>Time Requested</th>
-                                        <th>Time Approved</th>
-                                        <th>Time Rejected</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php displayRequestToUser($pdo) ?>
+                                    <?php foreach (displayApprovals($pdo) as $approvals): ?>
+                                        <tr>
+                                            <td><?= htmlspecialchars($approvals['organization']) ?></td>
+                                            <td><?= htmlspecialchars($approvals['venue_name']) ?></td>
+                                            <td><?= htmlspecialchars($approvals['purpose']) ?></td>
+
+                                            <?php if ($approvals['status'] === 'pending'): ?>
+                                                <td><span class="badge badge-warning"><?= htmlspecialchars($approvals['status']) ?></span></td>
+                                            <?php elseif ($approvals['status'] === 'approved'): ?>
+                                                <td><span class="badge badge-success"><?= htmlspecialchars($approvals['status']) ?></span></td>
+                                            <?php elseif ($approvals['status'] === 'rejected'): ?>
+                                                <td><span class="badge badge-danger"><?= htmlspecialchars($approvals['status']) ?></span></td>
+                                            <?php endif; ?>
+
+                                            <td><?= htmlspecialchars('2 days') ?></td>
+                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approvals['time_requested']))) ?></td>
+                                        </tr>
+                                    <?php endforeach; ?>
                                 </tbody>
                             </table>
                         </div>

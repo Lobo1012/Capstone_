@@ -38,7 +38,42 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php displayApprovalsToAdmin($pdo) ?>
+                                <?php foreach (displayApprovals($pdo) as $approval): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($approval['organization']) ?></td>
+                                        <td><?= htmlspecialchars($approval['venue_name']) ?></td>
+                                        <td><?= htmlspecialchars($approval['purpose']) ?></td>
+
+                                        <?php if ($approval['status'] === 'pending'): ?>
+                                            <td><span class="badge badge-warning"><?= htmlspecialchars($approval['status']) ?></span></td>
+                                        <?php elseif ($approval['status'] === 'approved'): ?>
+                                            <td><span class="badge badge-success"><?= htmlspecialchars($approval['status']) ?></span></td>
+                                        <?php elseif ($approval['status'] === 'rejected'): ?>
+                                            <td><span class="badge badge-danger"><?= htmlspecialchars($approval['status']) ?></span></td>
+                                        <?php endif; ?>
+
+                                        <td><?= '2 days<?= ' ?></td>
+                                        <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td>
+
+                                        <?php if ($approval['time_approved'] && $approval['time_rejected'] !== null): ?>
+                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_approved']))) ?></td>
+                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_rejected']))) ?></td>
+                                        <?php else: ?>
+                                            <td></td>
+                                            <td></td>
+                                        <?php endif; ?>
+
+                                        <?php                                            
+                                            if ($approval['approver_id'] === null) {
+                                                $approver_name = 'N/A';
+                                            } else {
+                                                $approver_name = getApproverName($pdo, $approver_id);
+                                            }
+                                        ?>
+
+                                        <td><?= htmlspecialchars($approver_name) ?></td>
+                                    </tr>
+                                <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
