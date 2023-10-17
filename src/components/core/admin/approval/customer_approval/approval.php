@@ -55,7 +55,7 @@ function getCustomerPendingRequests(object $pdo): array {
         $stmt = $pdo->prepare($get_sql);
         $stmt = $pdo->bindParam(':status', $status, PDO::PARAM_STR);
         $stmt->execute();
-        
+
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
         throw new Exception('Get Customer Pending Requests Query Failed. Error: ' . $e->getMessage());
