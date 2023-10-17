@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the login page with an error message.
-        redirectWithMessage('error', strval($error), '../../../../approver/index.php');
+        redirectWithMessage('login-error', strval($error), '../../../../approver/index.php');
     } else {
         try {
             // Attempt to login the approver if validation passes.
@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the home page after successful login.
-                redirect('../../../../approver/home.php');
+                redirectWithMessage('success', 'Login Success', '../../../../approver/home.php');
             }
         } catch(Exception $e) {
             // throw and error message if login fails.

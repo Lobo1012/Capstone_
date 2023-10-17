@@ -79,3 +79,20 @@ if (isset($_SESSION['register-success'])) {
 }
 ?>
 
+<?php
+if (isset($_SESSION['login-error'])) {
+  echo "
+  <script>
+    Swal.fire({
+        icon: 'error',
+        title: 'Login Failed!',
+        text: '{$_SESSION['login-error']}',
+        showConfirmButton: true,
+    });
+</script>
+  ";
+
+  unset($_SESSION['login-error']);
+}
+?>
+

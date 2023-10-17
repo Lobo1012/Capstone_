@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the registration page with an error message.
-        redirectWithMessage('error', strval($error), '../../../../department/register.php');
+        redirectWithMessage('register-error', strval($error), '../../../../admin/department-account.php');
     } else {
         try {
             // Attempt to register the department if validation passes.
@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the login page after successful registration.
-                redirectWithMessage('success', 'Register Success.', '../../../../department/index.php');
+                redirectWithMessage('register-success', 'Register Success.', '../../../../admin/department-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if registration fails.

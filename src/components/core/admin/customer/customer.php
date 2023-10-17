@@ -41,7 +41,7 @@ function updateCustomer(object $pdo, int $id, string $firstname, string $lastnam
         $update_query = <<<'SQL'
             UPDATE customers
             SET first_name = :first_name, last_name = :last_name, email = :email, phone = :phone
-            WHERE id = :id;
+            WHERE customer_id = :id;
         SQL;
 
         $stmt = $pdo->prepare($update_query);

@@ -41,22 +41,22 @@
                             <tbody>
                             <?php foreach (displayCustomer($pdo) as $customer) : ?>
                             <tr>
-                                <td><?= $customer['customer_id'] ?></td>
-                                    <td><?= $customer['first_name'] ?> <?= $customer['last_name'] ?></td>
-                                    <td><?= $customer['email'] ?></td>
-                                    <td><?= $customer['phone'] ?></td>
+                                <td><?= htmlspecialchars($customer['customer_id']) ?></td>
+                                    <td><?= htmlspecialchars($customer['first_name']) ?> <?= $customer['last_name'] ?></td>
+                                    <td><?= htmlspecialchars($customer['email']) ?></td>
+                                    <td><?= htmlspecialchars($customer['phone']) ?></td>
                                     <!-- <td><img src="../assets/image/<?= $customer['profile'] ?>" w-15 h-15/></td> -->
-                                    <td><?= $customer['role'] ?></td>
+                                    <td><?= htmlspecialchars($customer['role']) ?></td>
 
                                     <!-- // Checks the status of the approval and displays a badge with the corresponding color. -->
                                     <?php
                                     if ($customer['status'] === 'active') 
                                     {?>
-                                        <td><span class="badge badge-success"><?= $customer['status'] ?></span></td>
+                                        <td><span class="badge badge-success"><?= htmlspecialchars($customer['status']) ?></span></td>
                                     <?php
                                     }elseif ($customer['status'] === 'inactive') 
                                     {?>
-                                        <td><span class="badge badge-danger"><?= $customer['status'] ?></span></td>
+                                        <td><span class="badge badge-danger"><?= htmlspecialchars($customer['status']) ?></span></td>
                                     <?php
                                     }
                                     ?>

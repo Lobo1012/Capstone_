@@ -55,7 +55,7 @@ function validateCustomerInputs(string $firstname, string $lastname, string $ema
  */
 function validateCustomerEmail(object $pdo, int $id, string $email): string {
     try {
-        $fetch_query = 'SELECT * FROM customers WHERE email = :email AND id != :id;';
+        $fetch_query = 'SELECT * FROM customers WHERE email = :email AND customer_id != :id;';
 
         $stmt = $pdo->prepare($fetch_query);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
@@ -88,7 +88,7 @@ function validatePhone( object $pdo, string $phone, int $id): string {
         return 'Phone number can only contain digits!';
     } else {
         try {
-            $fetch_query = 'SELECT * FROM customers WHERE phone = :phone AND id != :id;';
+            $fetch_query = 'SELECT * FROM customers WHERE phone = :phone AND customer_id != :id;';
 
             $stmt = $pdo->prepare($fetch_query);
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
@@ -108,7 +108,7 @@ function validatePhone( object $pdo, string $phone, int $id): string {
 // Check if the data has changed.
 function checkIfDataChanged(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone): string {
     // Get the current customer data.
-    $currentCustomerData = $pdo->prepare('SELECT * FROM customers WHERE id = ?');
+    $currentCustomerData = $pdo->prepare('SELECT * FROM customers WHERE customer_id = ?');
     $currentCustomerData->execute([$id]);
     $currentCustomer = $currentCustomerData->fetch();
 

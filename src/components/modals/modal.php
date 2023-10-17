@@ -12,17 +12,17 @@
                     <dl>
                         <dt class="text-muted">Event name</dt>
                         <dd id="event-name" class="fw-bold fs-4"></dd>
-
+                        <hr>
                         <dt class="text-muted">Description</dt>
                         <dd id="description"></dd>
-
+                        <hr>
                         <dt class="text-muted">Venue</dt>
                         <dd id="venue"></dd>
-
-                        <dt class="text-muted">Start</dt>
+                        <hr>
+                        <dt class="text-muted">Event Start</dt>
                         <dd id="start"></dd>
-
-                        <dt class="text-muted">End</dt>
+                        <hr>
+                        <dt class="text-muted">Event End</dt>
                         <dd id="end"></dd>
                     </dl>
                 </div>

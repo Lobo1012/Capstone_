@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = adminLoginValidator($pdo, $username, $password);
     if ($error > 0) {
         // Redirect to the login page with an error message.
-            redirectWithMessage('error', strval($error), '../../../../admin/index.php');
+            redirectWithMessage('login-error', strval($error), '../../../../admin/index.php');
             
     } else {
         try {
