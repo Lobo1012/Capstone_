@@ -5,20 +5,21 @@ require_once __DIR__ . '/../../../../Database/conn.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/approval.php';
 
-// Dissapproving request handler
+// Approving request handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $approve_id = (int)$_POST['approve_id'];
+    $approver_id = (int)$_SESSION['appprover_id'];
 
     try {
-        // Attempt to dissapprove a request.
-        $success = dissapproveRequest($pdo, $dissapprove_id);
+        // Attempt to approve a request.
+        $success = approveCustomerRequest($pdo, $approve_id, $approver_id);
 
         if ($success === true) {
-            // Redirect back to the request approval page if dissapproving success.;
-            redirectWithMessage('success', 'Request Rejected!', '../../../../approver/requests.php');
+            // Redirect back to the request approval page if approving success.;
+            redirectWithMessage('success', 'Request Approved!', '../../../../approver/requests.php');
         }
     } catch(Exception $e) {
-        // throw and error message if dissapproving request fails.
+        // throw and error message if approving request fails.
         throw new Exception('Approving Request Failed. Error: ' . $e->getMessage());
     }
 

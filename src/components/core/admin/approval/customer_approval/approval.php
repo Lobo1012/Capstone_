@@ -17,8 +17,6 @@ declare(strict_types=1);
 
 function createCustomerRequest(object $pdo, string $organization, string $venue, string $purpose , int $customer_id): bool{
     try {
-        $pdo->beginTransaction();
-
         $create_sql = <<<'SQL'
             INSERT INTO customer_requests (organization, venue_name, purpose, customer_id)
             VALUES (:organization, :venue_name, :purpose, :customer_id);
@@ -30,31 +28,13 @@ function createCustomerRequest(object $pdo, string $organization, string $venue,
         $stmt->bindParam(':purpose', $purpose, PDO::PARAM_STR);
         $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_STR);
 
-        if (!$stmt->execute()) {
-            $pdo->rollback();
-            return false;
+        if ($stmt->execute()) {
+            return true;
         }
-    
-        $sql = <<<'SQL'
-            INSERT INTO approvals (organization, venue_name, purpose)
-            VALUES (:organization, :venue_name, :purpose);
-        SQL;
-    
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
-        $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
-        $stmt->bindParam(':purpose', $purpose, PDO::PARAM_STR);
-    
-        if (!$stmt->execute()) {
-            $pdo->rollback();
-            return false;
-        }
-
-        $pdo->commit();
-        return true;
+        return false;
     } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Create Approval Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Create Customer Request Query Failed. Error: ' . $e->getMessage());
     }
 }
     
@@ -75,9 +55,10 @@ function getCustomerPendingRequests(object $pdo): array {
         $stmt = $pdo->prepare($get_sql);
         $stmt = $pdo->bindParam(':status', $status, PDO::PARAM_STR);
         $stmt->execute();
+        
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Read Approval Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get Customer Pending Requests Query Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -95,9 +76,10 @@ function getCustomerRequests(object $pdo): array {
         
         $stmt = $pdo->prepare($get_sql);
         $stmt->execute();
+
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Read Approval Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get Customer Requests Query Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -133,7 +115,7 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id):
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Approving Approval Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Approve Customer Request Query Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -168,7 +150,7 @@ function dissapproveCustomerRequest(object $pdo, int $dissapprove_id, int $appro
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Approving Approval Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Reject Customer Request Query Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -189,68 +171,36 @@ function getCustomerRequestById(object $pdo): array {
         $stmt = $pdo->prepare($sql);
         $stmt = $pdo->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
         $stmt->execute();
+
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Read Approval Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get Customer Request Query Failed. Error: ' . $e->getMessage());
     }
 }
 
+/**
+ * Get approver name.
+ *
+ * @param object $pdo The database connection.
+ * @param object $pdo The approver Id.
+ *
+ * @return string The full name of the approver, otherwise empty string.
+ * @throws Exception If there was an error querying the database.
+ */
 function getApproverName(object $pdo, int $approver_id): string {
     try {
-        $fetch_query = 'SELECT name FROM approvers WHERE id = :approver_id;';
-    
+        $fetch_query = 'SELECT first_name, last_name FROM customer_requests WHERE id = :approver_id;';
+
         $stmt = $pdo->prepare($fetch_query);
         $stmt->bindParam(':approver_id', $approver_id);
         $stmt->execute();
-    
-        $approver_name = $stmt->fetchColumn();
-    
-        return $approver_name;
-        } catch (Exception $e) {
-        throw new Exception('Fetch Approver Name Failed. Error: ' . $e->getMessage());
-        }
-    }
 
-function displayApprovers(object $pdo): array {
-    try {
-        $fetch_query = 'SELECT * FROM approvers;';
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        $stmt = $pdo->prepare($fetch_query);
-        $stmt->execute();
-        
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $fullname = $result['first_name'] . ' ' . $result['last_name'];
+
+        return $fullname;
     } catch (Exception $e) {
-        throw new Exception('Fetch Venue Query Failed. Error: ' . $e->getMessage());
-    }
-}
-
-function displayApproversInfo(object $pdo): void {
-    try {
-        // Iterates over the approvers lists and displays them in a table.
-        foreach (displayApprovers($pdo) as $approver) {
-            echo '<tr>';
-            echo '<td>' . $approver['id'] . '</td>';
-            echo '<td>' . $approver['first_name'] . '</td>';
-            echo '<td>' . $approver['last_name'] . '</td>';
-            echo '<td>' . $approver['email'] . '</td>';
-            echo '<td>' . $approver['phone'] . '</td>';
-            echo '<td>image</td>';
-            echo '<td>' . $approver['role'] . '</td>';
-
-            // Checks the status of the approvers and displays a badge with the corresponding color.
-            if ($approver['status'] === 'active') {
-                echo '<td><span class=\'badge badge-success\'>' . $approver['status'] . '</span></td>';
-            }elseif ($approver['status'] === 'inactive') {
-                echo '<td><span class=\'badge badge-danger\'>' . $approver['status'] . '</span></td>';
-            }
-            echo '<td>
-                    <button class="btn btn-secondary btn-sm approver_details"><i class="bi bi-search"></i></button>
-                    <button class="btn btn-primary btn-sm editApproverbtn"><i class="bi bi-pen-fill"></i></button>
-                    <button class="btn btn-danger btn-sm deleteApprover_acc"><i class="bi bi-trash-fill"></i></button>
-                </td>';
-            echo '</tr>';
-        }
-    } catch (Exception $e) {
-        throw new Exception('Fetch Customer Data Failed. error: ' . $e->getMessage());
+        throw new Exception('Get Approver Name Query Failed. Error: ' . $e->getMessage());
     }
 }

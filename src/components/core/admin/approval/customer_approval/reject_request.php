@@ -8,7 +8,7 @@ require_once __DIR__ . '/approval.php';
 // Dissapproving request handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $approve_id = (int)$_POST['approve_id'];
-    $approver_id = $_SESSION['appprover_id'];
+    $approver_id = (int)$_SESSION['appprover_id'];
 
     try {
         // Attempt to dissapprove a request.
