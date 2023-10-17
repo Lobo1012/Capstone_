@@ -1,9 +1,12 @@
+-- Database Tables
+
 CREATE TABLE customers (
   customer_id INT AUTO_INCREMENT PRIMARY KEY,
   first_name VARCHAR(60) NOT NULL,
   last_name VARCHAR(60) NOT NULL,
   email VARCHAR(100) UNIQUE NOT NULL,
   phone VARCHAR(30) UNIQUE NOT NULL,
+  address VARCHAR(100) NOT NULL,
   password VARCHAR(255) NOT NULL,
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'outsider-renter',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
@@ -23,7 +26,7 @@ CREATE TABLE department_users (
   );
 
 CREATE TABLE approvers ( 
-  id INT AUTO_INCREMENT PRIMARY KEY, 
+  approver_id INT AUTO_INCREMENT PRIMARY KEY, 
   first_name VARCHAR(60) NOT NULL, 
   last_name VARCHAR(60) NOT NULL, 
   email VARCHAR(100) UNIQUE NOT NULL, 
@@ -34,7 +37,7 @@ CREATE TABLE approvers (
 );
 
 CREATE TABLE admin (
-  id INT AUTO_INCREMENT PRIMARY KEY,
+  admin_id INT AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(60) UNIQUE NOT NULL,
   email VARCHAR(100) UNIQUE NOT NULL,
   phone VARCHAR(30) UNIQUE NOT NULL,
@@ -57,14 +60,6 @@ CREATE TABLE customer_requests (
   approver_id INT
 );
 
-ALTER TABLE `customer_requests`
-ADD CONSTRAINT FK_CustomerRequests
-FOREIGN KEY (`customer_id`) REFERENCES `customers`(`customer_id`);
-
-ALTER TABLE `customer_requests`
-ADD CONSTRAINT FK_CustomerApprovers
-FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
-
 CREATE TABLE department_requests (
   request_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   department_id INT,
@@ -78,16 +73,8 @@ CREATE TABLE department_requests (
   approver_id INT
 );
 
-ALTER TABLE `department_requests`
-ADD CONSTRAINT FK_DepartmentRequests
-FOREIGN KEY (`department_id`) REFERENCES `department_users`(`department_id`);
-
-ALTER TABLE `department_requests`
-ADD CONSTRAINT FK_DeptApprovers
-FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
-
 CREATE TABLE bookings (
-  id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  booking_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   event_name VARCHAR(100) NOT NULL,
   organization VARCHAR(100) NOT NULL,
   description TEXT NOT NULL,
@@ -97,7 +84,25 @@ CREATE TABLE bookings (
 );
 
 CREATE TABLE venues (
-  id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  venue_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   venue_name VARCHAR(100) UNIQUE NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Table Foreign Keys
+
+ALTER TABLE `customer_requests`
+ADD CONSTRAINT FK_CustomerRequests
+FOREIGN KEY (`customer_id`) REFERENCES `customers`(`customer_id`);
+
+ALTER TABLE `customer_requests`
+ADD CONSTRAINT FK_CustomerApprovers
+FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
+
+ALTER TABLE `department_requests`
+ADD CONSTRAINT FK_DepartmentRequests
+FOREIGN KEY (`department_id`) REFERENCES `department_users`(`department_id`);
+
+ALTER TABLE `department_requests`
+ADD CONSTRAINT FK_DeptApprovers
+FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
