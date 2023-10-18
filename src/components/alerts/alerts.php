@@ -1,28 +1,19 @@
-<!-- Load sweetalert -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.5/dist/sweetalert2.all.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.5/dist/sweetalert2.min.css"></script>
-
 <?php
+
+require_once __DIR__ . '/../scripts/scripts.php';
+
+
+// Login Success //
 if (isset($_SESSION['success'])) {
   echo "
   <script>
-    const Toast = Swal.mixin({
-      toast: true,
-      position: 'top-end',
-      showConfirmButton: false,
-      timer: 3000,
-      timerProgressBar: true,
-      didOpen: (toast) => {
-        toast.addEventListener('mouseenter', Swal.stopTimer)
-        toast.addEventListener('mouseleave', Swal.resumeTimer)
-      }
-    })
-
-    Toast.fire({
-      icon: 'success',
-      title: '{$_SESSION['success']}'
-    })
-  </script>
+    Swal.fire({
+        icon: 'success',
+        title: '{$_SESSION['success']}',
+        text: 'Welcome!',
+        showConfirmButton: true,
+    });
+</script>
   ";
 
   unset($_SESSION['success']);
@@ -30,6 +21,8 @@ if (isset($_SESSION['success'])) {
 ?>
 
 <?php
+
+// Wrong Password //
 if (isset($_SESSION['error'])) {
   echo "
   <script>
@@ -47,6 +40,8 @@ if (isset($_SESSION['error'])) {
 ?>
 
 <?php
+
+// register error //
 if (isset($_SESSION['register-error'])) {
   echo "
   <script>
@@ -63,7 +58,10 @@ if (isset($_SESSION['register-error'])) {
 }
 ?>
 
+
 <?php
+
+// register success // 
 if (isset($_SESSION['register-success'])) {
   echo "
   <script>
@@ -79,20 +77,64 @@ if (isset($_SESSION['register-success'])) {
 }
 ?>
 
-<?php
-if (isset($_SESSION['login-error'])) {
-  echo "
-  <script>
-    Swal.fire({
-        icon: 'error',
-        title: 'Login Failed!',
-        text: '{$_SESSION['login-error']}',
-        showConfirmButton: true,
-    });
-</script>
-  ";
 
-  unset($_SESSION['login-error']);
+
+<?php
+
+// Datatables success //
+
+if (isset($_SESSION['data_success'])) {
+  echo "
+<script>
+    const Toast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 2500,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer)
+        toast.addEventListener('mouseleave', Swal.resumeTimer)
+      }
+    })
+
+    Toast.fire({
+      icon: 'success',
+      title: '{$_SESSION['data_success']}'
+    })
+  </script>
+  ";
+  unset($_SESSION['data_success']);
+}
+?>
+
+
+<?php
+
+// Datatables error //
+
+if (isset($_SESSION['data_error'])) {
+  echo "
+<script>
+    const Toast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 2500,
+      timerProgressBar: true,
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer)
+        toast.addEventListener('mouseleave', Swal.resumeTimer)
+      }
+    })
+
+    Toast.fire({
+      icon: 'error',
+      title: '{$_SESSION['data_error']}'
+    })
+  </script>
+  ";
+  unset($_SESSION['data_error']);
 }
 ?>
 
