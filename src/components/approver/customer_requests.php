@@ -33,14 +33,13 @@
                                     <th>Status</th>
                                     <th>Request Duration</th>
                                     <th>Time Requested</th>
-                                    <th>Approver</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (displayApprovalRequest($pdo) as $approval): ?>
+                                <?php foreach (getCustomerRequests($pdo) as $approval): ?>
                                     <tr>
-                                        <td><?= htmlspecialchars($approval['approval_id']) ?></td>
+                                        <td><?= htmlspecialchars($approval['request_id']) ?></td>
                                         <td><?= htmlspecialchars($approval['organization']) ?></td>
                                         <td><?= htmlspecialchars($approval['venue_name']) ?></td>
                                         <td><?= htmlspecialchars($approval['purpose']) ?></td>
@@ -53,13 +52,12 @@
                                             <td><span class="badge badge-danger"><?= htmlspecialchars($approval['status']) ?></span></td>
                                         <?php endif; ?>
 
-                                        <td><?= htmlspecialchars('2 days<?php') ?></td>
+                                        <td><?= htmlspecialchars('2 days') ?></td>
                                         <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td>
-                                        <td><?= htmlspecialchars('Allester Corton') ?></td>
-
+                                        
                                         <td>
-                                            <button type="submit" class="btn btn-success btn-sm approve mx-1 approveBtn" data-id="<?= $approval['approval_id'] ?>" title="Approve"><i class="bi bi-hand-thumbs-up-fill"></i></button>
-                                            <button type="submit" class="btn btn-danger btn-sm approve mx-1 disapproveBtn" data-id="<?= $approval['approval_id'] ?>" title="Dissapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
+                                            <button type="submit" class="btn btn-success btn-sm approve mx-1 approveBtn" data-id="<?= $approval['request_id'] ?>" title="Approve"><i class="bi bi-hand-thumbs-up-fill"></i></button>
+                                            <button type="submit" class="btn btn-danger btn-sm approve mx-1 disapproveBtn" data-id="<?= $approval['request_id'] ?>" title="Dissapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
                                         </td>
                                    </tr>
                                 <?php endforeach; ?>

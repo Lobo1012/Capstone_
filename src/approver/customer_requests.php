@@ -5,13 +5,13 @@ $title = 'Customers Request';
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/approver/approver_not_logged_in.php";
 require_once __DIR__ . "/../Database/conn.php";
-require_once __DIR__ . "/../components/core/admin/approval/approval.php";
+require_once __DIR__ . "/../components/core/admin/approval/customer_approval/approval.php";
 require_once __DIR__ . "/../components/approver/head.php";
 
 require_once __DIR__ . "/../components/approver/wrapper_open.php";
 require_once __DIR__ . "/../components/approver/navbar.php";
 require_once __DIR__ . "/../components/approver/sidebar.php";
-require_once __DIR__ . "/../components/approver/requests.php";
+require_once __DIR__ . "/../components/approver/customer_requests.php";
 require_once __DIR__ . "/../components/modals/approver/approver_logout.php";
 require_once __DIR__ . "/../components/modals/approver/approve.php";
 require_once __DIR__ . "/../components/approver/footer.php";
