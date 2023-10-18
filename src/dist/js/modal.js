@@ -87,6 +87,7 @@ $(function() {
 // Venue Function Jquery
 $(function() {
 
+    
     // Add Venue //
     $(document).on('click', '#addVenueBtn', function () {
         $('#addVenuemodal').modal('show');
@@ -234,6 +235,66 @@ $(function() {
                 $('#display_email').text(response.email);
                 $('#display_contact').text(response.phone);
                 $('#display_deptname').text(response.department_name);
+                $('#display_image').text(response.profile);
+                $('#display_role').text(response.role);
+                $('#display_status').text(response.status);
+            }
+        });
+    }
+});
+
+// Approvers Function Jquery
+$(function() {
+
+    // Add Approver Modal //
+    $(document).on('click', '.addApproverbtn', function(e) {
+        e.preventDefault();
+        $('#addApprover').modal('show');
+    });
+
+    // Edit Approver Modal //
+    $(document).on('click', '.editApproverbtn', function(e) {
+        e.preventDefault();
+        $('#editApprover').modal('show');
+        var id = $(this).data('id');
+        getApproverRow(id);
+    });
+    // Display Approver Modal //
+    $(document).on('click', '.approver_details', function(e) {
+        e.preventDefault();
+        $('#displayApprover').modal('show');
+        var id = $(this).data('id');
+        getApproverRow(id);
+    });
+    // Delete Approver Modal //
+    $(document).on('click', '.deleteApprover_acc', function(e) {
+        e.preventDefault();
+        $('#deleteApprovermodal').modal('show');
+        var id = $(this).data('id');
+        getApproverRow(id);
+    });
+
+    function getApproverRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/approvers/approver_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.Approver_id);
+                $('#fname').val(response.first_name);
+                $('#lname').val(response.last_name);
+                $('#email').val(response.email);
+                $('#contact').val(response.phone);
+                $('#image').val(response.profile);
+                $('#role').val(response.role);
+                $('#status').val(response.status);
+                $('#display_fname').text(response.first_name);
+                $('#display_lname').text(response.last_name);
+                $('#display_email').text(response.email);
+                $('#display_contact').text(response.phone);
                 $('#display_image').text(response.profile);
                 $('#display_role').text(response.role);
                 $('#display_status').text(response.status);

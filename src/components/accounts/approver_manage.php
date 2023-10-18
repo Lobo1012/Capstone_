@@ -23,7 +23,7 @@
             <div class="col-12">
                 <div class="card card-outline card-dark shadow">
                     <div class="card-header ">
-                        <button class='btn btn-primary btn-sm addApprover'><i class="bi bi-plus-lg"></i> Add account</button>
+                        <button class='btn btn-primary btn-sm addApproverbtn'><i class="bi bi-plus-lg"></i> Add account</button>
                     </div>
                     <div class="card-body">
                         <table id="example" class="table">
