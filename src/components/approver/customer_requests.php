@@ -1,22 +1,22 @@
-<!-- Approval Requests Header -->
+<!-- Customer Approval Requests Header -->
 <section class="content-header">
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1>Approval Requests</h1>
+                <h1>Customer Approval Requests</h1>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="home.php">Home</a></li>
                     <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">Request List</li>
+                    <li class="breadcrumb-item active">Customer Request List</li>
                 </ol>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Approval Requests Content -->
+<!-- Customer Approval Requests Content -->
 <section class="content">
     <div class="container-fluid">
         <div class="row">
@@ -59,7 +59,7 @@
                                             <button type="submit" class="btn btn-success btn-sm approve mx-1 approveBtn" data-id="<?= $approval['request_id'] ?>" title="Approve"><i class="bi bi-hand-thumbs-up-fill"></i></button>
                                             <button type="submit" class="btn btn-danger btn-sm approve mx-1 disapproveBtn" data-id="<?= $approval['request_id'] ?>" title="Dissapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
                                         </td>
-                                   </tr>
+                                    </tr>
                                 <?php endforeach; ?>
                             </tbody>
                         </table>
