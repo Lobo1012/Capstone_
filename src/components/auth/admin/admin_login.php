@@ -27,7 +27,7 @@
                 </div>
                 <!-- Login button -->
                 <div class="text-center mt-2 mb-3">
-                    <button class="btn btn-block btn-primary">LOGIN</button>
+                    <button class="btn btn-block btn-primary">Login</button>
                 </div>
             </form>
             <hr>

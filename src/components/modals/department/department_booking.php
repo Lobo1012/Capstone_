@@ -1,4 +1,4 @@
-<!-- Customer booking form -->
+<!-- Department booking form -->
 <div class="modal fade" id="book">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -71,8 +71,8 @@
                                 <!-- it will not work if the input type is text.  -->
                                 <!-- <div class="input-group-append" data-target="#event_end" data-toggle="datetimepicker">
                                     <div class="input-group-text"><i class="bi bi-calendar-x"></i></div>
-                                </div> -->
-                            </div>
+                                </div>
+ -->                        </div>
                         </div>
                     </div>
                 </form>
@@ -81,7 +81,7 @@
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                 <!-- Book button -->
+                <!-- Book button -->
                 <button class="btn btn-primary btn-sm" form="book-form">Book</button>
             </div>
         </div>

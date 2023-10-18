@@ -1,8 +1,8 @@
 <?php
 
-require_once __DIR__ . '/../../../functions/session.php';
-require_once __DIR__ . '/../../../../../Database/conn.php';
-require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../functions/session.php';
+require_once __DIR__ . '/../../../../Database/conn.php';
+require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/approval.php';
 
 // Dissapproving request handler
@@ -12,11 +12,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         // Attempt to dissapprove a request.
-        $success = dissapproveDepartmentRequest($pdo, $dissapprove_id, $approver_id);
+        $success = dissapproveCustomerRequest($pdo, $dissapprove_id, $approver_id);
 
         if ($success === true) {
             // Redirect back to the request approval page if dissapproving success.;
-            redirectWithMessage('success', 'Request Rejected!', '../../../../../approver/department_requests.php');
+            redirectWithMessage('success', 'Request Rejected!', '../../../../approver/requests.php');
         }
     } catch(Exception $e) {
         // throw and error message if dissapproving request fails.

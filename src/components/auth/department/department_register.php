@@ -22,26 +22,15 @@
                         </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col">
-                        <!-- Contact -->
-                        <div class="mb-2">
-                            <label for="phone">Contact no.</label>
-                            <input type="number" class="form-control" name="register-phone" id="phone">
-                        </div>
-                    </div>
-                    <div class="col">
-                        <!-- Email -->
-                        <div class="mb-2">
-                            <label for="email">Email</label>
-                            <input type="email" class="form-control" name="register-email" id="email">
-                        </div>
-                    </div>
-                </div>
-                <!-- Department Name -->
+                <!-- Email -->
                 <div class="mb-2">
-                    <label for="dept_name">Department Name</label>
-                    <input type="text" class="form-control" name="register-dept_name" id="dept_name">
+                    <label for="email">Email</label>
+                    <input type="email" class="form-control" name="register-email" id="email">
+                </div>
+                <!-- Contact -->
+                <div class="mb-2">
+                    <label for="phone">Contact no.</label>
+                    <input type="number" class="form-control" name="register-phone" id="phone">
                 </div>
                 <!-- Password -->
                 <div class="mb-2">

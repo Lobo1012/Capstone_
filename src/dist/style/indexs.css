@@ -31,8 +31,8 @@
   --breakpoint-md: 768px;
   --breakpoint-lg: 992px;
   --breakpoint-xl: 1200px;
-  --font-family-sans-serif: "Ubuntu";
-  --font-family-monospace: "Ubuntu Mono";
+  --font-family-sans-serif: "Roboto";
+  --font-family-monospace: "Roboto Mono";
 }
 
 *,
@@ -56,7 +56,7 @@ article, aside, figcaption, figure, footer, header, hgroup, main, nav, section {
 
 body {
   margin: 0;
-  font-family: "Ubuntu";
+  font-family: "Roboto";
   font-size: 0.9rem;
   font-weight: 400;
   line-height: 1.5;
@@ -190,7 +190,7 @@ pre,
 code,
 kbd,
 samp {
-  font-family: "Ubuntu Mono";
+  font-family: "Roboto Mono";
   font-size: 1em;
 }
 
@@ -6249,7 +6249,7 @@ a.close.disabled, a.disabled.mailbox-attachment-close {
   z-index: 1070;
   display: block;
   margin: 0;
-  font-family: "Ubuntu";
+  font-family: "Roboto";
   font-style: normal;
   font-weight: 400;
   line-height: 1.5;
@@ -6362,7 +6362,7 @@ a.close.disabled, a.disabled.mailbox-attachment-close {
   z-index: 1060;
   display: block;
   max-width: 276px;
-  font-family: "Ubuntu";
+  font-family: "Roboto";
   font-style: normal;
   font-weight: 400;
   line-height: 1.5;
@@ -10069,7 +10069,7 @@ button.bg-dark:focus {
 }
 
 .text-monospace {
-  font-family: "Ubuntu Mono" !important;
+  font-family: "Roboto Mono" !important;
 }
 
 .text-justify {
@@ -40048,7 +40048,7 @@ select.form-control-sm ~ .select2-container--default .select2-selection--multipl
 }
 
 .mapael .mapTooltip {
-  font-family: "Ubuntu";
+  font-family: "Roboto";
   font-style: normal;
   font-weight: 400;
   line-height: 1.5;

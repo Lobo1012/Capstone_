@@ -30,9 +30,11 @@
                             <thead>
                                 <tr>
                                     <th>Id</th>
-                                    <th>Full Name</th>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
                                     <th>Email</th>
                                     <th>Contact</th>
+                                    <th>Profile</th>
                                     <th>Department Name</th>
                                     <th>Role</th>
                                     <th>Status</th>
@@ -40,35 +42,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                            <?php foreach (displayDepartments($pdo) as $departments) : ?>
-                            <tr>
-                                <td><?= htmlspecialchars($departments['department_id']) ?></td>
-                                    <td><?= htmlspecialchars($departments['first_name']) ?> <?= $departments['last_name'] ?></td>
-                                    <td><?= htmlspecialchars($departments['email']) ?></td>
-                                    <td><?= htmlspecialchars($departments['phone']) ?></td>
-                                    <td><?= htmlspecialchars($departments['department_name']) ?></td>
-                                    <!-- <td><img src="../assets/image/<?= $departments['profile'] ?>" w-15 h-15/></td> -->
-                                    <td><?= htmlspecialchars($departments['role']) ?></td>
-
-                                    <!-- // Checks the status of the approval and displays a badge with the corresponding color. -->
-                                    <?php
-                                    if ($departments['status'] === 'active') 
-                                    {?>
-                                        <td><span class="badge badge-success"><?= htmlspecialchars($departments['status']) ?></span></td>
-                                    <?php
-                                    }elseif ($departments['status'] === 'inactive') 
-                                    {?>
-                                        <td><span class="badge badge-danger"><?= htmlspecialchars($departments['status']) ?></span></td>
-                                    <?php
-                                    }
-                                    ?>
-                                    <td>
-                                            <button class="btn btn-secondary btn-sm departments_details" data-id='<?= $departments['department_id'] ?>'><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm editdepartmentsbtn" data-id='<?= $departments['department_id'] ?>'><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm deletedepartments_acc" data-id='<?= $departments['department_id'] ?>'><i class="bi bi-trash-fill"></i></button>
-                                        </td>
-                            </tr>
-                            <?php endforeach ?>
+                                <?php displayDepartmentsInfo($pdo) ?>
                             </tbody>
                         </table>
                     </div>

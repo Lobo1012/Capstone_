@@ -9,6 +9,7 @@ require_once __DIR__ . "/../components/core/admin/booking/booking.php";
 require_once __DIR__ . "/../components/core/admin/venue/venue.php";
 require_once __DIR__ . "/../components/department/head.php";
 
+require_once __DIR__ . "/../components/alerts/alerts.php";
 require_once __DIR__ . "/../components/department/wrapper_open.php";
 require_once __DIR__ . "/../components/department/navbar.php";
 require_once __DIR__ . "/../components/department/sidebar.php";
@@ -19,5 +20,4 @@ require_once __DIR__ . "/../components/department/footer.php";
 require_once __DIR__ . "/../components/department/wrapper_close.php";
 
 require_once __DIR__ . "/../components/scripts/scripts.php";
-require_once __DIR__ . "/../components/alerts/alerts.php";
 require_once __DIR__ . "/../components/department/foot.php";

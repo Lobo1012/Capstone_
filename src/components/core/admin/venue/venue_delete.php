@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = deleteVenueName($pdo, $venue_id);
 
         if ($success === true) {
-            redirectWithMessage('success', ' Venue number "'.$venue_id.'" has been deleted successfully.', '../../../../admin/manage_venue.php');
+            redirectWithMessage('data_success', ' Venue number "'.$venue_id.'" has been deleted successfully.', '../../../../admin/manage_venue.php');
         }
     } catch(Exception $e) {
         // throw and error message if venue deletion fails.
