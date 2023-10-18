@@ -178,3 +178,66 @@ $(function() {
     }
 
 });
+
+
+// Departments Function Jquery
+$(function() {
+
+    // Add Department Modal //
+    $(document).on('click', '.addDepartmentbtn', function(e) {
+        e.preventDefault();
+        $('#addDepartment').modal('show');
+    });
+
+    // Edit Department Modal //
+    $(document).on('click', '.editDepartmentbtn', function(e) {
+        e.preventDefault();
+        $('#editDepartment').modal('show');
+        var id = $(this).data('id');
+        getDepartmentRow(id);
+    });
+    // Display Department Modal //
+    $(document).on('click', '.department_details', function(e) {
+        e.preventDefault();
+        $('#displayDepartment').modal('show');
+        var id = $(this).data('id');
+        getDepartmentRow(id);
+    });
+    // Delete Department Modal //
+    $(document).on('click', '.deleteDepartment_acc', function(e) {
+        e.preventDefault();
+        $('#deleteDeptmodal').modal('show');
+        var id = $(this).data('id');
+        getDepartmentRow(id);
+    });
+
+    function getDepartmentRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/department/department_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.department_id);
+                $('#fname').val(response.first_name);
+                $('#lname').val(response.last_name);
+                $('#email').val(response.email);
+                $('#contact').val(response.phone);
+                $('#dept_name').val(response.department_name);
+                $('#image').val(response.profile);
+                $('#role').val(response.role);
+                $('#status').val(response.status);
+                $('#display_fname').text(response.first_name);
+                $('#display_lname').text(response.last_name);
+                $('#display_email').text(response.email);
+                $('#display_contact').text(response.phone);
+                $('#display_deptname').text(response.department_name);
+                $('#display_image').text(response.profile);
+                $('#display_role').text(response.role);
+                $('#display_status').text(response.status);
+            }
+        });
+    }
+});

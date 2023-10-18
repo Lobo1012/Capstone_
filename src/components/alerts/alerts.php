@@ -77,8 +77,6 @@ if (isset($_SESSION['register-success'])) {
 }
 ?>
 
-
-
 <?php
 
 // Datatables success //

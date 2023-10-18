@@ -14,6 +14,4 @@
 //         }
 //     });
 // }
-// Add this console log to the beginning of the script.
-// console.log('Starting venue_row.php script.');
-// Get Data Venue-list 
+
