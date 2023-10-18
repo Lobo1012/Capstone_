@@ -19,14 +19,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the edit approver page with an error message.
-        redirectWithMessage('error', strval($error), '../../../../admin/approver-account.php');
+        redirectWithMessage('data_error', strval($error), '../../../../admin/approver-account.php');
     } else {
         try {
             // Attempt to edit approver if validation passes.
             $success = updateapprover($pdo, $id, $firstname, $lastname, $email, $phone);
             if ($success === true) {
                 // Redirect to the home page after successful edit approver.
-                redirectWithMessage('success', 'The data for ID number '.$id.' has been updated successfully.', '../../../../admin/approver-account.php');
+                redirectWithMessage('data_success', 'The data for ID number '.$id.' has been updated successfully.', '../../../../admin/approver-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if edit approver fails.

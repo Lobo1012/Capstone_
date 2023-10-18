@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the request page with an error message.
-        redirectWithMessage('error', strval($error), '../../../../../customer/request.php');
+        redirectWithMessage('data_error', strval($error), '../../../../../customer/request.php');
     } else {
         try {
             // Attempt to create a request if validation passes.
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['countdown_end_time'] = $countdown_end_time;
 
                 // Redirect to the login page after successful registration.
-                redirectWithMessage('success', 'Request Sent!', '../../../../../customer/request.php');
+                redirectWithMessage('data_success', 'Request Sent!', '../../../../../customer/request.php');
             }
         } catch(Exception $e) {
             // throw and error message if the request fails.

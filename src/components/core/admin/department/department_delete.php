@@ -20,10 +20,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = archiveDeletedDepartment($pdo, $user_id, $first_name, $last_name, $email, $phone, $password);
 
         if ($success === true) {
-            $_SESSION['success'] = "Department Deleted Successfully!";
+            $_SESSION['data_success'] = "Department Deleted Successfully!";
                 header('location: ../../../../admin/department-account.php');
         }else{
-            $_SESSION['error'] = "Department Deleted Failed!";
+            $_SESSION['data_error'] = "Department Deleted Failed!";
                 header('location: ../../../../admin/department-account.php');
         }
     } catch(Exception $e) {

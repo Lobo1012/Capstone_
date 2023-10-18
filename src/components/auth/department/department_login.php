@@ -1,20 +1,20 @@
-<!-- Login Content -->
+<!-- Login content -->
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center mt-4">
-            <h4 class="text-gray-900 mt-4"><strong>Sign</strong> In.</h4>
+            <h4 class="text-gray-900 mt-4"><strong>Sign</strong> in.</h4>
         </div>
         <div class="card-body login-card-body rounded-lg">
             <form action="../components/core/auth/department/department_login.php" id="login-form" method="post" autocomplete="on">
                 <!-- Email -->
                 <div class="mb-3">
-                    <label for="email">Email</label>
-                    <input type="email" class="form-control" name="login-email" id="email">
+                    <label for="email">Evsu Email</label>
+                    <input type="text" name="department-email" id="email" class="form-control">
                 </div>
                 <!-- Password -->
                 <div class="mb-3">
                     <label for="password">Password</label>
-                    <input type="password" class="form-control" name="login-password" id="password">
+                    <input type="password" name="department-password" id="password" class="form-control">
                 </div>
                 <!-- Show password -->
                 <div class="row">
@@ -33,10 +33,8 @@
             <hr>
             <!-- Link to forgot password -->
             <p class="text-center">
-                <a href="../department/forgot_pass.php">Forgot password?</a>
+                <a href="../admin/forgot_pass.php">Forgot password?</a>
             </p>
-            <!-- Link to register -->
-            <p class="text-center">Don't have an Account? <a href="../department/register.php">Register!</a></p>
         </div>
     </div>
 </div>

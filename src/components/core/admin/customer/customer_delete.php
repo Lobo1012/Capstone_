@@ -20,10 +20,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = archiveDeletedCustomer($pdo, $user_id, $first_name, $last_name, $email, $phone, $password);
 
         if ($success === true) {
-            $_SESSION['success'] = "Customer Deleted Successfully!";
+            $_SESSION['data_success'] = "Customer Deleted Successfully!";
                 header('location: ../../../../admin/customer-account.php');
         }else{
-            $_SESSION['error'] = "Customer Deleted Failed!";
+            $_SESSION['data_error'] = "Customer Deleted Failed!";
                 header('location: ../../../../admin/customer-account.php');
         }
     } catch(Exception $e) {

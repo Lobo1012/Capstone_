@@ -3,67 +3,125 @@
 declare(strict_types=1);
 
 /**
- * Validate all approval input.
+ * Edit Department validator.
  * 
- * @param string $organization The organization input.
- * @param string $purpose The purpose input.
- *
- * @return string An error messages for each input.
+ * @param object $pdo The database connection.
+ * @param int $id The hidden id of the form.
+ * @param string $firstname The firstname input.
+ * @param string $lastname The lastname input.
+ * @param string $email The email input.
+ * @param string $phone The phone input.
+ * 
+ * @return string An error message if there is an empty inputs, else return an empty string.
  */
-function approvalValidate(string $organization, string $purpose): string {
-    if ($inputs_error = validateApprovalEmptyFields($organization, $purpose)) {
-        return $inputs_error;
-    } elseif ($oragnization_error = validateApprovalOrganization($organization)) {
-        return $oragnization_error;
-    } elseif ($purpose_error = validateApprovalPurpose($purpose)) {
-        return $purpose_error;
+function editDepartmentValidator(object $pdo, int $id,  string $firstname, string $lastname, string $email, string $phone): string {
+    if ($input_error = validateDepartmentInputs($firstname, $lastname, $email, $phone)) {
+        return $input_error;
+    } elseif ($email_error = validateDepartmentEmail($pdo, $id, $email)) {
+        return $email_error;
+    } elseif ($phone_error = validatePhone($pdo, $phone, $id)) {
+        return $phone_error;
+    } elseif ($dataChangedError = checkIfDataChanged($pdo, $id, $firstname, $lastname, $email, $phone)) {
+        return $dataChangedError;
     }
     return '';
 }
-
+    
 /**
  * Validate input fields.
  * 
- * @param string $organization The organization input.
- * @param string $purpose The purpose input.
- *
- * @return string An error message if there is an empty inputs, otherwise empty string.
+ * @param string $firstname The firstname input.
+ * @param string $lastname The lastname input.
+ * @param string $email The email input.
+ * @param string $phone The phone input.
+ * 
+ * @return string An error message if there is an empty inputs, else return an empty string.
  */
-function validateApprovalEmptyFields(string $organization, string $purpose): string {
-    if (empty($organization) || empty($purpose)) {
+function validateDepartmentInputs(string $firstname, string $lastname, string $email, string $phone): string {
+    if (empty($firstname) || empty($lastname) || empty($email) || empty($phone)) {
         return 'Fill all input fields!';
     }
     return '';
 }
-
-/** 
- * Validate the organization input.
+    
+/**
+ * Validate the email if it is already registered in the database.
+ *
+ * @param object $pdo The database connection.
+ * @param string $email The email input.
  * 
- * @param string $organization The organization input.
- * 
- * @return string Returns an error message if the organization is invalid, otherwise empty string.
+ * @return string An error message if the email is already registered, else return an empty string.
+ * @throws Exception If there was an error querying the database.
  */
-function validateApprovalOrganization(string $organization): string {
-    if (strlen($organization) < 4) {
-        return 'Organization is too short!';
-    } elseif (strlen($organization) > 50) {
-        return 'Organization is too long!';
+function validateDepartmentEmail(object $pdo, int $id, string $email): string {
+    try {
+        $fetch_query = 'SELECT * FROM department_users WHERE email = :email AND department_id != :id;';
+
+        $stmt = $pdo->prepare($fetch_query);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return 'The email address of Department Id number '.$id.' could not be updated because it is already in use by another account.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Email Validate Query Failed. Error: ' . $e->getMessage());
     }
-    return '';
 }
 
 /**
- * Validate the purpose.
+ * Validate phone number.
+ *
+ * @param object $pdo The database connection.
+ * @param string $phone The phone input.
+ * @param int $id The id.
  * 
- * @param string $purpose The purpose input.
- * 
- * @return string Returns an error message if the purpose is invalid, otherwise empty string.
+ * @return string An error message if the email is already registered, else return an empty string.
+ * @throws Exception If there was an error querying the database.
  */
-function validateApprovalPurpose(string $purpose): string {
-    if (strlen($purpose) < 4) {
-        return 'Purpose is too short!';
-    } elseif (strlen($purpose) > 200) {
-        return 'Purpose is too long!';
+function validatePhone( object $pdo, string $phone, int $id): string {
+    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
+        return 'Phone number must be 11 digits!';
+    } elseif (!preg_match('@^\d+$@', $phone)) {
+        return 'Phone number can only contain digits!';
+    } else {
+        try {
+            $fetch_query = 'SELECT * FROM department_users WHERE phone = :phone AND department_id != :id;';
+
+            $stmt = $pdo->prepare($fetch_query);
+            $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+
+            if ($stmt->rowCount() > 0) {
+                return 'The phone number of Department Id number '.$id.' could not be updated because it is already in use by another account.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Phone Validation Query Failed. Error: ' . $e->getMessage());
+        }
     }
-    return '';
+}
+
+// Check if the data has changed.
+function checkIfDataChanged(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone): string {
+    // Get the current Department data.
+    $currentDepartmentData = $pdo->prepare('SELECT * FROM department_users WHERE department_id = ?');
+    $currentDepartmentData->execute([$id]);
+    $currentDepartment = $currentDepartmentData->fetch();
+
+    // Compare the current Department data to the updated data.
+    if ($currentDepartment['first_name'] === $firstname &&
+        $currentDepartment['last_name'] === $lastname &&
+        $currentDepartment['email'] === $email &&
+        $currentDepartment['phone'] === $phone) {
+
+        // No changes were made to the data.
+        return 'No changes were made to the data for Department Id number '.$id.'.';
+    } else {
+        // Data has changed.
+        return '';
+    }
 }

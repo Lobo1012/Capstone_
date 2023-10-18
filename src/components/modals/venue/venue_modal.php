@@ -19,22 +19,22 @@
                     <!-- Venue name -->
                     <div class="form-group">
                         <label> Venue Name </label>
-                            <input type="text" name="venue_name" id="venue_name" class="form-control" placeholder="Enter Venue Name">
-                        </div>
+                        <input type="text" name="venue_name" id="venue_name" class="form-control" placeholder="Enter Venue Name">
                     </div>
                     
                     <div class="modal-footer">
                         <!-- Close button -->
-                        <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                        <button class="btn btn-secondary" data-dismiss="modal">Close</button>
                         <!-- Update button -->
-                        <button class="btn btn-primary btn-sm">Update Data</button>
+                        <button class="btn btn-primary">Update Data</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
+</div>
 
-<!-- delete venue -->
+
 <div class="modal fade" id="deleteVenuemodal" tabindex="-1" role="dialog" aria-labelledby="DeleteVenue" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -49,21 +49,20 @@
                 <form action="../components/core/admin/venue/venue_delete.php" id="venue_delete" method="POST">
                     <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" class="id">
-                    <h4> Do you want to delete this venue? </h4>
+                    <h4> Do you want to Delete this Venue? </h4>
                 </form>
             </div>
             
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal"> Cancel</button>
+                <button class="btn btn-secondary" data-dismiss="modal"> NO </button>
                 <!-- Delete button -->
-                <button name="deleteVenue" class="btn btn-danger btn-sm" form="venue_delete"> Delete </button>
+                <button name="deleteVenue" class="btn btn-danger" form="venue_delete"> Yes! Delete it. </button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Add venue -->
 <div class="modal fade" id="addVenuemodal" tabindex="-1" role="dialog" aria-labelledby="AddVenue"aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -79,17 +78,19 @@
                     <!-- Venue name -->
                     <div class="form-group">
                         <label> Venue Name </label>
-                            <input type="text" name="venue_name" id="venue_name" class="form-control" placeholder="Enter Venue Name">
-                        </div>
+                        <input type="text" name="venue_name" id="venue_name" class="form-control" placeholder="Enter Venue Name">
                     </div>
                     
                     <div class="modal-footer">
                         <!-- Close button -->
-                        <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                        <button class="btn btn-secondary" data-dismiss="modal">Close</button>
                         <!-- Create button -->
-                        <button name="addVenue" class="btn btn-primary btn-sm" form="venue_create">Add Venue</button>
+                        <button name="addVenue" class="btn btn-primary" form="venue_create">Add Venue</button>
                     </div>
                 </form>
+                
             </div>
         </div>
     </div>
+</div>
+

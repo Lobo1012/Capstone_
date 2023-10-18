@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
             // Redirect back to the request approval page if dissapproving success.;
-            redirectWithMessage('success', 'Request Rejected!', '../../../../../approver/customer_requests.php');
+            redirectWithMessage('data_success', 'Request Rejected!', '../../../../../approver/customer_requests.php');
         }
     } catch(Exception $e) {
         // throw and error message if dissapproving request fails.

@@ -20,10 +20,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = archiveDeletedApprover($pdo, $user_id, $first_name, $last_name, $email, $phone, $password);
 
         if ($success === true) {
-            $_SESSION['success'] = "approver Deleted Successfully!";
+            $_SESSION['data_success'] = "approver Deleted Successfully!";
                 header('location: ../../../../admin/approver-account.php');
         }else{
-            $_SESSION['error'] = "approver Deleted Failed!";
+            $_SESSION['data_error'] = "approver Deleted Failed!";
                 header('location: ../../../../admin/approver-account.php');
         }
     } catch(Exception $e) {

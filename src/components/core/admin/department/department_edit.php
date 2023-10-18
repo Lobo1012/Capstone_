@@ -20,14 +20,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the edit department page with an error message.
-        redirectWithMessage('error', strval($error), '../../../../admin/department-account.php');
+        redirectWithMessage('data_error', strval($error), '../../../../admin/department-account.php');
     } else {
         try {
             // Attempt to edit department if validation passes.
             $success = updateDepartmentUser($pdo, $id, $firstname, $lastname, $email, $phone, $dept_name);
             if ($success === true) {
                 // Redirect to the home page after successful edit department.
-                redirectWithMessage('success', 'The data for Department user id no. '.$id.' has been updated successfully.', '../../../../admin/department-account.php');
+                redirectWithMessage('data_success', 'The data for Department user id no. '.$id.' has been updated successfully.', '../../../../admin/department-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if edit department fails.

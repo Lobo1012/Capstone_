@@ -38,7 +38,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (getDepartmentRequests($pdo) as $approval): ?>
+                            <?php foreach (getDepartmentRequests($pdo) as $approval): ?>
                                     <tr>
                                         <td><?= htmlspecialchars($approval['organization']) ?></td>
                                         <td><?= htmlspecialchars($approval['venue_name']) ?></td>
