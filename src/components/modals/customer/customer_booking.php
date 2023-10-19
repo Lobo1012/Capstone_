@@ -12,16 +12,23 @@
                     <input type="hidden" class="id" name="id" value="">
 
                     <!-- Event Name -->
-                    <div class="form-group">
-                        <label> Event Name</label>
-                            <input type="text" name="event" class="form-control" id="event">
-                        </div>
+                    <div class="row">
+                        <div class="col">
+                            <div class="mb-2">
+                                <label> Event Name</label>
+                                    <input type="text" name="event" class="form-control" id="event">
+                                </div>
+                            </div>
 
                     <!-- Organization -->
-                    <div class="form-group">
-                        <label> Organization</label>
-                            <input type="text" name="organization" class="form-control" id="organization">
-                        </div>
+                    <div class="col">
+                        <div class="mb-2">
+                            <label> Organization</label>
+                                <input type="text" name="organization" class="form-control" id="organization">
+                            </div>
+                        </div>      
+                    </div>
+                        
 
                     <!-- Description -->
                     <div class="form-group">
@@ -29,46 +36,56 @@
                             <textarea type="text" name="description" class="form-control" id="description"></textarea>
                         </div>
 
-                    <!-- Selected Venue Based on Request Venue -->
-                    <div class="form-group">
-                        <label> Select Venue</label>
-                            <select name="venue" class="form-select" id="venue">
-                                <option value="">None</option>
-                                <?php displayVenueOptions($pdo) ?>
-                            </select>
+                    <!-- Venue -->
+                    <div class="row">
+                        <div class="col">
+                            <div class="mb-2">
+                                <label> Event Type</label>
+                                    <select name="event_type" class="form-select" id="event_type">
+                                        <option value="">None</option>
+                                            <?php displayVenueOptions($pdo) ?>
+                                        </select>
+                                    </div>
+                                </div>
+                    
+                    <!-- Venue -->
+                    <div class="col">
+                        <div class="mb-2">
+                            <label> Select Venue</label>
+                                <select name="venue" class="form-select" id="venue">
+                                    <option value="">None</option>
+                                        <?php displayVenueOptions($pdo) ?>
+                                    </select>
+                                </div>
+                            </div>
                         </div>
 
                     
 
-                        <!-- Date and time -->
-                <div class="form-group">
-                    <label> Event Started</label>
-                        <div class="input-group" id="event_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                            <input id="event_started" name="event_started" type="datetime-local" class="form-control" data-td-target="#event_started"/>
-                                
+                    <!-- Date and time -->
+                    <div class="form-group">
+                        <label> Event Started</label>
+                            <div class="input-group" id="event_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                <input id="event_started" name="event_started" type="datetime-local" class="form-control" data-td-target="#event_started"/>
                             </div>
                         </div>
 
 
                     <div class="form-group">
-                    <label> Event Ended</label>
-                        <div class="input-group" id="event_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                            <input id="event_ended" name="event_ended" type="datetime-local" class="form-control" data-td-target="#event_ended"/>
-                                
+                        <label> Event Ended</label>
+                            <div class="input-group" id="event_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                <input id="event_ended" name="event_ended" type="datetime-local" class="form-control" data-td-target="#event_ended"/>
                             </div>
                         </div>
                     </div>
 
-
-                    
-            
-                <div class="modal-footer">
-                    <!-- Close button -->
-                    <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                    <!-- Book button -->
-                    <button class="btn btn-primary btn-sm" form="book-form">Book</button>
-                </div>
-            </form>
+                    <div class="modal-footer">
+                        <!-- Close button -->
+                        <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
+                        <!-- Book button -->
+                        <button class="btn btn-primary btn-sm" form="book-form">Book</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
-</div>
