@@ -108,6 +108,27 @@ $(function() {
         getVenueRow(id);
     });
 
+    // Add Event_Type //
+    $(document).on('click', '#addEvent_typeBtn', function () {
+        $('#addEvent_typemodal').modal('show');
+    });
+
+    // Edit Event_Type //
+    $(document).on('click', '.editEvent_typebtn', function(e) {
+        e.preventDefault();
+        $('#editEvent_typemodal').modal('show');
+        var id = $(this).data('id');
+        getEvent_typeRow(id);
+    });
+
+    // Delete Event_Type
+    $(document).on('click', '.deleteEvent_typebtn', function(e) {
+        e.preventDefault();
+        $('#deleteEvent_typemodal').modal('show');
+        var id = $(this).data('id');
+        getEvent_typeRow(id);
+    });
+
     function getVenueRow(id) {
         $.ajax({
             type: 'POST',

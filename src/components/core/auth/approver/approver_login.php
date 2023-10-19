@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to login the approver if validation passes.
-             $success = approverLogin($pdo, $email, $password);
+            $success = approverLogin($pdo, $email, $password);
 
             if ($success === true) {
                 // Redirect to the home page after successful login.

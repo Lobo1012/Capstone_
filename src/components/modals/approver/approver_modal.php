@@ -35,21 +35,22 @@
 
                     <!-- Phone Number -->
                     <div class="form-group">
-                        <label> Contact Number </label>
-                        <input type="text" name="contact" id="contact" class="form-control" placeholder="Enter Phone Number">
+                        <label> Contact Number</label>
+                            <input type="text" name="contact" id="contact" class="form-control" placeholder="Enter Phone Number">
+                        </div>
                     </div>
 
                     <div class="modal-footer">
                         <!-- Close button -->
-                        <button class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button class="btn btn-default btn-sm" data-dismiss="modal"> Close</button>
                         <!-- Update button -->
-                        <button class="btn btn-primary">Update Data</button>
+                        <button class="btn btn-primary btn-sm"> Update</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
-</div>
+    
 
 <!-- Approver account Display -->
 <div class="modal fade" id="displayApprover">
@@ -86,7 +87,7 @@
             
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
@@ -108,19 +109,20 @@
                     <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" class="id">
                     
-                    <h4> Do you want to delete this Data? </h4>
+                    <h4> Do you want to delete this data? </h4>
                 </div>
                 
                 <div class="modal-footer">
                     <!-- No button -->
-                    <button class="btn btn-secondary" data-dismiss="modal"> NO </button>
+                    <button class="btn btn-secondary btn-sm" data-dismiss="modal"> Cancel</button>
                     <!-- Yes Button -->
-                    <button class="btn btn-danger"> Yes !! Delete it. </button>
+                    <button class="btn btn-danger btn-sm"> Delete</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
+
 
 <!-- Approver account register -->
 <div class="modal fade" id="addApprover" tabindex="-1" role="dialog" aria-labelledby="AddApprover" aria-hidden="true">
@@ -139,7 +141,7 @@
                         <!-- First Name Input-->
                         <div class="col">
                             <div class="mb-2">
-                                <label for="firstname">Firstname</label>
+                                <label> Firstname</label>
                                 <input type="text" class="form-control" name="register-firstname" id="firstname">
                             </div>
                         </div>
@@ -147,7 +149,7 @@
                         <!-- Last Name Input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label for="lastname">Lastname</label>
+                                <label> Lastname</label>
                                 <input type="text" class="form-control" name="register-lastname" id="lastname">
                             </div>
                         </div>
@@ -155,19 +157,19 @@
 
                     <!-- Email Input -->
                     <div class="mb-2">
-                        <label for="email">Email</label>
+                        <label> Email</label>
                         <input type="email" class="form-control" name="register-email" id="email">
                     </div>
 
                     <!-- Phone Input -->
                     <div class="mb-2">
-                        <label for="phone">Contact no.</label>
+                        <label> Contact no.</label>
                         <input type="number" class="form-control" name="register-phone" id="phone">
                     </div>
 
                     <!-- Password Input -->
                     <div class="mb-2">
-                        <label for="password">Password</label>
+                        <label> Password</label>
                         <input type="password" class="form-control" name="register-password" id="password">
                     </div>
 
@@ -176,17 +178,16 @@
                         <div class="col-6 d-flex align-items-center">
                             <div class="icheck-primary">
                                 <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                                <label for="toggle-password">Show password</label>
+                                <label> Show password</label>
                             </div>
                         </div>
                     </div>
 
                     <!-- Register button -->
                     <div class="text-center mt-2 mb-3">
-                        <button class="btn btn-block btn-primary">REGISTER</button>
+                        <button class="btn btn-block btn-primary">Register</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
-</div>

@@ -33,7 +33,7 @@
                                     <th>Full Name</th>
                                     <th>Email</th>
                                     <th>Contact</th>
-                                    <th>Department Name</th>
+                                    <th>Department</th>
                                     <th>Role</th>
                                     <th>Status</th>
                                     <th>Action</th>

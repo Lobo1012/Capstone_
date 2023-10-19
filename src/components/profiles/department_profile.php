@@ -78,25 +78,25 @@
               </div>
             </div>
 
-            <!-- Adress -->
+            <!-- Address -->
             <div class="form-group">
               <label>Address</label>
               <input type="name" class="form-control" id="Address">
             </div>
 
             <div class="row gutters">
-              <!-- New password -->
+              <!-- Old password -->
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
-                  <label>New Password</label>
+                  <label>Enter old-password</label>
                   <input type="password" class="form-control" id="new_password" required>
                 </div>
               </div>
 
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
-                <!-- Re-enter password -->
+                <!-- New password -->
                 <div class="form-group">
-                  <label>Re-enter password</label>
+                  <label>Enter new-password</label>
                   <input type="password" class="form-control" id="rpassword" required>
                 </div>
               </div>

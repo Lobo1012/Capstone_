@@ -14,14 +14,14 @@
                     <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" class="id">
                     
-                    <h4> Do you want to delete this Data? </h4>
+                    <h4> Do you want to delete this data? </h4>
                 </div>
                 
                 <div class="modal-footer">
                     <!-- No button -->
-                    <button class="btn btn-secondary" data-dismiss="modal"> NO </button>
+                    <button class="btn btn-default btn-sm" data-dismiss="modal"> Cancel</button>
                     <!-- Yes Button -->
-                    <button class="btn btn-danger"> Yes !! Delete it. </button>
+                    <button class="btn btn-danger btn-sm"> Delete</button>
                 </div>
             </form>
         </div>

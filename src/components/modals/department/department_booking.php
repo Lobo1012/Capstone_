@@ -37,7 +37,7 @@
 
                     <!-- Selected Venue Based on Request Venue -->
                     <div class="form-group">
-                        <label for="venue" class="col-sm-3 control-label">Select Venue</label>
+                        <label> Select Venue</label>
                         <div class="col-sm-12">
                             <select name="venue" class="form-select" id="venue">
                                 <option value="">None</option>
@@ -75,15 +75,15 @@
                             </div>
                         </div>
                     </div>
-                </form>
-            </div>
+                </div>
             
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                 <!-- Book button -->
+                <!-- Book button -->
                 <button class="btn btn-primary btn-sm" form="book-form">Book</button>
-            </div>
+                </div>
+            </form>
         </div>
     </div>
 </div>

@@ -41,20 +41,20 @@
                     <!-- Department Name -->
                     <div class="form-group">
                         <label> Department Name </label>
-                        <input type="text" name="dept_name" id="dept_name" class="form-control" placeholder="Enter Department Name">
+                            <input type="text" name="dept_name" id="dept_name" class="form-control" placeholder="Enter Department Name">
+                        </div>
                     </div>
 
                     <div class="modal-footer">
                         <!-- Close button -->
-                        <button class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button class="btn btn-default btn-sm" data-dismiss="modal"> Close</button>
                         <!-- Update button -->
-                        <button class="btn btn-primary">Update Data</button>
+                        <button class="btn btn-primary btn-sm"> Update</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
-</div>
 
 <!-- Department account Display -->
 <div class="modal fade" id="displayDepartment">
@@ -94,11 +94,12 @@
             
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
 </div>
+
 
 <!-- Department account add -->
 <div class="modal fade" id="addDepartment" tabindex="-1" role="dialog" aria-labelledby="AddDepartment" aria-hidden="true">
@@ -166,7 +167,7 @@
                     </div>
                     <!-- Register button -->
                     <div class="text-center mt-2 mb-3">
-                        <button class="btn btn-block btn-primary">REGISTER</button>
+                        <button class="btn btn-block btn-primary">Register</button>
                     </div>
                 </form>
             </div>

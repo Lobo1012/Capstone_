@@ -28,11 +28,6 @@
 <!-- select2 -->
 <script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js" integrity="sha256-AFAYEOkzB6iIKnTYZOdUf9FFje6lOTYdwRJKwTN5mks=" crossorigin="anonymous"></script>
 
-<!-- Popperjs -->
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js" crossorigin="anonymous"></script>
-<!-- Tempus Dominus JavaScript -->
-<script src="https://cdn.jsdelivr.net/npm/@eonasdan/tempus-dominus@6.7.13/dist/js/tempus-dominus.min.js" crossorigin="anonymous"></script>
-
 <!-- Bootstrap 4.6.2 -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
 
@@ -50,7 +45,6 @@
 <script src="../dist/js/alert.js"></script>
 <script src="../dist/js/modal.js"></script>
 <script src="../dist/js/select.js"></script>
-<script src="../dist/js/timepicker.js"></script>
 <script src="../dist/js/form.js"></script>
 <script src="../dist/js/delete.js"></script>
 <script src="../dist/js/countdown.js"></script>

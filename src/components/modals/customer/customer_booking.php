@@ -13,77 +13,62 @@
 
                     <!-- Event Name -->
                     <div class="form-group">
-                        <label for="event" class="col-sm-3 control-label">Event Name</label>
-                        <div class="col-sm-12">
+                        <label> Event Name</label>
                             <input type="text" name="event" class="form-control" id="event">
                         </div>
-                    </div>
 
                     <!-- Organization -->
                     <div class="form-group">
-                        <label for="organization" class="col-sm-3 control-label">Organization</label>
-                        <div class="col-sm-12">
+                        <label> Organization</label>
                             <input type="text" name="organization" class="form-control" id="organization">
                         </div>
-                    </div>
 
                     <!-- Description -->
                     <div class="form-group">
-                        <div class="col-sm-12">
-                            <label for="description" class="col-sm-3 control-label">Description</label>
+                        <label> Description</label>
                             <textarea type="text" name="description" class="form-control" id="description"></textarea>
                         </div>
-                    </div>
 
                     <!-- Selected Venue Based on Request Venue -->
                     <div class="form-group">
-                        <label for="venue" class="col-sm-3 control-label">Select Venue</label>
-                        <div class="col-sm-12">
+                        <label> Select Venue</label>
                             <select name="venue" class="form-select" id="venue">
                                 <option value="">None</option>
                                 <?php displayVenueOptions($pdo) ?>
                             </select>
                         </div>
-                    </div>
 
-                    <!-- Event Start -->
+                    
+
+                        <!-- Date and time -->
+                <div class="form-group">
+                    <label> Event Started</label>
+                        <div class="input-group" id="event_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                            <input id="event_started" name="event_started" type="datetime-local" class="form-control" data-td-target="#event_started"/>
+                                
+                            </div>
+                        </div>
+
+
                     <div class="form-group">
-                        <label for="event_started" class="col-sm-3 control-label">Event Started</label>
-                        <div class="col-sm-12">
-                            <div class="input-group date" id="event_start" data-target-input="nearest">
-                                <input type="datetime-local" name="event_started" class="form-control datetimepicker-input" id="event_started" data-target="#event_start"/>
-
-                                <!-- it will not work if the input type is text.  -->
-                                <!-- <div class="input-group-append" data-target="#event_start" data-toggle="datetimepicker">
-                                    <div class="input-group-text"><i class="bi bi-calendar-event"></i></div>
-                                </div> -->
+                    <label> Event Ended</label>
+                        <div class="input-group" id="event_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                            <input id="event_ended" name="event_ended" type="datetime-local" class="form-control" data-td-target="#event_ended"/>
+                                
                             </div>
                         </div>
                     </div>
 
-                    <!-- Event End -->
-                    <div class="form-group">
-                        <label for="event_ended" class="col-sm-3 control-label">Event Ended</label>
-                        <div class="col-sm-12">
-                            <div class="input-group date" id="event_end" data-target-input="nearest">
-                                <input type="datetime-local" name="event_ended" class="form-control datetimepicker-input" id="event_ended" data-target="#event_end"/>
 
-                                <!-- it will not work if the input type is text.  -->
-                                <!-- <div class="input-group-append" data-target="#event_end" data-toggle="datetimepicker">
-                                    <div class="input-group-text"><i class="bi bi-calendar-x"></i></div>
-                                </div> -->
-                            </div>
-                        </div>
-                    </div>
-                </form>
-            </div>
+                    
             
-            <div class="modal-footer">
-                <!-- Close button -->
-                <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                 <!-- Book button -->
-                <button class="btn btn-primary btn-sm" form="book-form">Book</button>
-            </div>
+                <div class="modal-footer">
+                    <!-- Close button -->
+                    <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
+                    <!-- Book button -->
+                    <button class="btn btn-primary btn-sm" form="book-form">Book</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

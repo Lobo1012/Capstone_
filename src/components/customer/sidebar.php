@@ -12,7 +12,7 @@
             <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
                 <li class="nav-header">Monitor</li>
 
-                <li class="nav-item"><a href="home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i><p class="ml-2">Calendar</p></a></li>
+                <li class="nav-item"><a href="home.php" class="nav-link"><i class="nav-icon bi bi-calendar-date-fill"></i><p class="ml-2">Calendar</p></a></li>
 
                 <li class="nav-item"><a href="request.php" class="nav-link"><i class="nav-icon bi bi-clipboard-check-fill"></i><p class="ml-2">My Request</p></a></li>
 

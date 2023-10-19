@@ -27,7 +27,7 @@
                         </div>
                         <!-- /.card-header -->
                         <div class="card-body">
-                            <table id="myTable" class="table">
+                            <table id="example" class="table">
                                 <thead>
                                     <tr>
                                         <th>ID</th>

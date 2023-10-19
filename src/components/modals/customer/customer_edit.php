@@ -35,20 +35,20 @@
                     <!-- Phone Number -->
                     <div class="form-group">
                         <label> Contact Number </label>
-                        <input type="text" name="contact" id="contact" class="form-control" placeholder="Enter Phone Number">
+                            <input type="text" name="contact" id="contact" class="form-control" placeholder="Enter Phone Number">
+                        </div>
                     </div>
 
                     <div class="modal-footer">
                         <!-- Close button -->
-                        <button class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button class="btn btn-default btn-sm" data-dismiss="modal"> Close</button>
                         <!-- Update button -->
-                        <button class="btn btn-primary">Update Data</button>
+                        <button class="btn btn-primary btn-sm"> Update</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
-</div>
 
 <!-- Customer account Display -->
 <div class="modal fade" id="displayCustomer">
@@ -85,8 +85,10 @@
             
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal"> Close</button>
             </div>
         </div>
     </div>
 </div>
+
+

@@ -12,7 +12,7 @@
             <li class="nav-header">Monitor</li>
             <li class="nav-item"><a href="../admin/home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i><p class="ml-2">Dashboard</p></a></li>
             <li class="nav-item"><a href="../admin/bookings.php" class="nav-link"><i class="nav-icon bi bi-book-fill"></i><p class="ml-2">Book-List</p></a></li>
-            <!--Approavl List-->
+            <!--Approval List-->
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-clipboard2-check-fill"></i><p class="ml-2">Approval List<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
@@ -62,6 +62,7 @@
             <li class="nav-item"><a href="../admin/calendar.php" class="nav-link"><i class="nav-icon bi bi-calendar-date-fill"></i><p class="ml-2">Calendar</p></a></li>
 
             <li class="nav-header">Customize</li>
+            <li class="nav-item"><a href="../admin/event_type.php" class="nav-link"><i class="nav-icon bi bi-collection-fill"></i><p class="ml-2">Event Type</p></a></li>
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-building-fill"></i><p class="ml-2">Venue Settings<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
             <li class="nav-item">

@@ -1,7 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../../functions/session.php';
-require_once __DIR__ . '/../../../../Database/conn.php';
+require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/booking_validate.php';
 require_once __DIR__ . '/booking.php';
@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the booking page with an error message.
-        redirectWithMessage('error', strval($error), "../../../../customer/booking.php");
+        redirectWithMessage('data_error', strval($error), "../../../../customer/booking.php");
     } else {
         if (empty($id)) {
             try {
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 if ($success === true) {
                     // Redirect to the booking page after successful book a schedule.
-                    redirectWithMessage('success', 'Booked Successfully!', "../../../../customer/booking.php");
+                    redirectWithMessage('data_success', 'Booked Successfully!', "../../../../customer/booking.php");
                 }
             } catch(Exception $e) {
                 // throw and error message if the booking fails.

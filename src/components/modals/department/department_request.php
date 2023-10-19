@@ -13,39 +13,33 @@
 
                     <!-- Organization -->
                     <div class="form-group">
-                        <div class="col-sm-12">
-                            <label for="organization" class="col-sm-3 control-label">Organization</label>
+                        <label> Organization</label>
                             <input type="text" name="organization" class="form-control" id="organization">
                         </div>
-                    </div>
 
                     <!-- Venue -->
                     <div class="form-group">
-                        <div class="col-sm-12">
-                            <label for="venue" class="col-sm-3 control-label">Select Venue</label>
+                        <label> Select Venue</label>
                             <select name="venue" class="form-select" id="venue">
                                 <option value="">None</option>
                                 <?php displayVenueOptions($pdo) ?>
                             </select>
                         </div>
-                    </div>
 
                     <!-- Purpose -->
                     <div class="form-group">
-                        <div class="col-sm-12">
-                            <label for="purpose" class="col-sm-3 control-label">Purpose</label>
+                        <label> Purpose</label>
                             <input type="text" name="purpose" class="form-control" id="purpose">
                         </div>
                     </div>
-                </form>
-            </div>
             
-            <div class="modal-footer">
-                <!-- Close button -->
-                <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                <!-- Request button -->
-                <button class="btn btn-primary btn-sm" form="request-form">Request</button>
-            </div>
+                <div class="modal-footer">
+                    <!-- Close button -->
+                    <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
+                    <!-- Request button -->
+                    <button class="btn btn-primary btn-sm" form="request-form">Request</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

@@ -54,7 +54,7 @@
 
                 <!-- Register button -->
                 <div class="text-center mt-2 mb-3">
-                    <button class="btn btn-block btn-primary">REGISTER</button>
+                    <button class="btn btn-block btn-primary">Register</button>
                 </div>
             </form>
 
