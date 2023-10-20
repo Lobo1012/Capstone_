@@ -325,7 +325,7 @@ $(function() {
             },
             dataType: 'json',
             success: function(response) {
-                $('.id').val(response.Approver_id);
+                $('.id').val(response.approver_id);
                 $('#fname').val(response.first_name);
                 $('#lname').val(response.last_name);
                 $('#email').val(response.email);

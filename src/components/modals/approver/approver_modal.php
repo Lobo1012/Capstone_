@@ -11,7 +11,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/approver/approver_edit.php" method="POST">
+                <form action="../components/core/admin/approvers/approver_edit.php" method="POST">
                     <!-- Hiddent ID -->
                     <input type="hidden" name="id" class="id">
 
@@ -104,7 +104,7 @@
                 </button>
             </div>
 
-            <form action="../components/core/admin/approver/approver_delete.php" method="POST">
+            <form action="../components/core/admin/approvers/approver_delete.php" method="POST">
                 <div class="modal-body">
                     <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" class="id">
