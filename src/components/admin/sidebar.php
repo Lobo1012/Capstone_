@@ -100,9 +100,9 @@
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-gear-fill"></i><p class="ml-2">Settings<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="pages/UI/general.html" class="nav-link">
+                <a href="../admin/my-account.php" class="nav-link">
                 <i class="nav-icon bi bi-person-fill"></i>
-                  <p class="ml-2">Account Settings</p>
+                  <p class="ml-2">My Account</p>
                 </a>
               </li>
               <li class="nav-item">
