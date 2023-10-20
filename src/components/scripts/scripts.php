@@ -35,10 +35,14 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.5/dist/sweetalert2.all.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.5/dist/sweetalert2.min.css"></script>
 
+<!-- Bootstrap file-->
+<script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
+
 
 <!-- Load custom JS -->
 <script src="../dist/js/app.js"></script>  
 <script src="../dist/js/index.js"></script>
+<script src="../dist/js/fileinput.js"></script>
 <script src="../dist/js/custom_theme.js"></script>  
 <script src="../dist/js/datatable.js"></script>
 <script src="../dist/js/schedule.js"></script>

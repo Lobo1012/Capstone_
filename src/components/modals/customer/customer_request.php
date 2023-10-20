@@ -59,6 +59,20 @@
                             </div>
                         </div>
 
+                    <!-- Equipments Multiple Select -->
+                    <div class="form-group">
+                        <label> Equipments</label>
+                            <select class="select2bs4" multiple="multiple" id="equipments" >
+                                <option>Test 1</option>
+                                <option>Test 2</option>
+                                <option>Test 3</option>
+                                <option>Test 4</option>
+                                <option>Test 5</option>
+                                <option>Test 6</option>
+                                <option>Test 7</option>
+                            </select>
+                        </div>
+
                     <!-- Date and time -->
                     <div class="form-group">
                         <label> Event Started</label>

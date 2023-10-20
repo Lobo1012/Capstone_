@@ -19,7 +19,7 @@
                     <!-- Venue name -->
                     <div class="form-group">
                         <label> Venue Name </label>
-                            <input type="text" name="venue_name" id="venue_name" class="form-control" placeholder="Enter Venue Name">
+                            <input type="text" name="venue_name" id="venue_name" class="form-control">
                         </div>
                     </div>
                     
@@ -80,15 +80,15 @@
                     <!-- Venue name -->
                     <div class="form-group">
                         <label> Venue Name </label>
-                            <input type="text" name="venue_name" id="venue_name" class="form-control" placeholder="Enter Venue Name">
+                            <input type="text" name="venue_name" id="venue_name" class="form-control">
                         </div>
                     </div>
                     
                     <div class="modal-footer">
                         <!-- Close button -->
-                        <button class="btn btn-details btn-sm" data-dismiss="modal"> Close</button>
+                        <button class="btn btn-default btn-sm" data-dismiss="modal"> Close</button>
                         <!-- Create button -->
-                        <button name="addVenue" class="btn btn-primary btn-sm" form="venue_create"> Add Venue</button>
+                        <button name="addVenue" class="btn btn-primary btn-sm" form="venue_create"> Create</button>
                     </div>
                 </form>               
             </div>

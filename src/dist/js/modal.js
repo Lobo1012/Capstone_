@@ -121,10 +121,31 @@ $(function() {
         getEvent_typeRow(id);
     });
 
-    // Delete Event_Type
+    // Delete Event_Type //
     $(document).on('click', '.deleteEvent_typebtn', function(e) {
         e.preventDefault();
         $('#deleteEvent_typemodal').modal('show');
+        var id = $(this).data('id');
+        getEvent_typeRow(id);
+    });
+
+    // Add Equipment //
+    $(document).on('click', '#addEquipmentBtn', function () {
+        $('#addEquipment_modal').modal('show');
+    });
+
+    // Edit Equipment //
+    $(document).on('click', '.editEquipmentbtn', function(e) {
+        e.preventDefault();
+        $('#editEquipment_modal').modal('show');
+        var id = $(this).data('id');
+        getEvent_typeRow(id);
+    });
+
+    // Delete Equipment //
+    $(document).on('click', '.deleteEquipmentbtn', function(e) {
+        e.preventDefault();
+        $('#deleteEquipment_modal').modal('show');
         var id = $(this).data('id');
         getEvent_typeRow(id);
     });

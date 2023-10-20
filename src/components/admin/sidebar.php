@@ -72,27 +72,15 @@
                 </a>
               </li>
               <li class="nav-item">
-                <a href="pages/UI/general.html" class="nav-link">
+                <a href="../admin/equipments.php" class="nav-link">
                 <i class="nav-icon bi bi-lightbulb-fill"></i>
                   <p class="ml-2">Equipments</p>
                 </a>
               </li>
               <li class="nav-item">
-                <a href="pages/UI/icons.html" class="nav-link">
-                <i class="nav-icon bi bi-tags-fill"></i>
-                  <p class="ml-2">Pricings</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="pages/UI/buttons.html" class="nav-link">
-                <i class="nav-icon bi bi-image-fill"></i>
-                  <p class="ml-2">Gallery</p>
-                </a>
-              </li>
-              <li class="nav-item">
                 <a href="pages/UI/sliders.html" class="nav-link">
                 <i class="nav-icon bi bi-info-circle-fill"></i>
-                  <p class="ml-2">Info</p>
+                  <p class="ml-2">Page</p>
                 </a>
               </li>
             </ul>
