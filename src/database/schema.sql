@@ -1,5 +1,6 @@
 -- Database Tables
 
+-- This table stores information about the customers who use the venue reservation system.
 CREATE TABLE customers (
   customer_id INT AUTO_INCREMENT PRIMARY KEY,
   first_name VARCHAR(60) NOT NULL,
@@ -13,6 +14,7 @@ CREATE TABLE customers (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- This table stores information about the department users who use the venue reservation system.
 CREATE TABLE department_users ( 
   department_id INT AUTO_INCREMENT PRIMARY KEY, 
   first_name VARCHAR(60) NOT NULL, 
@@ -25,6 +27,7 @@ CREATE TABLE department_users (
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', created_at TIMESTAMP 
   );
 
+-- This table stores information about the department users who use the venue reservation system.
 CREATE TABLE approvers ( 
   approver_id INT AUTO_INCREMENT PRIMARY KEY, 
   first_name VARCHAR(60) NOT NULL, 
@@ -36,6 +39,7 @@ CREATE TABLE approvers (
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', created_at TIMESTAMP
 );
 
+-- This table stores information about the department users who use the venue reservation system.
 CREATE TABLE admin (
   admin_id INT AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(60) UNIQUE NOT NULL,
@@ -47,12 +51,18 @@ CREATE TABLE admin (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- This table stores information about the venue reservation requests made by customers.
 CREATE TABLE customer_requests (
   request_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   customer_id INT,
+  event_name VARCHAR(50) NOT NULL,
   organization VARCHAR(100) NOT NULL,
+  description TEXT NOT NULL,
+  event_type VARCHAR(50) NOT NULL,
   venue_name VARCHAR(50) NOT NULL,
-  purpose VARCHAR(255) NOT NULL,
+  equipments VARCHAR(255) NOT NULL,
+  event_started DATETIME NOT NULL,
+  event_ended DATETIME DEFAULT NULL,
   status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP,
@@ -60,12 +70,17 @@ CREATE TABLE customer_requests (
   approver_id INT
 );
 
+-- This table stores information about the venue reservation requests made by departments.
 CREATE TABLE department_requests (
   request_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   department_id INT,
   organization VARCHAR(100) NOT NULL,
+  description TEXT NOT NULL,
+  event_type VARCHAR(50) NOT NULL,
   venue_name VARCHAR(50) NOT NULL,
-  purpose VARCHAR(255) NOT NULL,
+  equipments VARCHAR(255) NOT NULL,
+  event_started DATETIME NOT NULL,
+  event_ended DATETIME DEFAULT NULL,
   status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP,
@@ -73,19 +88,63 @@ CREATE TABLE department_requests (
   approver_id INT
 );
 
+-- This table stores information about the confirmed venue reservations.
 CREATE TABLE bookings (
   booking_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   event_name VARCHAR(100) NOT NULL,
+  event_type VARCHAR(50) NOT NULL,
   organization VARCHAR(100) NOT NULL,
   description TEXT NOT NULL,
   venue_name VARCHAR(100) NOT NULL,
   event_started DATETIME NOT NULL,
-  event_ended DATETIME DEFAULT NULL
+  event_ended DATETIME DEFAULT NULL,
+  bookedBy VARCHAR(100) NOT NULL,
+  role ENUM('department-head', 'outsider-renter') NOT NULL
 );
 
+-- This table stores information about the confirmed venue reservations.
+CREATE TABLE customer_bills (
+  bill_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  request_id INT,
+  booking_id INT,
+  total float
+);
+
+-- This table stores information about the different payment types that customers can use to pay their bills.
+CREATE TABLE payment_type (
+  paymentType_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  paymentType VARCHAR(100) UNIQUE NOT NULL,
+);
+
+-- This table stores information about the bills that have been paid by customers.
+CREATE TABLE payed_bills (
+  billPay_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  bill_id_id INT,
+  paymentType_id INT,
+  payment_date TIMESTAMP
+);
+
+-- This table stores information about the venues that are available for reservation.
 CREATE TABLE venues (
   venue_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   venue_name VARCHAR(100) UNIQUE NOT NULL,
+  description TEXT,
+  image VARCHAR(250),
+  price float,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- This table stores information about the different types of events that can be held at the venues.
+CREATE TABLE event_types (
+  eventType_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  eventType VARCHAR(100) UNIQUE NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- This table stores information about the different types of equipment that can be rented for events.
+CREATE TABLE equipments (
+  equipment_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  equipment VARCHAR(100) UNIQUE NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
