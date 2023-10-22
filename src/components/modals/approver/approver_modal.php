@@ -169,7 +169,7 @@
                     <!-- Phone Input -->
                     <div class="mb-2">
                         <label for="phone"> Contact no.</label>
-                        <input type="number" class="form-control" name="register-phone" id="phone">
+                        <input type="number" class="form-control" name="register-phone" id="phone" maxlength="11">
                     </div>
 
                     <!-- Password Input -->

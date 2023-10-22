@@ -5,7 +5,7 @@
             <h4 class="text-gray-900 mt-4"><strong>Create</strong> an Account.</h4>
         </div>
         <div class="card-body login-card-body rounded-lg">
-            <form action="../components/core/auth/department/department_register.php" id="register-form" method="post" autocomplete="on">
+            <form action="../components/core/auth/department/department_register.php" id="form" method="post" autocomplete="on">
                 <div class="row">
                     <!-- First name -->
                     <div class="col">

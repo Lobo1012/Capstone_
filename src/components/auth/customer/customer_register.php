@@ -33,8 +33,8 @@
 
                 <!-- Phone Input -->
                 <div class="mb-2">
-                    <label for="phone">Contact no.</label>
-                    <input type="number" class="form-control" name="register-phone" id="phone">
+                    <label for="phone">Contact Number.</label>
+                    <input type="number" class="form-control" name="register-phone" id="phone" maxlength="11">
                 </div>
 
                 <!-- Address Input -->
