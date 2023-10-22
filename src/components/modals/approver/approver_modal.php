@@ -107,7 +107,13 @@
             <form action="../components/core/admin/approvers/approver_delete.php" method="POST">
                 <div class="modal-body">
                     <!-- Hidden ID -->
-                    <input type="hidden" name="delete_id" class="id">
+                    <input type="hidden" name="delete_id" value="<?= $approver['approver_id'] ?>">
+                    <input type="hidden" name="first-name" value="<?= $approver['first_name'] ?>">
+                    <input type="hidden" name="last-name" value="<?= $approver['last_name'] ?>">
+                    <input type="hidden" name="email" value="<?= $approver['email'] ?>">
+                    <input type="hidden" name="phone" value="<?= $approver['phone'] ?>">
+                    <input type="hidden" name="password" value="<?= $approver['password'] ?>">
+                    <input type="hidden" name="status" value="<?= $approver['status'] = 'inactive' ?>">
                     
                     <h4> Do you want to delete this data? </h4>
                 </div>
@@ -122,7 +128,6 @@
         </div>
     </div>
 </div>
-
 
 <!-- Approver account register -->
 <div class="modal fade" id="addApprover" tabindex="-1" role="dialog" aria-labelledby="AddApprover" aria-hidden="true">
@@ -141,7 +146,7 @@
                         <!-- First Name Input-->
                         <div class="col">
                             <div class="mb-2">
-                                <label> Firstname</label>
+                                <label for="firstname"> Firstname</label>
                                 <input type="text" class="form-control" name="register-firstname" id="firstname">
                             </div>
                         </div>
@@ -149,7 +154,7 @@
                         <!-- Last Name Input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label> Lastname</label>
+                                <label for="lastname"> Lastname</label>
                                 <input type="text" class="form-control" name="register-lastname" id="lastname">
                             </div>
                         </div>
@@ -157,19 +162,19 @@
 
                     <!-- Email Input -->
                     <div class="mb-2">
-                        <label> Email</label>
+                        <label for="email"> Email</label>
                         <input type="email" class="form-control" name="register-email" id="email">
                     </div>
 
                     <!-- Phone Input -->
                     <div class="mb-2">
-                        <label> Contact no.</label>
+                        <label for="phone"> Contact no.</label>
                         <input type="number" class="form-control" name="register-phone" id="phone">
                     </div>
 
                     <!-- Password Input -->
                     <div class="mb-2">
-                        <label> Password</label>
+                        <label for="password"> Password</label>
                         <input type="password" class="form-control" name="register-password" id="password">
                     </div>
 
@@ -178,7 +183,7 @@
                         <div class="col-6 d-flex align-items-center">
                             <div class="icheck-primary">
                                 <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                                <label> Show password</label>
+                                <label for="toggle-password"> Show password</label>
                             </div>
                         </div>
                     </div>
@@ -191,3 +196,4 @@
             </div>
         </div>
     </div>
+</div>        

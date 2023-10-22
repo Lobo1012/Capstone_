@@ -24,6 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             // Attempt to edit approver if validation passes.
             $success = updateapprover($pdo, $id, $firstname, $lastname, $email, $phone);
+            
             if ($success === true) {
                 // Redirect to the home page after successful edit approver.
                 redirectWithMessage('data_success', 'The data for ID number '.$id.' has been updated successfully.', '../../../../admin/approver-account.php');

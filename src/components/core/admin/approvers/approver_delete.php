@@ -5,30 +5,26 @@ require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/approver.php';
 
-// Delete approver handler.
+// Archive approver handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Get the user id from the form.
-    $user_id = $_POST['delete_id'];
-    $first_name = $_POST['fname'];
-    $last_name = $_POST['lname'];
+    $approver_id = $_POST['delete_id'];
+    $first_name = $_POST['first-name'];
+    $last_name = $_POST['last-name'];
     $email = $_POST['email'];
-    $phone = $_POST['contact'];
+    $phone = $_POST['phone'];
     $password = $_POST['password'];
+    $status = $_POST['status'];
 
-    // Delete the approver and archive.
     try {
-        $success = archiveDeletedApprover($pdo, $user_id, $first_name, $last_name, $email, $phone, $password);
+        // Attempt to archive the approver account.
+        $success = archiveDeletedApprover($pdo, $approver_id, $first_name, $last_name, $email, $phone, $password, $status);
 
         if ($success === true) {
-            $_SESSION['data_success'] = "approver Deleted Successfully!";
-                header('location: ../../../../admin/approver-account.php');
-        }else{
-            $_SESSION['data_error'] = "approver Deleted Failed!";
-                header('location: ../../../../admin/approver-account.php');
+            redirectWithMessage('data_success', 'Approver account deleted successfully!', '../../../../admin/approver-account.php');
         }
     } catch(Exception $e) {
-        // throw and error message if the request fails.
-        throw new Exception('Archive approver Failed. Error: ' . $e->getMessage());
+        // throw and error message if edit approver fails.
+        throw new Exception('Edit approver Failed. Error: ' . $e->getMessage());
     }
 
     // Close the database connection.

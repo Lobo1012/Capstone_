@@ -41,9 +41,6 @@
             <p class="text-center">
                 <a href="../approver/forgot-password.php">Forgot password?</a>
             </p>
-
-             <!-- register Link -->
-             <p class="text-center">Don't have an Account? <a href="../approver/register.php">Register!</a></p>
         </div>
     </div>
 </div>

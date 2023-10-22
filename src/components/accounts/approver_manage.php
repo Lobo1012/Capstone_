@@ -40,33 +40,28 @@
                             </thead>
                             <tbody>
                                 <?php foreach (displayApprover($pdo) as $approver) : ?>
-                                <tr>
-                                    <td><?= htmlspecialchars($approver['approver_id']) ?></td>
-                                        <td><?= htmlspecialchars($approver['first_name']) ?> <?= $approver['last_name'] ?></td>
+                                    <tr>
+                                        <td><?= htmlspecialchars($approver['approver_id']) ?></td>
+                                        <td><?= htmlspecialchars($approver['first_name']) . ' ' . htmlspecialchars($approver['last_name']) ?></td>
                                         <td><?= htmlspecialchars($approver['email']) ?></td>
                                         <td><?= htmlspecialchars($approver['phone']) ?></td>
                                         <!-- <td><img src="../assets/image/<?= $approver['profile'] ?>" w-15 h-15/></td> -->
                                         <td><?= htmlspecialchars($approver['role']) ?></td>
 
                                         <!-- // Checks the status of the approval and displays a badge with the corresponding color. -->
-                                        <?php
-                                        if ($approver['status'] === 'active') 
-                                        {?>
+                                        <?php if ($approver['status'] === 'active'): ?>
                                             <td><span class="badge badge-success"><?= htmlspecialchars($approver['status']) ?></span></td>
-                                        <?php
-                                        }elseif ($approver['status'] === 'inactive') 
-                                        {?>
+                                        <?php elseif ($approver['status'] === 'inactive'): ?>
                                             <td><span class="badge badge-danger"><?= htmlspecialchars($approver['status']) ?></span></td>
-                                        <?php
-                                        }
-                                        ?>
+                                        <?php endif; ?>
+                                        
                                         <td>
-                                                <button class="btn btn-secondary btn-sm approver_details" data-id='<?= $approver['approver_id'] ?>'><i class="bi bi-search"></i></button>
-                                                <button class="btn btn-primary btn-sm editApproverbtn" data-id='<?= $approver['approver_id'] ?>'><i class="bi bi-pen-fill"></i></button>
-                                                <button class="btn btn-danger btn-sm deleteApprover_acc" data-id='<?= $approver['approver_id'] ?>'><i class="bi bi-trash-fill"></i></button>
-                                            </td>
-                                </tr>
-                                <?php endforeach ?>
+                                            <button class="btn btn-secondary btn-sm approver_details" data-id='<?= $approver['approver_id'] ?>'><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-primary btn-sm editApproverbtn" data-id='<?= $approver['approver_id'] ?>'><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm deleteApprover_acc" data-id='<?= $approver['approver_id'] ?>'><i class="bi bi-trash-fill"></i></button>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
