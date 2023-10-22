@@ -165,3 +165,10 @@ FOREIGN KEY (`department_id`) REFERENCES `department_users`(`department_id`);
 ALTER TABLE `department_requests`
 ADD CONSTRAINT FK_DeptApprovers
 FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
+
+-- Admin Account --
+-- Username: admin
+-- Password: Admin.2023
+
+INSERT INTO `admin` (`admin_id`, `username`, `email`, `phone`, `password`, `created_at`) VALUES
+(1, 'admin', 'adminemail@gmail.com', '09596959669', '$2y$12$ibWgcqjQTaeEswb8bbmljOJSwaNIYiu57QxvrHag7y2S50z4vidyK', '2023-09-28 12:22:51');
