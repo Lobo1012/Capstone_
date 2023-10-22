@@ -10,12 +10,17 @@ require_once __DIR__ . '/approval.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)$_POST['id'];
     $organization = $_POST['organization'];
-    $venue = $_POST['venue'];
-    $purpose = $_POST['purpose'];
+    $venue_name = $_POST['venue_name'];
+    $event_name = $_POST['event_name'];
+    $event_type = $_POST['event_type'];
+    $equipments = $_POST['equipments'];
+    $description = $_POST['description'];
+    $event_started = $_POST['event_started'];
+    $event_ended = $_POST['event_ended'];
     $customer_id = (int)$_SESSION['customer_id'];
 
     // Validate user input and check for request errors.
-    $error = approvalValidate($organization, $purpose);
+    $error = approvalValidate($event_name, $organization, $description, $venue_name, $event_started, $event_ended);
 
     if ($error > 0) {
         // Redirect to the request page with an error message.
@@ -23,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to create a request if validation passes.
-            $success = createCustomerRequest($pdo, $organization, $venue, $purpose, $customer_id);
+            $success = createCustomerRequest($pdo, $organization, $venue_name, $purpose, $customer_id);
 
             if ($success === true) {
                 // Calculate the end time for the countdown (172800 seconds = 48 hours).
