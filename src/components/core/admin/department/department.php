@@ -90,44 +90,57 @@ function displayDepartmentsInfo(object $pdo): void {
 }
 
 /**
- * Archice the deleted user.
+ * Archive the deleted department account.
  *
  * @param object $pdo The database connection.
- * @param string $email The email input.
- * @param string $password The password input.
+ * @param string $department_id The hidden department_id input.
+ * @param string $first_name The hidden first name input.
+ * @param string $last_name The hidden last name input.
+ * @param string $email The hidden email input.
+ * @param string $phone The hidden phone input.
+ * @param string $password The hidden password input.
+ * @param string $department_name The hidden department name input.
+ * @param string $status The hidden status input.
  * 
- * @return bool Return true if login successful, else return false.
+ * @return bool Return true if department account archive successfully, else return false.
  * @throws Exception If there was an error querying the database.
  */
-function archiveDeleteddepartment(
+function archiveDeletedApprover(
     object $pdo, 
-    int $user_id, 
+    int $department_id, 
     string $first_name, 
     string $last_name, 
     string $email, 
     string $phone, 
-    string $password
+    string $password,
+    string $department_name,
+    string $status
 ): bool {
     try {
-        $create_query = <<<'SQL'
-            INSERT INTO deleted_users (first_name, last_name, email, phone, password)
-            VALUES (:first_name, :last_name, :email, :phone, :password);
+        $account_type = 'department_user';
+        
+        $insert_query = <<<'SQL'
+            INSERT INTO archive_accounts (account_type, first_name, last_name, email, phone, password, department_name, status)
+            VALUES (:account_type, :first_name, :last_name, :email, :phone, :password, :department_name, :status);
         SQL;
 
-        // Insert the user information into the deleted_users table.
-        $stmt = $pdo->prepare($create_query);
+        // Insert the approver account into archive_accounts table.
+        $stmt = $pdo->prepare($insert_query);
+        $stmt->bindParam(':account_type', $account_type, PDO::PARAM_STR);
         $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
         $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':password', $password, PDO::PARAM_STR);
+        $stmt->bindParam(':department_name', $department_name, PDO::PARAM_STR);
+        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $stmt->execute();
 
-        $delete_query = 'DELETE FROM department WHERE id = :id;';
+        $delete_query = 'DELETE FROM approvers WHERE approver_id = :approver_id;';
 
-        // Delete the user from the users table.
+        // Delete the department account.
         $stmt = $pdo->prepare($delete_query);
-        $stmt->bindParam(':id', $user_id, PDO::PARAM_INT);
+        $stmt->bindParam(':approver_id', $department_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {
@@ -135,8 +148,6 @@ function archiveDeleteddepartment(
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Delete User Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Archive Department Account Query Failed. Error: ' . $e->getMessage());
     }
 }
-
-?>

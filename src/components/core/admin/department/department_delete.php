@@ -3,32 +3,29 @@
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
-require_once __DIR__ . '/department.php';
+require_once __DIR__ . '/approver.php';
 
-// Delete department handler.
+// Archive approver handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Get the user id from the form.
-    $user_id = $_POST['delete_id'];
-    $first_name = $_POST['fname'];
-    $last_name = $_POST['lname'];
+    $department_id = $_POST['department-id'];
+    $first_name = $_POST['first-name'];
+    $last_name = $_POST['last-name'];
     $email = $_POST['email'];
-    $phone = $_POST['contact'];
+    $phone = $_POST['phone'];
     $password = $_POST['password'];
+    $department_name = $_POST['department-name'];
+    $status = $_POST['status'];
 
-    // Delete the department and archive.
     try {
-        $success = archiveDeletedDepartment($pdo, $user_id, $first_name, $last_name, $email, $phone, $password);
+        // Attempt to archive the department account.
+        $success = archiveDeletedApprover($pdo, $department_id, $first_name, $last_name, $email, $phone, $password, $department_name, $status);
 
         if ($success === true) {
-            $_SESSION['data_success'] = "Department Deleted Successfully!";
-                header('location: ../../../../admin/department-account.php');
-        }else{
-            $_SESSION['data_error'] = "Department Deleted Failed!";
-                header('location: ../../../../admin/department-account.php');
+            redirectWithMessage('data_success', 'Department account deleted successfully!', '../../../../admin/department-account.php');
         }
     } catch(Exception $e) {
-        // throw and error message if the request fails.
-        throw new Exception('Archive department Failed. Error: ' . $e->getMessage());
+        // throw and error message if edit approver fails.
+        throw new Exception('Edit approver Failed. Error: ' . $e->getMessage());
     }
 
     // Close the database connection.
