@@ -7,7 +7,7 @@
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="dashboard.php">Home</a></li>
+                    <li class="breadcrumb-item"><a href="home.php">Home</a></li>
                     <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
                     <li class="breadcrumb-item active">Approver Accounts</li>
                 </ol>
@@ -56,9 +56,9 @@
                                         <?php endif; ?>
                                         
                                         <td>
-                                            <button class="btn btn-secondary btn-sm approver_details" data-id='<?= $approver['approver_id'] ?>'><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm editApproverbtn" data-id='<?= $approver['approver_id'] ?>'><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm deleteApprover_acc" data-id='<?= $approver['approver_id'] ?>'><i class="bi bi-trash-fill"></i></button>
+                                            <button class="btn btn-secondary btn-sm approver_details" data-id="<?= $approver['approver_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-primary btn-sm editApproverbtn" data-id="<?= $approver['approver_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm deleteApprover_acc" data-id="<?= $approver['approver_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

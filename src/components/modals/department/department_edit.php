@@ -35,7 +35,7 @@
                     <!-- Phone Number -->
                     <div class="form-group">
                         <label> Contact Number </label>
-                        <input type="text" name="contact" id="phone" class="form-control" maxlength="11" placeholder="Enter Phone Number">
+                        <input type="text" name="contact" id="contact" class="form-control" maxlength="11" placeholder="Enter Phone Number">
                     </div>
 
                     <!-- Department Name -->
@@ -134,8 +134,8 @@
                         <div class="col">
                             <!-- Contact -->
                             <div class="mb-2">
-                                <label for="phone">Contact no.</label>
-                                <input type="number" class="form-control" name="register-phone" id="phone">
+                                <label for="phone">Contact Number</label>
+                                <input type="number" class="form-control" name="register-phone" id="phone" maxlength="11">
                             </div>
                         </div>
                         <div class="col">

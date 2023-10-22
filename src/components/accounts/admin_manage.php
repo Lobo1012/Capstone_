@@ -7,7 +7,7 @@
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="dashboard.php">Home</a></li>
+                    <li class="breadcrumb-item"><a href="home.php">Home</a></li>
                     <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
                     <li class="breadcrumb-item active">Admin Accounts</li>
                 </ol>
@@ -50,9 +50,9 @@
                                     <td>$image</td>
                                     <td>Admin</td>
                                     <td><span class="badge badge-success">Active</span></td>
-                                    <td><button class='btn btn-secondary btn-sm details_admin'><i class="bi bi-search"></i> Details</button>
-                                        <button class='btn btn-primary btn-sm edit_admin'><i class="bi bi-pen-fill"></i> Edit</button>
-                                        <button class='btn btn-danger btn-sm delete_admin'><i class="bi bi-trash-fill"></i> Delete</button>
+                                    <td><button class='btn btn-secondary btn-sm details_admin' title="Details"><i class="bi bi-search"></i></button>
+                                        <button class='btn btn-primary btn-sm edit_admin' title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                        <button class='btn btn-danger btn-sm delete_admin' title="Delete"><i class="bi bi-trash-fill"></i></button>
                                     </td>
                                 </tr>
                             </tbody>
