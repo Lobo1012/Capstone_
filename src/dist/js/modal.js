@@ -205,7 +205,7 @@ $(function() {
                 $('#fname').val(response.first_name);
                 $('#lname').val(response.last_name);
                 $('#email').val(response.email);
-                $('#contact').val(response.phone);
+                $('#phone').val(response.phone);
                 $('#image').val(response.profile);
                 $('#role').val(response.role);
                 $('#status').val(response.status);
@@ -267,7 +267,7 @@ $(function() {
                 $('#fname').val(response.first_name);
                 $('#lname').val(response.last_name);
                 $('#email').val(response.email);
-                $('#contact').val(response.phone);
+                $('#phone').val(response.phone);
                 $('#dept_name').val(response.department_name);
                 $('#image').val(response.profile);
                 $('#role').val(response.role);
