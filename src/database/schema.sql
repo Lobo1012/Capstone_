@@ -1,4 +1,4 @@
--- Database Tables
+-- DATABASE TABLES
 
 -- This table stores information about the customers who use the venue reservation system.
 CREATE TABLE customers (
@@ -25,7 +25,7 @@ CREATE TABLE department_users (
   department_name VARCHAR(255) NOT NULL, 
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'department-head', 
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', created_at TIMESTAMP 
-  );
+);
 
 -- This table stores information about the department users who use the venue reservation system.
 CREATE TABLE approvers ( 
@@ -113,7 +113,7 @@ CREATE TABLE customer_bills (
 -- This table stores information about the different payment types that customers can use to pay their bills.
 CREATE TABLE payment_type (
   paymentType_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  paymentType VARCHAR(100) UNIQUE NOT NULL,
+  paymentType VARCHAR(100) UNIQUE NOT NULL
 );
 
 -- This table stores information about the bills that have been paid by customers.
