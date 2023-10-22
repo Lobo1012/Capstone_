@@ -58,9 +58,9 @@ function displayVenueNames(object $pdo): array {
  */
 function updateVenue(object $pdo, int $id, string $venue_name): bool {
     try {
-        $stmt = $pdo->prepare('UPDATE venues SET venue_name = :venue_name WHERE id = :id;');
+        $stmt = $pdo->prepare('UPDATE venues SET venue_name = :venue_name WHERE venue_id = :venue_id;');
         $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':venue_id', $id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
             $_SESSION['venue-success-msg'] =  'The name of Venue number '.$id.'  has been updated successfully.';
@@ -85,7 +85,7 @@ function updateVenue(object $pdo, int $id, string $venue_name): bool {
  */
 function deleteVenueName(object $pdo, string $venue_id): bool {
     try {
-        $query = 'DELETE FROM venues WHERE id = :venue_id;';
+        $query = 'DELETE FROM venues WHERE venue_id = :venue_id;';
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':venue_id', $venue_id, PDO::PARAM_INT);
         $stmt->execute();
