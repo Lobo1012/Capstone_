@@ -13,14 +13,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $venue_name = $_POST['venue_name'];
     $event_name = $_POST['event_name'];
     $event_type = $_POST['event_type'];
-    $equipments = $_POST['equipments'];
+    $selectedEquipments = $_POST['equipments'];
+    // Serialize the selected equipments into a string.
+    $serializedEquipments = serializeSelectedEquipments($selectedEquipments);
     $description = $_POST['description'];
     $event_started = $_POST['event_started'];
     $event_ended = $_POST['event_ended'];
     $customer_id = (int)$_SESSION['customer_id'];
 
     // Validate user input and check for request errors.
-    $error = approvalValidate($event_name, $organization, $description, $venue_name, $event_started, $event_ended);
+    $error = approvalValidate($pdo, $customer_id , $organization, $description);
 
     if ($error > 0) {
         // Redirect to the request page with an error message.

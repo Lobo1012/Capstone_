@@ -159,7 +159,7 @@ $(function() {
             },
             dataType: 'json',
             success: function(response) {
-                $('.id').val(response.id);
+                $('.id').val(response.venue_id);
                 $('#venue_name').val(response.venue_name);
             }
         });

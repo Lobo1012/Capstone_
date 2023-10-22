@@ -7,7 +7,7 @@ if (isset($_POST['id'])) {
     $id = $_POST['id'];
 
     try {
-        $query = "SELECT * FROM venues WHERE id = '$id'";
+        $query = "SELECT * FROM venues WHERE venue_id = '$id'";
         $stmt = $pdo->prepare($query);
         $stmt->execute();
 

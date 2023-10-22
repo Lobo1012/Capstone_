@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+function serializeSelectedEquipments($selectedEquipments) {
+    $serializedEquipments = implode(',', $selectedEquipments);
+    return $serializedEquipments;
+}
 /**
  * Create customer request.
  * 
