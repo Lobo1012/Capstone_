@@ -37,11 +37,18 @@
                     <input type="number" class="form-control" name="register-phone" id="phone">
                 </div>
 
+                <!-- Address Input -->
+                <div class="mb-2">
+                    <label for="address">Address</label>
+                    <input type="text" class="form-control" name="register-address" id="address">
+                </div>
+
                 <!-- Password Input -->
                 <div class="mb-2">
                     <label for="password">Password</label>
                     <input type="password" class="form-control" name="register-password" id="password">
                 </div>
+
                 <!-- Show Password Checkbox-->
                 <div class="row">
                     <div class="col-6 d-flex align-items-center">

@@ -10,6 +10,7 @@ declare(strict_types=1);
  * @param string $last_name The last name input.
  * @param string $email The email input.
  * @param string $phone The phone input.
+ * @param string $adress The address input.
  * @param string $password The password input.
  * 
  * @return string An error messages for each input.
@@ -20,9 +21,10 @@ function customerRegisterValidator(
     string $last_name,
     string $email, 
     string $phone, 
+    string $address, 
     string $password
 ): string {
-    if ($inputs_error = validateregisterInputs($first_name, $last_name, $email, $phone, $password)) {
+    if ($inputs_error = validateregisterInputs($first_name, $last_name, $email, $phone, $address, $password)) {
         return $inputs_error;
     } elseif ($fullname_error = validateregisterFullname($first_name, $last_name)) {
         return $fullname_error;
@@ -30,6 +32,8 @@ function customerRegisterValidator(
         return $email_error;
     } elseif ($phone_error = validateregisterPhone($pdo, $phone)) {
         return $phone_error;
+    } elseif ($address_error = validateRegisterAddress($address)) {
+        return $address_error;
     } elseif ($password_error = validateregisterPassword($password)) {
         return $password_error;
     }
@@ -43,6 +47,7 @@ function customerRegisterValidator(
  * @param string $last_name The last name input.
  * @param string $email The email input.
  * @param string $phone The phone input.
+ * @param string $address The address input.
  * @param string $password The password input.
  *
  * @return string An error message if there is an empty inputs, else return an empty string.
@@ -52,6 +57,7 @@ function validateRegisterInputs(
     string $last_name,
     string $email,
     string $phone,
+    string $address,
     string $password
 ): string {
     if (
@@ -59,6 +65,7 @@ function validateRegisterInputs(
         empty($last_name) || 
         empty($email) || 
         empty($phone) || 
+        empty($address) || 
         empty($password)
     ) {
         return 'Fill all input fields!';
@@ -149,6 +156,21 @@ function validateRegisterPhone(object $pdo, string $phone): string {
             throw new Exception('Phone Validate Query Failed. Error: ' . $e->getMessage());
         }
     }
+}
+
+/**
+ * Validate the address input.
+ *
+ * @param string $address The address input.
+ * 
+ * @return string An error message if the adresss is invalid, else return empty string.
+ */
+function validateRegisterAddress(string $address): string {
+    // Validate the address format.
+    if (!preg_match('/^[a-zA-Z0-9\s\,\-]+$/', $address)) {
+        return 'Address is invalid!';
+    }
+    return '';
 }
 
 /**

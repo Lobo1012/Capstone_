@@ -10,6 +10,7 @@ declare(strict_types=1);
  * @param string $last_name The last name input.
  * @param string $email The email input.
  * @param string $phone The phone input.
+ * @param string $address The address input.
  * @param string $password The password input.
  * 
  * @return bool Return true if register successful, else return false.
@@ -21,14 +22,15 @@ function customerRegister(
     string $last_name,
     string $email, 
     string $phone, 
+    string $address, 
     string $password
 ): bool {
     try {
         $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         
         $signup_query = <<<'SQL'
-            INSERT INTO customers (first_name, last_name, email, phone, password)
-            VALUES (:first_name, :last_name, :email, :phone, :password);
+            INSERT INTO customers (first_name, last_name, email, phone, address, password)
+            VALUES (:first_name, :last_name, :email, :phone, :address, :password);
         SQL;
 
         $stmt = $pdo->prepare($signup_query);
@@ -36,6 +38,7 @@ function customerRegister(
         $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+        $stmt->bindParam(':address', $address, PDO::PARAM_STR);
         $stmt->bindParam(':password', $hash, PDO::PARAM_STR);
 
         if ($stmt->execute()) {
