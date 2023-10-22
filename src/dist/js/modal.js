@@ -108,28 +108,61 @@ $(function() {
         getVenueRow(id);
     });
 
-    // Add Event_Type //
-    $(document).on('click', '#addEvent_typeBtn', function () {
-        $('#addEvent_typemodal').modal('show');
-    });
-
-    // Edit Event_Type //
-    $(document).on('click', '.editEvent_typebtn', function(e) {
-        e.preventDefault();
-        $('#editEvent_typemodal').modal('show');
-        var id = $(this).data('id');
-        getEvent_typeRow(id);
-    });
-
-    // Delete Event_Type //
-    $(document).on('click', '.deleteEvent_typebtn', function(e) {
-        e.preventDefault();
-        $('#deleteEvent_typemodal').modal('show');
-        var id = $(this).data('id');
-        getEvent_typeRow(id);
-    });
+    function getVenueRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/venue/venue_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.venue_id);
+                $('#venue_name').val(response.venue_name);
+            }
+        });
+    }
 });
 
+// EventType Function jQuery  //
+$(function() {
+// Add Event_Type //
+$(document).on('click', '#addEvent_typeBtn', function () {
+    $('#addEvent_typemodal').modal('show');
+});
+
+// Edit Event_Type //
+$(document).on('click', '.editEvent_typebtn', function(e) {
+    e.preventDefault();
+    $('#editEvent_typemodal').modal('show');
+    var id = $(this).data('id');
+    getEvent_typeRow(id);
+});
+
+// Delete Event_Type //
+$(document).on('click', '.deleteEvent_typebtn', function(e) {
+    e.preventDefault();
+    $('#deleteEvent_typemodal').modal('show');
+    var id = $(this).data('id');
+    getEvent_typeRow(id);
+});
+
+// Ajax Event Type //
+function getEquipmentsRow(id) {
+    $.ajax({
+        type: 'POST',
+        url: '../components/core/admin/equipments/equipments_row.php',
+        data: {
+            id: id
+        },
+        dataType: 'json',
+        success: function(response) {
+            $('.id').val(response.eventType_id);
+            $('#eventType_edit').val(response.eventType_name);
+        }
+    });
+}
+});
 
 // Equipment Function jQuery //
 $(function() {
@@ -165,26 +198,12 @@ $(function() {
             dataType: 'json',
             success: function(response) {
                 $('.id').val(response.equipment_id);
-                $('#equipment_name').val(response.equipment_name);
+                $('#equipment').val(response.equipment_name);
+                $('#price').val(response.price);
             }
         });
     }
 });
-
-    function getVenueRow(id) {
-        $.ajax({
-            type: 'POST',
-            url: '../components/core/admin/venue/venue_row.php',
-            data: {
-                id: id
-            },
-            dataType: 'json',
-            success: function(response) {
-                $('.id').val(response.venue_id);
-                $('#venue_name').val(response.venue_name);
-            }
-        });
-    }
 
 // Customers Function Jquery
 $(function() {

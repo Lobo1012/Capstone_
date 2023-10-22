@@ -9,19 +9,19 @@ require_once __DIR__ . '/equipments.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_POST['equipment_id'];
-    $equipment_name = $_POST['equipment_name'];
+    $equipment = $_POST['equipment'];
     
     // Validate equipment input and check for editequipment errors.
     $error = equipmentValidate($pdo, $id, $equipment);
 
     if ($error > 0) {
         // Redirect to the equipment page with an error message.
-        redirectWithMessage('data_error', strval($error), '../../../../admin/manage_equipment.php');
+        redirectWithMessage('data_error', strval($error), '../../../../admin/equipments.php');
                 
     } else {
         try {
             // Attempt to update the equipment name if validation passes.
-            $success = updateEquipment($pdo, $id, $equipment_name);
+            $success = updateEquipment($pdo, $id, $equipment);
 
             if ($success === true) {
                 // Redirect to the manage equipment page after successful edit the equipment.

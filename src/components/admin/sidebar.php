@@ -62,7 +62,7 @@
             <li class="nav-item"><a href="../admin/calendar.php" class="nav-link"><i class="nav-icon bi bi-calendar-date-fill"></i><p class="ml-2">Calendar</p></a></li>
 
             <li class="nav-header">Customize</li>
-            <li class="nav-item"><a href="../admin/event_type.php" class="nav-link"><i class="nav-icon bi bi-collection-fill"></i><p class="ml-2">Event Type</p></a></li>
+            <li class="nav-item"><a href="../admin/eventTypes.php" class="nav-link"><i class="nav-icon bi bi-collection-fill"></i><p class="ml-2">Event Type</p></a></li>
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-building-fill"></i><p class="ml-2">Venue Settings<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
             <li class="nav-item">

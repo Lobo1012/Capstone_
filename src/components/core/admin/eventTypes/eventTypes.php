@@ -1,0 +1,113 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Create a equipment name.
+ * 
+ * @param object $pdo The database connection.
+ * @param string $name The equipment name input.
+ *
+ * @return bool Returns true if the equipment name creation is successful, otherwise false.
+ * @throws Exception If there was an error querying the database.
+ */
+function createEventTypeName(object $pdo, string $eventType_name): bool {
+    try {
+        $stmt = $pdo->prepare('INSERT INTO eventTypes (eventType_name) VALUES (:eventType_name);');
+        $stmt->bindParam(':eventType_name', $eventType_name, PDO::PARAM_STR);
+        
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Create Equipment Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Fetch equipment names.
+ *
+ * @param object $pdo The database connection.
+ * 
+ * @return array Returns the equipment names if the equipment fetch is successful, otherwise 0.
+ * @throws Exception If there was an error querying the database.
+ */
+function displayEventTypeNames(object $pdo): array {
+    try {
+        $query = 'SELECT * FROM eventTypes;';
+        $stmt = $pdo->prepare($query);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        throw new Exception('Fetch Equipment Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+
+/**
+ * Update a equipment name.
+ * 
+ * @param object $pdo The database connection.
+ * @param int $id The equipment ID.
+ * @param string $equipment_name The equipment name input.
+ *
+ * @return bool Returns true if the equipment name update is successful, otherwise false.
+ * @throws Exception If there was an error querying the database.
+ */
+function updateEventType(object $pdo, int $id, string $eventType_name): bool {
+    try {
+        $stmt = $pdo->prepare('UPDATE eventTypes SET eventType_name = :eventType_name WHERE eventType_id = :eventType_id;');
+        $stmt->bindParam(':eventType_name', $eventType_name, PDO::PARAM_STR);
+        $stmt->bindParam(':eventType_id', $id, PDO::PARAM_INT);
+
+        if ($stmt->execute()) {
+            $_SESSION['eventType-success-msg'] =  'The name of Equipment number '.$id.'  has been updated successfully.';
+            return true;
+        }
+
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Update Equipment Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Delete the equipment name.
+ *
+ * @param object $pdo The database connection.
+ * @param int $id The equipment ID.
+ * 
+ * @return string Returns true if the equipment is deleted successfully, otherwise false.
+ * @throws Exception If there was an error querying the database.
+ */
+function deleteEventTypeName(object $pdo, string $eventType_id): bool {
+    try {
+        $query = 'DELETE FROM eventTypes WHERE eventType_id = :eventType_id;';
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':eventType_id', $eventType_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            $_SESSION['eventType-success-msg'] =  'The Equipment number '.$eventType_id.' has been deleted successfully.';
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Delete Equipment Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Delete the equipment name.
+ *
+ * @param object $pdo The database connection.
+ * 
+ * @return void.
+ */
+function displayOptions(object $pdo): void {
+    foreach (displayEventTypeNames($pdo) as $eventType) {
+        echo '<option value=\'' . htmlspecialchars(ucfirst($eventType['eventType_name'])) . '\'>' . htmlspecialchars(ucfirst($eventType['eventType_name'])) . '</option>';
+    } 
+}

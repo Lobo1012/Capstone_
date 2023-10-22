@@ -1,0 +1,88 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Validate all equipment inputs.
+ * 
+ * @param object $pdo The database connection.
+ * @param string $equipment The equipment name input.
+ *
+ * @return string An error messages for the methods, otherwise empty string.
+ */
+function eventTypeValidate(object $pdo,string $id, string $eventType): string {
+    if ($inputs_error = validateeventTypeEmptyFields($eventType)) {
+        return $inputs_error;
+    } elseif ($eventType_error = checkeventTypeDuplicate($pdo, $id, $eventType)) {
+        return $eventType_error;
+    }
+    return '';
+}
+
+function eventTypeCreateValidate(object $pdo, string $eventType_name): string {
+    // Validate the equipment name.
+    if ($inputs_error = validateeventTypeEmptyFields($eventType_name)) {
+    return $inputs_error;
+    }
+
+    // Check if the equipment name is already in use.
+    elseif ($eventType_error = checkCreateeventTypeDuplicate($pdo, $eventType_name)) {
+    return $eventType_error;
+    }
+
+    return '';
+}
+
+
+/**
+ * Validate input fields.
+ * 
+ * @param string $equipment_name The equipment name input.
+ *
+ * @return string An error message if there is an empty inputs, otherwise empty string.
+ */
+function validateeventTypeEmptyFields(string $eventType): string {
+    if (empty($eventType)) {
+        return 'Fill the equipment name field!';
+    }
+    return '';
+}
+
+/**
+ * Validate the equipment name if it is not already exist in the database.
+ *
+ * @param object $pdo The database connection.
+ * @param string $equipment_name The equipment name input.
+ * 
+ * @return string An error message if the equipment name is already exist, otherwise empty string.
+ * @throws Exception If there was an error querying the database.
+ */
+function checkEventTypeDuplicate(object $pdo, string $id, string $eventType): string {   
+    try {
+        $stmt = $pdo->prepare('SELECT * FROM eventTypes WHERE eventType_name = :eventType_name;');
+        $stmt->bindParam(':eventType_name', $eventType, PDO::PARAM_STR);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return 'The equipment name of Id number '.$id.' could not be updated because it is already exist.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Check equipment Name Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+function checkCreateeventTypeDuplicate(object $pdo, string $eventType): string {   
+    try {
+        $stmt = $pdo->prepare('SELECT * FROM eventTypes WHERE eventType_name = :eventType_name;');
+        $stmt->bindParam(':eventType_name', $eventType, PDO::PARAM_STR);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return 'The equipment '.$eventType.' is already exist.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Check equipment Name Query Failed. Error: ' . $e->getMessage());
+    }
+}

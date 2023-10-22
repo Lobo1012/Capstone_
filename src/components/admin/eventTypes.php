@@ -36,13 +36,13 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                <?php foreach (displayVenueNames($pdo) as $venue) : ?>
+                                <?php foreach (displayEventTypeNames($pdo) as $eventType) : ?>
                                 <tr>
-                                    <td><?= $venue['id'] ?></td>
-                                    <td><?= $venue['venue_name'] ?></td>
+                                    <td><?= $eventType['eventType_id'] ?></td>
+                                    <td><?= $eventType['eventType_name'] ?></td>
                                     <td>
-                                        <button class='btn btn-primary btn-sm editEvent_typebtn' data-id='<?= $venue['id'] ?>'><i class="bi bi-pen-fill"></i> Edit</button>
-                                        <button class='btn btn-danger btn-sm deleteEvent_typebtn' data-id='<?= $venue['id'] ?>'><i class="bi bi-trash-fill"></i> Delete</button>
+                                        <button class='btn btn-primary btn-sm editEvent_typebtn' data-id='<?= $eventType['eventType_id'] ?>'><i class="bi bi-pen-fill"></i> Edit</button>
+                                        <button class='btn btn-danger btn-sm deleteEvent_typebtn' data-id='<?= $eventType['eventType_id'] ?>'><i class="bi bi-trash-fill"></i> Delete</button>
                                     </td>
                                 </tr>
                                 <?php endforeach ?>

@@ -139,9 +139,9 @@ CREATE TABLE venues (
 );
 
 -- This table stores information about the different types of events that can be held at the venues.
-CREATE TABLE event_types (
+CREATE TABLE eventTypes (
   eventType_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  eventType VARCHAR(100) UNIQUE NOT NULL,
+  eventType_name VARCHAR(100) UNIQUE NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -149,6 +149,8 @@ CREATE TABLE event_types (
 CREATE TABLE equipments (
   equipment_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   equipment_name VARCHAR(100) UNIQUE NOT NULL,
+  image VARCHAR(250),
+  price float,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

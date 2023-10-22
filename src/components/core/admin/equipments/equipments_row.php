@@ -11,6 +11,7 @@ if (isset($_POST['id'])) {
         $stmt = $pdo->prepare($query);
         $stmt->execute();
 
+
         $row = $stmt->fetch();
 
         if (!$row) {

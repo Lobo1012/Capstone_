@@ -86,4 +86,3 @@ function checkCreateequipmentDuplicate(object $pdo, string $equipment): string {
         throw new Exception('Check equipment Name Query Failed. Error: ' . $e->getMessage());
     }
 }
-
