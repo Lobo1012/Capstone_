@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the home page after successful login.
-                redirectWithMessage('success', 'Login Success', '../../../../admin/home.php');
+                redirectWithMessage('success', 'Login Success!', '../../../../admin/home.php');
             }
         } catch(Exception $e) {
             // throw and error message if login fails.

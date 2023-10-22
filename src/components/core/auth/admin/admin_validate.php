@@ -33,7 +33,7 @@ function adminLoginValidator(object $pdo, string $username, string $password): s
 function validateLoginInputs(string $username, string $password): string {
     if (empty($username) || empty($password)) {
         
-        return $_SESSION['login-msg'] = 'Fill all input fields!';;
+        return 'Fill all input fields!';;
     }
     return '';
 }
@@ -54,7 +54,7 @@ function validateLoginUsername(object $pdo, string $username): string {
         $stmt->execute();
 
         if ($stmt->rowCount() === 0) {
-            return $_SESSION['login-msg'] ='Username is not registered!';
+            return 'Username is not registered!';
         }
         return '';
     } catch (Exception $e) {
@@ -81,7 +81,7 @@ function validateLoginPassword(object $pdo, string $username, string $password):
         $hashed_password = (string) $stmt->fetchColumn();
 
         if (!password_verify($password, $hashed_password)) {
-            return $_SESSION['login-msg'] = 'Incorrect Password!';
+            return 'Incorrect Password!';
         }
         return '';
     } catch (Exception $e) {

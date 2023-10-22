@@ -21,13 +21,13 @@ function adminLogin(object $pdo, string $username, string $password): bool {
 
         if ($admin && password_verify($password, $admin['password'])) {
             session_regenerate_id();
-            $_SESSION['admin_id'] = $admin['id'];
+            $_SESSION['admin_id'] = $admin['admin_id'];
             $_SESSION['admin_username'] = $admin['username'];
             return true;
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Sign In Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Admin Sign In Query Failed. Error: ' . $e->getMessage());
     }
 }
 
