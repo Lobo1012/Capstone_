@@ -3,18 +3,18 @@
 declare(strict_types=1);
 
 /**
- * Create a Equipment name.
+ * Create a equipment name.
  * 
  * @param object $pdo The database connection.
- * @param string $equipment The Equipment name input.
+ * @param string $name The equipment name input.
  *
- * @return bool Returns true if the Equipment name creation is successful, otherwise false.
+ * @return bool Returns true if the equipment name creation is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function creatEquipment(object $pdo, string $equipment): bool {
+function createEquipmentName(object $pdo, string $equipment_name): bool {
     try {
-        $stmt = $pdo->prepare('INSERT INTO equipments (equipment) VALUES (:equipment);');
-        $stmt->bindParam(':equipment', $equipment, PDO::PARAM_STR);
+        $stmt = $pdo->prepare('INSERT INTO equipments (equipment_name) VALUES (:equipment_name);');
+        $stmt->bindParam(':equipment_name', $equipment_name, PDO::PARAM_STR);
         
         if ($stmt->execute()) {
             return true;
@@ -26,14 +26,14 @@ function creatEquipment(object $pdo, string $equipment): bool {
 }
 
 /**
- * Fetch Equipment names.
+ * Fetch equipment names.
  *
  * @param object $pdo The database connection.
  * 
- * @return array Returns the Equipment names if the Equipment fetch is successful, otherwise 0.
+ * @return array Returns the equipment names if the equipment fetch is successful, otherwise 0.
  * @throws Exception If there was an error querying the database.
  */
-function displayEquipments(object $pdo): array {
+function displayEquipmentNames(object $pdo): array {
     try {
         $query = 'SELECT * FROM equipments;';
         $stmt = $pdo->prepare($query);
@@ -47,23 +47,23 @@ function displayEquipments(object $pdo): array {
 
 
 /**
- * Update a Equipment name.
+ * Update a equipment name.
  * 
  * @param object $pdo The database connection.
- * @param int $id The Equipment ID.
- * @param string $equipment The Equipment name input.
+ * @param int $id The equipment ID.
+ * @param string $equipment_name The equipment name input.
  *
- * @return bool Returns true if the Equipment name update is successful, otherwise false.
+ * @return bool Returns true if the equipment name update is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function updateEquipment(object $pdo, int $equipment_id, string $equipment): bool {
+function updateEquipment(object $pdo, int $id, string $equipment_name): bool {
     try {
-        $stmt = $pdo->prepare('UPDATE equipments SET equipment = :equipment WHERE equipment_id = :equipment_id;');
-        $stmt->bindParam(':equipment', $equipment, PDO::PARAM_STR);
-        $stmt->bindParam(':equipment_id', $equipment_id, PDO::PARAM_INT);
+        $stmt = $pdo->prepare('UPDATE equipments SET equipment_name = :equipment_name WHERE equipment_id = :equipment_id;');
+        $stmt->bindParam(':equipment_name', $equipment_name, PDO::PARAM_STR);
+        $stmt->bindParam(':equipment_id', $id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
-            $_SESSION['Equipment-success-msg'] =  'The name of Equipment number '.$id.'  has been updated successfully.';
+            $_SESSION['equipment-success-msg'] =  'The name of Equipment number '.$id.'  has been updated successfully.';
             return true;
         }
 
@@ -75,17 +75,17 @@ function updateEquipment(object $pdo, int $equipment_id, string $equipment): boo
 
 
 /**
- * Delete the Equipment name.
+ * Delete the equipment name.
  *
  * @param object $pdo The database connection.
- * @param int $Equipment_id The Equipment ID.
+ * @param int $id The equipment ID.
  * 
- * @return string Returns true if the Equipment is deleted successfully, otherwise false.
+ * @return string Returns true if the equipment is deleted successfully, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function deleteEquipment(object $pdo, string $equipment_id): bool {
+function deleteEquipmentName(object $pdo, string $equipment_id): bool {
     try {
-        $query = 'DELETE FROM equipments WHERE id = :equipment_id;';
+        $query = 'DELETE FROM equipments WHERE equipment_id = :equipment_id;';
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':equipment_id', $equipment_id, PDO::PARAM_INT);
         $stmt->execute();
@@ -101,14 +101,14 @@ function deleteEquipment(object $pdo, string $equipment_id): bool {
 }
 
 /**
- * Delete the Equipment name.
+ * Delete the equipment name.
  *
  * @param object $pdo The database connection.
  * 
  * @return void.
  */
 function displayEquipmentOptions(object $pdo): void {
-    foreach (displayEquipments($pdo) as $equipments) {
-        echo '<option value=\'' . htmlspecialchars(ucfirst($equipments['equipment'])) . '\'>' . htmlspecialchars(ucfirst($equipments['equipment'])) . '</option>';
+    foreach (displayEquipmentNames($pdo) as $equipment) {
+        echo '<option value=\'' . htmlspecialchars(ucfirst($equipment['equipment_name'])) . '\'>' . htmlspecialchars(ucfirst($equipment['equipment_name'])) . '</option>';
     } 
 }

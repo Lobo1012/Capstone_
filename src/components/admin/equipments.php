@@ -38,15 +38,15 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                <?php foreach (displayVenueNames($pdo) as $venue) : ?>
+                                <?php foreach (displayEquipmentNames($pdo) as $equipment) : ?>
                                 <tr>
-                                    <td><?= $venue['id'] ?></td>
-                                    <td><?= $venue['venue_name'] ?></td>
+                                    <td><?= $equipment['equipment_id'] ?></td>
+                                    <td><?= $equipment['equipment_name'] ?></td>
                                     <td>$image</td>
                                     <td>$30</td>
                                     <td>
-                                        <button class='btn btn-primary btn-sm editEquipmentbtn' data-id='<?= $venue['id'] ?>'><i class="bi bi-pen-fill"></i> Edit</button>
-                                        <button class='btn btn-danger btn-sm deleteEquipmentbtn' data-id='<?= $venue['id'] ?>'><i class="bi bi-trash-fill"></i> Delete</button>
+                                        <button class='btn btn-primary btn-sm editEquipmentbtn' data-id='<?= $equipment['equipment_id'] ?>'><i class="bi bi-pen-fill"></i> Edit</button>
+                                        <button class='btn btn-danger btn-sm deleteEquipmentbtn' data-id='<?= $equipment['equipment_id'] ?>'><i class="bi bi-trash-fill"></i> Delete</button>
                                     </td>
                                 </tr>
                                 <?php endforeach ?>

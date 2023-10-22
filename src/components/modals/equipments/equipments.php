@@ -12,7 +12,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="..//" method="POST">
+                <form action="../components/core/admin/equipments/equipments_edit.php" method="POST">
                     <!-- Hidden ID -->
                     <input type="hidden" name="equipment_id" class="id">
 
@@ -61,7 +61,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="..//" id="equipment_delete" method="POST">
+                <form action="../components/core/admin/equipments/equipments_delete.php" id="equipment_delete" method="POST">
                     <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" class="id">
                     <h4> Do you want to delete this Equipment? </h4>
@@ -91,7 +91,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="..//" id="equiupment_create" method="POST">
+                <form action="../components/core/admin/equipments/equipments_create.php" id="equipment_create" method="POST">
                     <!-- Equipment name -->
                     <div class="form-group">
                         <label> Equipments </label>

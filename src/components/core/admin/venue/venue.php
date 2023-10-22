@@ -11,7 +11,7 @@ declare(strict_types=1);
  * @return bool Returns true if the venue name creation is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function creatVenueName(object $pdo, string $venue_name): bool {
+function createVenueName(object $pdo, string $venue_name): bool {
     try {
         $stmt = $pdo->prepare('INSERT INTO venues (venue_name) VALUES (:venue_name);');
         $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);

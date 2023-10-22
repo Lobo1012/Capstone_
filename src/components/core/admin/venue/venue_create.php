@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to add the venue if validation passes.
-            $success = creatVenueName($pdo, $venue_name);
+            $success = createVenueName($pdo, $venue_name);
             
             if ($success === true) {
                 // Redirect to the manage venue page after successful venue creation.

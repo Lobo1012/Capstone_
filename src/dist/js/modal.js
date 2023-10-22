@@ -128,6 +128,11 @@ $(function() {
         var id = $(this).data('id');
         getEvent_typeRow(id);
     });
+});
+
+
+// Equipment Function jQuery //
+$(function() {
 
     // Add Equipment //
     $(document).on('click', '#addEquipmentBtn', function () {
@@ -139,7 +144,7 @@ $(function() {
         e.preventDefault();
         $('#editEquipment_modal').modal('show');
         var id = $(this).data('id');
-        getEvent_typeRow(id);
+        getEquipmentsRow(id);
     });
 
     // Delete Equipment //
@@ -147,8 +152,24 @@ $(function() {
         e.preventDefault();
         $('#deleteEquipment_modal').modal('show');
         var id = $(this).data('id');
-        getEvent_typeRow(id);
+        getEquipmentsRow(id);
     });
+
+    function getEquipmentsRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/equipments/equipments_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.equipment_id);
+                $('#equipment_name').val(response.equipment_name);
+            }
+        });
+    }
+});
 
     function getVenueRow(id) {
         $.ajax({
@@ -164,8 +185,6 @@ $(function() {
             }
         });
     }
-
-});
 
 // Customers Function Jquery
 $(function() {
