@@ -16,7 +16,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label> Event Name</label>
-                                    <input type="text" name="event" class="form-control" id="event">
+                                    <input type="text" name="event_name" class="form-control" id="event">
                                 </div>
                             </div>
 
@@ -42,7 +42,7 @@
                                 <label> Event Type</label>
                                     <select name="event_type" class="form-select" id="event_type">
                                         <option value="">None</option>
-                                            <?php displayVenueOptions($pdo) ?>
+                                            <?php displayEventTypesOptions($pdo) ?>
                                         </select>
                                     </div>
                                 </div>
@@ -51,7 +51,7 @@
                     <div class="col">
                         <div class="mb-2">
                             <label> Select Venue</label>
-                                <select name="venue" class="form-select" id="venue">
+                                <select name="venue_name" class="form-select" id="venue">
                                     <option value="">None</option>
                                         <?php displayVenueOptions($pdo) ?>
                                     </select>
@@ -63,13 +63,9 @@
                     <div class="form-group">
                         <label> Equipments</label>
                             <select class="select2bs4" multiple="multiple" id="equipments" >
-                                <option>Test 1</option>
-                                <option>Test 2</option>
-                                <option>Test 3</option>
-                                <option>Test 4</option>
-                                <option>Test 5</option>
-                                <option>Test 6</option>
-                                <option>Test 7</option>
+                            <option value="">None</option>
+                                        <?php displayEquipmentOptions($pdo) ?>
+                                    </select>
                             </select>
                         </div>
 

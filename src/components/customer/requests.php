@@ -33,7 +33,7 @@
                                     <tr>
                                         <th>Organization</th>
                                         <th>Venue</th>
-                                        <th>Purpose</th>
+                                        <th>Event Type</th>
                                         <th>Status</th>
                                         <th>Request Duration</th>
                                         <th>Time Requested</th>
@@ -44,7 +44,7 @@
                                         <tr>
                                             <td><?= htmlspecialchars($approvals['organization']) ?></td>
                                             <td><?= htmlspecialchars($approvals['venue_name']) ?></td>
-                                            <td><?= htmlspecialchars($approvals['purpose']) ?></td>
+                                            <td><?= htmlspecialchars($approvals['event_type']) ?></td>
 
                                             <?php if ($approvals['status'] === 'pending'): ?>
                                                 <td><span class="badge badge-warning"><?= htmlspecialchars($approvals['status']) ?></span></td>

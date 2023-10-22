@@ -11,7 +11,8 @@ CREATE TABLE customers (
   password VARCHAR(255) NOT NULL,
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'outsider-renter',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  last_request TIMESTAMP NULL
 );
 
 -- This table stores information about the department users who use the venue reservation system.
@@ -24,7 +25,9 @@ CREATE TABLE department_users (
   password VARCHAR(255) NOT NULL,
   department_name VARCHAR(255) NOT NULL, 
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'department-head', 
-  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', created_at TIMESTAMP 
+  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', 
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  last_request TIMESTAMP NULL
 );
 
 -- This table stores information about the department users who use the venue reservation system.
@@ -65,8 +68,8 @@ CREATE TABLE customer_requests (
   event_ended DATETIME DEFAULT NULL,
   status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  time_approved TIMESTAMP,
-  time_rejected TIMESTAMP,
+  time_approved TIMESTAMP NULL,
+  time_rejected TIMESTAMP NULL,
   approver_id INT
 );
 
@@ -83,8 +86,8 @@ CREATE TABLE department_requests (
   event_ended DATETIME DEFAULT NULL,
   status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  time_approved TIMESTAMP,
-  time_rejected TIMESTAMP,
+  time_approved TIMESTAMP NULL,
+  time_rejected TIMESTAMP NULL,
   approver_id INT
 );
 
