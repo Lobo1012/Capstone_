@@ -42,7 +42,7 @@
                                 <label> Event Type</label>
                                     <select name="event_type" class="form-select" id="event_type">
                                         <option value="">None</option>
-                                            <?php displayEventTypesOptions($pdo) ?>
+                                            <?php displayOptions($pdo) ?>
                                         </select>
                                     </div>
                                 </div>
@@ -62,7 +62,7 @@
                     <!-- Equipments Multiple Select -->
                     <div class="form-group">
                         <label> Equipments</label>
-                            <select class="select2bs4" multiple="multiple" id="equipments" >
+                            <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments" >
                             <option value="">None</option>
                                         <?php displayEquipmentOptions($pdo) ?>
                                     </select>

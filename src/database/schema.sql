@@ -12,7 +12,7 @@ CREATE TABLE customers (
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'outsider-renter',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  last_request TIMESTAMP NULL
+  last_request DATETIME NULL
 );
 
 -- This table stores information about the department users who use the venue reservation system.
@@ -27,7 +27,7 @@ CREATE TABLE department_users (
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'department-head', 
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', 
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  last_request TIMESTAMP NULL
+  last_request DATETIME NULL
 );
 
 -- This table stores information about the department users who use the venue reservation system.

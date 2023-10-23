@@ -3,20 +3,38 @@
 declare(strict_types=1);
 
 /**
- * Validate all approval input.
+ * Validate all Approval input.
  * 
+ * @param string $event The event name input.
  * @param string $organization The organization input.
  * @param string $description The description input.
- *
+ * @param string $event_started The event_started datetime.
+ * @param string $event_ended The event_ended datetime.
+ *-
  * @return string An error messages for each input.
  */
-function approvalValidate(object $pdo, int $customer_id, string $organization, string $description): string {
-    if ($inputs_error = validateApprovalEmptyFields($organization, $description)) {
+function approvalValidate(
+    object $pdo,
+    int $customer_id,
+    string $event_name, 
+    string $organization, 
+    string $description, 
+    string $venue_name, 
+    string $event_started, 
+    string $event_ended
+): string {
+    if ($inputs_error = validateApprovalFields( $event_name, $organization, $description, $venue_name, $event_started, $event_ended)) {
         return $inputs_error;
+    } elseif ($event_error = validateApprovalEvent($event_name)) {
+        return $event_error;
     } elseif ($oragnization_error = validateApprovalOrganization($organization)) {
         return $oragnization_error;
-    } elseif ($description_error = validateApprovaldescription($description)) {
+    } elseif ($description_error = validateApprovalDescription($description)) {
         return $description_error;
+    } elseif ($date_time_error = validateApprovalTime($event_started, $event_ended)) {
+        return $date_time_error;
+    } elseif ($request_error = hasCustomerMadeRequestInPast24Hours($pdo, $customer_id)) {
+        return $request_error;
     }
     return '';
 }
@@ -24,14 +42,47 @@ function approvalValidate(object $pdo, int $customer_id, string $organization, s
 /**
  * Validate input fields.
  * 
+ * @param string $event_name The event input.
  * @param string $organization The organization input.
  * @param string $description The description input.
+ * @param string $venue_name The venue input.
+ * @param string $event_started The event_started input.
+ * @param string $event_ended The event_ended input.
  *
  * @return string An error message if there is an empty inputs, otherwise empty string.
  */
-function validateApprovalEmptyFields(string $organization, string $description): string {
-    if (empty($organization) || empty($description)) {
+function validateApprovalFields(
+        string $event_name,
+        string $organization,
+        string $description,
+        string $venue_name,
+        string $event_started,
+        string $event_ended
+): string {
+    if (empty($event_name) ||
+        empty($organization) ||
+        empty($description) ||
+        empty($venue_name) ||
+        empty($event_started) ||
+        empty($event_ended)
+    ) {
         return 'Fill all input fields!';
+    }
+    return '';
+}
+
+/**
+ * Validate the event name.
+ * 
+ * @param string $event The event name input.
+ * 
+ * @return string Returns an error message if the $event is invalid, otherwise empty string.
+ */
+function validateApprovalEvent(string $event_name): string {
+    if (strlen($event_name) < 2) {
+        return 'Event name is too short!';
+    } elseif (strlen($event_name) > 50) {
+        return 'Event name is too long!';
     }
     return '';
 }
@@ -44,7 +95,7 @@ function validateApprovalEmptyFields(string $organization, string $description):
  * @return string Returns an error message if the organization is invalid, otherwise empty string.
  */
 function validateApprovalOrganization(string $organization): string {
-    if (strlen($organization) < 4) {
+    if (strlen($organization) < 2) {
         return 'Organization is too short!';
     } elseif (strlen($organization) > 50) {
         return 'Organization is too long!';
@@ -52,37 +103,68 @@ function validateApprovalOrganization(string $organization): string {
     return '';
 }
 
-/**
- * Validate the description.
+/** 
+ * Validate the description input.
  * 
  * @param string $description The description input.
  * 
  * @return string Returns an error message if the description is invalid, otherwise empty string.
  */
-function validateApprovaldescription(string $description): string {
+function validateApprovalDescription(string $description): string {
     if (strlen($description) < 4) {
-        return 'description is too short!';
-    } elseif (strlen($description) > 200) {
-        return 'description is too long!';
+        return 'Description is too short!';
+    } elseif (strlen($description) > 250) {
+        return 'Description is too long!';
     }
     return '';
 }
 
-function hasCustomerMadeRequestInPast24Hours($pdo, $customerId) {
-    // Get the current timestamp.
-    $currentTimestamp = time();
-  
+/**
+ * Validate the start and end datetimes.
+ *
+ * @return string Returns an error message if the start or end datetime is invalid, otherwise an empty string.
+ */
+function validateApprovalTime($event_started, $event_ended): string {
+    $current_datetime = date('Y-m-d H:i:s');
+    
+    if ($event_started <= $current_datetime) {
+        return 'The start date and time must be in the future!';
+    } elseif ($event_ended <= $event_started) {
+        return 'The end date and time must be after the start date and time!';
+    }
+    return '';
+}
+
+/**
+ * Checks if a customer has made a request in the past 24 hours.
+ *
+ * @param object $pdo The database connection.
+ * @param int $customer_id The ID of the customer to check.
+ *
+ * @return string Returns a message indicating whether the customer has made a request in the past 24 hours.
+ */
+function hasCustomerMadeRequestInPast24Hours($pdo, $customer_id): string {
+
     // Get the timestamp of the customer's last request.
-    $sql = 'SELECT last_request_timestamp FROM customers WHERE id = ?';
+    $sql = 'SELECT last_request FROM customers WHERE customer_id = :customer_id';
     $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(1, $customerId);
+    $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_STR);
     $stmt->execute();
     $lastRequestTimestamp = $stmt->fetchColumn();
-  
+
+    // If the last_request is empty, close the function and return ''.
+    if (empty($lastRequestTimestamp)) {
+        return '';
+    }
+
+    // Get the current timestamp.
+    $dateTime = new DateTime();
+    $currentTimestamp = $dateTime->format('Y-m-d H:i:s');
+
     // If the customer's last request was in the past 24 hours, return `true`. Otherwise, return `false`.
     if ($currentTimestamp - $lastRequestTimestamp < 24 * 60 * 60) {
-      return true;
+        return 'You have already made a request today. Please try again tomorrow.';
     } else {
-      return false;
+        return '';
     }
-  }
+}
