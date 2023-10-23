@@ -40,27 +40,27 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (displayDepartments($pdo) as $departments) : ?>
+                                <?php foreach (displayDepartments($pdo) as $department) : ?>
                                     <tr>
-                                        <td><?= htmlspecialchars($departments['department_id']) ?></td>
-                                        <td><?= htmlspecialchars($departments['first_name']) ?> <?= $departments['last_name'] ?></td>
-                                        <td><?= htmlspecialchars($departments['email']) ?></td>
-                                        <td><?= htmlspecialchars($departments['phone']) ?></td>
-                                        <td><?= htmlspecialchars($departments['department_name']) ?></td>
-                                        <!-- <td><img src="../assets/image/<?= $departments['profile'] ?>" w-15 h-15/></td> -->
-                                        <td><?= htmlspecialchars($departments['role']) ?></td>
+                                        <td><?= htmlspecialchars($department['department_id']) ?></td>
+                                        <td><?= htmlspecialchars($department['first_name']) . ' ' . htmlspecialchars($department['last_name']) ?></td>
+                                        <td><?= htmlspecialchars($department['email']) ?></td>
+                                        <td><?= htmlspecialchars($department['phone']) ?></td>
+                                        <td><?= htmlspecialchars($department['department_name']) ?></td>
+                                        <!-- <td><img src="../assets/image/<?= $department['profile'] ?>" w-15 h-15/></td> -->
+                                        <td><?= htmlspecialchars($department['role']) ?></td>
 
                                         <!-- // Checks the status of the approval and displays a badge with the corresponding color. -->
-                                        <?php if ($departments['status'] === 'active'): ?>
-                                            <td><span class="badge badge-success"><?= htmlspecialchars($departments['status']) ?></span></td>
-                                        <?php elseif ($departments['status'] === 'inactive'): ?>
-                                            <td><span class="badge badge-danger"><?= htmlspecialchars($departments['status']) ?></span></td>
+                                        <?php if ($department['status'] === 'active'): ?>
+                                            <td><span class="badge badge-success"><?= htmlspecialchars($department['status']) ?></span></td>
+                                        <?php elseif ($department['status'] === 'inactive'): ?>
+                                            <td><span class="badge badge-danger"><?= htmlspecialchars($department['status']) ?></span></td>
                                         <?php endif; ?>
 
                                         <td>
-                                            <button class="btn btn-secondary btn-sm department_details" data-id="<?= $departments['department_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm editDepartmentbtn" data-id="<?= $departments['department_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm deleteDepartment_acc" data-id="<?= $departments['department_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                            <button class="btn btn-secondary btn-sm department_details" data-id="<?= $department['department_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-primary btn-sm editDepartmentbtn" data-id="<?= $department['department_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm deleteDepartment_acc" data-id="<?= $department['department_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
                                     </tr>
                                 <?php endforeach ?>

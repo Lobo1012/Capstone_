@@ -7,7 +7,7 @@ require_once __DIR__ . '/approver.php';
 
 // Archive approver handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $approver_id = $_POST['delete_id'];
+    $approver_id = (int)$_POST['delete_id'];
     $first_name = $_POST['first-name'];
     $last_name = $_POST['last-name'];
     $email = $_POST['email'];
@@ -23,8 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirectWithMessage('data_success', 'Approver account deleted successfully!', '../../../../admin/approver-account.php');
         }
     } catch(Exception $e) {
-        // throw and error message if edit approver fails.
-        throw new Exception('Edit approver Failed. Error: ' . $e->getMessage());
+        // Throw an error message if approver account archive fails.
+        throw new Exception('Approver Account Archive Failed. Error: ' . $e->getMessage());
     }
 
     // Close the database connection.

@@ -163,8 +163,9 @@ CREATE TABLE archive_accounts (
   email VARCHAR(100) NOT NULL,
   phone VARCHAR(30) NOT NULL,
   password VARCHAR(255) NOT NULL,
+  department_name VARCHAR(100) NOT NULL DEFAULT 'N/A',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'inactive',
-  archived_at TIMESTAMP
+  archived_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- Table Foreign Keys

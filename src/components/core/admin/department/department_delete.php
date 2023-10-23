@@ -3,11 +3,11 @@
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
-require_once __DIR__ . '/approver.php';
+require_once __DIR__ . '/department.php';
 
 // Archive approver handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $department_id = $_POST['department-id'];
+    $department_id = (int)$_POST['department-id'];
     $first_name = $_POST['first-name'];
     $last_name = $_POST['last-name'];
     $email = $_POST['email'];
@@ -18,14 +18,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         // Attempt to archive the department account.
-        $success = archiveDeletedApprover($pdo, $department_id, $first_name, $last_name, $email, $phone, $password, $department_name, $status);
+        $success = archiveDeletedDepartmentUser($pdo, $department_id, $first_name, $last_name, $email, $phone, $password, $department_name, $status);
 
         if ($success === true) {
             redirectWithMessage('data_success', 'Department account deleted successfully!', '../../../../admin/department-account.php');
         }
     } catch(Exception $e) {
-        // throw and error message if edit approver fails.
-        throw new Exception('Edit approver Failed. Error: ' . $e->getMessage());
+        // Throw an error message if department account archive fails.
+        throw new Exception('Department Account Archive failed Failed. Error: ' . $e->getMessage());
     }
 
     // Close the database connection.

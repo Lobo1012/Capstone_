@@ -128,7 +128,7 @@ function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id
  * @return bool Returns true if Department request is rejected, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function dissapproveDepartmentRequest(object $pdo, int $dissapprove_id, int $approver_id): bool {
+function rejectDepartmentRequest(object $pdo, int $reject_id, int $approver_id): bool {
     try {
         $new_status = 'rejected';
         $time_dissapproved = 'CURRENT_TIMESTAMP';
@@ -142,7 +142,7 @@ function dissapproveDepartmentRequest(object $pdo, int $dissapprove_id, int $app
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':new_status',  $new_status, PDO::PARAM_STR);
         $stmt->bindParam(':time_rejected',  $time_dissapproved, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $dissapprove_id, PDO::PARAM_INT);
+        $stmt->bindParam(':id', $reject_id, PDO::PARAM_INT);
         $stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {

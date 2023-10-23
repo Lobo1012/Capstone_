@@ -42,8 +42,14 @@ function updateDepartmentUser(object $pdo, int $id, string $firstname, string $l
     }
 }
 
-
-
+/**
+ * Update department.
+ * 
+ * @param object $pdo The database connection.
+ *
+ * @return array|null Returns an array, otherwise null.
+ * @throws Exception If there was an error querying the database.
+ */
 function displayDepartments(object $pdo): array {
     try {
         $fetch_query = 'SELECT * FROM department_users;';
@@ -54,38 +60,6 @@ function displayDepartments(object $pdo): array {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
         throw new Exception('Fetch Venue Query Failed. Error: ' . $e->getMessage());
-    }
-}
-
-function displayDepartmentsInfo(object $pdo): void {
-    try {
-        // Iterates over the department users lists and displays them in a table.
-        foreach (displayDepartments($pdo) as $department) {
-            echo '<tr>';
-            echo '<td>' . $department['department_id'] . '</td>';
-            echo '<td>' . $department['first_name'] . '</td>';
-            echo '<td>' . $department['last_name'] . '</td>';
-            echo '<td>' . $department['email'] . '</td>';
-            echo '<td>' . $department['phone'] . '</td>';
-            echo '<td>image</td>';
-            echo '<td>' . $department['department_name'] . '</td>';
-            echo '<td>' . $department['role'] . '</td>';
-
-            // Checks the status of the department users and displays a badge with the corresponding color.
-            if ($department['status'] === 'active') {
-                echo '<td><span class=\'badge badge-success\'>' . $department['status'] . '</span></td>';
-            }elseif ($department['status'] === 'inactive') {
-                echo '<td><span class=\'badge badge-danger\'>' . $department['status'] . '</span></td>';
-            }
-            echo '<td>
-                    <button class="btn btn-secondary btn-sm department_details"><i class="bi bi-search"></i></button>
-                    <button class="btn btn-primary btn-sm editdepartmentbtn"><i class="bi bi-pen-fill"></i></button>
-                    <button class="btn btn-danger btn-sm deletedepartment_acc"><i class="bi bi-trash-fill"></i></button>
-                </td>';
-            echo '</tr>';
-        }
-    } catch (Exception $e) {
-        throw new Exception('Fetch department Data Failed. error: ' . $e->getMessage());
     }
 }
 
@@ -105,7 +79,7 @@ function displayDepartmentsInfo(object $pdo): void {
  * @return bool Return true if department account archive successfully, else return false.
  * @throws Exception If there was an error querying the database.
  */
-function archiveDeletedApprover(
+function archiveDeletedDepartmentUser(
     object $pdo, 
     int $department_id, 
     string $first_name, 
@@ -118,13 +92,14 @@ function archiveDeletedApprover(
 ): bool {
     try {
         $account_type = 'department_user';
+        $status = 'inactive';
         
         $insert_query = <<<'SQL'
             INSERT INTO archive_accounts (account_type, first_name, last_name, email, phone, password, department_name, status)
             VALUES (:account_type, :first_name, :last_name, :email, :phone, :password, :department_name, :status);
         SQL;
 
-        // Insert the approver account into archive_accounts table.
+        // Insert the department account into archive_accounts table.
         $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':account_type', $account_type, PDO::PARAM_STR);
         $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
@@ -136,11 +111,11 @@ function archiveDeletedApprover(
         $stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $stmt->execute();
 
-        $delete_query = 'DELETE FROM approvers WHERE approver_id = :approver_id;';
+        $delete_query = 'DELETE FROM department_users WHERE department_id = :department_id;';
 
         // Delete the department account.
         $stmt = $pdo->prepare($delete_query);
-        $stmt->bindParam(':approver_id', $department_id, PDO::PARAM_INT);
+        $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {

@@ -42,7 +42,7 @@
                                 <?php foreach (displayCustomer($pdo) as $customer) : ?>
                                     <tr>
                                         <td><?= htmlspecialchars($customer['customer_id']) ?></td>
-                                        <td><?= htmlspecialchars($customer['first_name']) ?> <?= $customer['last_name'] ?></td>
+                                        <td><?= htmlspecialchars($customer['first_name']) . ' ' . htmlspecialchars($customer['last_name']) ?></td>
                                         <td><?= htmlspecialchars($customer['email']) ?></td>
                                         <td><?= htmlspecialchars($customer['phone']) ?></td>
                                         <!-- <td><img src="../assets/image/<?= $customer['profile'] ?>" w-15 h-15/></td> -->

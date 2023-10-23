@@ -10,7 +10,7 @@ declare(strict_types=1);
  *
  * @return string An error messages for the methods, otherwise empty string.
  */
-function venueValidate(object $pdo,string $id, string $venue): string {
+function venueValidate(object $pdo, string $id, string $venue): string {
     if ($inputs_error = validateVenueEmptyFields($venue)) {
         return $inputs_error;
     } elseif ($venue_error = checkVenueDuplicate($pdo, $id, $venue)) {
@@ -19,20 +19,22 @@ function venueValidate(object $pdo,string $id, string $venue): string {
     return '';
 }
 
+/**
+ * Validate venue creation.
+ * 
+ * @param object $pdo The database connection.
+ * @param string $venue The venue name input.
+ *
+ * @return string An error messages for the methods, otherwise empty string.
+ */
 function venueCreateValidate(object $pdo, string $venue_name): string {
-    // Validate the venue name.
     if ($inputs_error = validateVenueEmptyFields($venue_name)) {
-    return $inputs_error;
+        return $inputs_error;
+    } elseif ($venue_error = checkCreateVenueDuplicate($pdo, $venue_name)) {
+        return $venue_error;
     }
-
-    // Check if the venue name is already in use.
-    elseif ($venue_error = checkCreateVenueDuplicate($pdo, $venue_name)) {
-    return $venue_error;
-    }
-
     return '';
 }
-
 
 /**
  * Validate input fields.

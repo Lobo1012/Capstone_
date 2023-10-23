@@ -1,4 +1,4 @@
-<!-- Customer booking form -->
+<!-- Department booking form -->
 <div class="modal fade" id="book">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -41,7 +41,10 @@
                         <div class="col-sm-12">
                             <select name="venue" class="form-select" id="venue">
                                 <option value="">None</option>
-                                <?php displayVenueOptions($pdo) ?>
+                                <!-- Iterate venue name -->
+                                <?php foreach (displayVenueNames($pdo) as $venue): ?>
+                                    <option value="<?= htmlspecialchars(ucfirst($venue['venue_name'])) ?>"><?= htmlspecialchars(ucfirst($venue['venue_name'])) ?></option>;
+                                <?php endforeach; ?>
                             </select>
                         </div>
                     </div>
@@ -75,15 +78,15 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </form>
+            </div>
             
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Book button -->
                 <button class="btn btn-primary btn-sm" form="book-form">Book</button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
 </div>
