@@ -4,14 +4,12 @@
         <div class="modal-content">
             <!-- Logout Title -->
             <div class="modal-header">
-                <h4 class="modal-title"><b>Logout</b></h4>
+                <h4 class="modal-title"><b> Logout</b></h4>
             </div>
 
             <!-- Logout Content -->
             <div class="modal-body">
-                <div class="text-center">
-                    <h5 class="bold description">Are you sure to log out?</h5>
-                </div>
+                <h5 class="bold description">Are you sure to log out?</h5>
             </div>
             
             <div class="modal-footer">

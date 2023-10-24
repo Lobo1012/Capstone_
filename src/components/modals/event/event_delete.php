@@ -10,8 +10,8 @@
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
                     
-                    <div class="text-center">
-                        <h3 class="bold description"></h3>
+                    <div class="modal-body">
+                        <h5 class="bold description"></h5>
                     </div>
                 </form>
             </div>

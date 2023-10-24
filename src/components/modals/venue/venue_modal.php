@@ -4,7 +4,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="editVenue"> Edit Venue</h5>
+                <h4 class="modal-title" id="editVenue"><b> Edit Venue</b></h4>
 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
@@ -39,7 +39,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="DeleteVenue"> Delete Venue</h5>
+                <h4 class="modal-title" id="DeleteVenue"><b> Delete Venue</b></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -49,7 +49,7 @@
                 <form action="../components/core/admin/venue/venue_delete.php" id="venue_delete" method="POST">
                     <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" class="id">
-                    <h4> Do you want to delete this venue? </h4>
+                    <h5 class="bold description"> Do you want to delete this venue? </h5>
                 </div>
             
                 <div class="modal-footer">
@@ -69,7 +69,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="AddVenue"> Add Venue </h5>
+                <h4 class="modal-title" id="AddVenue"><b> Add Venue</b></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>

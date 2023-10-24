@@ -4,7 +4,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="editEvent_type"> Edit Event Type</h5>
+                <h4 class="modal-title" id="editEvent_type"><b> Edit Event Type</b></h4>
 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
@@ -39,7 +39,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="deleteEvent_type"> Delete Event Type</h5>
+                <h4 class="modal-title" id="deleteEvent_type"><b> Delete Event Type</b></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -49,7 +49,7 @@
                 <form action="../components/core/admin/eventTypes/eventTypes_delete.php" id="eventType_delete" method="POST">
                     <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" class="id">
-                    <h4> Do you want to delete this Event type? </h4>
+                    <h5 class="bold description"> Do you want to delete this Event type? </h5>
                 </div>
             
                 <div class="modal-footer">
@@ -69,7 +69,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="addEvent_type"> Add Event Type </h5>
+                <h4 class="modal-title" id="addEvent_type"><b> Add Event Type</b></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
