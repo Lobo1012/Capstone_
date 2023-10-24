@@ -14,10 +14,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Validate admin input and check for login errors.
     $error = adminLoginValidator($pdo, $username, $password);
+
     if ($error > 0) {
         // Redirect to the login page with an error message.
-            redirectWithMessage('login-error', strval($error), '../../../../admin/index.php');
-            
+        redirectWithMessage('login-error', strval($error), '../../../../admin/index.php');
     } else {
         try {
             // Attempt to login the admin if validation passes.
