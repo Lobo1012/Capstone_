@@ -148,10 +148,10 @@ $(document).on('click', '.deleteEvent_typebtn', function(e) {
 });
 
 // Ajax Event Type //
-function getEquipmentsRow(id) {
+function getEvent_typeRow(id) {
     $.ajax({
         type: 'POST',
-        url: '../components/core/admin/equipments/equipments_row.php',
+        url: '../components/core/admin/eventTypes/eventTypes_row.php',
         data: {
             id: id
         },
