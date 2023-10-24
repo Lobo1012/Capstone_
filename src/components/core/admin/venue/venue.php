@@ -99,3 +99,9 @@ function deleteVenueName(object $pdo, string $venue_id): bool {
         throw new Exception('Delete Venue Query Failed. Error: ' . $e->getMessage());
     }
 }
+
+function displayVenueOptions(object $pdo): void {
+    foreach (displayVenueNames($pdo) as $venue) {
+        echo '<option value=\'' . htmlspecialchars(ucfirst($venue['venue_name'])) . '\'>' . htmlspecialchars(ucfirst($venue['venue_name'])) . '</option>';
+    } 
+}
