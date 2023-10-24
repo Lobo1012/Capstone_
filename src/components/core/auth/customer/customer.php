@@ -109,4 +109,18 @@ function customerLogout(): void {
         );
     }
     session_destroy();
+
+    echo <<<HTML
+    <script>
+    Swal.fire({
+        icon: "success",
+        title: 'You logged out!',
+        showConfirmButton: true
+    }).then(function() {
+        window.location.href = "../../../../customer/index.php";
+    });
+    </script>
+HTML;
+
+exit();
 }
