@@ -64,7 +64,7 @@ function displayBookings(object $pdo): array {
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Fetch Booking Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch Bookings Query Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -93,29 +93,3 @@ function displayUserBookings(object $pdo): void {
         throw new Exception('Fetch Bookings Data Failed. Error: ' . $e->getMessage());
     }
 }
-
-
-    function displayUserBookingsToAdmin(object $pdo): void {
-        try {
-            // Iterates over the approval requests and displays them in a table.
-            foreach(displayBookings($pdo) as $booking) {
-                echo '<tr>';
-                echo '<td>' . $booking['event_name'] . '</td>';
-                echo '<td>' . $booking['organization'] . '</td>';
-                echo '<td>' . $booking['description'] . '</td>';
-                echo '<td>' . $booking['venue_name'] . '</td>';
-                echo '<td>' . date('m/d/Y g:i A', strtotime($booking['event_started'])) . '</td>';
-                echo '<td>' . date('m/d/Y g:i A', strtotime($booking['event_ended'])) . '</td>';
-                echo '<td>    
-                            <button class="btn btn-secondary btn-sm details"><i class="bi bi-search"></i></button>
-                            <button class="btn btn-primary btn-sm edit"><i class="bi bi-pen-fill"></i></button>
-                            <button class="btn btn-danger btn-sm delete"><i class="bi bi-trash-fill"></i></button>
-                        </td>';
-                echo '</tr>';
-            }
-        } catch (Exception $e) {
-            throw new Exception('Fetch Bookings Data Failed. Error: ' . $e->getMessage());
-        }
-    }
-
-    

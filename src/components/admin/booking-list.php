@@ -36,7 +36,22 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php displayUserBookingsToAdmin($pdo) ?>
+                                // Iterates over the approval requests and displays them in a table.
+                                foreach(displayBookings($pdo) as $booking) {
+                                    echo '<tr>';
+                                    echo '<td>' . $booking['event_name'] . '</td>';
+                                    echo '<td>' . $booking['organization'] . '</td>';
+                                    echo '<td>' . $booking['description'] . '</td>';
+                                    echo '<td>' . $booking['venue_name'] . '</td>';
+                                    echo '<td>' . date('m/d/Y g:i A', strtotime($booking['event_started'])) . '</td>';
+                                    echo '<td>' . date('m/d/Y g:i A', strtotime($booking['event_ended'])) . '</td>';
+                                    echo '<td>    
+                                            <button class="btn btn-secondary btn-sm details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-primary btn-sm edit"><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm delete"><i class="bi bi-trash-fill"></i></button>
+                                        </td>';
+                                    echo '</tr>';
+                                }
                             </tbody>
                         </table>
                     </div>
