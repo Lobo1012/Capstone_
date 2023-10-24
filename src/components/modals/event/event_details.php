@@ -11,9 +11,8 @@
             
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-default pull-left" data-dismiss="modal"> Close</button>
+                <button class="btn btn-default pull-left" data-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
 </div>
-

@@ -9,11 +9,11 @@
                 <form class="form-horizontal" id="event-delete" method="POST" action="../dist/js/schedule.js">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
-                    
-                    <div class="modal-body">
-                        <h5 class="bold description"></h5>
-                    </div>
                 </form>
+                    
+                <div class="modal-body">
+                    <h5 class="bold description"></h5>
+                </div>
             </div>
 
             <div class="modal-footer">

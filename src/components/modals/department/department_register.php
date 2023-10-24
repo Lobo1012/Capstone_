@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="AddDepartment"><b> Register Department Account</b></h4>
+                <h4 class="modal-title" id="AddDepartment"><b>Register Department Account</b></h4>
                 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
@@ -31,16 +31,16 @@
                     </div>
 
                     <div class="row">
+                        <!-- Phone Input -->
                         <div class="col">
-                            <!-- Phone Input -->
                             <div class="mb-2">
                                 <label for="phone">Contact Number</label>
                                 <input type="number" class="form-control" name="register-phone" id="phone" maxlength="11">
                             </div>
                         </div>
 
+                        <!-- Email -->
                         <div class="col">
-                            <!-- Email -->
                             <div class="mb-2">
                                 <label for="email">Email</label>
                                 <input type="email" class="form-control" name="register-email" id="email">

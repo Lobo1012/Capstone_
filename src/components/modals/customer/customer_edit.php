@@ -3,14 +3,14 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="EditCustomer"> Edit Customer Data </h4>
+                <h4 class="modal-title" id="EditCustomer">Edit Customer Data</h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/customer/customer_edit.php" method="POST">
+                <form action="../components/core/admin/customer/customer_edit.php" id="customer-edit" method="POST">
                     <!-- Hiddent ID -->
                     <input type="hidden" name="id" class="id">
 
@@ -35,60 +35,17 @@
                     <!-- Phone Number -->
                     <div class="form-group">
                         <label> Contact Number </label>
-                            <input type="text" name="contact" id="phone" maxlength="11" class="form-control" placeholder="Enter Phone Number">
-                        </div>
-                    </div>
-
-                    <div class="modal-footer">
-                        <!-- Close button -->
-                        <button class="btn btn-default btn-sm" data-dismiss="modal"> Close</button>
-                        <!-- Update button -->
-                        <button class="btn btn-primary btn-sm"> Update</button>
+                        <input type="text" name="contact" id="phone" maxlength="11" class="form-control" placeholder="Enter Phone Number">
                     </div>
                 </form>
             </div>
-        </div>
-    </div>
 
-<!-- Customer account Display -->
-<div class="modal fade" id="displayCustomer">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title">Display Customer Data </h4>
-            </div>
-
-            <!-- Details -->
-            <div class="modal-body">
-                <div class="container-fluid">
-                    <dl>
-                        <dt class="text-muted">First Name</dt>
-                        <dd id="display_fname" class="fw-bold fs-4"></dd>
-                        <hr>
-                        <dt class="text-muted">Last Name</dt>
-                        <dd id="display_lname"></dd>
-                        <hr>
-                        <dt class="text-muted">Email</dt>
-                        <dd id="display_email"></dd>
-                        <hr>
-                        <dt class="text-muted">Contact Number</dt>
-                        <dd id="display_contact"></dd>
-                        <hr>
-                        <dt class="text-muted">Role</dt>
-                        <dd id="display_role"></dd>
-                        <hr>
-                        <dt class="text-muted">Status</dt>
-                        <dd id="display_status"></dd>
-                    </dl>
-                </div>
-            </div>
-            
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal"> Close</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <!-- Update button -->
+                <button class="btn btn-primary btn-sm" form="customer-edit">Update</button>
             </div>
         </div>
     </div>
 </div>
-
-

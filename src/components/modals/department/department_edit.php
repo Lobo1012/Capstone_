@@ -4,13 +4,14 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="EditDepartment"><b> Edit Department Data</b></h4>
+                
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/department/department_edit.php" method="POST">
+                <form action="../components/core/admin/department/department_edit.php" id="edit-form" method="POST">
                     <!-- Hiddent ID -->
                     <input type="hidden" name="id" class="id">
 
@@ -43,15 +44,15 @@
                         <label> Department Name </label>
                         <input type="text" name="dept_name" id="dept_name" class="form-control" placeholder="Enter Department Name">
                     </div>
-                </div>
+                </form>
+            </div>
 
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal"> Close</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Update button -->
-                <button class="btn btn-primary btn-sm"> Update</button>
-                </div>
-            </form>
+                <button class="btn btn-primary btn-sm" form="edit-form">Update</button>
+            </div>
         </div>
     </div>
 </div>
