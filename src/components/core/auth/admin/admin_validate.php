@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Admin login validator.
+ * login validator.
  * 
  * @param object $pdo The database connection.
  * @param string $username The username input.
@@ -32,6 +32,7 @@ function adminLoginValidator(object $pdo, string $username, string $password): s
  */
 function validateLoginInputs(string $username, string $password): string {
     if (empty($username) || empty($password)) {
+        
         return 'Fill all input fields!';;
     }
     return '';
@@ -53,7 +54,7 @@ function validateLoginUsername(object $pdo, string $username): string {
         $stmt->execute();
 
         if ($stmt->rowCount() === 0) {
-            return 'Unauthorized account!';
+            return 'Username is not registered!';
         }
         return '';
     } catch (Exception $e) {
