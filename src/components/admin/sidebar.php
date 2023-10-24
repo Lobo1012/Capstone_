@@ -1,7 +1,7 @@
 <!-- Main sidebar container -->
 <aside data-overlayscrollbars-initialize class="main-sidebar sidebar-dark-primary">
     <!-- Profile Sidebar -->
-    <a href="home.php" class="brand-link">
+    <a href="../admin/home.php" class="brand-link">
     <img src="../assets/image/4.png" alt="Profile Admin" class="brand-image img-circle elevation-3" style="opacity: .8">
         <span class="brand-text font-weight-light"><?= $_SESSION['admin_username'] ?></span>
     </a>
@@ -11,7 +11,7 @@
             <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
             <li class="nav-header">Monitor</li>
             <li class="nav-item"><a href="../admin/home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i><p class="ml-2">Dashboard</p></a></li>
-            <li class="nav-item"><a href="../admin/bookings.php" class="nav-link"><i class="nav-icon bi bi-book-fill"></i><p class="ml-2">Book-List</p></a></li>
+            <li class="nav-item"><a href="../admin/booking-list.php" class="nav-link"><i class="nav-icon bi bi-book-fill"></i><p class="ml-2">Booking List</p></a></li>
             <!--Approval List-->
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-clipboard2-check-fill"></i><p class="ml-2">Approval List<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
@@ -62,7 +62,7 @@
             <li class="nav-item"><a href="../admin/calendar.php" class="nav-link"><i class="nav-icon bi bi-calendar-date-fill"></i><p class="ml-2">Calendar</p></a></li>
 
             <li class="nav-header">Customize</li>
-            <li class="nav-item"><a href="../admin/eventTypes.php" class="nav-link"><i class="nav-icon bi bi-collection-fill"></i><p class="ml-2">Event Type</p></a></li>
+            <li class="nav-item"><a href="../admin/eventTypes.php" class="nav-link"><i class="nav-icon bi bi-collection-fill"></i><p class="ml-2">Event Types</p></a></li>
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-building-fill"></i><p class="ml-2">Venue Settings<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
             <li class="nav-item">

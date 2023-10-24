@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin</title>
+    <title><?= $title ?></title>
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,8 +27,3 @@
     <link rel="icon" href="../assets/image/4.png" type="image/x-icon">
 </head>
     <body class="hold-transition sidebar-mini layout-fixed layout-footer-fixed layout-navbar-fixed">
-    </body>
-</html>
-
-
-
