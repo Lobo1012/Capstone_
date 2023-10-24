@@ -26,32 +26,42 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th>Event</th>
-                                    <th>Organization</th>
-                                    <th>Description</th>
-                                    <th>Venue</th>
+                                    <th>Id</th>
+                                    <th>Event Name</th>
+                                    <!-- <th>Event Type</th> -->
+                                    <!-- <th>Organization</th> -->
+                                    <!-- <th>Description</th> -->
+                                    <th>Venue Name</th>
                                     <th>Event Started</th>
                                     <th>Event Ended</th>
+                                    <th>Booked By</th>
+                                    <!-- <th>Role</th> -->
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                // Iterates over the approval requests and displays them in a table.
-                                foreach(displayBookings($pdo) as $booking) {
-                                    echo '<tr>';
-                                    echo '<td>' . $booking['event_name'] . '</td>';
-                                    echo '<td>' . $booking['organization'] . '</td>';
-                                    echo '<td>' . $booking['description'] . '</td>';
-                                    echo '<td>' . $booking['venue_name'] . '</td>';
-                                    echo '<td>' . date('m/d/Y g:i A', strtotime($booking['event_started'])) . '</td>';
-                                    echo '<td>' . date('m/d/Y g:i A', strtotime($booking['event_ended'])) . '</td>';
-                                    echo '<td>    
-                                            <button class="btn btn-secondary btn-sm details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm delete"><i class="bi bi-trash-fill"></i></button>
-                                        </td>';
-                                    echo '</tr>';
-                                }
+                                <!-- Iterates over the approval requests and displays them in a table. -->
+                                <?php foreach(displayBookings($pdo) as $booking): ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($booking['booking_id']) ?></td>
+                                        <td><?= htmlspecialchars($booking['event_name']) ?></td>
+                                        <td><?//= htmlspecialchars($booking['event_type']) ?></td>
+                                        <td><?//= htmlspecialchars($booking['organization']) ?></td>
+                                        <td><?//= htmlspecialchars($booking['description']) ?></td>
+                                        <td><?= htmlspecialchars($booking['venue_name']) ?></td>
+                                        <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_started']))) ?></td>
+                                        <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_ended']))) ?></td>
+                                        <td><?= htmlspecialchars($booking['bookedBy']) ?></td>
+                                        <td><?//= htmlspecialchars($booking['role']) ?></td>
+                                        <td>    
+                                            <button class="btn btn-secondary btn-sm details" title="Details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-primary btn-sm edit" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm delete" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; 
+                                
+                                ?>
                             </tbody>
                         </table>
                     </div>
