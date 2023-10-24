@@ -3,9 +3,8 @@
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
-require_once __DIR__ . '/equipments_validate.php';
-require_once __DIR__ . '/equipments.php';
-
+require_once __DIR__ . '/equipment_validate.php';
+require_once __DIR__ . '/equipment.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_POST['equipment_id'];

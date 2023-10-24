@@ -3,7 +3,8 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="DeleteCustomer"> Delete Customer Data </h5>
+                <h5 class="modal-title" id="DeleteCustomer">Delete Customer Data</h5>
+                
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -11,7 +12,6 @@
 
             <form action="../components/core/admin/customer/customer_delete.php" method="POST">
                 <div class="modal-body">
-                    <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" class="id">
                     
                     <h4> Do you want to delete this data? </h4>
@@ -19,9 +19,9 @@
                 
                 <div class="modal-footer">
                     <!-- No button -->
-                    <button class="btn btn-default btn-sm" data-dismiss="modal"> Cancel</button>
+                    <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
                     <!-- Yes Button -->
-                    <button class="btn btn-danger btn-sm"> Delete</button>
+                    <button class="btn btn-danger btn-sm">Delete</button>
                 </div>
             </form>
         </div>

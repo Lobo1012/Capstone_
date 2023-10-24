@@ -121,3 +121,33 @@ function archiveDeletedApprover(
         throw new Exception('Archive Approver Account Query Failed. Error: ' . $e->getMessage());
     }
 }
+
+/**
+ * Retrieve an approver's data by their ID and return it as a JSON response.
+ *
+ * @param object $pdo A PDO database connection.
+ * @param int $id The ID of the approver to retrieve.
+ *
+ * @return string A JSON-encoded response containing the approver's data or an error message.
+ */
+function getApproverByIdAndReturnJson(object $pdo, int $id): string {
+    try {
+        $query = 'SELECT * FROM approvers WHERE approver_id = :approver_id;';
+        
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':approver_id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $row = $stmt->fetch();
+
+        if (!$row) {
+            throw new Exception('Approvers not found!');
+        }
+
+        return json_encode($row);
+    } catch (Exception $e) {
+        return json_encode([
+            'error' => $e->getMessage()
+        ]);
+    }
+}

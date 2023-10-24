@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
-require_once __DIR__ . '/eventTypes.php';
+require_once __DIR__ . '/event_type.php';
 
 // Delete equipment name handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

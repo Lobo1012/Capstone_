@@ -126,3 +126,33 @@ function archiveDeletedDepartmentUser(
         throw new Exception('Archive Department Account Query Failed. Error: ' . $e->getMessage());
     }
 }
+
+/**
+ * Retrieve an department's data by their ID and return it as a JSON response.
+ *
+ * @param object $pdo A PDO database connection.
+ * @param int $id The ID of the department to retrieve.
+ *
+ * @return string A JSON-encoded response containing the department's data or an error message.
+ */
+function getDepartmentByIdAndReturnJson(object $pdo, int $id): string {
+    try {
+        $query = 'SELECT * FROM department_users WHERE department_id = :department_id;';
+        
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':department_id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $row = $stmt->fetch();
+
+        if (!$row) {
+            throw new Exception('Department user not found!');
+        }
+
+        return json_encode($row);
+    } catch (Exception $e) {
+        return json_encode([
+            'error' => $e->getMessage()
+        ]);
+    }
+}
