@@ -105,7 +105,18 @@ function validatePhone( object $pdo, string $phone, int $id): string {
     }
 }
 
-// Check if the data has changed.
+/**
+ * Check if approver data has been changed by comparing it to the current database records.
+ *
+ * @param object $pdo A PDO database connection.
+ * @param int $id The approver ID.
+ * @param string $firstname The updated first name.
+ * @param string $lastname The updated last name.
+ * @param string $email The updated email.
+ * @param string $phone The updated phone number.
+ *
+ * @return string Returns a message if the data was unchanged or an empty string if data has changed.
+ */
 function checkIfDataChanged(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone): string {
     // Get the current Approver data.
     $currentApproverData = $pdo->prepare('SELECT * FROM approvers WHERE approver_id = ?');

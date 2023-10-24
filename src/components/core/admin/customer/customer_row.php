@@ -2,30 +2,18 @@
 
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/customer.php';
 
+// Check if the 'id' parameter is provided in the POST request.
 if (isset($_POST['id'])) {
     $id = $_POST['id'];
 
-    try {
-        $query = "SELECT * FROM customers WHERE customer_id = '$id'";
-        $stmt = $pdo->prepare($query);
-        $stmt->execute();
+    // Call the function to get the JSON result.
+    $result = getCustomerByIdAndReturnJson($pdo, $id);
 
-        $row = $stmt->fetch();
-
-        if (!$row) {
-            throw new Exception('Customers not found');
-        }
-
-        echo json_encode($row);
-    } catch (Exception $e) {
-        echo json_encode([
-            'error' => $e->getMessage()
-        ]);
-    }
+    // Output the JSON result.
+    echo $result;
 
     // Close the database connection.
     $pdo = null;
 }
-
-?>
