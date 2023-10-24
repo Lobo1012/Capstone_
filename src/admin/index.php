@@ -1,6 +1,6 @@
 <?php
 
-$title = 'Admin Login';
+$title = 'Login';
 
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/admin/admin_logged_in.php";
