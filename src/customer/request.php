@@ -7,8 +7,8 @@ require_once __DIR__ . "/../components/core/auth/customer/customer_not_logged_in
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/admin/approval/customer_approval/approval.php";
 require_once __DIR__ . "/../components/core/admin/venue/venue.php";
-require_once __DIR__ . "/../components/core/admin/event_type/event_type.php";
-require_once __DIR__ . "/../components/core/admin/equipment/equipment.php";
+require_once __DIR__ . "/../components/core/admin/eventTypes/eventTypes.php";
+require_once __DIR__ . "/../components/core/admin/equipments/equipments.php";
 require_once __DIR__ . "/../components/customer/head.php";
 
 require_once __DIR__ . "/../components/customer/wrapper_open.php";

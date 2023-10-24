@@ -2,18 +2,30 @@
 
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../../../database/conn.php';
-require_once __DIR__ . '/venue.php';
 
-// Check if the 'id' parameter is provided in the POST request.
 if (isset($_POST['id'])) {
     $id = $_POST['id'];
 
-    // Call the function to get the JSON result.
-    $result = getVenueByIdAndReturnJson($pdo, $id);
+    try {
+        $query = "SELECT * FROM venues WHERE venue_id = '$id'";
+        $stmt = $pdo->prepare($query);
+        $stmt->execute();
 
-    // Output the JSON result.
-    echo $result;
+        $row = $stmt->fetch();
+
+        if (!$row) {
+            throw new Exception('Venue not found');
+        }
+
+        echo json_encode($row);
+    } catch (Exception $e) {
+        echo json_encode([
+            'error' => $e->getMessage()
+        ]);
+    }
 
     // Close the database connection.
     $pdo = null;
 }
+
+?>

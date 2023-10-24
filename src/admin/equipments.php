@@ -5,7 +5,7 @@ $title = 'Equipments';
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/admin/admin_not_logged_in.php";
 require_once __DIR__ . "/../database/conn.php";
-require_once __DIR__ . "/../components/core/admin/equipment/equipment.php";
+require_once __DIR__ . "/../components/core/admin/equipments/equipments.php";
 require_once __DIR__ . "/../components/admin/head.php";
 
 require_once __DIR__ . "/../components/admin/wrapper_open.php";
@@ -13,8 +13,11 @@ require_once __DIR__ . "/../components/admin/navbar.php";
 require_once __DIR__ . "/../components/admin/sidebar.php";
 
 require_once __DIR__ . "/../components/admin/equipments.php";
+
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
-require_once __DIR__ . "/../components/modals/equipment/equipment.php";
+
+//Equipments list modal here
+require_once __DIR__ . "/../components/modals/equipments/equipments.php";
 require_once __DIR__ . "/../components/admin/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
 

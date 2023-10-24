@@ -39,7 +39,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                    <!-- Display bookings -->
+                                    <?php displayUserBookingsToAdmin($pdo) ?>
                             </tbody>
                         </table>
                     </div>
