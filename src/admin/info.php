@@ -1,6 +1,6 @@
 <?php
 
-$title = 'Info';
+$title = 'Admin Info';
 
 require_once __DIR__ . "/../components/admin/head.php";
 
