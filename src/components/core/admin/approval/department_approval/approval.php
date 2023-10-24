@@ -2,41 +2,103 @@
 
 declare(strict_types=1);
 
+function serializeSelectedEquipments($selectedEquipments) {
+    /**
+     * This function serializes an array of selected equipment IDs into a comma-separated string.
+     *
+     * @param array $selectedEquipments An array of selected equipment IDs.
+     * @return string A comma-separated string of selected equipment IDs.
+     */
+    $serializedEquipments = implode(',', $selectedEquipments);
+    return $serializedEquipments;
+}
+
 /**
  * Create Department request.
- * 
+ *
  * @param object $pdo The database connection.
- * @param string $organization The organization input.
- * @param string $venue The venue input.
- * @param string $purpose The purpose input.
- * @param string $Department_id The hidden Id input.
+ * @param int $department_id The ID of the Department who is creating the request.
+ * @param string $event_name The name of the event.
+ * @param string $organization The organization that is hosting the event.
+ * @param string $description A description of the event.
+ * @param string $event_type The type of event (e.g., meeting, conference, party).
+ * @param string $venue_name The name of the venue where the event will be held.
+ * @param string $serializedEquipments A comma-separated string of equipment IDs that are needed for the event.
+ * @param string $event_started The start date and time of the event.
+ * @param string $event_ended The end date and time of the event.
  *
  * @return bool Returns true if the Department request is successfully created, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
 
-function createDepartmentRequest(object $pdo, string $organization, string $venue, string $purpose , int $department_id): bool{
+function createDepartmentRequest(object $pdo, int $department_id, string $event_name, 
+    string $organization, string $description, string $event_type, string $venue_name, 
+    string $serializedEquipments, string $event_started, string $event_ended): bool
+{
     try {
+         // Start a transaction.
+        $pdo->beginTransaction();
+
+         // Create the Department request.
         $create_sql = <<<'SQL'
-            INSERT INTO department_requests (organization, venue_name, purpose, department_id)
-            VALUES (:organization, :venue_name, :purpose, :department_id);
+            INSERT INTO department_requests (organization, venue_name, description, department_id, event_name, event_type, equipments, event_started, event_ended)
+            VALUES (:organization, :venue_name, :description, :department_id, :event_name, :event_type, :equipments, :event_started, :event_ended);
         SQL;
-    
+
         $stmt = $pdo->prepare($create_sql);
         $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
-        $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
-        $stmt->bindParam(':purpose', $purpose, PDO::PARAM_STR);
+        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt->bindParam(':description', $description, PDO::PARAM_STR);
+        $stmt->bindParam(':department_id', $department_id, PDO::PARAM_STR);
+        $stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
+        $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
+        $stmt->bindParam(':equipments', $serializedEquipments, PDO::PARAM_STR);
+        $stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+        $stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+
+        if (!$stmt->execute()) {
+             // Roll back the transaction and throw an exception.
+            $pdo->rollback();
+            throw new Exception('Create Department Request Query Failed. Error: ' . $e->getMessage());
+        }
+        //set the Department request Time
+        $dateTime = new DateTime();
+        $DepartmentRequestTime = $dateTime->format('Y-m-d H:i:s');
+
+         // Get the ID of the newly created Department request.
+        $Department_request_id = $pdo->lastInsertId();
+
+         // Update the Department's last_request timestamp.
+        $update_sql = <<<'SQL'
+            UPDATE department_users
+            SET last_request = :last_request
+            WHERE department_id = :department_id;
+        SQL;
+
+        $stmt = $pdo->prepare($update_sql);
+        $stmt->bindParam(':last_request', $DepartmentRequestTime, PDO::PARAM_STR);
         $stmt->bindParam(':department_id', $department_id, PDO::PARAM_STR);
 
-        if ($stmt->execute()) {
-            return true;
+        if (!$stmt->execute()) {
+             // Roll back the transaction and throw an exception.
+            $pdo->rollback();
+            throw new Exception('Update Department Last Request Query Failed. Error: ' . $e->getMessage());
         }
-        return false;
+
+         // Commit the transaction.
+        $pdo->commit();
+
+         // Return true if the Department request was created successfully.
+        return true;
     } catch (Exception $e) {
+         // Roll back the transaction if an exception is thrown.
         $pdo->rollback();
-        throw new Exception('Create Department Request Query Failed. Error: ' . $e->getMessage());
+
+         // Throw the exception.
+        throw new Exception('Create Department Request Failed. Error: ' . $e->getMessage());
     }
 }
+
     
 /**
  * Get Department pending requests.
@@ -55,7 +117,7 @@ function getDepartmentPendingRequests(object $pdo): array {
         $stmt = $pdo->prepare($get_sql);
         $stmt = $pdo->bindParam(':status', $status, PDO::PARAM_STR);
         $stmt->execute();
-        
+
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
         throw new Exception('Get Department Pending Requests Query Failed. Error: ' . $e->getMessage());
@@ -99,7 +161,7 @@ function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id
         $time_approved = 'CURRENT_TIMESTAMP';
 
         $sql = <<<'SQL'
-            UPDATE dpartment_requests
+            UPDATE department_requests
             SET status = :new_status, time_approved = :time_approved, approver_id = :approver_id
             WHERE department_id = :approve_id;
         SQL;
@@ -163,18 +225,18 @@ function rejectDepartmentRequest(object $pdo, int $reject_id, int $approver_id):
  * @throws Exception If there was an error querying the database.
  */
 function getDepartmentRequestById(object $pdo): array {
-        try {
-            $department_id = $_SESSION['department_id'];
+    try {
+        $department_id = $_SESSION['department_id'];
     
-            $sql = 'SELECT * FROM department_requests WHERE department_id = :department_id;';
-            
-            $stmt = $pdo->prepare($sql);
-            $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
-            $stmt->execute();
+        $sql = 'SELECT * FROM department_requests WHERE department_id = :department_id;';
     
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $stmt->execute();
+    
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
         } catch (Exception $e) {
-            throw new Exception('Get Department Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get Department Request Query Failed. Error: ' . $e->getMessage());
         }
     }
     
@@ -190,7 +252,7 @@ function getDepartmentRequestById(object $pdo): array {
  */
 function getApproverName(object $pdo, int $approver_id): string {
     try {
-        $fetch_query = 'SELECT first_name, last_name FROM department_users WHERE id = :approver_id;';
+        $fetch_query = 'SELECT first_name, last_name FROM approvers WHERE approver_id = :approver_id;';
 
         $stmt = $pdo->prepare($fetch_query);
         $stmt->bindParam(':approver_id', $approver_id);
