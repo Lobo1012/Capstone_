@@ -16,24 +16,25 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label> Event Name</label>
-                                <input type="text" name="event" class="form-control" id="event">
+                                    <input type="text" name="event" class="form-control" id="event">
+                                </div>
                             </div>
-                        </div>
 
-                        <!-- Organization -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label> Organization</label>
+                    <!-- Organization -->
+                    <div class="col">
+                        <div class="mb-2">
+                            <label> Organization</label>
                                 <input type="text" name="organization" class="form-control" id="organization">
                             </div>
                         </div>      
                     </div>
                         
+
                     <!-- Description -->
                     <div class="form-group">
                         <label> Description</label>
-                        <textarea type="text" name="description" class="form-control" id="description"></textarea>
-                    </div>
+                            <textarea type="text" name="description" class="form-control" id="description"></textarea>
+                        </div>
 
                     <!-- Venue -->
                     <div class="row">
@@ -42,48 +43,47 @@
                                 <label> Event Type</label>
                                     <select name="event_type" class="form-select" id="event_type">
                                         <option value="">None</option>
-                                            <!-- Display event types option -->
+                                            <?php displayVenueOptions($pdo) ?>
                                         </select>
                                     </div>
                                 </div>
                     
-                        <!-- Venue -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label> Select Venue</label>
+                    <!-- Venue -->
+                    <div class="col">
+                        <div class="mb-2">
+                            <label> Select Venue</label>
                                 <select name="venue" class="form-select" id="venue">
                                     <option value="">None</option>
-                                    <?php foreach (displayVenueNames($pdo) as $venue): ?>
-                                        <option value="<?= htmlspecialchars(ucfirst($venue['venue_name'])) ?>"><?= htmlspecialchars(ucfirst($venue['venue_name'])) ?></option>;
-                                    <?php endforeach; ?>
-                                </select>
+                                        <?php displayVenueOptions($pdo) ?>
+                                    </select>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
                     <!-- Equipments Multiple Select -->
                     <div class="form-group">
                         <label> Equipments</label>
-                        <select class="select2bs4" multiple="multiple" id="equipments">
-                            <option>Test 1</option>
-                            <option>Test 2</option>
-                            <option>Test 3</option>
-                            <option>Test 4</option>
-                            <option>Test 5</option>
-                            <option>Test 6</option>
-                            <option>Test 7</option>
-                        </select>
-                    </div>
+                            <select class="select2bs4" multiple="multiple" id="equipments">
+                                <option>Test 1</option>
+                                <option>Test 2</option>
+                                <option>Test 3</option>
+                                <option>Test 4</option>
+                                <option>Test 5</option>
+                                <option>Test 6</option>
+                                <option>Test 7</option>
+                            </select>
+                        </div>
+                    
 
-                    <!-- Event started -->
+                    <!-- Date and time -->
                     <div class="form-group">
                         <label> Event Started</label>
-                        <div class="input-group" id="event_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                            <input id="event_started" name="event_started" type="datetime-local" class="form-control" data-td-target="#event_started"/>
+                            <div class="input-group" id="event_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                <input id="event_started" name="event_started" type="datetime-local" class="form-control" data-td-target="#event_started"/>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Event ended -->
+
                     <div class="form-group">
                         <label> Event Ended</label>
                             <div class="input-group" id="event_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">

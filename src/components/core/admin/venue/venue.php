@@ -45,6 +45,7 @@ function displayVenueNames(object $pdo): array {
     }
 }
 
+
 /**
  * Update a venue name.
  * 
@@ -72,6 +73,7 @@ function updateVenue(object $pdo, int $id, string $venue_name): bool {
     }
 }
 
+
 /**
  * Delete the venue name.
  *
@@ -95,35 +97,5 @@ function deleteVenueName(object $pdo, string $venue_id): bool {
         return false;
     } catch (Exception $e) {
         throw new Exception('Delete Venue Query Failed. Error: ' . $e->getMessage());
-    }
-}
-
-/**
- * Retrieve an venue's data by their ID and return it as a JSON response.
- *
- * @param object $pdo A PDO database connection.
- * @param int $id The ID of the venue to retrieve.
- *
- * @return string A JSON-encoded response containing the venue's data or an error message.
- */
-function getVenueByIdAndReturnJson(object $pdo, int $id): string {
-    try {
-        $query = 'SELECT * FROM venues WHERE venue_id = :venue_id;';
-        
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':venue_id', $id, PDO::PARAM_INT);
-        $stmt->execute();
-
-        $row = $stmt->fetch();
-
-        if (!$row) {
-            throw new Exception('Venue not found!');
-        }
-
-        return json_encode($row);
-    } catch (Exception $e) {
-        return json_encode([
-            'error' => $e->getMessage()
-        ]);
     }
 }

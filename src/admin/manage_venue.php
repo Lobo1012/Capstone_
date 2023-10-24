@@ -13,7 +13,9 @@ require_once __DIR__ . "/../components/admin/navbar.php";
 require_once __DIR__ . "/../components/admin/sidebar.php";
 
 require_once __DIR__ . "/../components/admin/venue_lists.php";
+
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
+// venue list modal here
 require_once __DIR__ . "/../components/modals/venue/venue_modal.php";
 require_once __DIR__ . "/../components/admin/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";

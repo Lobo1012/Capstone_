@@ -112,32 +112,4 @@ function archiveDeletedCustomer(
     }
 }
 
-/**
- * Retrieve an customer's data by their ID and return it as a JSON response.
- *
- * @param object $pdo A PDO database connection.
- * @param int $id The ID of the customer to retrieve.
- *
- * @return string A JSON-encoded response containing the customer's data or an error message.
- */
-function getCustomerByIdAndReturnJson(object $pdo, int $id): string {
-    try {
-        $query = 'SELECT * FROM customers WHERE customer_id = :customer_id;';
-        
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':customer_id', $id, PDO::PARAM_INT);
-        $stmt->execute();
-
-        $row = $stmt->fetch();
-
-        if (!$row) {
-            throw new Exception('Customers not found!');
-        }
-
-        return json_encode($row);
-    } catch (Exception $e) {
-        return json_encode([
-            'error' => $e->getMessage()
-        ]);
-    }
-}
+?>

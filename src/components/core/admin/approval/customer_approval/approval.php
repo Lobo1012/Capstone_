@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-/**
- * This function serializes an array of selected equipment IDs into a comma-separated string.
- *
- * @param array $selectedEquipments An array of selected equipment IDs.
- * @return string A comma-separated string of selected equipment IDs.
- */
 function serializeSelectedEquipments($selectedEquipments) {
+    /**
+     * This function serializes an array of selected equipment IDs into a comma-separated string.
+     *
+     * @param array $selectedEquipments An array of selected equipment IDs.
+     * @return string A comma-separated string of selected equipment IDs.
+     */
     $serializedEquipments = implode(',', $selectedEquipments);
     return $serializedEquipments;
 }
@@ -30,23 +30,16 @@ function serializeSelectedEquipments($selectedEquipments) {
  * @return bool Returns true if the customer request is successfully created, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function createCustomerRequest(
-    object $pdo, 
-    int $customer_id, 
-    string $event_name, 
-    string $organization, 
-    string $description, 
-    string $event_type, 
-    string $venue_name, 
-    string $serializedEquipments, 
-    string $event_started, 
-    string $event_ended
-): bool {
+
+function createCustomerRequest(object $pdo, int $customer_id, string $event_name, 
+    string $organization, string $description, string $event_type, string $venue_name, 
+    string $serializedEquipments, string $event_started, string $event_ended): bool
+{
     try {
-        // Start a transaction.
+         // Start a transaction.
         $pdo->beginTransaction();
 
-        // Create the customer request.
+         // Create the customer request.
         $create_sql = <<<'SQL'
             INSERT INTO customer_requests (organization, venue_name, description, customer_id, event_name, event_type, equipments, event_started, event_ended)
             VALUES (:organization, :venue_name, :description, :customer_id, :event_name, :event_type, :equipments, :event_started, :event_ended);
@@ -56,7 +49,7 @@ function createCustomerRequest(
         $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
         $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
         $stmt->bindParam(':description', $description, PDO::PARAM_STR);
-        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT); // Change to PDO::PARAM_INT
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_STR);
         $stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
         $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
         $stmt->bindParam(':equipments', $serializedEquipments, PDO::PARAM_STR);
@@ -64,19 +57,18 @@ function createCustomerRequest(
         $stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
 
         if (!$stmt->execute()) {
-            // Roll back the transaction and throw an exception.
+             // Roll back the transaction and throw an exception.
             $pdo->rollback();
-            throw new Exception('Create Customer Request Query Failed. Error: ' . $pdo->errorInfo()[2]);
-        }        
-
-        // Set the customer request Time
+            throw new Exception('Create Customer Request Query Failed. Error: ' . $e->getMessage());
+        }
+        //set the customer request Time
         $dateTime = new DateTime();
         $customerRequestTime = $dateTime->format('Y-m-d H:i:s');
 
-        // Get the ID of the newly created customer request.
+         // Get the ID of the newly created customer request.
         $customer_request_id = $pdo->lastInsertId();
 
-        // Update the customer's last_request timestamp.
+         // Update the customer's last_request timestamp.
         $update_sql = <<<'SQL'
             UPDATE customers
             SET last_request = :last_request
@@ -85,27 +77,28 @@ function createCustomerRequest(
 
         $stmt = $pdo->prepare($update_sql);
         $stmt->bindParam(':last_request', $customerRequestTime, PDO::PARAM_STR);
-        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT); // Change to PDO::PARAM_INT
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_STR);
 
         if (!$stmt->execute()) {
-            // Roll back the transaction and throw an exception.
+             // Roll back the transaction and throw an exception.
             $pdo->rollback();
-            throw new Exception('Update Customer Last Request Query Failed. Error: ' . $pdo->errorInfo()[2]);
+            throw new Exception('Update Customer Last Request Query Failed. Error: ' . $e->getMessage());
         }
 
-        // Commit the transaction.
+         // Commit the transaction.
         $pdo->commit();
 
-        // Return true if the customer request was created successfully.
+         // Return true if the customer request was created successfully.
         return true;
     } catch (Exception $e) {
-        // Roll back the transaction if an exception is thrown.
+         // Roll back the transaction if an exception is thrown.
         $pdo->rollback();
 
-        // Throw the exception.
+         // Throw the exception.
         throw new Exception('Create Customer Request Failed. Error: ' . $e->getMessage());
     }
 }
+
     
 /**
  * Get customer pending requests.
@@ -242,8 +235,14 @@ function getCustomerRequestById(object $pdo): array {
         $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
+<<<<<<< HEAD
     } catch (Exception $e) {
         throw new Exception('Get Customer Request Query Failed. Error: ' . $e->getMessage());
+=======
+        } catch (Exception $e) {
+        throw new Exception('Get Customer Request Query Failed. Error: ' . $e->getMessage());
+        }
+>>>>>>> parent of e8cf8ab (folder, file, code rename and fixes.)
     }
 }
     
