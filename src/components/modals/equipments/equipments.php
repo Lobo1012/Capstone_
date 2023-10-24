@@ -4,7 +4,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="editEquipmenttype"> Edit Equipment</h5>
+                <h4 class="modal-title" id="editEquipmenttype"><b> Edit Equipment<b></h4>
 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
@@ -54,7 +54,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="deleteEquipmenttype"> Delete Equipment</h5>
+                <h4 class="modal-title" id="deleteEquipmenttype"><b> Delete Equipment</b></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -64,7 +64,7 @@
                 <form action="../components/core/admin/equipments/equipments_delete.php" id="equipment_delete" method="POST">
                     <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" class="id">
-                    <h4> Do you want to delete this Equipment? </h4>
+                    <h5 class="bold description"> Do you want to delete this Equipment? </h5>
                 </div>
             
                 <div class="modal-footer">
@@ -84,7 +84,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="addEquipmenttype"> Add Equipment</h5>
+                <h4 class="modal-title" id="addEquipmenttype"><b> Add Equipment</b></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>

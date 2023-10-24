@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="DeleteApprover"> Delete Approver Data </h5>
+                <h4 class="modal-title" id="DeleteApprover"><b>Delete Approver Data </b></h4>
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -20,7 +20,7 @@
                     <input type="hidden" name="status" value="<?= $approver['status'] = 'inactive' ?>">
                 </form>
                     
-                <h4> Do you want to delete this data? </h4>
+                <h5 class="bold description"> Do you want to delete this data? </h5>
             </div>
                 
             <div class="modal-footer">

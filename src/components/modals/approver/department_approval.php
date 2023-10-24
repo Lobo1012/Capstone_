@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="ApproveRequest">Approve Request</h5>
+                <h4 class="modal-title" id="ApproveRequest"><b> Approve Request</b></h4>
 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
@@ -16,7 +16,7 @@
                     <input type="hidden" name="approve_id" id="approve_id">
                 </form>
                     
-                <h4>Do you want to approve this request?</h4>
+                <h5 class="text-bold">Do you want to approve this request?</h5>
             </div>
                 
             <div class="modal-footer">

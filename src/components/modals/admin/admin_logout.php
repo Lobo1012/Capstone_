@@ -7,9 +7,7 @@
             </div>
 
             <div class="modal-body">
-                <div class="text-center">
-                    <h5 class="bold description">Are you sure to log out?</h5>
-                </div>
+                <h5 class="bold description">Are you sure to log out?</h5>
             </div>
             
             <div class="modal-footer">

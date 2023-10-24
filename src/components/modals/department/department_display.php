@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">Display Department Data </h4>
+                <h4 class="modal-title"><b>Display Department Data</b></h4>
             </div>
 
             <!-- Details -->

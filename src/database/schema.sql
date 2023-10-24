@@ -78,6 +78,7 @@ CREATE TABLE customer_requests (
 CREATE TABLE department_requests (
   request_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   department_id INT,
+  event_name VARCHAR(50) NOT NULL,
   organization VARCHAR(100) NOT NULL,
   description TEXT NOT NULL,
   event_type VARCHAR(50) NOT NULL,
