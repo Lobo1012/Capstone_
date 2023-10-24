@@ -228,24 +228,24 @@ function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id): b
  *
  * @param object $pdo The database connection.
  *
- * @return void
+ * @return array|null
  * @throws Exception If there was an error querying the database.
  */
 function getCustomerRequestById(object $pdo): array {
     try {
         $customer_id = $_SESSION['customer_id'];
-    
+
         $sql = 'SELECT * FROM customer_requests WHERE customer_id = :customer_id;';
-    
+
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
         $stmt->execute();
-    
+
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        } catch (Exception $e) {
-            throw new Exception('Get Customer Request Query Failed. Error: ' . $e->getMessage());
-        }
+    } catch (Exception $e) {
+        throw new Exception('Get Customer Request Query Failed. Error: ' . $e->getMessage());
     }
+}
     
 
 /**
