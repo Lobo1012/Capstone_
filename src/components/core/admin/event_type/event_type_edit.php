@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the equipment page with an error message.
-        redirectWithMessage('data_error', strval($error), '../../../../admin/event-types.php');
+        redirectWithMessage('data_error', strval($error), '../../../../admin/eventTypes.php');
                 
     } else {
         try {
@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the manage equipment page after successful edit the equipment.
-                redirectWithMessage('data_success', ' Equipment number "'.$id.'" has been updated successfully.', '../../../../admin/event-types.php');
+                redirectWithMessage('data_success', ' Equipment number "'.$id.'" has been updated successfully.', '../../../../admin/eventTypes.php');
                 
             }
         } catch(Exception $e) {

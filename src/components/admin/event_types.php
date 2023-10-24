@@ -38,11 +38,11 @@
                                 <tbody>
                                 <?php foreach (displayEventTypeNames($pdo) as $eventType) : ?>
                                 <tr>
-                                    <td><?= $eventType['event_type_id'] ?></td>
-                                    <td><?= $eventType['event_type_name'] ?></td>
+                                    <td><?= $eventType['eventType_id'] ?></td>
+                                    <td><?= $eventType['eventType_name'] ?></td>
                                     <td>
-                                        <button class='btn btn-primary btn-sm editEvent_typebtn' data-id='<?= $eventType['event_type_id'] ?>'><i class="bi bi-pen-fill"></i> Edit</button>
-                                        <button class='btn btn-danger btn-sm deleteEvent_typebtn' data-id='<?= $eventType['event_type_id'] ?>'><i class="bi bi-trash-fill"></i> Delete</button>
+                                        <button class='btn btn-primary btn-sm editEvent_typebtn' data-id='<?= $eventType['eventType_id'] ?>'><i class="bi bi-pen-fill"></i> Edit</button>
+                                        <button class='btn btn-danger btn-sm deleteEvent_typebtn' data-id='<?= $eventType['eventType_id'] ?>'><i class="bi bi-trash-fill"></i> Delete</button>
                                     </td>
                                 </tr>
                                 <?php endforeach ?>
