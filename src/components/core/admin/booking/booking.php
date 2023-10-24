@@ -67,14 +67,3 @@ function displayBookings(object $pdo): array {
         throw new Exception('Fetch Booking Query Failed. Error: ' . $e->getMessage());
     }
 }
-
-function displayCustomerBookings(object $pdo): array {
-    try {
-        $read_query = 'SELECT * FROM bookings;';
-        $stmt = $pdo->prepare($read_query);
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } catch (Exception $e) {
-        throw new Exception('Fetch Booking Query Failed. Error: ' . $e->getMessage());
-    }
-}

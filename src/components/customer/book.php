@@ -39,7 +39,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <!-- <?php ?> -->
+                                    <?php displayUserBookings($pdo) ?>
                                 </tbody>
                             </table>
                         </div>
