@@ -32,6 +32,7 @@ function adminLoginValidator(object $pdo, string $username, string $password): s
  */
 function validateLoginInputs(string $username, string $password): string {
     if (empty($username) || empty($password)) {
+        
         return 'Fill all input fields!';;
     }
     return '';
@@ -53,11 +54,11 @@ function validateLoginUsername(object $pdo, string $username): string {
         $stmt->execute();
 
         if ($stmt->rowCount() === 0) {
-            return 'Unauthorized account!';
+            return 'Username is not registered!';
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Admin Login Username Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Username Validate Query Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -84,6 +85,6 @@ function validateLoginPassword(object $pdo, string $username, string $password):
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Admin Login Password Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Password Validate Query Failed. Error: ' . $e->getMessage());
     }
 }

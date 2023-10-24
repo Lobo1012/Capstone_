@@ -59,18 +59,14 @@
             </ul>
 
             <li class="nav-header">Schedule</li>
-            <li class="nav-item"><a href="calendar.php" class="nav-link"><i class="nav-icon bi bi-calendar-date-fill"></i><p class="ml-2">Calendar</p></a></li>
+            <li class="nav-item"><a href="../admin/calendar.php" class="nav-link"><i class="nav-icon bi bi-calendar-date-fill"></i><p class="ml-2">Calendar</p></a></li>
 
             <li class="nav-header">Customize</li>
-<<<<<<< HEAD
             <li class="nav-item"><a href="../admin/event-types.php" class="nav-link"><i class="nav-icon bi bi-collection-fill"></i><p class="ml-2">Event Type</p></a></li>
-=======
-            <li class="nav-item"><a href="event-types.php" class="nav-link"><i class="nav-icon bi bi-collection-fill"></i><p class="ml-2">Event Types</p></a></li>
->>>>>>> 6456be3843f9c08a9608c35e2c32a3d50cf8ce6e
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-building-fill"></i><p class="ml-2">Venue Settings<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
             <li class="nav-item">
-                <a href="manage_venue.php" class="nav-link">
+                <a href="../admin/manage_venue.php" class="nav-link">
                 <i class="nav-icon bi bi-map-fill"></i>
                   <p class="ml-2">Manage Venue</p>
                 </a>
