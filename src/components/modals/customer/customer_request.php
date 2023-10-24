@@ -64,10 +64,10 @@
                         <label> Equipments</label>
                             <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments" >
                             <option value="">None</option>
-                                        <?php displayEquipmentOptions($pdo) ?>
-                                    </select>
+                                <?php displayEquipmentOptions($pdo) ?>
                             </select>
-                        </div>
+                        </select>
+                    </div>
 
                     <!-- Date and time -->
                     <div class="form-group">

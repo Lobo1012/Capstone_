@@ -17,7 +17,7 @@ require_once __DIR__ . "/../components/department/sidebar.php";
 require_once __DIR__ . "/../components/department/requests.php";
 require_once __DIR__ . "/../components/modals/department/department_logout.php";
 require_once __DIR__ . "/../components/modals/department/department_request.php";
-require_once __DIR__ . "/../components/modals/department/department_booking.php";
+
 require_once __DIR__ . "/../components/department/footer.php";
 require_once __DIR__ . "/../components/department/wrapper_close.php";
 

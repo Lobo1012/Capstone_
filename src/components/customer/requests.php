@@ -47,11 +47,11 @@
                                             <td><?= htmlspecialchars($approvals['event_type']) ?></td>
 
                                             <?php if ($approvals['status'] === 'pending'): ?>
-                                                <td><span class="badge badge-warning"><?= htmlspecialchars($approvals['status']) ?></span></td>
+                                                <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approvals['status'])) ?></span></td>
                                             <?php elseif ($approvals['status'] === 'approved'): ?>
-                                                <td><span class="badge badge-success"><?= htmlspecialchars($approvals['status']) ?></span></td>
+                                                <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approvals['status'])) ?></span></td>
                                             <?php elseif ($approvals['status'] === 'rejected'): ?>
-                                                <td><span class="badge badge-danger"><?= htmlspecialchars($approvals['status']) ?></span></td>
+                                                <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approvals['status'])) ?></span></td>
                                             <?php endif; ?>
 
                                             <td><?= htmlspecialchars('2 days') ?></td>

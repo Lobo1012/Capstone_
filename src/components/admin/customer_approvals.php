@@ -45,11 +45,11 @@
                                         <td><?= htmlspecialchars($approval['purpose']) ?></td>
 
                                         <?php if ($approval['status'] === 'pending'): ?>
-                                            <td><span class="badge badge-warning"><?= htmlspecialchars($approval['status']) ?></span></td>
+                                            <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
                                         <?php elseif ($approval['status'] === 'approved'): ?>
-                                            <td><span class="badge badge-success"><?= htmlspecialchars($approval['status']) ?></span></td>
+                                            <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
                                         <?php elseif ($approval['status'] === 'rejected'): ?>
-                                            <td><span class="badge badge-danger"><?= htmlspecialchars($approval['status']) ?></span></td>
+                                            <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
                                         <?php endif; ?>
 
                                         <td><?= '2 days<?= ' ?></td>

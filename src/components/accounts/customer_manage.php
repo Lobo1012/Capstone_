@@ -50,9 +50,9 @@
 
                                         <!-- // Checks the status of the approval and displays a badge with the corresponding color. -->
                                         <?php if ($customer['status'] === 'active'): ?>
-                                            <td><span class="badge badge-success"><?= htmlspecialchars($customer['status']) ?></span></td>
+                                            <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($customer['status'])) ?></span></td>
                                         <?php elseif ($customer['status'] === 'inactive'): ?>
-                                            <td><span class="badge badge-danger"><?= htmlspecialchars($customer['status']) ?></span></td>
+                                            <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($customer['status'])) ?></span></td>
                                         <?php endif; ?>
                                         
                                         <td>
