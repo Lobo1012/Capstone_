@@ -23,18 +23,18 @@ function eventTypeValidate(object $pdo,string $id, string $eventType): string {
  * Validate event type creation by checking for empty fields and duplicate event type names.
  *
  * @param object $pdo A PDO database connection.
- * @param string $eventType_name The name of the event type to be created.
+ * @param string $event_type_name The name of the event type to be created.
  *
  * @return string Returns an error message if validation fails, or an empty string if successful.
  */
-function eventTypeCreateValidate(object $pdo, string $eventType_name): string {
+function eventTypeCreateValidate(object $pdo, string $event_type_name): string {
     // Validate the equipment name.
-    if ($inputs_error = validateeventTypeEmptyFields($eventType_name)) {
+    if ($inputs_error = validateeventTypeEmptyFields($event_type_name)) {
     return $inputs_error;
     }
 
     // Check if the equipment name is already in use.
-    elseif ($eventType_error = checkCreateEventTypeDuplicate($pdo, $eventType_name)) {
+    elseif ($eventType_error = checkCreateEventTypeDuplicate($pdo, $event_type_name)) {
     return $eventType_error;
     }
 
@@ -66,8 +66,8 @@ function validateeventTypeEmptyFields(string $eventType): string {
  */
 function checkEventTypeDuplicate(object $pdo, string $id, string $eventType): string {   
     try {
-        $stmt = $pdo->prepare('SELECT * FROM eventTypes WHERE eventType_name = :eventType_name;');
-        $stmt->bindParam(':eventType_name', $eventType, PDO::PARAM_STR);
+        $stmt = $pdo->prepare('SELECT * FROM event_types WHERE event_type_name = :event_type_name;');
+        $stmt->bindParam(':event_type_name', $eventType, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
@@ -91,8 +91,8 @@ function checkEventTypeDuplicate(object $pdo, string $id, string $eventType): st
  */
 function checkCreateEventTypeDuplicate(object $pdo, string $eventType): string {   
     try {
-        $stmt = $pdo->prepare('SELECT * FROM eventTypes WHERE eventType_name = :eventType_name;');
-        $stmt->bindParam(':eventType_name', $eventType, PDO::PARAM_STR);
+        $stmt = $pdo->prepare('SELECT * FROM event_types WHERE event_type_name = :event_type_name;');
+        $stmt->bindParam(':event_type_name', $eventType, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {

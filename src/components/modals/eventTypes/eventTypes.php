@@ -12,7 +12,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/eventTypes/eventTypes_edit.php" method="POST">
+                <form action="../components/core/admin/event_type/event_type_edit.php" method="POST">
                     <!-- Hidden ID -->
                     <input type="hidden" name="eventType_id" class="id">
 
@@ -46,9 +46,9 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/eventTypes/eventTypes_delete.php" id="eventType_delete" method="POST">
+                <form action="../components/core/admin/event_type/event_type_delete.php" id="eventType_delete" method="POST">
                     <!-- Hidden ID -->
-                    <input type="hidden" name="delete_id" class="id">
+                    <input type="hidden" name="delete_id" class="delete_id">
                     <h4> Do you want to delete this Event type? </h4>
                 </div>
             
@@ -76,7 +76,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/eventTypes/eventTypes_create.php" id="eventType_create" method="POST">
+                <form action="../components/core/admin/event_type/event_type_create.php" id="eventType_create" method="POST">
                     <!-- EventType name -->
                     <div class="form-group">
                         <label>Event Type </label>
