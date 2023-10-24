@@ -12,7 +12,7 @@ require_once __DIR__ . "/../components/admin/wrapper_open.php";
 require_once __DIR__ . "/../components/admin/navbar.php";
 require_once __DIR__ . "/../components/admin/sidebar.php";
 
-require_once __DIR__ . "/../components/admin/eventTypes.php";
+require_once __DIR__ . "/../components/admin/event_types.php";
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
 require_once __DIR__ . "/../components/modals/event_type/event_type.php";
 require_once __DIR__ . "/../components/admin/footer.php";

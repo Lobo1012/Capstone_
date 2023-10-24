@@ -10,8 +10,8 @@
         <nav class="mt-2">
             <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
             <li class="nav-header">Monitor</li>
-            <li class="nav-item"><a href="../admin/home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i><p class="ml-2">Dashboard</p></a></li>
-            <li class="nav-item"><a href="../admin/bookings.php" class="nav-link"><i class="nav-icon bi bi-book-fill"></i><p class="ml-2">Book-List</p></a></li>
+            <li class="nav-item"><a href="home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i><p class="ml-2">Dashboard</p></a></li>
+            <li class="nav-item"><a href="booking-list.php" class="nav-link"><i class="nav-icon bi bi-book-fill"></i><p class="ml-2">Booking List</p></a></li>
             <!--Approval List-->
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-clipboard2-check-fill"></i><p class="ml-2">Approval List<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
