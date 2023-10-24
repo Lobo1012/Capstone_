@@ -59,13 +59,15 @@ function updateEventType(object $pdo, int $id, string $event_type_name): bool {
     try {
         $stmt = $pdo->prepare('UPDATE event_types SET event_type_name = :event_type_name WHERE event_type_id = :event_type_id;');
         $stmt->bindParam(':event_type_name', $event_type_name, PDO::PARAM_STR);
+<<<<<<< HEAD
         $stmt->bindParam(':eventType_id', $id, PDO::PARAM_INT);
+=======
+        $stmt->bindParam(':event_type_id', $id, PDO::PARAM_INT);
+>>>>>>> 6456be3843f9c08a9608c35e2c32a3d50cf8ce6e
 
         if ($stmt->execute()) {
-            $_SESSION['eventType-success-msg'] =  'The name of Equipment number '.$id.'  has been updated successfully.';
             return true;
         }
-
         return false;
     } catch (Exception $e) {
         throw new Exception('Update Equipment Query Failed. Error: ' . $e->getMessage());
@@ -89,7 +91,10 @@ function deleteEventTypeName(object $pdo, string $event_type_id): bool {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
+<<<<<<< HEAD
             $_SESSION['eventType-success-msg'] =  'The Equipment number '.$event_type_id.' has been deleted successfully.';
+=======
+>>>>>>> 6456be3843f9c08a9608c35e2c32a3d50cf8ce6e
             return true;
         }
         return false;
