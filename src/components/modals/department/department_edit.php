@@ -43,15 +43,15 @@
                         <label> Department Name </label>
                         <input type="text" name="dept_name" id="dept_name" class="form-control" placeholder="Enter Department Name">
                     </div>
-                </form>
-            </div>
+                </div>
 
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal"> Close</button>
                 <!-- Update button -->
                 <button class="btn btn-primary btn-sm"> Update</button>
-            </div>
+                </div>
+            </form>
         </div>
     </div>
 </div>

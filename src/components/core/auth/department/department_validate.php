@@ -102,6 +102,8 @@ function validateRegisterFullname(string $first_name,string $last_name): string 
 function validateRegisterEmail(object $pdo, string $email): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return 'Please enter a valid email!';
+    } elseif (strpos($email, 'evsu.edu.ph') === false) {
+        return 'Use evsu mail only!';
     } else {
         try {
             $fetch_query = 'SELECT * FROM department_users WHERE email = :email;';

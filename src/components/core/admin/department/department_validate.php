@@ -54,20 +54,24 @@ function validateDepartmentInputs(string $firstname, string $lastname, string $e
  * @throws Exception If there was an error querying the database.
  */
 function validateDepartmentEmail(object $pdo, int $id, string $email): string {
-    try {
-        $fetch_query = 'SELECT * FROM department_users WHERE email = :email AND department_id != :id;';
+    if (strpos($email, 'evsu.edu.ph') === false) {
+        return 'Use evsu mail only!';
+    } else {
+        try {
+            $fetch_query = 'SELECT * FROM department_users WHERE email = :email AND department_id != :id;';
 
-        $stmt = $pdo->prepare($fetch_query);
-        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-        $stmt->execute();
+            $stmt = $pdo->prepare($fetch_query);
+            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
             return 'The email address of Department Id number '.$id.' could not be updated because it is already in use by another account.';
         }
-        return '';
-    } catch (Exception $e) {
-        throw new Exception('Email Validate Query Failed. Error: ' . $e->getMessage());
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Email Validate Query Failed. Error: ' . $e->getMessage());
+        }
     }
 }
 
