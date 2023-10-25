@@ -385,14 +385,14 @@ $(function() {
 
 $(function() {
 
-// Display Approver Modal //
+// Display Customer Approval Modal //
 $(document).on('click', '.customer_details', function(e) {
     e.preventDefault();
-    $('#displayApproval-list').modal('show');
+    $('#displayCustomerApproval').modal('show');
     var id = $(this).data('id');
-    getApproverRow(id);
+    getCustomerApprovalRow(id);
 });
-function getApproverRow(id) {
+function getCustomerApprovalRow(id) {
         $.ajax({
             type: 'POST',
             url: '../components/core/admin/approval/customer_approval/approve_row.php',
@@ -401,7 +401,7 @@ function getApproverRow(id) {
             },
             dataType: 'json',
             success: function(response) {
-                $('.id').text(response.customer_id);
+                $('.id').text(response.request_id);
                 $('#display_organization').text(response.organization);
                 $('#display_venue').text(response.venue_name);
                 $('#display_purpose').text(response.purpose);

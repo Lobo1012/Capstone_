@@ -1,5 +1,5 @@
 <!-- Approver approval list Display -->
-<div class="modal fade" id="displayApproval-list">
+<div class="modal fade" id="displayCustomerApproval">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
@@ -14,8 +14,8 @@
                         <dd id="display_organization" class="fw-bold fs-4"></dd>
                         <dt class="text-muted">Venue</dt>
                         <dd id="display_venue"></dd>
-                        <dt class="text-muted">Purpose</dt>
-                        <dd id="display_purpose"></dd>
+                        <dt class="text-muted">Description</dt>
+                        <dd id="display_description"></dd>
                         <dt class="text-muted">Requested By</dt>
                         <dd id="display_requestedby"></dd>
                         <dt class="text-muted">Time Requested</dt>

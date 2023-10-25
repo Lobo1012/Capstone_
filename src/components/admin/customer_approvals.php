@@ -74,7 +74,7 @@
 
                                         <td><?= htmlspecialchars($approver_name) ?></td>
                                         <td>    
-                                            <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['organization'] ?>"><i class="bi bi-search"></i> Details</button>
+                                            <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['request_id'] ?>"><i class="bi bi-search"></i> Details</button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
