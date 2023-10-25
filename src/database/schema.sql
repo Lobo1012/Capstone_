@@ -169,6 +169,21 @@ CREATE TABLE archive_accounts (
   archived_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Archive Bookings
+CREATE TABLE archive_bookings (
+  booking_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  event_name VARCHAR(100) NOT NULL,
+  event_type VARCHAR(50) NOT NULL,
+  organization VARCHAR(100) NOT NULL,
+  description TEXT NOT NULL,
+  venue_name VARCHAR(100) NOT NULL,
+  event_started DATETIME NOT NULL,
+  event_ended DATETIME DEFAULT NULL,
+  bookedBy VARCHAR(100) NOT NULL,
+  role ENUM('department-head', 'outsider-renter') NOT NULL,
+  archived_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 -- Table Foreign Keys
 
 ALTER TABLE `customer_requests`

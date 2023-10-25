@@ -5,9 +5,10 @@
             <div class="col-sm-6">
                 <h1>Booking List</h1>
             </div>
+
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="home.php">Home</a></li>
+                    <li class="breadcrumb-item"><a href="../admin/home.php">Home</a></li>
                     <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
                     <li class="breadcrumb-item active">Booking List</li>
                 </ol>
@@ -28,14 +29,10 @@
                                 <tr>
                                     <th>Id</th>
                                     <th>Event Name</th>
-                                    <!-- <th>Event Type</th> -->
-                                    <!-- <th>Organization</th> -->
-                                    <!-- <th>Description</th> -->
                                     <th>Venue Name</th>
                                     <th>Event Started</th>
                                     <th>Event Ended</th>
                                     <th>Booked By</th>
-                                    <!-- <th>Role</th> -->
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -45,23 +42,16 @@
                                     <tr>
                                         <td><?= htmlspecialchars($booking['booking_id']) ?></td>
                                         <td><?= htmlspecialchars($booking['event_name']) ?></td>
-                                        <td><?//= htmlspecialchars($booking['event_type']) ?></td>
-                                        <td><?//= htmlspecialchars($booking['organization']) ?></td>
-                                        <td><?//= htmlspecialchars($booking['description']) ?></td>
                                         <td><?= htmlspecialchars($booking['venue_name']) ?></td>
                                         <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_started']))) ?></td>
                                         <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_ended']))) ?></td>
                                         <td><?= htmlspecialchars($booking['bookedBy']) ?></td>
-                                        <td><?//= htmlspecialchars($booking['role']) ?></td>
                                         <td>    
-                                            <button class="btn btn-secondary btn-sm details"><i class="bi bi-search"></i> Details</button>
-                                            <button class="btn btn-primary btn-sm edit"><i class="bi bi-pen-fill"></i> Edit</button>
-                                            <button class="btn btn-danger btn-sm delete"><i class="bi bi-trash-fill"></i> Delete</button>
+                                            <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['booking_id'] ?>"><i class="bi bi-search"></i> Details</button>
+                                            <button class="btn btn-danger btn-sm booking-delete" data-id="<?= $booking['booking_id'] ?>"><i class="bi bi-trash-fill"></i> Delete</button>
                                         </td>
                                     </tr>
-                                <?php endforeach; 
-                                
-                                ?>
+                                <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>

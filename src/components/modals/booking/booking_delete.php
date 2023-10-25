@@ -1,0 +1,38 @@
+<!-- Approver account delete -->
+<div class="modal fade" id="deleteBookingModal" tabindex="-1" role="dialog" aria-labelledby="deleteBooking"aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="deleteBooking"><b>Delete Booking Data</b></h4>
+                
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/booking/booking_delete.php" id="delete-form" method="POST">
+                    <input type="hidden" name="booking-id" class="id" value="<?= $booking['booking_id'] ?>">
+                    <input type="hidden" name="event-name" value="<?= $booking['event_name'] ?>">
+                    <input type="hidden" name="event-type" value="<?= $booking['event_type'] ?>">
+                    <input type="hidden" name="organization" value="<?= $booking['organization'] ?>">
+                    <input type="hidden" name="description" value="<?= $booking['description'] ?>">
+                    <input type="hidden" name="venue-name" value="<?= $booking['venue_name'] ?>">
+                    <input type="hidden" name="event-started" value="<?= $booking['event_started'] ?>">
+                    <input type="hidden" name="event-ended" value="<?= $booking['event_ended'] ?>">
+                    <input type="hidden" name="bookedBy" value="<?= $booking['bookedBy'] ?>">
+                    <input type="hidden" name="role" value="<?= $booking['role'] ?>">
+                </form>
+                    
+                <h5 class="bold description">Do you want to delete this data?</h5>
+            </div>
+                
+            <div class="modal-footer">
+                <!-- No button -->
+                <button class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
+                <!-- Yes Button -->
+                <button class="btn btn-danger btn-sm" form="delete-form">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -414,3 +414,46 @@ function getApproverRow(id) {
         });
     }
 });
+
+// Bookings Jquery Function
+$(function() {
+    // Display Booking Modal
+    $(document).on('click', '.booking-details', function(e) {
+        e.preventDefault();
+        $('#displayBookingModal').modal('show');
+        var id = $(this).data('id');
+        getApproverRow(id);
+    });
+    
+    // Delete Booking Modal
+    $(document).on('click', '.booking-delete', function(e) {
+        e.preventDefault();
+        $('#deleteBookingModal').modal('show');
+        var id = $(this).data('id');
+        getApproverRow(id);
+    });
+
+    // Display Booking Data
+    function getApproverRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/booking/booking_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').text(response.booking_id);
+                $('#display_event_name').text(response.event_name);
+                $('#display_event_type').text(response.event_type);
+                $('#display_organization').text(response.organization);
+                $('#display_discription').text(response.description);
+                $('#display_venue_name').text(response.venue_name);
+                $('#display_event_started').text(response.event_started);
+                $('#display_event_ended').text(response.event_ended);
+                $('#display_booked_by').text(response.bookedBy);
+                $('#display_role').text(response.role);
+            }
+        });
+    }
+});

@@ -93,3 +93,71 @@ function displayUserBookings(object $pdo): void {
         throw new Exception('Fetch Bookings Data Failed. Error: ' . $e->getMessage());
     }
 }
+
+/**
+ * Archive the deleted booking.
+ *
+ * @param object $pdo The database connection.
+ * @param string $booking_id The hidden booking_id input.
+ * @param string $event_name The hidden event name input.
+ * @param string $event_type The hidden event type input.
+ * @param string organization The hidden organization input.
+ * @param string $description The hidden description input.
+ * @param string $venue_name The hidden venue name input.
+ * @param string $event_started The hidden event started input.
+ * @param string $event_ended The hidden event ended input.
+ * @param string $booked_by The hidden booked by input.
+ * @param string $role The hidden role input.
+ * 
+ * @return bool Return true if booking archive successfully, otherwise return false.
+ * @throws Exception If there was an error querying the database.
+ */
+function archiveDeletedBooking(
+    object $pdo,
+    int $booking_id,
+    string $event_name,
+    string $event_type,
+    string $organization,
+    string $description,
+    string $venue_name,
+    string $event_started,
+    string $event_ended,
+    string $booked_by,
+    string $role
+): bool {
+    try {
+        $account_type = 'approver';
+        
+        $insert_query = <<<'SQL'
+            INSERT INTO archive_bookings (event_name, event_type, organization, description, venue_name, event_started, event_ended, bookedBy, role)
+            VALUES (:event_name, :event_type, :organization, :description, :venue_name, :event_started, :event_ended, :bookedBy, :role);
+        SQL;
+
+        // Insert the booking into archive_booking table.
+        $stmt = $pdo->prepare($insert_query);
+        $stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
+        $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
+        $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
+        $stmt->bindParam(':description', $description, PDO::PARAM_STR);
+        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+        $stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+        $stmt->bindParam(':bookedBy', $booked_by, PDO::PARAM_STR);
+        $stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $stmt->execute();
+
+        $delete_query = 'DELETE FROM bookings WHERE booking_id = :booking_id;';
+
+        // Delete the booking account.
+        $stmt = $pdo->prepare($delete_query);
+        $stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 1) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Archive Booking Query Failed. Error: ' . $e->getMessage());
+    }
+}
