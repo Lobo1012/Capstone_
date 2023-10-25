@@ -1,13 +1,13 @@
 <?php
 
-require_once __DIR__ . '/../../functions/session.php';
-require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/../../../functions/session.php';
+require_once __DIR__ . '/../../../../../database/conn.php';
 
 if (isset($_POST['id'])) {
     $id = (int)$_POST['id'];
 
     try {
-        $query = "SELECT * FROM customer_requests WHERE request_id = '$id'";
+        $query = "SELECT * FROM customer_requests INNER JOIN customers ON customer_requests.customer_id = customers.customer_id WHERE request_id = '$id'";
         $stmt = $pdo->prepare($query);
         $stmt->execute();
 
