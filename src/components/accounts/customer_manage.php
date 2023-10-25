@@ -31,9 +31,7 @@
                                     <th>Id</th>
                                     <th>Name</th>
                                     <th>Email</th>
-                                    <th>Contact</th>
                                     <!-- <th>Profile</th> -->
-                                    <th>Role</th>
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>
@@ -44,9 +42,9 @@
                                         <td><?= htmlspecialchars($customer['customer_id']) ?></td>
                                         <td><?= htmlspecialchars($customer['first_name']) . ' ' . htmlspecialchars($customer['last_name']) ?></td>
                                         <td><?= htmlspecialchars($customer['email']) ?></td>
-                                        <td><?= htmlspecialchars($customer['phone']) ?></td>
+                                        <!-- <td><?= htmlspecialchars($customer['phone']) ?></td> -->
                                         <!-- <td><img src="../assets/image/<?= $customer['profile'] ?>" w-15 h-15/></td> -->
-                                        <td><?= htmlspecialchars($customer['role']) ?></td>
+                                        <!-- <td><?= htmlspecialchars($customer['role']) ?></td> -->
 
                                         <!-- // Checks the status of the approval and displays a badge with the corresponding color. -->
                                         <?php if ($customer['status'] === 'active'): ?>
@@ -56,9 +54,9 @@
                                         <?php endif; ?>
                                         
                                         <td>
-                                            <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $customer['customer_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm editCustomerbtn" data-id="<?= $customer['customer_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm deleteCustomer_acc" data-id="<?= $customer['customer_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                            <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $customer['customer_id'] ?>" ><i class="bi bi-search"></i> Details</button>
+                                            <button class="btn btn-primary btn-sm editCustomerbtn" data-id="<?= $customer['customer_id'] ?>" ><i class="bi bi-pen-fill"></i> Edit</button>
+                                            <button class="btn btn-danger btn-sm deleteCustomer_acc" data-id="<?= $customer['customer_id'] ?>" ><i class="bi bi-trash-fill"></i> Delete</button>
                                         </td>
                                     </tr>
                                 <?php endforeach ?>

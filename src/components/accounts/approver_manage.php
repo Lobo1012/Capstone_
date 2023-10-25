@@ -32,8 +32,6 @@
                                     <th>Id</th>
                                     <th>Name</th>
                                     <th>Email</th>
-                                    <th>Contact</th>
-                                    <th>Role</th>
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>
@@ -44,9 +42,9 @@
                                         <td><?= htmlspecialchars($approver['approver_id']) ?></td>
                                         <td><?= htmlspecialchars($approver['first_name']) . ' ' . htmlspecialchars($approver['last_name']) ?></td>
                                         <td><?= htmlspecialchars($approver['email']) ?></td>
-                                        <td><?= htmlspecialchars($approver['phone']) ?></td>
+                                        <!-- <td><?= htmlspecialchars($approver['phone']) ?></td> -->
                                         <!-- <td><img src="../assets/image/<?= $approver['profile'] ?>" w-15 h-15/></td> -->
-                                        <td><?= htmlspecialchars($approver['role']) ?></td>
+                                        <!-- <td><?= htmlspecialchars($approver['role']) ?></td> -->
 
                                         <!-- // Checks the status of the approval and displays a badge with the corresponding color. -->
                                         <?php if ($approver['status'] === 'active'): ?>
@@ -56,9 +54,9 @@
                                         <?php endif; ?>
                                         
                                         <td>
-                                            <button class="btn btn-secondary btn-sm approver_details" data-id="<?= $approver['approver_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm editApproverbtn" data-id="<?= $approver['approver_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm deleteApprover_acc" data-id="<?= $approver['approver_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                            <button class="btn btn-secondary btn-sm approver_details" data-id="<?= $approver['approver_id'] ?> "><i class="bi bi-search"></i> Details</button>
+                                            <button class="btn btn-primary btn-sm editApproverbtn" data-id="<?= $approver['approver_id'] ?>" ><i class="bi bi-pen-fill"></i> Edit</button>
+                                            <button class="btn btn-danger btn-sm deleteApprover_acc" data-id="<?= $approver['approver_id'] ?>" ><i class="bi bi-trash-fill"></i> Delete</button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

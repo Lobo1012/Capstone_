@@ -382,3 +382,35 @@ $(function() {
         });
     }
 });
+
+$(function() {
+
+// Display Approver Modal //
+$(document).on('click', '.customer_details', function(e) {
+    e.preventDefault();
+    $('#displayApproval-list').modal('show');
+    var id = $(this).data('id');
+    getApproverRow(id);
+});
+function getApproverRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/approval/customer_approval/approve_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').text(response.customer_id);
+                $('#display_organization').text(response.organization);
+                $('#display_venue').text(response.venue_name);
+                $('#display_purpose').text(response.purpose);
+                $('#display_requestedby').text(response.phone);
+                $('#display_trequested').text(response.time_requested);
+                $('#display_tapproved').text(response.time_approved);
+                $('#display_trejected').text(response.time_rejected);
+                $('#display_approver').text(response.approver_id);
+            }
+        });
+    }
+});

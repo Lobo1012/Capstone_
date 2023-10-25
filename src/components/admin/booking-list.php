@@ -54,9 +54,9 @@
                                         <td><?= htmlspecialchars($booking['bookedBy']) ?></td>
                                         <td><?//= htmlspecialchars($booking['role']) ?></td>
                                         <td>    
-                                            <button class="btn btn-secondary btn-sm details" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm edit" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm delete" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                            <button class="btn btn-secondary btn-sm details"><i class="bi bi-search"></i> Details</button>
+                                            <button class="btn btn-primary btn-sm edit"><i class="bi bi-pen-fill"></i> Edit</button>
+                                            <button class="btn btn-danger btn-sm delete"><i class="bi bi-trash-fill"></i> Delete</button>
                                         </td>
                                     </tr>
                                 <?php endforeach; 

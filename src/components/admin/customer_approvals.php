@@ -28,13 +28,13 @@
                                 <tr>
                                     <th>Organization</th>
                                     <th>Venue</th>
-                                    <th>Purpose</th>
                                     <th>Status</th>
                                     <th>Request Duration</th>
                                     <th>Time Requested</th>
                                     <th>Time Approved</th>
                                     <th>Time Rejected</th>
                                     <th>Approver</th>
+                                    <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -42,7 +42,7 @@
                                     <tr>
                                         <td><?= htmlspecialchars($approval['organization']) ?></td>
                                         <td><?= htmlspecialchars($approval['venue_name']) ?></td>
-                                        <td><?= htmlspecialchars($approval['purpose']) ?></td>
+                                        <!-- <td><?= htmlspecialchars($approval['purpose']) ?></td> -->
 
                                         <?php if ($approval['status'] === 'pending'): ?>
                                             <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
@@ -73,6 +73,9 @@
                                         ?>
 
                                         <td><?= htmlspecialchars($approver_name) ?></td>
+                                        <td>    
+                                            <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['organization'] ?>"><i class="bi bi-search"></i> Details</button>
+                                        </td>
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>
