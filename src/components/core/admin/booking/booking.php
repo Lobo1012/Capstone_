@@ -98,18 +98,18 @@ function displayUserBookings(object $pdo): void {
  * Archive the deleted booking.
  *
  * @param object $pdo The database connection.
- * @param string $booking_id The hidden booking_id input.
- * @param string $event_name The hidden event name input.
- * @param string $event_type The hidden event type input.
- * @param string organization The hidden organization input.
- * @param string $description The hidden description input.
- * @param string $venue_name The hidden venue name input.
- * @param string $event_started The hidden event started input.
- * @param string $event_ended The hidden event ended input.
- * @param string $booked_by The hidden booked by input.
- * @param string $role The hidden role input.
+ * @param int $booking_id The booking ID to archive.
+ * @param string $event_name The event name.
+ * @param string $event_type The event type.
+ * @param string $organization The organization.
+ * @param string $description The event description.
+ * @param string $venue_name The venue name.
+ * @param string $event_started The event start date and time.
+ * @param string $event_ended The event end date and time.
+ * @param string $booked_by The user who booked the event.
+ * @param string $role The user's role.
  * 
- * @return bool Return true if booking archive successfully, otherwise return false.
+ * @return bool Return true if booking archive was successful, otherwise return false.
  * @throws Exception If there was an error querying the database.
  */
 function archiveDeletedBooking(
@@ -126,14 +126,15 @@ function archiveDeletedBooking(
     string $role
 ): bool {
     try {
-        $account_type = 'approver';
+        // Start a transaction.
+        $pdo->beginTransaction();
         
+        // Insert the booking into the archive_bookings table.
         $insert_query = <<<'SQL'
             INSERT INTO archive_bookings (event_name, event_type, organization, description, venue_name, event_started, event_ended, bookedBy, role)
             VALUES (:event_name, :event_type, :organization, :description, :venue_name, :event_started, :event_ended, :bookedBy, :role);
         SQL;
 
-        // Insert the booking into archive_booking table.
         $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
         $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
@@ -146,18 +147,19 @@ function archiveDeletedBooking(
         $stmt->bindParam(':role', $role, PDO::PARAM_STR);
         $stmt->execute();
 
+        // Delete the booking from the bookings table.
         $delete_query = 'DELETE FROM bookings WHERE booking_id = :booking_id;';
-
-        // Delete the booking account.
         $stmt = $pdo->prepare($delete_query);
         $stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
         $stmt->execute();
 
-        if ($stmt->rowCount() === 1) {
-            return true;
-        }
-        return false;
+        // Commit the transaction.
+        $pdo->commit();
+
+        return true;
     } catch (Exception $e) {
+        // Rollback the transaction in case of an error.
+        $pdo->rollback();
         throw new Exception('Archive Booking Query Failed. Error: ' . $e->getMessage());
     }
 }
