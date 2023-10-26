@@ -14,7 +14,7 @@ require_once __DIR__ . "/../components/approver/calendar.php";
 require_once __DIR__ . "/../components/modals/approver/approver_logout.php";
 require_once __DIR__ . "/../components/modals/modal.php";
 require_once __DIR__ . "/../components/core/admin/booking/booking_display.php";
-require_once __DIR__ . "/../components/approver/footer.php";
+require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/approver/wrapper_close.php";
 
 require_once __DIR__ . "/../components/scripts/scripts.php";

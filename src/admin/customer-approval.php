@@ -16,7 +16,7 @@ require_once __DIR__ . "/../components/admin/sidebar.php";
 require_once __DIR__ . "/../components/modals/approval-list/customer.php";
 require_once __DIR__ . "/../components/admin/customer_approvals.php";
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
-require_once __DIR__ . "/../components/admin/footer.php";
+require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
 
 require_once __DIR__ . "/../components/scripts/scripts.php";
