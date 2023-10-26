@@ -1,5 +1,5 @@
 <!-- Main sidebar container -->
-<aside data-overlayscrollbars-initialize class="main-sidebar sidebar-dark-primary">
+<aside class="main-sidebar sidebar-dark-primary">
     <!-- Profile Sidebar -->
     <a href="home.php" class="brand-link">
     <img src="../assets/image/4.png" alt="Profile approver" class="brand-image img-circle elevation-3" style="opacity: .8">
@@ -7,7 +7,7 @@
     </a>
 
     <!-- Sidebar menu links -->
-    <div id="target" class="sidebar overlayscrollbars" data-overlayscrollbars-initialize>
+    <div id="target" class="sidebar">
         <nav class="mt-2">
             <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
                 <li class="nav-header">Monitor</li>

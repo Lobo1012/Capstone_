@@ -122,10 +122,6 @@ ul ol {
   background: #fff;
 }
 
-::-webkit-scrollbar-thumb {
-  background-image: linear-gradient(#f8fafc,#93c5fd, #3b82f6, #2563eb);
-  border-radius: 5px;
-}
 
 dt {
   font-weight: 700;

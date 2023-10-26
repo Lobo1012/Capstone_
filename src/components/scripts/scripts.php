@@ -33,14 +33,13 @@
 <!-- Bootstrap file-->
 <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
 
-
-<!-- Load custom JS -->
+<!-- Load Custom Minified JS -->
 <script src="../dist/js/app.min.js"></script>  
 <script src="../dist/js/index.min.js"></script>
 <script src="../dist/js/fileinput.min.js"></script>
 <script src="../dist/js/custom_theme.min.js"></script>  
 <script src="../dist/js/datatable.min.js"></script>
 <script src="../dist/js/schedule.min.js"></script>
-<script src="../dist/js/modal.js"></script>
+<script src="../dist/js/modal.min.js"></script>
 <script src="../dist/js/select.min.js"></script>
 <script src="../dist/js/form.min.js"></script>
