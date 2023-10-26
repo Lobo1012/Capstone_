@@ -1,7 +1,5 @@
 <?php
 
-require_once __DIR__ . '/../scripts/scripts.php';
-
 // Login Success
 if (isset($_SESSION['login-success'])) {
   echo <<<HTML
