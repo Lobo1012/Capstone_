@@ -4,13 +4,6 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="displayBooking"><b>Booking Details</b></h4>
-<<<<<<< Updated upstream
-                
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <img src="../assets/icons/close.png" style="max-width:1rem;" alt="close">
-                </button>
-=======
->>>>>>> Stashed changes
             </div>
 
             <!-- Booking details -->
