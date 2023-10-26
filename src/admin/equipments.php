@@ -17,7 +17,9 @@ require_once __DIR__ . "/../components/admin/equipments.php";
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
 
 //Equipments list modal here
-require_once __DIR__ . "/../components/modals/equipments/equipments.php";
+require_once __DIR__ . "/../components/modals/equipments/equipments_add.php";
+require_once __DIR__ . "/../components/modals/equipments/equipments_edit.php";
+require_once __DIR__ . "/../components/modals/equipments/equipments_delete.php";
 require_once __DIR__ . "/../components/admin/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
 

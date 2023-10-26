@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-function serializeSelectedEquipments($selectedEquipments) {
-    /**
-     * This function serializes an array of selected equipment IDs into a comma-separated string.
-     *
-     * @param array $selectedEquipments An array of selected equipment IDs.
-     * @return string A comma-separated string of selected equipment IDs.
-     */
-    $serializedEquipments = implode(',', $selectedEquipments);
-    return $serializedEquipments;
+/**
+ * Serialize an array of selected equipments into a comma-separated string.
+ *
+ * @param array $selected_equipments An array of selected equipments to be serialized.
+ * @return string The serialized string containing selected equipments separated by commas.
+ */
+function serializeSelectedEquipments(array $selected_equipments): string {
+    $serialized_equipments = implode(',', $selected_equipments);
+    return $serialized_equipments;
 }
 
 /**
@@ -23,83 +23,72 @@ function serializeSelectedEquipments($selectedEquipments) {
  * @param string $description A description of the event.
  * @param string $event_type The type of event (e.g., meeting, conference, party).
  * @param string $venue_name The name of the venue where the event will be held.
- * @param string $serializedEquipments A comma-separated string of equipment IDs that are needed for the event.
+ * @param string $serialized_equipments A comma-separated string of equipment IDs that are needed for the event.
  * @param string $event_started The start date and time of the event.
  * @param string $event_ended The end date and time of the event.
  *
  * @return bool Returns true if the customer request is successfully created, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
+function createCustomerRequest(
+    object $pdo,
+    int $customer_id,
+    string $event_name, 
+    string $organization,
+    string $description,
+    string $event_type,
+    string $venue_name, 
+    string $serialized_equipments,
+    string $event_started,
+    string $event_ended
+): bool {
+    $date_time = new DateTime();
+    $customer_request_time = $date_time->format('Y-m-d H:i:s');
 
-function createCustomerRequest(object $pdo, int $customer_id, string $event_name, 
-    string $organization, string $description, string $event_type, string $venue_name, 
-    string $serializedEquipments, string $event_started, string $event_ended): bool
-{
     try {
-         // Start a transaction.
         $pdo->beginTransaction();
 
-         // Create the customer request.
-        $create_sql = <<<'SQL'
-            INSERT INTO customer_requests (organization, venue_name, description, customer_id, event_name, event_type, equipments, event_started, event_ended)
-            VALUES (:organization, :venue_name, :description, :customer_id, :event_name, :event_type, :equipments, :event_started, :event_ended);
+        $insert_query = <<<'SQL'
+            INSERT INTO customer_requests (customer_id, event_name, organization, description, event_type, venue_name, equipments, event_started, event_ended)
+            VALUES (:customer_id, :event_name, :organization, :description, :event_type, :venue_name, :equipments, :event_started, :event_ended);
         SQL;
 
-        $stmt = $pdo->prepare($create_sql);
-        $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
-        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $stmt->bindParam(':description', $description, PDO::PARAM_STR);
-        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_STR);
-        $stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
-        $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
-        $stmt->bindParam(':equipments', $serializedEquipments, PDO::PARAM_STR);
-        $stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
-        $stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
-
-        if (!$stmt->execute()) {
-             // Roll back the transaction and throw an exception.
-            $pdo->rollback();
-            throw new Exception('Create Customer Request Query Failed. Error: ' . $e->getMessage());
-        }
-        //set the customer request Time
-        $dateTime = new DateTime();
-        $customerRequestTime = $dateTime->format('Y-m-d H:i:s');
-
-         // Get the ID of the newly created customer request.
-        $customer_request_id = $pdo->lastInsertId();
-
-         // Update the customer's last_request timestamp.
-        $update_sql = <<<'SQL'
+        $update_query = <<<'SQL'
             UPDATE customers
             SET last_request = :last_request
             WHERE customer_id = :customer_id;
         SQL;
 
-        $stmt = $pdo->prepare($update_sql);
-        $stmt->bindParam(':last_request', $customerRequestTime, PDO::PARAM_STR);
-        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_STR);
+        $insert_stmt = $pdo->prepare($insert_query);
+        $update_stmt = $pdo->prepare($update_query);
 
-        if (!$stmt->execute()) {
-             // Roll back the transaction and throw an exception.
-            $pdo->rollback();
-            throw new Exception('Update Customer Last Request Query Failed. Error: ' . $e->getMessage());
+        $insert_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $insert_stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':description', $description, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':equipments', $serialized_equipments, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+
+        $update_stmt->bindParam(':last_request', $customer_request_time, PDO::PARAM_STR);
+        $update_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+
+        $insert_success = $insert_stmt->execute();
+        $update_success = $update_stmt->execute();
+
+        if ($insert_success && $update_success) {
+            $pdo->commit();
+            return true;
         }
-
-         // Commit the transaction.
-        $pdo->commit();
-
-         // Return true if the customer request was created successfully.
-        return true;
+        return false;
     } catch (Exception $e) {
-         // Roll back the transaction if an exception is thrown.
         $pdo->rollback();
-
-         // Throw the exception.
         throw new Exception('Create Customer Request Failed. Error: ' . $e->getMessage());
     }
 }
 
-    
 /**
  * Get customer pending requests.
  *
@@ -108,39 +97,53 @@ function createCustomerRequest(object $pdo, int $customer_id, string $event_name
  * @return array|null Returns the customer pending requests data if the query is successful, otherwise null.
  * @throws Exception If there was an error querying the database.
  */
-function getCustomerPendingRequests(object $pdo): array {
+function getCustomerPendingRequests(object $pdo): ?array {
+    $status = 'pending';
+
     try {
-        $status = 'pending';
+        $pdo->beginTransaction();
 
-        $get_sql = 'SELECT * FROM customer_requests where status = :status;';
+        $get_query = 'SELECT * FROM customer_requests WHERE status = :status;';
 
-        $stmt = $pdo->prepare($get_sql);
-        $stmt = $pdo->bindParam(':status', $status, PDO::PARAM_STR);
-        $stmt->execute();
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        if ($get_success) {
+            $pdo->commit();
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return null;
     } catch (Exception $e) {
+        $pdo->rollback();
         throw new Exception('Get Customer Pending Requests Query Failed. Error: ' . $e->getMessage());
     }
 }
 
 /**
- * Get customer requests.
+ * Get customer pending requests.
  *
  * @param object $pdo The database connection.
  * 
- * @return array|null Returns the customer requests data if the query is successful, otherwise null.
+ * @return array|null Returns the customer pending requests data if the query is successful, otherwise null.
  * @throws Exception If there was an error querying the database.
  */
-function getCustomerRequests(object $pdo): array {
+function getCustomerRequests(object $pdo): ?array {
     try {
-        $get_sql = 'SELECT * FROM customer_requests;';
-        
-        $stmt = $pdo->prepare($get_sql);
-        $stmt->execute();
+        $pdo->beginTransaction();
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $get_query = 'SELECT * FROM customer_requests;';
+
+        $get_stmt = $pdo->prepare($get_query);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            $pdo->commit();
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return null;
     } catch (Exception $e) {
+        $pdo->rollback();
         throw new Exception('Get Customer Requests Query Failed. Error: ' . $e->getMessage());
     }
 }
@@ -156,27 +159,32 @@ function getCustomerRequests(object $pdo): array {
  * @throws Exception If there was an error querying the database.
  */
 function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id): bool {
-    try {
-        $new_status = 'approved';
-        $time_approved = 'CURRENT_TIMESTAMP';
+    $new_status = 'approved';
+    $time_approved = 'CURRENT_TIMESTAMP';
 
-        $sql = <<<'SQL'
+    try {
+        $pdo->beginTransaction();
+
+        $update_query = <<<'SQL'
             UPDATE customer_requests
             SET status = :new_status, time_approved = :time_approved, approver_id = :approver_id
             WHERE customer_id = :approve_id;
         SQL;
 
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':new_status',  $new_status, PDO::PARAM_STR);
-        $stmt->bindParam(':time_approved',  $time_approved, PDO::PARAM_STR);
-        $stmt->bindParam(':approve_id', $approve_id, PDO::PARAM_INT);
-        $stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
+        $update_stmt = $pdo->prepare($update_query);
+        $update_stmt->bindParam(':new_status',  $new_status, PDO::PARAM_STR);
+        $update_stmt->bindParam(':time_approved',  $time_approved, PDO::PARAM_STR);
+        $update_stmt->bindParam(':approve_id', $approve_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
+        $update_success = $update_stmt->execute();
 
-        if ($stmt->execute()) {
+        if ($update_success) {
+            $pdo->commit();
             return true;
         }
         return false;
     } catch (Exception $e) {
+        $pdo->rollback();
         throw new Exception('Approve Customer Request Query Failed. Error: ' . $e->getMessage());
     }
 }
@@ -191,27 +199,32 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id):
  * @throws Exception If there was an error querying the database.
  */
 function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id): bool {
-    try {
-        $new_status = 'rejected';
-        $time_dissapproved = 'CURRENT_TIMESTAMP';
+    $new_status = 'rejected';
+    $time_dissapproved = 'CURRENT_TIMESTAMP';
 
-        $sql = <<<'SQL'
+    try {
+        $pdo->beginTransaction();
+
+        $update_query = <<<'SQL'
             UPDATE customer_requests
             SET status = :new_status, time_rejected = :time_rejected, approver_id = :approver_id
             WHERE customer_id = :id;
         SQL;
 
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':new_status',  $new_status, PDO::PARAM_STR);
-        $stmt->bindParam(':time_rejected',  $time_dissapproved, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $reject_id, PDO::PARAM_INT);
-        $stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
+        $update_stmt = $pdo->prepare($update_query);
+        $update_stmt->bindParam(':new_status',  $new_status, PDO::PARAM_STR);
+        $update_stmt->bindParam(':time_rejected',  $time_dissapproved, PDO::PARAM_STR);
+        $update_stmt->bindParam(':id', $reject_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
+        $update_success = $update_stmt->execute();
 
-        if ($stmt->execute()) {
+        if ($update_success) {
+            $pdo->commit();
             return true;
         }
         return false;
     } catch (Exception $e) {
+        $pdo->rollback();
         throw new Exception('Reject Customer Request Query Failed. Error: ' . $e->getMessage());
     }
 }
@@ -224,46 +237,59 @@ function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id): b
  * @return void
  * @throws Exception If there was an error querying the database.
  */
-function getCustomerRequestById(object $pdo): array {
+function getCustomerRequestById(object $pdo): ?array {
+    $customer_id = $_SESSION['customer_id'];
+
     try {
-        $customer_id = $_SESSION['customer_id'];
+        $pdo->beginTransaction();
+
+        $get_query = 'SELECT * FROM customer_requests WHERE customer_id = :customer_id;';
     
-        $sql = 'SELECT * FROM customer_requests WHERE customer_id = :customer_id;';
-    
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
-        $stmt->execute();
-    
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        } catch (Exception $e) {
-        throw new Exception('Get Customer Request Query Failed. Error: ' . $e->getMessage());
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            $pdo->commit();
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
         }
+        return null;
+    } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get Customer Request Query Failed. Error: ' . $e->getMessage());
     }
-    
+}  
 
 /**
  * Get approver name.
  *
  * @param object $pdo The database connection.
- * @param object $pdo The approver Id.
+ * @param int $approver_id The approver Id.
  *
  * @return string The full name of the approver, otherwise empty string.
  * @throws Exception If there was an error querying the database.
  */
 function getApproverName(object $pdo, int $approver_id): string {
     try {
-        $fetch_query = 'SELECT first_name, last_name FROM customer_requests WHERE id = :approver_id;';
+        $pdo->beginTransaction();
 
-        $stmt = $pdo->prepare($fetch_query);
-        $stmt->bindParam(':approver_id', $approver_id);
-        $stmt->execute();
+        $get_query = 'SELECT first_name, last_name FROM customer_requests WHERE id = :approver_id;';
 
-        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':approver_id', $approver_id);
 
-        $fullname = $result['first_name'] . ' ' . $result['last_name'];
+        if ($get_stmt->execute()) {
+            $get_success = $get_stmt->fetch(PDO::FETCH_ASSOC);
 
-        return $fullname;
+            if ($get_success) {
+                $fullname = $get_success['first_name'] . ' ' . $get_success['last_name'];
+                $pdo->commit();
+                return $fullname;
+            }
+        }
+        return '';
     } catch (Exception $e) {
+        $pdo->rollback();
         throw new Exception('Get Approver Name Query Failed. Error: ' . $e->getMessage());
     }
 }
