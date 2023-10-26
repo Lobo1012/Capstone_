@@ -3,7 +3,11 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Display Booking Data</b></h4>
+                <h4 class="modal-title" id="displayBooking"><b>Booking Details</b></h4>
+                
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
 
             <!-- Booking details -->
@@ -38,11 +42,6 @@
                         <dd id="display_role"></dd>
                     </dl>
                 </div>
-            </div>
-            
-            <div class="modal-footer">
-                <!-- Close button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
             </div>
         </div>
     </div>

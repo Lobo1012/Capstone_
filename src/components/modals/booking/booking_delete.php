@@ -3,9 +3,9 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="deleteBooking"><b>Delete Booking Data</b></h4>
+                <h4 class="modal-title" id="deleteBooking"><b>Confirm Booking Deletion</b></h4>
                 
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
             </div>
@@ -24,7 +24,7 @@
                     <input type="hidden" name="role" value="<?= $booking['role'] ?>">
                 </form>
                     
-                <h5 class="bold description">Do you want to delete this data?</h5>
+                <h5 class="bold description py-3">Are you sure you want to delete this booking?</h5>
             </div>
                 
             <div class="modal-footer">
