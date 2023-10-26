@@ -23,7 +23,7 @@ CREATE TABLE department_users (
   email VARCHAR(100) UNIQUE NOT NULL, 
   phone VARCHAR(30) UNIQUE NOT NULL, 
   password VARCHAR(255) NOT NULL,
-  department_name VARCHAR(255) NOT NULL, 
+  department_name VARCHAR(255) NOT NULL,
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'department-head', 
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', 
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

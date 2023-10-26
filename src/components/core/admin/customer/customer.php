@@ -111,5 +111,3 @@ function archiveDeletedCustomer(
         throw new Exception('Delete User Query Failed. Error: ' . $e->getMessage());
     }
 }
-
-?>

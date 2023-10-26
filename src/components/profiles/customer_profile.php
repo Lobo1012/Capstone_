@@ -30,7 +30,7 @@
                     alt="Maxwell Admin">
                 </div>
                 <label for="fileUpload" class="file-upload btn btn-primary btn-sm shadow">
-                  <i class="bi bi-cloud-arrow-up-fill"></i>Upload photo<input id="fileUpload" type="file">
+                  <i class="bi bi-cloud-arrow-up-fill"></i> Upload Photo<input id="fileUpload" type="file">
                 </label>
               </div>
             </div>
@@ -40,7 +40,7 @@
       <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 col-12">
         <div class="card shadow h-100 rounded-lg">
           <div class="card-body">
-            <div class="row gutters">
+            <div div class="row gutters">
               <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                 <h6 class="mb-3 text-primary">Personal Details</h6>
               </div>
@@ -105,10 +105,8 @@
             <div class="row gutters">
               <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                 <div class="text-right">
-                  <!-- Cancel button -->
-                  <button type="button" id="submit" class="btn btn-default btn-sm">Cancel</button>
                   <!-- Update button -->
-                  <button type="button" id="submit" class="btn btn-primary btn-sm update_profile">Update</button>
+                  <button class="btn btn-primary btn-sm update_profile" data-id="<?= $_SESSION['customer_id'] ?>">Update</button>
                 </div>
               </div>
             </div>
