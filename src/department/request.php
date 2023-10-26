@@ -9,7 +9,7 @@ require_once __DIR__ . "/../components/core/admin/approval/department_approval/a
 require_once __DIR__ . "/../components/core/admin/venue/venue.php";
 require_once __DIR__ . "/../components/core/admin/eventTypes/eventTypes.php";
 require_once __DIR__ . "/../components/core/admin/equipments/equipments.php";
-require_once __DIR__ . "/../components/department/head.php";
+require_once __DIR__ . "/../components/department/header.php";
 
 require_once __DIR__ . "/../components/department/wrapper_open.php";
 require_once __DIR__ . "/../components/department/navbar.php";

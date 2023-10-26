@@ -6,7 +6,7 @@ require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/approver/approver_not_logged_in.php";
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/admin/approval/department_approval/approval.php";
-require_once __DIR__ . "/../components/approver/head.php";
+require_once __DIR__ . "/../components/approver/header.php";
 
 require_once __DIR__ . "/../components/approver/wrapper_open.php";
 require_once __DIR__ . "/../components/approver/navbar.php";
