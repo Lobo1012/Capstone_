@@ -2,7 +2,7 @@
 
 $title = 'Admin Info';
 
-require_once __DIR__ . "/../components/admin/head.php";
+require_once __DIR__ . "/../components/admin/header.php";
 
 require_once __DIR__ . "/../components/admin/wrapper_open.php";
 require_once __DIR__ . "/../components/admin/navbar.php";

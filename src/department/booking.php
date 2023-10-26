@@ -7,7 +7,7 @@ require_once __DIR__ . "/../components/core/auth/department/department_not_logge
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/admin/booking/booking.php";
 require_once __DIR__ . "/../components/core/admin/venue/venue.php";
-require_once __DIR__ . "/../components/department/head.php";
+require_once __DIR__ . "/../components/department/header.php";
 
 require_once __DIR__ . "/../components/department/wrapper_open.php";
 require_once __DIR__ . "/../components/department/navbar.php";

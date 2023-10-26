@@ -5,7 +5,7 @@ $title = 'My Account';
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/department/department_not_logged_in.php";
 require_once __DIR__ . "/../database/conn.php";
-require_once __DIR__ . "/../components/department/head.php";
+require_once __DIR__ . "/../components/department/header.php";
 
 
 require_once __DIR__ . "/../components/department/wrapper_open.php";
