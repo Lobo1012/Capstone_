@@ -8,7 +8,7 @@ require_once __DIR__ . '/approval.php';
 // Approving request handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $approve_id = (int)$_POST['approve_id'];
-    $approver_id = (int)$_SESSION['appprover_id'];
+    $approver_id = (int)$_SESSION['approver_id'];
 
     try {
         // Attempt to approve a request.
@@ -16,7 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
             // Redirect back to the request approval page if approving success.;
-            redirectWithMessage('data_success', 'Request Approved!', '../../../../../approver/customer_requests.php');
+            redirectWithMessage('data_success', 'Customer Request Approved! Approval Token Has been Sent to Customer!', '../../../../../approver/customer_requests.php');
+        }else{
+            redirectWithMessage('data_error', 'Request Approve Error!', '../../../../../approver/customer_requests.php');
         }
     } catch(Exception $e) {
         // throw and error message if approving request fails.

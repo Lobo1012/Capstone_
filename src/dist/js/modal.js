@@ -57,30 +57,6 @@ $(function() {
         getRow(id);
     });
 
-    // Approved //
-    $(document).on('click', '.approveBtn', function(e) {
-        e.preventDefault();
-        $('#approveModal').modal('show');
-            $tr = $(this).closest('tr');
-            var data = $tr.children("td").map(function () {
-                return $(this).text();
-            }).get();
-            console.log(data);
-            $('#approve_id').val(data[0]);
-    });
-
-    // Disapproved //
-    $(document).on('click', '.disapproveBtn', function(e) {
-        e.preventDefault();
-        $('#disapproveModal').modal('show');
-            $tr = $(this).closest('tr');
-            var data = $tr.children("td").map(function () {
-                return $(this).text();
-            }).get();
-            console.log(data);
-            $('#disapprove_id').val(data[0]);
-    });
-    
     
 });
 
@@ -385,6 +361,22 @@ $(function() {
 
 $(function() {
 
+    // Approved //
+    $(document).on('click', '.approveBtn', function(e) {
+        e.preventDefault();
+        $('#approveModal').modal('show');
+        var id = $(this).data('id');
+        getCustomerApprovalRow(id);
+    });
+
+    // Disapproved //
+    $(document).on('click', '.disapproveBtn', function(e) {
+        e.preventDefault();
+        $('#disapproveModal').modal('show');
+        var id = $(this).data('id');
+        getCustomerApprovalRow(id);
+    });
+
 // Display Customer Approval Modal //
 $(document).on('click', '.customer_details', function(e) {
     e.preventDefault();
@@ -401,7 +393,7 @@ function getCustomerApprovalRow(id) {
             },
             dataType: 'json',
             success: function(response) {
-                $('.id').text(response.request_id);
+                $('.id').val(response.request_id);
                 $('#display_organization').text(response.organization);
                 $('#display_eventname').text(response.event_name);
                 $('#display_venue').text(response.venue_name);

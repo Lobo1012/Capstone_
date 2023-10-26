@@ -38,7 +38,6 @@ function createCustomerRequest(
     string $description,
     string $event_type,
     string $venue_name, 
-    string $serialized_equipments,
     string $event_started,
     string $event_ended
 ): bool {
@@ -49,8 +48,8 @@ function createCustomerRequest(
         $pdo->beginTransaction();
 
         $insert_query = <<<'SQL'
-            INSERT INTO customer_requests (customer_id, event_name, organization, description, event_type, venue_name, equipments, event_started, event_ended)
-            VALUES (:customer_id, :event_name, :organization, :description, :event_type, :venue_name, :equipments, :event_started, :event_ended);
+            INSERT INTO customer_requests (customer_id, event_name, organization, description, event_type, venue_name, event_started, event_ended)
+            VALUES (:customer_id, :event_name, :organization, :description, :event_type, :venue_name, :event_started, :event_ended);
         SQL;
 
         $update_query = <<<'SQL'
@@ -68,7 +67,6 @@ function createCustomerRequest(
         $insert_stmt->bindParam(':description', $description, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
         $insert_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':equipments', $serialized_equipments, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
 
@@ -160,34 +158,37 @@ function getCustomerRequests(object $pdo): array {
  */
 function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id): bool {
     $new_status = 'approved';
-    $time_approved = 'CURRENT_TIMESTAMP';
-
-    try {
+    $time_approved = date('Y-m-d H:i:s');
+    $approval_token = bin2hex(random_bytes(8));
+    
+        try {
         $pdo->beginTransaction();
-
+    
         $update_query = <<<'SQL'
             UPDATE customer_requests
-            SET status = :new_status, time_approved = :time_approved, approver_id = :approver_id
-            WHERE customer_id = :approve_id;
+            SET status = :new_status, time_approved = :time_approved, approve_token = :approval_token, approver_id = :approver_id
+            WHERE request_id = :approve_id;
         SQL;
-
+    
         $update_stmt = $pdo->prepare($update_query);
-        $update_stmt->bindParam(':new_status',  $new_status, PDO::PARAM_STR);
-        $update_stmt->bindParam(':time_approved',  $time_approved, PDO::PARAM_STR);
         $update_stmt->bindParam(':approve_id', $approve_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':new_status', $new_status, PDO::PARAM_STR);
+        $update_stmt->bindParam(':time_approved', $time_approved, PDO::PARAM_STR);
+        $update_stmt->bindParam(':approval_token', $approval_token, PDO::PARAM_STR);
         $update_stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
         $update_success = $update_stmt->execute();
-
+    
         if ($update_success) {
             $pdo->commit();
             return true;
         }
         return false;
-    } catch (Exception $e) {
+        } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Approve Customer Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Approving Request Failed. Error: ' . $e->getMessage());
+        }
     }
-}
+    
 
 /**
  * Dissapprove customer request.

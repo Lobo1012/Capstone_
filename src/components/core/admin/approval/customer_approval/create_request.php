@@ -13,9 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $venue_name = $_POST['venue_name'];
     $event_name = $_POST['event_name'];
     $event_type = $_POST['event_type'];
-    $selectedEquipments = $_POST['equipments'];
-    // Serialize the selected equipments into a string.
-    $serializedEquipments = serializeSelectedEquipments($selectedEquipments);
     $description = $_POST['description'];
     $event_started = $_POST['event_started'];
     $event_ended = $_POST['event_ended'];
@@ -30,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to create a request if validation passes.
-            $success = createCustomerRequest($pdo, $customer_id, $event_name, $organization, $description, $event_type, $venue_name, $serializedEquipments, $event_started, $event_ended);
+            $success = createCustomerRequest($pdo, $customer_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended);
 
             if ($success === true) {
                 // Calculate the end time for the countdown (172800 seconds = 48 hours).

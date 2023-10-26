@@ -144,7 +144,6 @@ function validateApprovalTime($event_started, $event_ended): string {
  * @return string Returns a message indicating whether the customer has made a request in the past 24 hours.
  */
 function hasCustomerMadeRequestInPast24Hours($pdo, $customer_id): string {
-
     // Get the timestamp of the customer's last request.
     $sql = 'SELECT last_request FROM customers WHERE customer_id = :customer_id';
     $stmt = $pdo->prepare($sql);
@@ -152,19 +151,21 @@ function hasCustomerMadeRequestInPast24Hours($pdo, $customer_id): string {
     $stmt->execute();
     $lastRequestTimestamp = $stmt->fetchColumn();
 
-    // If the last_request is empty, close the function and return ''.
+    // If the last_request is empty, the customer has not made a request before.
     if (empty($lastRequestTimestamp)) {
-        return '';
+        return ''; // You can return an empty string or any other appropriate response.
     }
 
     // Get the current timestamp.
-    $dateTime = new DateTime();
-    $currentTimestamp = $dateTime->format('Y-m-d H:i:s');
+    $currentTimestamp = time(); // Get the current Unix timestamp.
 
-    // If the customer's last request was in the past 24 hours, return `true`. Otherwise, return `false`.
-    if ($currentTimestamp - $lastRequestTimestamp < 24 * 60 * 60) {
+    // Calculate the difference between the current time and the last request time in seconds.
+    $timeDifference = $currentTimestamp - strtotime($lastRequestTimestamp);
+
+    // If the time difference is less than 24 hours (24 hours * 3600 seconds), return an error message.
+    if ($timeDifference < 24 * 3600) {
         return 'You have already made a request today. Please try again tomorrow.';
     } else {
-        return '';
+        return ''; // The customer can make a new request.
     }
 }

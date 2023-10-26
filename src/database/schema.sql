@@ -64,13 +64,13 @@ CREATE TABLE customer_requests (
   description TEXT NOT NULL,
   event_type VARCHAR(50) NOT NULL,
   venue_name VARCHAR(50) NOT NULL,
-  equipments VARCHAR(255) NULL,
   event_started DATETIME NOT NULL,
   event_ended DATETIME DEFAULT NULL,
   status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP NULL,
   time_rejected TIMESTAMP NULL,
+  approve_token VARCHAR(50) NULL,
   approver_id INT
 );
 
@@ -83,13 +83,13 @@ CREATE TABLE department_requests (
   description TEXT NOT NULL,
   event_type VARCHAR(50) NOT NULL,
   venue_name VARCHAR(50) NOT NULL,
-  equipments VARCHAR(255) NULL,
   event_started DATETIME NOT NULL,
   event_ended DATETIME DEFAULT NULL,
   status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP NULL,
   time_rejected TIMESTAMP NULL,
+  approve_token VARCHAR(50) NULL,
   approver_id INT
 );
 
@@ -101,6 +101,7 @@ CREATE TABLE bookings (
   organization VARCHAR(100) NOT NULL,
   description TEXT NOT NULL,
   venue_name VARCHAR(100) NOT NULL,
+  equipment_id int NULL,
   event_started DATETIME NOT NULL,
   event_ended DATETIME DEFAULT NULL,
   bookedBy VARCHAR(100) NOT NULL,

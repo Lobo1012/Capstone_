@@ -13,7 +13,7 @@
             <div class="modal-body">
                 <form action="../components/core/admin/approval/customer_approval/approve_request.php" id="approve-request-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="hidden" name="approve_id" id="approve_id">
+                    <input type="hidden" name="approve_id" class="id">
                 </form>
                     
                 <p>Do you want to approve this request?</p>
@@ -44,7 +44,7 @@
             <div class="modal-body">
                 <form action="../components/core/admin/approval/customer_approval/reject_request.php" id="reject-request-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="hidden" name="reject_id" id="reject_id">
+                    <input type="hidden" name="reject_id" class="id">
                 </form>
                     
                 <h4>Do you want to reject this request?</h4>
