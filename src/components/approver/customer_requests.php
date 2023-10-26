@@ -29,9 +29,8 @@
                                     <th>ID</th>
                                     <th>Organization</th>
                                     <th>Venue</th>
-                                    <th>Purpose</th>
                                     <th>Status</th>
-                                    <th>Request Duration</th>
+                                    <th>Requester</th>
                                     <th>Time Requested</th>
                                     <th>Actions</th>
                                 </tr>
@@ -42,7 +41,6 @@
                                         <td><?= htmlspecialchars($approval['request_id']) ?></td>
                                         <td><?= htmlspecialchars($approval['organization']) ?></td>
                                         <td><?= htmlspecialchars($approval['venue_name']) ?></td>
-                                        <td><?= htmlspecialchars($approval['purpose']) ?></td>
 
                                         <?php if ($approval['status'] === 'pending'): ?>
                                             <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
@@ -51,13 +49,23 @@
                                         <?php elseif ($approval['status'] === 'rejected'): ?>
                                             <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
                                         <?php endif; ?>
+                                        
+                                        <?php    
+                                            $customer_id = $approval['customer_id'];   
+                                            if ($customer_id === null) {
+                                                $customer_name = 'N/A';
+                                            } else {
+                                                $customer_name = getCustomerName($pdo, $customer_id);
+                                            }
+                                        ?>
 
-                                        <td><?= htmlspecialchars('2 days') ?></td>
+                                        <td><?= htmlspecialchars($customer_name) ?></td>
                                         <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td>
                                         
                                         <td>
-                                            <button type="submit" class="btn btn-success btn-sm approve mx-1 approveBtn" data-id="<?= $approval['request_id'] ?>" title="Approve"><i class="bi bi-hand-thumbs-up-fill"></i></button>
-                                            <button type="submit" class="btn btn-danger btn-sm approve mx-1 disapproveBtn" data-id="<?= $approval['request_id'] ?>" title="Dissapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
+                                            <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['request_id'] ?>"><i class="bi bi-search"></i> Details</button>
+                                            <button  class="btn btn-success btn-sm approve mx-1 approveBtn" data-id="<?= $approval['request_id'] ?>" ><i class="bi bi-hand-thumbs-up-fill"></i>Approve</button>
+                                            <button  class="btn btn-danger btn-sm approve mx-1 disapproveBtn" data-id="<?= $approval['request_id'] ?>" ><i class="bi bi-hand-thumbs-down-fill"></i>Reject</button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

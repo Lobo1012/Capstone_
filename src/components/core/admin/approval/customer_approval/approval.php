@@ -273,7 +273,7 @@ function getApproverName(object $pdo, int $approver_id): string {
     try {
         $pdo->beginTransaction();
 
-        $get_query = 'SELECT first_name, last_name FROM customer_requests WHERE id = :approver_id;';
+        $get_query = 'SELECT first_name, last_name FROM approvers WHERE id = :approver_id;';
 
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':approver_id', $approver_id);
@@ -291,5 +291,40 @@ function getApproverName(object $pdo, int $approver_id): string {
     } catch (Exception $e) {
         $pdo->rollback();
         throw new Exception('Get Approver Name Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+
+/**
+ * Get approver name.
+ *
+ * @param object $pdo The database connection.
+ * @param int $approver_id The approver Id.
+ *
+ * @return string The full name of the approver, otherwise empty string.
+ * @throws Exception If there was an error querying the database.
+ */
+function getCustomerName(object $pdo, int $customer_id): string {
+    try {
+        $pdo->beginTransaction();
+
+        $get_query = 'SELECT first_name, last_name FROM customers WHERE customer_id = :customer_id;';
+
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':customer_id', $customer_id);
+
+        if ($get_stmt->execute()) {
+            $get_success = $get_stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($get_success) {
+                $fullname = $get_success['first_name'] . ' ' . $get_success['last_name'];
+                $pdo->commit();
+                return $fullname;
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get Customer Name Query Failed. Error: ' . $e->getMessage());
     }
 }

@@ -403,12 +403,16 @@ function getCustomerApprovalRow(id) {
             success: function(response) {
                 $('.id').text(response.request_id);
                 $('#display_organization').text(response.organization);
+                $('#display_eventname').text(response.event_name);
                 $('#display_venue').text(response.venue_name);
-                $('#display_purpose').text(response.purpose);
-                $('#display_requestedby').text(response.phone);
+                $('#display_description').text(response.description);
+                $('#display_requestedby').text(response.first_name);
                 $('#display_trequested').text(response.time_requested);
                 $('#display_tapproved').text(response.time_approved);
                 $('#display_trejected').text(response.time_rejected);
+                $('#display_tstarted').text(response.event_started);
+                $('#display_tended').text(response.event_ended);
+                $('#display_equipments').text(response.equipments);
                 $('#display_approver').text(response.approver_id);
             }
         });
