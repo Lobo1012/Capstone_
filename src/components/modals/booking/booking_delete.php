@@ -5,8 +5,8 @@
             <div class="modal-header">
                 <h4 class="modal-title" id="deleteBooking"><b>Confirm Booking Deletion</b></h4>
                 
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close" title="Close">
-                    <span aria-hidden="true">&times;</span>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <img src="../assets/icons/close.png" style="max-width:1rem;" alt="close">
                 </button>
             </div>
 

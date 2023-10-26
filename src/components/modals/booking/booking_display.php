@@ -6,7 +6,7 @@
                 <h4 class="modal-title" id="displayBooking"><b>Booking Details</b></h4>
                 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                    <img src="../assets/icons/close.png" style="max-width:1rem;" alt="close">
                 </button>
             </div>
 
