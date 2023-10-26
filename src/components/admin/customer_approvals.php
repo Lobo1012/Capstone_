@@ -29,10 +29,6 @@
                                     <th>Organization</th>
                                     <th>Venue</th>
                                     <th>Status</th>
-                                    <th>Request Duration</th>
-                                    <th>Time Requested</th>
-                                    <th>Time Approved</th>
-                                    <th>Time Rejected</th>
                                     <th>Approver</th>
                                     <th>Actions</th>
                                 </tr>
@@ -52,15 +48,15 @@
                                             <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
                                         <?php endif; ?>
 
-                                        <td><?= '2 days<?= ' ?></td>
-                                        <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td>
+                                        <!-- <td><?= '2 days<?= ' ?></td> -->
+                                        <!-- <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td> -->
 
                                         <?php if ($approval['time_approved'] && $approval['time_rejected'] !== null): ?>
-                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_approved']))) ?></td>
-                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_rejected']))) ?></td>
+                                            <!-- <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_approved']))) ?></td> -->
+                                            <!-- <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_rejected']))) ?></td> -->
                                         <?php else: ?>
-                                            <td></td>
-                                            <td></td>
+                                            <!-- <td></td> -->
+                                            <!-- <td></td> -->
                                         <?php endif; ?>
 
                                         <?php    

@@ -30,8 +30,6 @@
                                     <th>Id</th>
                                     <th>Event Name</th>
                                     <th>Venue Name</th>
-                                    <th>Event Started</th>
-                                    <th>Event Ended</th>
                                     <th>Booked By</th>
                                     <th>Actions</th>
                                 </tr>
@@ -43,8 +41,8 @@
                                         <td><?= htmlspecialchars($booking['booking_id']) ?></td>
                                         <td><?= htmlspecialchars($booking['event_name']) ?></td>
                                         <td><?= htmlspecialchars($booking['venue_name']) ?></td>
-                                        <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_started']))) ?></td>
-                                        <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_ended']))) ?></td>
+                                        <!-- <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_started']))) ?></td> -->
+                                        <!-- <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_ended']))) ?></td> -->
                                         <td><?= htmlspecialchars($booking['bookedBy']) ?></td>
                                         <td>    
                                             <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['booking_id'] ?>"><i class="bi bi-search"></i> Details</button>
