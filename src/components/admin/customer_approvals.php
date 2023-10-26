@@ -28,8 +28,8 @@
                                 <tr>
                                     <th>Organization</th>
                                     <th>Venue</th>
-                                    <th>Status</th>
                                     <th>Approver</th>
+                                    <th>Status</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -38,6 +38,16 @@
                                     <tr>
                                         <td><?= htmlspecialchars($approval['organization']) ?></td>
                                         <td><?= htmlspecialchars($approval['venue_name']) ?></td>
+                                        <?php    
+                                            $approver_id = $approval['approver_id'];   
+                                            if ($approver_id === null) {
+                                                $approver_name = 'N/A';
+                                            } else {
+                                                $approver_name = getApproverName($pdo, $approver_id);
+                                            }
+                                        ?>
+
+                                        <td><?= htmlspecialchars($approver_name) ?></td>
                                         <!-- <td><?= htmlspecialchars($approval['purpose']) ?></td> -->
 
                                         <?php if ($approval['status'] === 'pending'): ?>
@@ -58,17 +68,6 @@
                                             <!-- <td></td> -->
                                             <!-- <td></td> -->
                                         <?php endif; ?>
-
-                                        <?php    
-                                            $approver_id = $approval['approver_id'];   
-                                            if ($approver_id === null) {
-                                                $approver_name = 'N/A';
-                                            } else {
-                                                $approver_name = getApproverName($pdo, $approver_id);
-                                            }
-                                        ?>
-
-                                        <td><?= htmlspecialchars($approver_name) ?></td>
                                         <td>    
                                             <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['request_id'] ?>"><i class="bi bi-search"></i> Details</button>
                                         </td>
