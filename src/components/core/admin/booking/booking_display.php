@@ -8,7 +8,7 @@ try {
     while ($row = $bookings->fetch(PDO::FETCH_ASSOC)) {
         $row['sdate'] = date('F d, Y h:i A', strtotime($row['event_started']));
         $row['edate'] = date('F d, Y h:i A', strtotime($row['event_ended']));
-        $sched_res[$row['id']] = $row;
+        $sched_res[$row['booking_id']] = $row;
     }
 } catch (Exception $e) {
     throw new Exception('Fetch Booking Failed. Error: ' . $e->getMessage());
