@@ -71,12 +71,14 @@ function customerLogin(object $pdo, string $email, string $password): bool {
 
         if ($customer && password_verify($password, $customer['password'])) {
             session_regenerate_id();
+            $_SESSION['customer_name'] = $customer['first_name'] . ' ' . $customer['last_name'];
+
             $_SESSION['customer_id'] = $customer['customer_id'];
             $_SESSION['customer_fname'] = $customer['first_name'];
             $_SESSION['customer_lname'] = $customer['last_name'];
-            $_SESSION['customer_contact'] = $customer['phone'];
             $_SESSION['customer_email'] = $customer['email'];
-            $_SESSION['customer_name'] = $customer['first_name'] . ' ' . $customer['last_name'];
+            $_SESSION['customer_contact'] = $customer['phone'];
+            $_SESSION['customer_address'] = $customer['address'];
             return true;
         }
         return false;
@@ -109,18 +111,4 @@ function customerLogout(): void {
         );
     }
     session_destroy();
-
-    echo <<<HTML
-    <script>
-    Swal.fire({
-        icon: "success",
-        title: 'You logged out!',
-        showConfirmButton: true
-    }).then(function() {
-        window.location.href = "../../../../customer/index.php";
-    });
-    </script>
-HTML;
-
-exit();
 }

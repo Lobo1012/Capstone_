@@ -7,3 +7,4 @@ require_once __DIR__ . '/customer.php';
 
 // Logout the customer and redirect to the login page.
 customerLogout();
+redirect('../../../../customer/index.php');
