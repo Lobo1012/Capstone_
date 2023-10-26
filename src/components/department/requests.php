@@ -7,7 +7,7 @@
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="home.php">Home</a></li>
+                    <li class="breadcrumb-item"><a href="../department/home.php">Home</a></li>
                     <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
                     <li class="breadcrumb-item active">My Request</li>
                 </ol>
@@ -40,22 +40,21 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php foreach (getDepartmentRequestById($pdo) as $approvals): ?>
+                                    <?php foreach (getDepartmentRequestById($pdo) as $approval): ?>
                                         <tr>
-                                            <td><?= htmlspecialchars($approvals['organization']) ?></td>
-                                            <td><?= htmlspecialchars($approvals['venue_name']) ?></td>
-                                            <td><?= htmlspecialchars($approvals['description']) ?></td>
+                                            <td><?= htmlspecialchars($approval['organization']) ?></td>
+                                            <td><?= htmlspecialchars($approval['venue_name']) ?></td>
+                                            <td><?= htmlspecialchars($approval['event_type']) ?></td>
 
-                                            <?php if ($approvals['status'] === 'pending'): ?>
-                                                <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approvals['status'])) ?></span></td>
-                                            <?php elseif ($approvals['status'] === 'approved'): ?>
-                                                <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approvals['status'])) ?></span></td>
-                                            <?php elseif ($approvals['status'] === 'rejected'): ?>
-                                                <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approvals['status'])) ?></span></td>
+                                            <?php if ($approval['status'] === 'pending'): ?>
+                                                <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                            <?php elseif ($approval['status'] === 'approved'): ?>
+                                                <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                            <?php elseif ($approval['status'] === 'rejected'): ?>
+                                                <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
                                             <?php endif; ?>
 
-                                            <td><?= htmlspecialchars('2 days') ?></td>
-                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approvals['time_requested']))) ?></td>
+                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>

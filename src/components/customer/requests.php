@@ -35,27 +35,25 @@
                                         <th>Venue</th>
                                         <th>Event Type</th>
                                         <th>Status</th>
-                                        <th>Request Duration</th>
                                         <th>Time Requested</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php foreach (getCustomerRequestById($pdo) as $approvals): ?>
+                                    <?php foreach (getCustomerRequestById($pdo) as $approval): ?>
                                         <tr>
-                                            <td><?= htmlspecialchars($approvals['organization']) ?></td>
-                                            <td><?= htmlspecialchars($approvals['venue_name']) ?></td>
-                                            <td><?= htmlspecialchars($approvals['event_type']) ?></td>
+                                            <td><?= htmlspecialchars($approval['organization']) ?></td>
+                                            <td><?= htmlspecialchars($approval['venue_name']) ?></td>
+                                            <td><?= htmlspecialchars($approval['event_type']) ?></td>
 
-                                            <?php if ($approvals['status'] === 'pending'): ?>
-                                                <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approvals['status'])) ?></span></td>
-                                            <?php elseif ($approvals['status'] === 'approved'): ?>
-                                                <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approvals['status'])) ?></span></td>
-                                            <?php elseif ($approvals['status'] === 'rejected'): ?>
-                                                <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approvals['status'])) ?></span></td>
+                                            <?php if ($approval['status'] === 'pending'): ?>
+                                                <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                            <?php elseif ($approval['status'] === 'approved'): ?>
+                                                <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                            <?php elseif ($approval['status'] === 'rejected'): ?>
+                                                <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
                                             <?php endif; ?>
 
-                                            <td><?= htmlspecialchars('2 days') ?></td>
-                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approvals['time_requested']))) ?></td>
+                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>

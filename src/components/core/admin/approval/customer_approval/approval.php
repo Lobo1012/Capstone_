@@ -94,10 +94,10 @@ function createCustomerRequest(
  *
  * @param object $pdo The database connection.
  * 
- * @return array|null Returns the customer pending requests data if the query is successful, otherwise null.
+ * @return array An array of customer pending requests. An empty array if no records are found.
  * @throws Exception If there was an error querying the database.
  */
-function getCustomerPendingRequests(object $pdo): ?array {
+function getCustomerPendingRequests(object $pdo): array {
     $status = 'pending';
 
     try {
@@ -113,7 +113,7 @@ function getCustomerPendingRequests(object $pdo): ?array {
             $pdo->commit();
             return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
         }
-        return null;
+        return [];
     } catch (Exception $e) {
         $pdo->rollback();
         throw new Exception('Get Customer Pending Requests Query Failed. Error: ' . $e->getMessage());
@@ -125,10 +125,10 @@ function getCustomerPendingRequests(object $pdo): ?array {
  *
  * @param object $pdo The database connection.
  * 
- * @return array|null Returns the customer pending requests data if the query is successful, otherwise null.
+ * @return array An array of customer requests. An empty array if no records are found.
  * @throws Exception If there was an error querying the database.
  */
-function getCustomerRequests(object $pdo): ?array {
+function getCustomerRequests(object $pdo): array {
     try {
         $pdo->beginTransaction();
 
@@ -141,7 +141,7 @@ function getCustomerRequests(object $pdo): ?array {
             $pdo->commit();
             return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
         }
-        return null;
+        return [];
     } catch (Exception $e) {
         $pdo->rollback();
         throw new Exception('Get Customer Requests Query Failed. Error: ' . $e->getMessage());
@@ -234,12 +234,12 @@ function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id): b
  *
  * @param object $pdo The database connection.
  *
- * @return void
+ * @return array An array of specific customer requests. An empty array if no records are found.
  * @throws Exception If there was an error querying the database.
  */
-function getCustomerRequestById(object $pdo): ?array {
+function getCustomerRequestById(object $pdo): array {
     $customer_id = $_SESSION['customer_id'];
-
+    
     try {
         $pdo->beginTransaction();
 
@@ -253,12 +253,12 @@ function getCustomerRequestById(object $pdo): ?array {
             $pdo->commit();
             return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
         }
-        return null;
+        return [];
     } catch (Exception $e) {
         $pdo->rollback();
         throw new Exception('Get Customer Request Query Failed. Error: ' . $e->getMessage());
     }
-}  
+}
 
 /**
  * Get approver name.
