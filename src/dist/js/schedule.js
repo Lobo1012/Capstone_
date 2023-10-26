@@ -59,48 +59,9 @@ document.addEventListener('DOMContentLoaded', function() {
         form.find('input:visible').first().focus();
     });
 
-   // Edit Button
-    $('#edit').click(function() {
-        const id = $(this).attr('data-id');
-
-        if (!!scheds[id]) {
-            const eventData = scheds[id];
-            form.find('[name="id"]').val(id);
-            form.find('[name="event_name"]').val(eventData.event_name);
-            form.find('[name="description"]').val(eventData.description);
-            form.find('[name="venue"]').val(eventData.venue_name);
-            form.find('[name="event_started"]').val(String(eventData.event_started).replace(' ', 'T'));
-            form.find('[name="event_ended"]').val(String(eventData.event_ended).replace(' ', 'T'));
-            details.modal('hide');
-            form.find('[name="event_name"]').focus();
-        } else {
-            alert('Event is undefined');
-        }
-    });
-
-    // Delete Button / Deleting an Event
-    $('#delete').click(function() {
-        const id = $(this).attr('data-id');
-
-        if (!!scheds[id]) {
-            const _conf = confirm('Are you sure to delete this scheduled event?');
-            if (_conf === true) {
-                location.href = `../components/core/admin/settings/delete_schedule.php?id=${id}`;
-            }
-        } else {
-            alert('Event is undefined');
-        }
-    });
-
-    calendar.render();
-
-    var observer = new ResizeObserver(function() {
-        calendar.updateSize();  
-    });
-    
     observer.observe(calendarEl);
     
-      // Update size method
+    // Update size method
     calendar.updateSize = function() {
         calendar.setOption('width', calendarEl.clientWidth);
     };

@@ -28,12 +28,8 @@
                                 <tr>
                                     <th>Organization</th>
                                     <th>Venue</th>
-                                    <th>Status</th>
-                                    <th>Request Duration</th>
-                                    <th>Time Requested</th>
-                                    <th>Time Approved</th>
-                                    <th>Time Rejected</th>
                                     <th>Approver</th>
+                                    <th>Status</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -42,27 +38,6 @@
                                     <tr>
                                         <td><?= htmlspecialchars($approval['organization']) ?></td>
                                         <td><?= htmlspecialchars($approval['venue_name']) ?></td>
-                                        <!-- <td><?= htmlspecialchars($approval['purpose']) ?></td> -->
-
-                                        <?php if ($approval['status'] === 'pending'): ?>
-                                            <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
-                                        <?php elseif ($approval['status'] === 'approved'): ?>
-                                            <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
-                                        <?php elseif ($approval['status'] === 'rejected'): ?>
-                                            <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
-                                        <?php endif; ?>
-
-                                        <td><?= '2 days<?= ' ?></td>
-                                        <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td>
-
-                                        <?php if ($approval['time_approved'] && $approval['time_rejected'] !== null): ?>
-                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_approved']))) ?></td>
-                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_rejected']))) ?></td>
-                                        <?php else: ?>
-                                            <td></td>
-                                            <td></td>
-                                        <?php endif; ?>
-
                                         <?php    
                                             $approver_id = $approval['approver_id'];   
                                             if ($approver_id === null) {
@@ -73,6 +48,26 @@
                                         ?>
 
                                         <td><?= htmlspecialchars($approver_name) ?></td>
+                                        <!-- <td><?= htmlspecialchars($approval['purpose']) ?></td> -->
+
+                                        <?php if ($approval['status'] === 'pending'): ?>
+                                            <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                        <?php elseif ($approval['status'] === 'approved'): ?>
+                                            <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                        <?php elseif ($approval['status'] === 'rejected'): ?>
+                                            <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                        <?php endif; ?>
+
+                                        <!-- <td><?= '2 days<?= ' ?></td> -->
+                                        <!-- <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td> -->
+
+                                        <?php if ($approval['time_approved'] && $approval['time_rejected'] !== null): ?>
+                                            <!-- <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_approved']))) ?></td> -->
+                                            <!-- <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_rejected']))) ?></td> -->
+                                        <?php else: ?>
+                                            <!-- <td></td> -->
+                                            <!-- <td></td> -->
+                                        <?php endif; ?>
                                         <td>    
                                             <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['request_id'] ?>"><i class="bi bi-search"></i> Details</button>
                                         </td>

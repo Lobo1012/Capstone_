@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="description" content="Customer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Title -->
     <title><?= $title ?></title>
@@ -14,13 +15,17 @@
     <!-- Sweetalert 2 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.5/dist/sweetalert2.min.css">
     
-    <link rel="stylesheet" href="../dist/style/index.css">
-    <link rel="stylesheet" href="../dist/style/custom_button.css">
-    <link rel="stylesheet" href="../dist/style/loader.css">
-    <link rel="stylesheet" href="../dist/style/icon.css">
-    <link rel="stylesheet" href="../dist/style/check.css">
-    <link rel="stylesheet" href="../dist/style/profile.css">
+    <!-- Minified Css -->
+    <link rel="stylesheet" href="../dist/style/index.min.css">
+    <link rel="stylesheet" href="../dist/style/custom_button.min.css">
+    <link rel="stylesheet" href="../dist/style/loader.min.css">
+    <link rel="stylesheet" href="../dist/style/icon.min.css">
+    <link rel="stylesheet" href="../dist/style/check.min.css">
+    <link rel="stylesheet" href="../dist/style/profile.min.css">
+
+    <!-- Pace Js -->
     <link rel="stylesheet" href="https://unpkg.com/placeholder-loading/dist/css/placeholder-loading.min.css">
+    <!-- Overlay Scrollbar -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.13.3/css/OverlayScrollbars.min.css">
 
     <!-- select2 -->
