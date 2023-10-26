@@ -60,7 +60,10 @@ document.addEventListener('DOMContentLoaded', function() {
         form.find('input:visible').first().focus();
     });
 
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
     calendar.render();
 
     var observer = new ResizeObserver(function() {
