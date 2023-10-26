@@ -14,7 +14,7 @@
     <!-- Sweetalert 2 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.5/dist/sweetalert2.min.css">
 
-    <link rel="stylesheet" href="../dist/style/indexs.css">
+    <link rel="stylesheet" href="../dist/style/index.css">
     <link rel="stylesheet" href="../dist/style/loader.css">
     <link rel="stylesheet" href="../dist/style/icon.css">
     <link rel="stylesheet" href="../dist/style/check.css">
