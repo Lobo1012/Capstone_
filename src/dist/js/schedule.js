@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', function() {
     const calendarEl = document.getElementById('calendar');
     const details = $('#modal-default');
@@ -59,8 +60,16 @@ document.addEventListener('DOMContentLoaded', function() {
         form.find('input:visible').first().focus();
     });
 
+
+    calendar.render();
+
+    var observer = new ResizeObserver(function() {
+        calendar.updateSize();  
+    });
+    
     observer.observe(calendarEl);
     
+      // Update size method
     // Update size method
     calendar.updateSize = function() {
         calendar.setOption('width', calendarEl.clientWidth);
