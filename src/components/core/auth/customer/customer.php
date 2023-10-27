@@ -79,6 +79,7 @@ function customerLogin(object $pdo, string $email, string $password): bool {
             $_SESSION['customer_email'] = $customer['email'];
             $_SESSION['customer_contact'] = $customer['phone'];
             $_SESSION['customer_address'] = $customer['address'];
+            $_SESSION['customer_password'] = $customer['password'];
             return true;
         }
         return false;
