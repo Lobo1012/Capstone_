@@ -38,7 +38,6 @@ function createDepartmentRequest(
     string $description,
     string $event_type,
     string $venue_name, 
-    string $serialized_equipments,
     string $event_started,
     string $event_ended
 ): bool {
@@ -49,8 +48,8 @@ function createDepartmentRequest(
         $pdo->beginTransaction();
 
         $insert_query = <<<'SQL'
-            INSERT INTO department_requests (department_id, event_name, organization, description, event_type, venue_name, equipments, event_started, event_ended)
-            VALUES (:department_id, :event_name, :organization, :description, :event_type, :venue_name, :equipments, :event_started, :event_ended);
+            INSERT INTO department_requests (department_id, event_name, organization, description, event_type, venue_name, event_started, event_ended)
+            VALUES (:department_id, :event_name, :organization, :description, :event_type, :venue_name, :event_started, :event_ended);
         SQL;
 
         $update_query = <<<'SQL'
@@ -68,7 +67,6 @@ function createDepartmentRequest(
         $insert_stmt->bindParam(':description', $description, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
         $insert_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':equipments', $serialized_equipments, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
 
@@ -85,12 +83,12 @@ function createDepartmentRequest(
         return false;
     } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Create Department Request Failed. Error: ' . $e->getMessage());
+        throw new Exception('Create department Request Failed. Error: ' . $e->getMessage());
     }
 }
 
 /**
- * Get department user pending requests.
+ * Get department pending requests.
  *
  * @param object $pdo The database connection.
  * 
@@ -116,7 +114,53 @@ function getDepartmentPendingRequests(object $pdo): array {
         return [];
     } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Get Department Pending Requests Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get department Pending Requests Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getDepartmentApprovedRequests(object $pdo): array {
+    $status = 'approved';
+
+    try {
+        $pdo->beginTransaction();
+
+        $get_query = 'SELECT * FROM department_requests WHERE status = :status;';
+
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            $pdo->commit();
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get department Approved Requests Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getDepartmentRejectedRequests(object $pdo): array {
+    $status = 'rejected';
+
+    try {
+        $pdo->beginTransaction();
+
+        $get_query = 'SELECT * FROM department_requests WHERE status = :status;';
+
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            $pdo->commit();
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get department Rejected Requests Query Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -144,7 +188,7 @@ function getDepartmentRequests(object $pdo): array {
         return [];
     } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Get Department Requests Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get department Requests Query Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -160,34 +204,37 @@ function getDepartmentRequests(object $pdo): array {
  */
 function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id): bool {
     $new_status = 'approved';
-    $time_approved = 'CURRENT_TIMESTAMP';
-
-    try {
+    $time_approved = date('Y-m-d H:i:s');
+    $approval_token = bin2hex(random_bytes(8));
+    
+        try {
         $pdo->beginTransaction();
-
+    
         $update_query = <<<'SQL'
             UPDATE department_requests
-            SET status = :new_status, time_approved = :time_approved, approver_id = :approver_id
-            WHERE department_id = :approve_id;
+            SET status = :new_status, time_approved = :time_approved, approve_token = :approval_token, approver_id = :approver_id
+            WHERE request_id = :approve_id;
         SQL;
-
+    
         $update_stmt = $pdo->prepare($update_query);
-        $update_stmt->bindParam(':new_status',  $new_status, PDO::PARAM_STR);
-        $update_stmt->bindParam(':time_approved',  $time_approved, PDO::PARAM_STR);
         $update_stmt->bindParam(':approve_id', $approve_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':new_status', $new_status, PDO::PARAM_STR);
+        $update_stmt->bindParam(':time_approved', $time_approved, PDO::PARAM_STR);
+        $update_stmt->bindParam(':approval_token', $approval_token, PDO::PARAM_STR);
         $update_stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
         $update_success = $update_stmt->execute();
-
+    
         if ($update_success) {
             $pdo->commit();
             return true;
         }
         return false;
-    } catch (Exception $e) {
+        } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Approve Department Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Approving Request Failed. Error: ' . $e->getMessage());
+        }
     }
-}
+    
 
 /**
  * Dissapprove department request.
@@ -200,34 +247,34 @@ function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id
  */
 function rejectDepartmentRequest(object $pdo, int $reject_id, int $approver_id): bool {
     $new_status = 'rejected';
-    $time_dissapproved = 'CURRENT_TIMESTAMP';
-
-    try {
+    $time_rejected = date('Y-m-d H:i:s');
+        try {
         $pdo->beginTransaction();
-
+    
         $update_query = <<<'SQL'
             UPDATE department_requests
             SET status = :new_status, time_rejected = :time_rejected, approver_id = :approver_id
-            WHERE department_id = :id;
+            WHERE request_id = :reject_id;
         SQL;
-
+    
         $update_stmt = $pdo->prepare($update_query);
-        $update_stmt->bindParam(':new_status',  $new_status, PDO::PARAM_STR);
-        $update_stmt->bindParam(':time_rejected',  $time_dissapproved, PDO::PARAM_STR);
-        $update_stmt->bindParam(':id', $reject_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':reject_id', $reject_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':new_status', $new_status, PDO::PARAM_STR);
+        $update_stmt->bindParam(':time_rejected', $time_rejected, PDO::PARAM_STR);
         $update_stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
         $update_success = $update_stmt->execute();
-
+    
         if ($update_success) {
             $pdo->commit();
             return true;
         }
         return false;
-    } catch (Exception $e) {
+        } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Reject Department Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Rejecting Request Failed. Error: ' . $e->getMessage());
+        }
     }
-}
+    
 
 /**
  * Get department request by Id.
@@ -239,7 +286,7 @@ function rejectDepartmentRequest(object $pdo, int $reject_id, int $approver_id):
  */
 function getDepartmentRequestById(object $pdo): array {
     $department_id = $_SESSION['department_id'];
-
+    
     try {
         $pdo->beginTransaction();
 
@@ -256,7 +303,7 @@ function getDepartmentRequestById(object $pdo): array {
         return [];
     } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Get Department Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get department Request Query Failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -273,7 +320,7 @@ function getApproverName(object $pdo, int $approver_id): string {
     try {
         $pdo->beginTransaction();
 
-        $get_query = 'SELECT first_name, last_name FROM department_requests WHERE id = :approver_id;';
+        $get_query = 'SELECT first_name, last_name FROM approvers WHERE id = :approver_id;';
 
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':approver_id', $approver_id);
@@ -291,5 +338,40 @@ function getApproverName(object $pdo, int $approver_id): string {
     } catch (Exception $e) {
         $pdo->rollback();
         throw new Exception('Get Approver Name Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+
+/**
+ * Get approver name.
+ *
+ * @param object $pdo The database connection.
+ * @param int $approver_id The approver Id.
+ *
+ * @return string The full name of the approver, otherwise empty string.
+ * @throws Exception If there was an error querying the database.
+ */
+function getDepartmentName(object $pdo, int $department_id): string {
+    try {
+        $pdo->beginTransaction();
+
+        $get_query = 'SELECT first_name, last_name FROM department_users WHERE department_id = :department_id;';
+
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':department_id', $department_id);
+
+        if ($get_stmt->execute()) {
+            $get_success = $get_stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($get_success) {
+                $fullname = $get_success['first_name'] . ' ' . $get_success['last_name'];
+                $pdo->commit();
+                return $fullname;
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get department Name Query Failed. Error: ' . $e->getMessage());
     }
 }

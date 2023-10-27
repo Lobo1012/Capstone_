@@ -19,51 +19,55 @@
                     </a>
                 </li>
 
-                <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-book-fill"></i><p class="ml-2">Approval Requests<i class="bi bi-chevron-left right"></i></p></a>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-hourglass-split"></i><p class="ml-2">Pending Requests<i class="bi bi-chevron-left right"></i></p></a>
                 <ul class="nav nav-treeview">
-                <li class="nav-item">
-                    <a href="customer_requests.php" class="nav-link">
-                    <i class="nav-icon bi bi-person-lines-fill"></i>
-                    <p class="ml-2">Customers</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="department_requests.php" class="nav-link">
-                    <i class="nav-icon bi bi-person-lines-fill"></i>
-                    <p class="ml-2">Department</p>
-                    </a>
-                </li>
+                    <li class="nav-item">
+                        <a href="customer_requests.php" class="nav-link">
+                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <p class="ml-2">Customers</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="department_requests.php" class="nav-link">
+                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <p class="ml-2">Department</p>
+                        </a>
+                    </li>
                 </ul>
 
-                    <!--Approavl List-->
-                <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-clipboard2-check-fill"></i><p class="ml-2">Approval List<i class="bi bi-chevron-left right"></i></p></a>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-calendar2-check-fill"></i><p class="ml-2">Approved Requests<i class="bi bi-chevron-left right"></i></p></a>
                 <ul class="nav nav-treeview">
-                <li class="nav-item">
-                    <a href="../admin/admin-account.php" class="nav-link">
-                    <i class="nav-icon bi bi-hourglass-split"></i>
-                    <p class="ml-2">Pending</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="../admin/customer-account.php" class="nav-link">
-                    <i class="nav-icon bi bi-check2-square"></i>
-                    <p class="ml-2">Approved</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="../admin/department-account.php" class="nav-link">
-                    <i class="nav-icon bi bi-clipboard2-x-fill"></i>
-                    <p class="ml-2">Disapproved</p>
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a href="../admin/approver-account.php" class="nav-link">
-                    <i class="nav-icon bi bi-x-circle-fill"></i>
-                    <p class="ml-2">Cancelled</p>
-                    </a>
-                </li>
+                    <li class="nav-item">
+                        <a href="customer_approved_requests.php" class="nav-link">
+                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <p class="ml-2">Customers</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="department_approved_requests.php" class="nav-link">
+                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <p class="ml-2">Department</p>
+                        </a>
+                    </li>
                 </ul>
-                </li>
+
+                <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-calendar2-x-fill"></i><p class="ml-2">Rejected Requests<i class="bi bi-chevron-left right"></i></p></a>
+                <ul class="nav nav-treeview">
+                    <li class="nav-item">
+                        <a href="customer_rejected_requests.php" class="nav-link">
+                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <p class="ml-2">Customers</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="department_rejected_requests.php" class="nav-link">
+                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <p class="ml-2">Department</p>
+                        </a>
+                    </li>
+                </ul>
+
+                    
 
                 <!-- Approver Account Link -->
                 <li class="nav-item">

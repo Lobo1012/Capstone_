@@ -1,22 +1,22 @@
-<!-- Customer Approval Requests Header -->
+<!-- Rejected Requests Header -->
 <section class="content-header">
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1>Customer Approval Requests</h1>
+                <h1>Customer Rejected Requests</h1>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="home.php">Home</a></li>
                     <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">Customer Request List</li>
+                    <li class="breadcrumb-item active">Customer Rejected Request List</li>
                 </ol>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Customer Approval Requests Content -->
+<!-- Rejected Requests Content -->
 <section class="content">
     <div class="container-fluid">
         <div class="row">
@@ -35,8 +35,9 @@
                                     <th>Actions</th>
                                 </tr>
                             </thead>
+
                             <tbody>
-                                <?php foreach (getCustomerRequests($pdo) as $approval): ?>
+                                <?php foreach (getCustomerRejectedRequests($pdo) as $approval): ?>
                                     <tr>
                                         <td><?= htmlspecialchars($approval['request_id']) ?></td>
                                         <td><?= htmlspecialchars($approval['organization']) ?></td>
@@ -64,8 +65,6 @@
                                         
                                         <td>
                                             <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['request_id'] ?>"><i class="bi bi-search"></i> Details</button>
-                                            <button  class="btn btn-success btn-sm approve mx-1 approveBtn" data-id="<?= $approval['request_id'] ?>" ><i class="bi bi-hand-thumbs-up-fill"></i>Approve</button>
-                                            <button  class="btn btn-danger btn-sm approve mx-1 disapproveBtn" data-id="<?= $approval['request_id'] ?>" ><i class="bi bi-hand-thumbs-down-fill"></i>Reject</button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

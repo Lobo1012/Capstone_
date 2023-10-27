@@ -1,18 +1,19 @@
 <?php
 
-$title = 'Disapproved Requests';
+$title = 'Department Approved Request';
 
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/approver/approver_not_logged_in.php";
 require_once __DIR__ . "/../database/conn.php";
-require_once __DIR__ . "/../components/core/admin/approval/approval.php";
+require_once __DIR__ . "/../components/core/admin/approval/department_approval/approval.php";
 require_once __DIR__ . "/../components/approver/header.php";
 
 require_once __DIR__ . "/../components/approver/wrapper_open.php";
 require_once __DIR__ . "/../components/approver/navbar.php";
 require_once __DIR__ . "/../components/approver/sidebar.php";
-require_once __DIR__ . "/../components/approver/disapproved-requests.php";
+require_once __DIR__ . "/../components/approver/department_requests/approved_requests.php";
 require_once __DIR__ . "/../components/modals/approver/approver_logout.php";
+require_once __DIR__ . "/../components/modals/approver/department_approval.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/approver/wrapper_close.php";
 

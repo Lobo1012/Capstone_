@@ -11,10 +11,9 @@ require_once __DIR__ . "/../components/approver/header.php";
 require_once __DIR__ . "/../components/approver/wrapper_open.php";
 require_once __DIR__ . "/../components/approver/navbar.php";
 require_once __DIR__ . "/../components/approver/sidebar.php";
-require_once __DIR__ . "/../components/approver/customer_requests.php";
+require_once __DIR__ . "/../components/approver/customer_requests/pending_requests.php";
 require_once __DIR__ . "/../components/modals/approver/approver_logout.php";
 require_once __DIR__ . "/../components/modals/approver/customer_approval.php";
-require_once __DIR__ . "/../components/modals/approver/reject_customer.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/approver/wrapper_close.php";
 

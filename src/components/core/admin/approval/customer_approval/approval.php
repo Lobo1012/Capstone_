@@ -118,6 +118,52 @@ function getCustomerPendingRequests(object $pdo): array {
     }
 }
 
+function getCustomerApprovedRequests(object $pdo): array {
+    $status = 'approved';
+
+    try {
+        $pdo->beginTransaction();
+
+        $get_query = 'SELECT * FROM customer_requests WHERE status = :status;';
+
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            $pdo->commit();
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get Customer Approved Requests Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getCustomerRejectedRequests(object $pdo): array {
+    $status = 'rejected';
+
+    try {
+        $pdo->beginTransaction();
+
+        $get_query = 'SELECT * FROM customer_requests WHERE status = :status;';
+
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            $pdo->commit();
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get Customer Rejected Requests Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
 /**
  * Get customer pending requests.
  *
