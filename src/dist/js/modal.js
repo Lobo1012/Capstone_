@@ -391,7 +391,6 @@ $(function() {
 
 $(function() {
 
-
 // Display Customer Approval Modal //
 $(document).on('click', '.customer_details', function(e) {
     e.preventDefault();
@@ -399,6 +398,7 @@ $(document).on('click', '.customer_details', function(e) {
     var id = $(this).data('id');
     getCustomerApprovalRow(id);
 });
+
 function getCustomerApprovalRow(id) {
         $.ajax({
             type: 'POST',
@@ -426,6 +426,44 @@ function getCustomerApprovalRow(id) {
         });
     }
 });
+
+$(function() {
+
+    // Display Customer Approval Modal //
+    $(document).on('click', '.department_details', function(e) {
+        e.preventDefault();
+        $('#displayDepartmentApproval').modal('show');
+        var id = $(this).data('id');
+        getDepartmentApprovalRow(id);
+    });
+    
+    function getDepartmentApprovalRow(id) {
+            $.ajax({
+                type: 'POST',
+                url: '../components/core/admin/approval/department_approval/approve_row.php',
+                data: {
+                    id: id
+                },
+                dataType: 'json',
+                success: function(response) {
+                    $('.id').val(response.request_id);
+                    $('#display_organization').text(response.organization);
+                    $('#display_eventname').text(response.event_name);
+                    $('#display_venue').text(response.venue_name);
+                    $('#display_description').text(response.description);
+                    $('#display_requestedby').text(response.first_name);
+                    $('#display_trequested').text(response.time_requested);
+                    $('#display_tapproved').text(response.time_approved);
+                    $('#display_trejected').text(response.time_rejected);
+                    $('#display_tstarted').text(response.event_started);
+                    $('#display_tended').text(response.event_ended);
+                    $('#display_equipments').text(response.equipments);
+                    $('#display_approver').text(response.approver_id);
+                    
+                }
+            });
+        }
+    });
 
 // Bookings Jquery Function
 $(function() {
