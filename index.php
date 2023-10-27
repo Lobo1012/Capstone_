@@ -59,7 +59,7 @@
             </a> 
         </div>
         <div class="hidden lg:mt-0 ml-28 lg:col-span-5 lg:flex">
-            <img class="h-auto max-w-xs mx-auto shadow-xl dark:shadow-gray-800 transition-all duration-300 rounded-lg cursor-pointer filter grayscale hover:grayscale-0" src="./src/assets/image/6.png" alt="twice">
+            <img class="h-auto max-w-xs mx-auto shadow-xl dark:shadow-gray-800 transition-all duration-300 rounded-lg cursor-pointer filter grayscale hover:grayscale-0" src="src/assets/image/2.png" alt="twice">
         </div>              
     </div>
   </section>
@@ -74,7 +74,7 @@
         </div>
         <div class="grid grid-cols-2 gap-4 mt-8">
             <img class="w-full rounded-lg shadow-xl dark:shadow-gray-800" src="./src/assets/image/1.png" alt="Chae">
-            <img class="mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" src="./src/assets/image/2.png" alt="Twice">
+            <img class="mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" src="src/assets/image/2.jpg" alt="Twice">
         </div>
     </div>
 </section>

@@ -17,6 +17,7 @@ require_once __DIR__ . "/../components/accounts/customer_manage.php";
 require_once __DIR__ . "/../components/modals/customer/customer_edit.php";
 require_once __DIR__ . "/../components/modals/customer/customer_delete.php";
 require_once __DIR__ . "/../components/modals/customer/customer_display.php";
+require_once __DIR__ . "/../components/modals/profile/admin_profile.php";
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";

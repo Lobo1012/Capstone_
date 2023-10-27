@@ -11,6 +11,15 @@
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id" value="">
 
+                    <!-- Approved Toker -->
+                    <!-- Event started -->
+                    <div class="form-group">
+                        <label> Approved Token</label>
+                        <div class="input-group" id="approved_token">
+                            <input type="text" id="approved_toker" name="approved_token" class="form-control"/>
+                        </div>
+                    </div>
+
                     <!-- Event Name -->
                     <div class="row">
                         <div class="col">

@@ -65,6 +65,8 @@
                                         
                                         <td>
                                             <button class="btn btn-secondary btn-sm department_details" data-id="<?= $approval['request_id'] ?>"><i class="bi bi-search"></i> Details</button>
+                                            <button type="submit" class="btn btn-success btn-sm approve approveBtn" data-id="<?= $approval['request_id'] ?>" title="Approve"><i class="bi bi-hand-thumbs-up-fill"></i></button>
+                                            <button type="submit" class="btn btn-danger btn-sm approve disapproveBtn" data-id="<?= $approval['request_id'] ?>" title="Dissapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

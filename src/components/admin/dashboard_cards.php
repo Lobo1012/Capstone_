@@ -72,6 +72,14 @@
                     <a href="#" class="small-box-footer">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
+
+            <div class="row">
+                <div class="col-xs-12">
+                    <span class="pull-right">
+                <a href="report.php" class="btn btn-primary btn-sm"><i class="fa-solid fa-download"></i> Report</a>
+            </span>
+          </div>
+        </div>
         </div>
     </div>
 </section>      

@@ -18,7 +18,6 @@
 
                 <li class="nav-item"><a href="../customer/booking.php" class="nav-link"><i class="nav-icon bi bi-book-fill"></i><p class="ml-2">My Bookings</p></a></li>
 
-                <li class="nav-item"><a href="../customer/my-account.php" class="nav-link"><i class="nav-icon bi bi-person-fill"></i><p class="ml-2">Account Settings</p></a></li>
             </ul>
         </nav>
     </div>

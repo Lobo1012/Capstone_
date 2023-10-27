@@ -77,20 +77,14 @@
                   <p class="ml-2">Equipments</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="pages/UI/sliders.html" class="nav-link">
-                <i class="nav-icon bi bi-info-circle-fill"></i>
-                  <p class="ml-2">Page</p>
-                </a>
-              </li>
             </ul>
             </li>
             <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-gear-fill"></i><p class="ml-2">Settings<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
-                <a href="../admin/my-account.php" class="nav-link">
-                <i class="nav-icon bi bi-person-fill"></i>
-                  <p class="ml-2">My Account</p>
+                <a href="../admin/page.php" class="nav-link">
+                <i class="nav-icon bi bi-info-circle-fill"></i>
+                  <p class="ml-2">Page</p>
                 </a>
               </li>
               <li class="nav-item">

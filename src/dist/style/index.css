@@ -3264,8 +3264,7 @@ input[type="button"].btn-block {
   list-style: none;
   background-color: #fff;
   background-clip: padding-box;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  border-radius: 0.25rem;
+  border-radius: 0.50rem;
   box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.175);
 }
 
@@ -4699,8 +4698,8 @@ input[type="button"].btn-block {
 }
 
 .navbar-expand .navbar-nav .nav-link {
-  padding-right: 1rem;
-  padding-left: 1rem;
+  padding-right: 0.5rem;
+  padding-left: 0.5rem;
 }
 
 .navbar-expand > .container,
@@ -6122,9 +6121,7 @@ a.close.disabled, a.disabled.mailbox-attachment-close {
   pointer-events: auto;
   background-color: #fff;
   background-clip: padding-box;
-  border: 1px solid rgba(0, 0, 0, 0.2);
   border-radius: 0.3rem;
-  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.5);
   outline: 0;
 }
 
@@ -6224,7 +6221,6 @@ a.close.disabled, a.disabled.mailbox-attachment-close {
     height: min-content;
   }
   .modal-content {
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.5);
   }
   .modal-sm {
     max-width: 300px;
@@ -15419,18 +15415,15 @@ body.text-sm .control-sidebar {
 .navbar-nav > .user-menu .user-image {
   border-radius: 50%;
   float: left;
-  height: 2.1rem;
-  margin-right: 10px;
+  height: 1.9rem;
   margin-top: -2px;
-  width: 2.1rem;
+  width: 1.9rem;
 }
 
 @media (min-width: 576px) {
   .navbar-nav > .user-menu .user-image {
     float: none;
     line-height: 10px;
-    margin-right: .4rem;
-    margin-top: -8px;
   }
 }
 

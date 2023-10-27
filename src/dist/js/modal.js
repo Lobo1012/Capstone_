@@ -181,6 +181,123 @@ $(function() {
     }
 });
 
+// Admin Profile jQuery //
+$(function() {
+
+    // Edit Admin Profile //
+    $(document).on('click', '.admin', function(e) {
+        e.preventDefault();
+        $('#admin').modal('show');
+        var id = $(this).data('id');
+        getEquipmentsRow(id);
+    });
+
+
+    function getEquipmentsRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/equipments/equipments_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.equipment_id);
+                $('#equipment').val(response.equipment_name);
+                $('#price').val(response.price);
+            }
+        });
+    }
+});
+
+
+// Admin Profile jQuery //
+$(function() {
+
+    // Edit Admin Profile //
+    $(document).on('click', '.approver', function(e) {
+        e.preventDefault();
+        $('#approver').modal('show');
+        var id = $(this).data('id');
+        getEquipmentsRow(id);
+    });
+
+
+    function getEquipmentsRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/equipments/equipments_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.equipment_id);
+                $('#equipment').val(response.equipment_name);
+                $('#price').val(response.price);
+            }
+        });
+    }
+});
+
+// Admin Profile jQuery //
+$(function() {
+
+    // Edit Admin Profile //
+    $(document).on('click', '.customer', function(e) {
+        e.preventDefault();
+        $('#customer').modal('show');
+        var id = $(this).data('id');
+        getEquipmentsRow(id);
+    });
+
+
+    function getEquipmentsRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/equipments/equipments_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.equipment_id);
+                $('#equipment').val(response.equipment_name);
+                $('#price').val(response.price);
+            }
+        });
+    }
+});
+
+// Admin Profile jQuery //
+$(function() {
+
+    // Edit Admin Profile //
+    $(document).on('click', '.department', function(e) {
+        e.preventDefault();
+        $('#department').modal('show');
+        var id = $(this).data('id');
+        getEquipmentsRow(id);
+    });
+
+
+    function getEquipmentsRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/equipments/equipments_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.equipment_id);
+                $('#equipment').val(response.equipment_name);
+                $('#price').val(response.price);
+            }
+        });
+    }
+});
+
 // Customers Function Jquery
 $(function() {
 

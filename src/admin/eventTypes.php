@@ -20,6 +20,7 @@ require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
 require_once __DIR__ . "/../components/modals/eventTypes/eventTypes_add.php";
 require_once __DIR__ . "/../components/modals/eventTypes/eventTypes_delete.php";
 require_once __DIR__ . "/../components/modals/eventTypes/eventTypes_edit.php";
+require_once __DIR__ . "/../components/modals/profile/admin_profile.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
 

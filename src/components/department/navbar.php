@@ -7,39 +7,33 @@
             </span>
         </li>
     </ul>
+
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
-        <!-- Notifications Dropdown Menu -->
-        <li class="nav-item dropdown">
-            <span class="nav-link" data-toggle="dropdown" role="button" title="Notifications">
-                <h5><i class="bi bi-bell-fill"></i></h5>
-            </span>
-            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                <span class="dropdown-item dropdown-header">15 Notifications</span>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                    <i class="fas fa-envelope mr-2"></i> 4 new messages
-                    <span class="float-right text-muted text-sm">3 mins</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                    <i class="fas fa-users mr-2"></i> 8 friend requests
-                    <span class="float-right text-muted text-sm">12 hours</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                    <i class="fas fa-file mr-2"></i> 3 new reports
-                    <span class="float-right text-muted text-sm">2 days</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item dropdown-footer">See All Notifications</a>
-            </div>
-        </li>
-        <!-- Logout -->
-        <li class="nav-item">
-            <span class="nav-link" data-widget="control-sidebar" data-controlsidebar-slide="true" role="button" title="Log Out">
-                <h5><i class="bi bi-box-arrow-right logout"></i></h5>
-            </span>
+        <!-- Profile Dropdown Menu -->
+        <li class="nav-item dropdown user-menu">
+            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
+                <img src="../assets/image/evsu-2.png" class="user-image rounded-circle shadow" alt="User Image" />
+                <span class="d-none d-md-inline ml-1">
+                    <b?>
+                        <?= $_SESSION['department_username'] ?></b>
+                </span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+                <!-- User image -->
+                <li class="user-header bg-light">
+                    <img src="../assets/image/2.jpg" class="rounded-circle" alt="User Image" />
+                    <p>
+                        <?= $_SESSION['department_username'] ?>
+                        <small>Member since Nov. 2023</small>
+                    </p>
+                </li>
+                <!-- Menu Footer-->
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-default btn-sm department">Update</button>
+                    <button type="button" class="btn btn-danger btn-sm logout">Logout</button>
+                </div>
+            </ul>
         </li>
     </ul>
 </nav>

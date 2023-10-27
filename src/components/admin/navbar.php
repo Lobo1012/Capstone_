@@ -1,45 +1,38 @@
 <!-- Navbar -->
 <nav class="main-header navbar navbar-expand navbar-white navbar-light border-0">
-    <!-- Left navbar links -->
-    <ul class="navbar-nav">
-        <li class="nav-item" title="Menu">
-            <a class="nav-link" data-widget="pushmenu" href="#" role="button">
+  <!-- Left navbar links -->
+  <ul class="navbar-nav">
+    <li class="nav-item" title="Menu">
+      <a class="nav-link" data-widget="pushmenu" href="#" role="button">
         <h5><i class="bi bi-list"></i></h5><a>
-    </ul>
+  </ul>
 
-    <!-- Right navbar links -->
-    <ul class="navbar-nav ml-auto">
-        <!-- Notifications Dropdown Menu -->
-        <li class="nav-item dropdown">
-            <a class="nav-link" data-toggle="dropdown" href="#" title="Notifications">
-            <h5><i class="bi bi-bell-fill"></i></h5>
-            </a>
-            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                <span class="dropdown-item dropdown-header">15 Notifications</span>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                    <i class="fas fa-envelope mr-2"></i> 4 new messages
-                    <span class="float-right text-muted text-sm">3 mins</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                    <i class="fas fa-users mr-2"></i> 8 friend requests
-                    <span class="float-right text-muted text-sm">12 hours</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                    <i class="fas fa-file mr-2"></i> 3 new reports
-                    <span class="float-right text-muted text-sm">2 days</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item dropdown-footer">See All Notifications</a>
-            </div>
+  <!-- Right navbar links -->
+  <ul class="navbar-nav ml-auto">
+    <!-- Profile Dropdown Menu -->
+    <li class="nav-item dropdown user-menu">
+      <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
+        <img src="../assets/image/evsu-2.png" class="user-image rounded-circle shadow" alt="User Image" />
+        <span class="d-none d-md-inline ml-1">
+          <b?>
+            <?= $_SESSION['admin_username'] ?></b>
+        </span>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+        <!-- User image -->
+        <li class="user-header bg-light">
+          <img src="../assets/image/2.jpg" class="rounded-circle" alt="User Image" />
+          <p>
+            <?= $_SESSION['admin_username'] ?>
+            <small>Member since Nov. 2023</small>
+          </p>
         </li>
-        <!-- logout -->
-        <li class="nav-item">
-            <a class="nav-link" data-widget="control-sidebar" data-controlsidebar-slide="true" href="#" role="button" title="Log Out">
-                <h5><i class="bi bi-box-arrow-right logout"></i></h5>
-            <a>
-        </li>
-    </ul>
+        <!-- Menu Footer-->
+        <div class="modal-footer justify-content-between">
+          <button type="button" class="btn btn-default btn-sm admin">Update</button>
+          <button type="button" class="btn btn-danger btn-sm logout">Logout</button>
+        </div>
+      </ul>
+    </li>
+  </ul>
 </nav>
