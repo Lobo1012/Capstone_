@@ -24,8 +24,11 @@
                         <dd id="display_tapproved"></dd>
                         <dt class="text-muted">Time Rejected</dt>
                         <dd id="display_trejected"></dd>
-                        <dt class="text-muted">Approver</dt>
-                        <dd id="display_approver"></dd>
+                        <dt class="text-muted">Event Start</dt>
+                        <dd id="display_tstarted"></dd>
+                        <dt class="text-muted">Event End</dt>
+                        <dd id="display_tended"></dd>
+                        
                     </dl>
                 </div>
             </div>

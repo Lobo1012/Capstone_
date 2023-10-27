@@ -320,7 +320,7 @@ function getApproverName(object $pdo, int $approver_id): string {
     try {
         $pdo->beginTransaction();
 
-        $get_query = 'SELECT first_name, last_name FROM approvers WHERE id = :approver_id;';
+        $get_query = 'SELECT first_name, last_name FROM approvers WHERE approver_id = :approver_id;';
 
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':approver_id', $approver_id);
