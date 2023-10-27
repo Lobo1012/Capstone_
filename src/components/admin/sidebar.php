@@ -2,8 +2,8 @@
 <aside class="main-sidebar sidebar-dark-primary">
     <!-- Profile Sidebar -->
     <a href="../admin/home.php" class="brand-link">
-    <img src="../assets/image/4.png" alt="Profile Admin" class="brand-image img-circle elevation-3" style="opacity: .8">
-        <span class="brand-text font-weight-light"><?= $_SESSION['admin_username'] ?></span>
+    <img src="../assets/image/4.png" alt="brand" class="brand-image img-circle elevation-3" style="opacity: .8">
+        <span class="brand-text font-weight-light">Test Brand</span>
     </a>
     <div id="target" class="sidebar">
         <!-- Sidebar Menu -->
