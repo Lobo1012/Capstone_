@@ -106,7 +106,7 @@
               <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                 <div class="text-right">
                   <!-- Update button -->
-                  <button class="btn btn-primary btn-sm update_profile" data-id="<?= $_SESSION['customer_id'] ?>">Update</button>
+                  <button class="btn btn-primary btn-sm" id="customer-profile-update-btn" data-id="<?= $_SESSION['customer_id'] ?>">Update</button>
                 </div>
               </div>
             </div>

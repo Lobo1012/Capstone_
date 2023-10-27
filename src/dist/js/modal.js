@@ -384,6 +384,7 @@ $(document).on('click', '.customer_details', function(e) {
     var id = $(this).data('id');
     getCustomerApprovalRow(id);
 });
+
 function getCustomerApprovalRow(id) {
         $.ajax({
             type: 'POST',
@@ -418,7 +419,7 @@ $(function() {
         e.preventDefault();
         $('#displayBookingModal').modal('show');
         var id = $(this).data('id');
-        getApproverRow(id);
+        getBookingRow(id);
     });
     
     // Delete Booking Modal
@@ -426,11 +427,11 @@ $(function() {
         e.preventDefault();
         $('#deleteBookingModal').modal('show');
         var id = $(this).data('id');
-        getApproverRow(id);
+        getBookingRow(id);
     });
 
     // Display Booking Data
-    function getApproverRow(id) {
+    function getBookingRow(id) {
         $.ajax({
             type: 'POST',
             url: '../components/core/admin/booking/booking_row.php',
@@ -452,4 +453,13 @@ $(function() {
             }
         });
     }
+});
+
+// Customer Profile Update Function
+$(function() {
+    // Delete Approver Modal //
+    $(document).on('click', '#customer-profile-update-btn', function(e) {
+        e.preventDefault();
+        $('#customer-confirm-update-modal').modal('show');
+    });
 });
