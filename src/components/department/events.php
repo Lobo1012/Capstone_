@@ -45,9 +45,9 @@
                                     <td>2023-31-8 21:39:20</td>
                                     <td>2023-2-9 09:00:32</td>
                                     <td>
-                                        <button class='btn btn-secondary btn-sm details'><i class="bi bi-search"></i> Details</button>
-                                        <button class='btn btn-primary btn-sm edit'><i class="bi bi-pen"></i> Edit</button>
-                                        <button class='btn btn-danger btn-sm delete'><i class="bi bi-trash"></i> Delete</button>
+                                        <button class='btn btn-secondary btn-sm details' title="Details"><i class="bi bi-search"></i></button>
+                                        <button class='btn btn-primary btn-sm edit' title="Edit"><i class="bi bi-pen"></i></button>
+                                        <button class='btn btn-danger btn-sm delete' title="Delete"><i class="bi bi-trash"></i></button>
                                     </td>
                                 </tr>
                             </tbody>

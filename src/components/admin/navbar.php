@@ -12,7 +12,7 @@
     <!-- Profile Dropdown Menu -->
     <li class="nav-item dropdown user-menu">
       <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-        <img src="../assets/image/evsu-2.png" class="user-image rounded-circle shadow" alt="User Image" />
+        <img src="../assets/image/evsu-2.png" class="user-image rounded-circle shadow" alt="User Image" title="Profile"/>
         <span class="d-none d-md-inline ml-1">
           <b?>
             <?= $_SESSION['admin_username'] ?></b>

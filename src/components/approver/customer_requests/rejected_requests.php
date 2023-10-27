@@ -64,7 +64,7 @@
                                         <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td>
                                         
                                         <td>
-                                            <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['request_id'] ?>"><i class="bi bi-search"></i> Details</button>
+                                            <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['request_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

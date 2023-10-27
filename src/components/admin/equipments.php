@@ -45,8 +45,8 @@
                                     <td>$image</td>
                                     <td>$30</td>
                                     <td>
-                                        <button class='btn btn-primary btn-sm editEquipmentbtn' data-id='<?= $equipment['equipment_id'] ?>'><i class="bi bi-pen-fill"></i> Edit</button>
-                                        <button class='btn btn-danger btn-sm deleteEquipmentbtn' data-id='<?= $equipment['equipment_id'] ?>'><i class="bi bi-trash-fill"></i> Delete</button>
+                                        <button class='btn btn-primary btn-sm editEquipmentbtn' data-id='<?= $equipment['equipment_id'] ?>' title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                        <button class='btn btn-danger btn-sm deleteEquipmentbtn' data-id='<?= $equipment['equipment_id'] ?>' title="Delete"><i class="bi bi-trash-fill"></i></button>
                                     </td>
                                 </tr>
                                 <?php endforeach ?>

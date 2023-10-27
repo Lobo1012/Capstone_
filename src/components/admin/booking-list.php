@@ -45,8 +45,8 @@
                                         <!-- <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_ended']))) ?></td> -->
                                         <td><?= htmlspecialchars($booking['bookedBy']) ?></td>
                                         <td>    
-                                            <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['booking_id'] ?>"><i class="bi bi-search"></i> Details</button>
-                                            <button class="btn btn-danger btn-sm booking-delete" data-id="<?= $booking['booking_id'] ?>"><i class="bi bi-trash-fill"></i> Delete</button>
+                                            <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['booking_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-danger btn-sm booking-delete" data-id="<?= $booking['booking_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

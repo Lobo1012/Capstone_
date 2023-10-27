@@ -55,9 +55,9 @@
                                         <?php endif; ?>
 
                                         <td>
-                                            <button class="btn btn-secondary btn-sm department_details" data-id="<?= $department['department_id'] ?>" ><i class="bi bi-search"></i> Details</button>
-                                            <button class="btn btn-primary btn-sm editDepartmentbtn" data-id="<?= $department['department_id'] ?>" ><i class="bi bi-pen-fill"></i> Edit</button>
-                                            <button class="btn btn-danger btn-sm deleteDepartment_acc" data-id="<?= $department['department_id'] ?>" ><i class="bi bi-trash-fill"></i> Delete</button>
+                                            <button class="btn btn-secondary btn-sm department_details" data-id="<?= $department['department_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-primary btn-sm editDepartmentbtn" data-id="<?= $department['department_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm deleteDepartment_acc" data-id="<?= $department['department_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
                                     </tr>
                                 <?php endforeach ?>

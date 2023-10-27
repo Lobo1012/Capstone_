@@ -54,9 +54,9 @@
                                         <?php endif; ?>
                                         
                                         <td>
-                                            <button class="btn btn-secondary btn-sm approver_details" data-id="<?= $approver['approver_id'] ?> "><i class="bi bi-search"></i> Details</button>
-                                            <button class="btn btn-primary btn-sm editApproverbtn" data-id="<?= $approver['approver_id'] ?>" ><i class="bi bi-pen-fill"></i> Edit</button>
-                                            <button class="btn btn-danger btn-sm deleteApprover_acc" data-id="<?= $approver['approver_id'] ?>" ><i class="bi bi-trash-fill"></i> Delete</button>
+                                            <button class="btn btn-secondary btn-sm approver_details" data-id="<?= $approver['approver_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-primary btn-sm editApproverbtn" data-id="<?= $approver['approver_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm deleteApprover_acc" data-id="<?= $approver['approver_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
