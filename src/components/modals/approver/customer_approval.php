@@ -73,6 +73,9 @@
                         <dt class="text-muted">Event Name</dt>
                         <dd id="display_eventname" class="fw-bold fs-4"></dd>
                         <hr>
+                        <dt class="text-muted">Organization</dt>
+                        <dd id="display_organization" class="fw-bold fs-4"></dd>
+                        <hr>
                         <dt class="text-muted">Venue</dt>
                         <dd id="display_venue"></dd>
                         <hr>
@@ -90,9 +93,7 @@
                         <hr>
                         <dt class="text-muted">Event End</dt>
                         <dd id="display_tended"></dd>
-                        <hr>
-                        <dt class="text-muted">Equipments</dt>
-                        <dd id="display_equipments"></dd>
+                        
                         
                         
                     </dl>

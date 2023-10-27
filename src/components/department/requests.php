@@ -35,7 +35,6 @@
                                         <th>Venue</th>
                                         <th>Description</th>
                                         <th>Status</th>
-                                        <th>Request Duration</th>
                                         <th>Time Requested</th>
                                     </tr>
                                 </thead>
