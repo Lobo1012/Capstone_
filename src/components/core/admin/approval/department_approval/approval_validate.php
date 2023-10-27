@@ -33,7 +33,7 @@ function approvalValidate(
         return $description_error;
     } elseif ($date_time_error = validateApprovalTime($event_started, $event_ended)) {
         return $date_time_error;
-    } elseif ($request_error = hasCustomerMadeRequestInPast24Hours($pdo, $department_id)) {
+    } elseif ($request_error = hasDepartmentMadeRequestInPast24Hours($pdo, $department_id)) {
         return $request_error;
     }
     return '';
@@ -136,35 +136,36 @@ function validateApprovalTime($event_started, $event_ended): string {
 }
 
 /**
- * Checks if a customer has made a request in the past 24 hours.
+ * Checks if a department has made a request in the past 24 hours.
  *
  * @param object $pdo The database connection.
- * @param int $department_id The ID of the customer to check.
+ * @param int $department_id The ID of the department to check.
  *
- * @return string Returns a message indicating whether the customer has made a request in the past 24 hours.
+ * @return string Returns a message indicating whether the department has made a request in the past 24 hours.
  */
-function hasCustomerMadeRequestInPast24Hours($pdo, $department_id): string {
-
-    // Get the timestamp of the customer's last request.
+function hasDepartmentMadeRequestInPast24Hours($pdo, $department_id): string {
+    // Get the timestamp of the department's last request.
     $sql = 'SELECT last_request FROM department_users WHERE department_id = :department_id';
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':department_id', $department_id, PDO::PARAM_STR);
     $stmt->execute();
     $lastRequestTimestamp = $stmt->fetchColumn();
 
-    // If the last_request is empty, close the function and return ''.
+    // If the last_request is empty, the department has not made a request before.
     if (empty($lastRequestTimestamp)) {
-        return '';
+        return ''; // You can return an empty string or any other appropriate response.
     }
 
     // Get the current timestamp.
-    $dateTime = new DateTime();
-    $currentTimestamp = $dateTime->format('Y-m-d H:i:s');
+    $currentTimestamp = time(); // Get the current Unix timestamp.
 
-    // If the customer's last request was in the past 24 hours, return `true`. Otherwise, return `false`.
-    if ($currentTimestamp - $lastRequestTimestamp < 24 * 60 * 60) {
+    // Calculate the difference between the current time and the last request time in seconds.
+    $timeDifference = $currentTimestamp - strtotime($lastRequestTimestamp);
+
+    // If the time difference is less than 24 hours (24 hours * 3600 seconds), return an error message.
+    if ($timeDifference < 24 * 3600) {
         return 'You have already made a request today. Please try again tomorrow.';
     } else {
-        return '';
+        return ''; // The department can make a new request.
     }
 }
