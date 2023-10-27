@@ -101,7 +101,7 @@ CREATE TABLE bookings (
   organization VARCHAR(100) NOT NULL,
   description TEXT NOT NULL,
   venue_name VARCHAR(100) NOT NULL,
-  equipment_id int NULL,
+  equipment_id VARCHAR(50) NULL,
   event_started DATETIME NOT NULL,
   event_ended DATETIME DEFAULT NULL,
   bookedBy VARCHAR(100) NOT NULL,
