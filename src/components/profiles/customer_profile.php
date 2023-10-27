@@ -85,28 +85,40 @@
                 </div>
               </div>
 
-              <!-- old password -->
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
-                  <label for="old_password">Enter old-password</label>
-                  <input type="password" class="form-control" name="old-password" id="old_password" required>
+                  <label for="old-password">Old Password</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" name="old-password" id="old-password" required>
+                    <div class="input-group-append" style="cursor: pointer">
+                      <span class="input-group-text">
+                        <i class="fas fa-eye" onclick="toggleOldPassword()"></i>
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <!-- new password -->
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
-                  <label for="new-password">Enter new-password</label>
-                  <input type="password" class="form-control" name="new-password" id="new-password" required>
+                  <label for="new-password">New Password</label>
+                  <div class="input-group">
+                    <input type="password" class="form-control" name="new-password" id="new-password" required>
+                    <div class="input-group-append" style="cursor: pointer">
+                      <span class="input-group-text">
+                        <i class="fas fa-eye" onclick="toggleNewPassword()"></i>
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
+            </div>  
 
             <div class="row gutters">
               <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                 <div class="text-right">
                   <!-- Update button -->
-                  <button class="btn btn-primary btn-sm" id="customer-profile-update-btn" data-id="<?= $_SESSION['customer_id'] ?>">Update</button>
+                  <button class="btn btn-primary btn-sm" id="customer-profile-update-btn">Update</button>
                 </div>
               </div>
             </div>

@@ -469,3 +469,12 @@ $(function() {
         });
     }
 });
+
+// Customer Profile Update Function
+$(function() {
+    // Confirm Customer Update Profile Modal //
+    $(document).on('click', '#customer-profile-update-btn', function(e) {
+        e.preventDefault();
+        $('#customer-confirm-update-modal').modal('show');
+    });
+});
