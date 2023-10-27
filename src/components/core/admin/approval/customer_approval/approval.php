@@ -201,34 +201,34 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id):
  */
 function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id): bool {
     $new_status = 'rejected';
-    $time_dissapproved = 'CURRENT_TIMESTAMP';
-
-    try {
+    $time_rejected = date('Y-m-d H:i:s');
+        try {
         $pdo->beginTransaction();
-
+    
         $update_query = <<<'SQL'
             UPDATE customer_requests
             SET status = :new_status, time_rejected = :time_rejected, approver_id = :approver_id
-            WHERE customer_id = :id;
+            WHERE request_id = :reject_id;
         SQL;
-
+    
         $update_stmt = $pdo->prepare($update_query);
-        $update_stmt->bindParam(':new_status',  $new_status, PDO::PARAM_STR);
-        $update_stmt->bindParam(':time_rejected',  $time_dissapproved, PDO::PARAM_STR);
-        $update_stmt->bindParam(':id', $reject_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':reject_id', $reject_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':new_status', $new_status, PDO::PARAM_STR);
+        $update_stmt->bindParam(':time_rejected', $time_rejected, PDO::PARAM_STR);
         $update_stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
         $update_success = $update_stmt->execute();
-
+    
         if ($update_success) {
             $pdo->commit();
             return true;
         }
         return false;
-    } catch (Exception $e) {
+        } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Reject Customer Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Rejecting Request Failed. Error: ' . $e->getMessage());
+        }
     }
-}
+    
 
 /**
  * Get customer request by Id.

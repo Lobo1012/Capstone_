@@ -354,28 +354,43 @@ $(function() {
                 $('#display_image').text(response.profile);
                 $('#display_role').text(response.role);
                 $('#display_status').text(response.status);
+                
             }
         });
     }
 });
-
 $(function() {
 
     // Approved //
     $(document).on('click', '.approveBtn', function(e) {
         e.preventDefault();
         $('#approveModal').modal('show');
-        var id = $(this).data('id');
-        getCustomerApprovalRow(id);
+        $tr = $(this).closest('tr');
+            var data = $tr.children("td").map(function () {
+                return $(this).text();
+            }).get();
+            console.log(data);
+            $('#approve_id').val(data[0]);
+            
     });
 
     // Disapproved //
     $(document).on('click', '.disapproveBtn', function(e) {
         e.preventDefault();
         $('#disapproveModal').modal('show');
-        var id = $(this).data('id');
-        getCustomerApprovalRow(id);
+        $tr = $(this).closest('tr');
+            var data = $tr.children("td").map(function () {
+                return $(this).text();
+            }).get();
+            console.log(data);
+            $('#reject_id').val(data[0]);
     });
+
+});
+
+
+$(function() {
+
 
 // Display Customer Approval Modal //
 $(document).on('click', '.customer_details', function(e) {
@@ -384,7 +399,6 @@ $(document).on('click', '.customer_details', function(e) {
     var id = $(this).data('id');
     getCustomerApprovalRow(id);
 });
-
 function getCustomerApprovalRow(id) {
         $.ajax({
             type: 'POST',
@@ -407,6 +421,7 @@ function getCustomerApprovalRow(id) {
                 $('#display_tended').text(response.event_ended);
                 $('#display_equipments').text(response.equipments);
                 $('#display_approver').text(response.approver_id);
+                
             }
         });
     }
@@ -419,7 +434,7 @@ $(function() {
         e.preventDefault();
         $('#displayBookingModal').modal('show');
         var id = $(this).data('id');
-        getBookingRow(id);
+        getApproverRow(id);
     });
     
     // Delete Booking Modal
@@ -427,11 +442,11 @@ $(function() {
         e.preventDefault();
         $('#deleteBookingModal').modal('show');
         var id = $(this).data('id');
-        getBookingRow(id);
+        getApproverRow(id);
     });
 
     // Display Booking Data
-    function getBookingRow(id) {
+    function getApproverRow(id) {
         $.ajax({
             type: 'POST',
             url: '../components/core/admin/booking/booking_row.php',
@@ -453,13 +468,4 @@ $(function() {
             }
         });
     }
-});
-
-// Customer Profile Update Function
-$(function() {
-    // Delete Approver Modal //
-    $(document).on('click', '#customer-profile-update-btn', function(e) {
-        e.preventDefault();
-        $('#customer-confirm-update-modal').modal('show');
-    });
 });
