@@ -2,9 +2,9 @@
 
 $title = 'Booking List';
 
-require_once __DIR__ . "/../components/core/functions/session.php";
-require_once __DIR__ . "/../components/core/auth/admin/admin_not_logged_in.php";
 require_once __DIR__ . "/../database/conn.php";
+require_once __DIR__ . "/../components/core/functions/session.php";
+require_once __DIR__ . "/../components/core/auth/admin/admin_not_logged_in.php"; 
 require_once __DIR__ . "/../components/core/admin/booking/booking.php";
 require_once __DIR__ . "/../components/core/admin/venue/venue.php";
 require_once __DIR__ . "/../components/admin/header.php";
@@ -13,8 +13,8 @@ require_once __DIR__ . "/../components/admin/navbar.php";
 require_once __DIR__ . "/../components/admin/sidebar.php";
 require_once __DIR__ . "/../components/admin/booking-list.php";
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
-require_once __DIR__ . "/../components/modals/booking/booking_delete.php";
 require_once __DIR__ . "/../components/modals/booking/booking_display.php";
+require_once __DIR__ . "/../components/modals/booking/booking_delete.php";
 require_once __DIR__ . "/../components/modals/profile/admin_profile.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
