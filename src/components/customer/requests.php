@@ -34,8 +34,10 @@
                                         <th>Organization</th>
                                         <th>Venue</th>
                                         <th>Event Type</th>
+                                        <th>Payment Amount</th>
                                         <th>Status</th>
                                         <th>Time Requested</th>
+
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -44,6 +46,7 @@
                                             <td><?= htmlspecialchars($approval['organization']) ?></td>
                                             <td><?= htmlspecialchars($approval['venue_name']) ?></td>
                                             <td><?= htmlspecialchars($approval['event_type']) ?></td>
+                                            <td>₱<?= htmlspecialchars($approval['venueTotal_fee']) ?></td>
 
                                             <?php if ($approval['status'] === 'pending'): ?>
                                                 <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
