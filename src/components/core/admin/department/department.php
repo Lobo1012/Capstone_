@@ -38,7 +38,7 @@ function updateDepartmentUser(object $pdo, int $id, string $firstname, string $l
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update department Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Update department query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -59,7 +59,7 @@ function displayDepartments(object $pdo): array {
         
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Fetch Venue Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch venue query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -91,6 +91,8 @@ function archiveDeletedDepartmentUser(
     string $status
 ): bool {
     try {
+        $pdo->beginTransaction();
+
         $account_type = 'department_user';
         $status = 'inactive';
         
@@ -119,10 +121,12 @@ function archiveDeletedDepartmentUser(
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {
+            $pdo->commit();
             return true;
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Archive Department Account Query Failed. Error: ' . $e->getMessage());
+        $pdo->rollBack();
+        throw new Exception('Archive department account query failed. Error: ' . $e->getMessage());
     }
 }

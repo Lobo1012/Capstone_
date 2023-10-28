@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     } catch(Exception $e) {
         // Throw an error message if booking archive fails.
-        throw new Exception('Booking Archive Failed. Error: ' . $e->getMessage());
+        throw new Exception('Booking archive failed. Error: ' . $e->getMessage());
     }
 
     // Close the database connection.

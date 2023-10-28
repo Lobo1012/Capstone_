@@ -34,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             } catch(Exception $e) {
                 // throw and error message if the booking fails.
-                throw new Exception('Booking Failed. Error: ' . $e->getMessage());
+                throw new Exception('Booking failed. error: ' . $e->getMessage());
             }
         }
     }

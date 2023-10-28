@@ -7,14 +7,15 @@ if (isset($_POST['id'])) {
     $id = $_POST['id'];
 
     try {
-        $query = "SELECT * FROM department_users WHERE department_id = '$id'";
+        $query = "SELECT * FROM department_users WHERE department_id = :department_id;";
         $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':department_id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
         $row = $stmt->fetch();
 
         if (!$row) {
-            throw new Exception('Department Users not found');
+            throw new Exception('Department Users not found.');
         }
 
         echo json_encode($row);
@@ -27,5 +28,3 @@ if (isset($_POST['id'])) {
     // Close the database connection.
     $pdo = null;
 }
-
-?>

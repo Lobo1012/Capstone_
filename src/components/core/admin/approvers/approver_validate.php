@@ -39,7 +39,7 @@ function editApproverValidator(object $pdo, int $id,  string $firstname, string 
  */
 function validateApproverInputs(string $firstname, string $lastname, string $email, string $phone): string {
     if (empty($firstname) || empty($lastname) || empty($email) || empty($phone)) {
-        return 'Fill all input fields!';
+        return 'All fields are required.';
     }
     return '';
 }
@@ -55,7 +55,7 @@ function validateApproverInputs(string $firstname, string $lastname, string $ema
  */
 function validateApproverEmail(object $pdo, int $id, string $email): string {
     if (strpos($email, 'evsu.edu.ph') === false) {
-        return 'Use evsu mail only!';
+        return 'Use EVSU email only.';
     } else {
         try {
             $fetch_query = 'SELECT * FROM approvers WHERE email = :email AND approver_id != :id;';
@@ -70,7 +70,7 @@ function validateApproverEmail(object $pdo, int $id, string $email): string {
         }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Email Validate Query Failed. Error: ' . $e->getMessage());
+            throw new Exception('Email validate query failed. Error: ' . $e->getMessage());
         }
     }
 }
@@ -87,9 +87,9 @@ function validateApproverEmail(object $pdo, int $id, string $email): string {
  */
 function validatePhone( object $pdo, string $phone, int $id): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits!';
+        return 'Phone number must be 11 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
-        return 'Phone number can only contain digits!';
+        return 'Phone number can only contain digits.';
     } else {
         try {
             $fetch_query = 'SELECT * FROM approvers WHERE phone = :phone AND approver_id != :id;';
@@ -104,28 +104,41 @@ function validatePhone( object $pdo, string $phone, int $id): string {
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Phone Validation Query Failed. Error: ' . $e->getMessage());
+            throw new Exception('Phone validation query failed. Error: ' . $e->getMessage());
         }
     }
 }
 
-// Check if the data has changed.
+/**
+ * Check if data for an approver has changed in the database.
+ *
+ * @param PDO $pdo The PDO database connection.
+ * @param int $id The ID of the approver.
+ * @param string $firstname The updated first name.
+ * @param string $lastname The updated last name.
+ * @param string $email The updated email.
+ * @param string $phone The updated phone number.
+ *
+ * @return string A message indicating whether data has changed or not.
+ * @throws Exception if there's an error in the query execution.
+ */
 function checkIfDataChanged(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone): string {
-    // Get the current Approver data.
-    $currentApproverData = $pdo->prepare('SELECT * FROM approvers WHERE approver_id = ?');
-    $currentApproverData->execute([$id]);
-    $currentApprover = $currentApproverData->fetch();
+    try {
+        // Get the current Approver data.
+        $currentApproverData = $pdo->prepare('SELECT * FROM approvers WHERE approver_id = ?');
+        $currentApproverData->execute([$id]);
+        $currentApprover = $currentApproverData->fetch();
 
-    // Compare the current Approver data to the updated data.
-    if ($currentApprover['first_name'] === $firstname &&
-        $currentApprover['last_name'] === $lastname &&
-        $currentApprover['email'] === $email &&
-        $currentApprover['phone'] === $phone) {
-
-        // No changes were made to the data.
-        return 'No changes were made to the data for Approver Id number '.$id.'.';
-    } else {
-        // Data has changed.
-        return '';
+        // Compare the current Approver data to the updated data.
+        if ($currentApprover['first_name'] === $firstname &&
+            $currentApprover['last_name'] === $lastname &&
+            $currentApprover['email'] === $email &&
+            $currentApprover['phone'] === $phone) {
+            return 'No changes were made to the data for Approver Id number '.$id.'.';
+        } else {
+            return '';
+        }
+    } catch (Exception $e) {
+        throw new Exception('Apprpvers data check failed. Error: ' . $e->getMessage());
     }
 }

@@ -30,18 +30,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $success = createCustomerRequest($pdo, $customer_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended);
 
             if ($success === true) {
-                // Calculate the end time for the countdown (172800 seconds = 48 hours).
-                $countdown_end_time = time() + 172800;
-                
-                // Set the session variable for the countdown end time.
-                // $_SESSION['countdown_end_time'] = $countdown_end_time;
-
                 // Redirect to the login page after successful registration.
                 redirectWithMessage('data_success', 'Request Sent!', '../../../../../customer/request.php');
             }
         } catch(Exception $e) {
             // throw and error message if the request fails.
-            throw new Exception('Request Failed. Error: ' . $e->getMessage());
+            throw new Exception('Customer request failed. Error: ' . $e->getMessage());
         }
     }
 

@@ -66,7 +66,7 @@ function validateApprovalFields(
         empty($event_started) ||
         empty($event_ended)
     ) {
-        return 'Fill all input fields!';
+        return 'All fields are required.';
     }
     return '';
 }
@@ -80,9 +80,9 @@ function validateApprovalFields(
  */
 function validateApprovalEvent(string $event_name): string {
     if (strlen($event_name) < 2) {
-        return 'Event name is too short!';
-    } elseif (strlen($event_name) > 50) {
-        return 'Event name is too long!';
+        return 'Event name is too short.';
+    } elseif (strlen($event_name) > 100) {
+        return 'Event name is too long.';
     }
     return '';
 }
@@ -96,9 +96,9 @@ function validateApprovalEvent(string $event_name): string {
  */
 function validateApprovalOrganization(string $organization): string {
     if (strlen($organization) < 2) {
-        return 'Organization is too short!';
-    } elseif (strlen($organization) > 50) {
-        return 'Organization is too long!';
+        return 'Organization is too short.';
+    } elseif (strlen($organization) > 100) {
+        return 'Organization is too long.';
     }
     return '';
 }
@@ -112,9 +112,9 @@ function validateApprovalOrganization(string $organization): string {
  */
 function validateApprovalDescription(string $description): string {
     if (strlen($description) < 4) {
-        return 'Description is too short!';
+        return 'Description is too short.';
     } elseif (strlen($description) > 250) {
-        return 'Description is too long!';
+        return 'Description is too long.';
     }
     return '';
 }
@@ -128,9 +128,9 @@ function validateApprovalTime($event_started, $event_ended): string {
     $current_datetime = date('Y-m-d H:i:s');
     
     if ($event_started <= $current_datetime) {
-        return 'The start date and time must be in the future!';
+        return 'The start date and time must be in the future.';
     } elseif ($event_ended <= $event_started) {
-        return 'The end date and time must be after the start date and time!';
+        return 'The end date and time must be after the start date and time.';
     }
     return '';
 }
@@ -144,28 +144,32 @@ function validateApprovalTime($event_started, $event_ended): string {
  * @return string Returns a message indicating whether the customer has made a request in the past 24 hours.
  */
 function hasCustomerMadeRequestInPast24Hours($pdo, $customer_id): string {
-    // Get the timestamp of the customer's last request.
-    $sql = 'SELECT last_request FROM customers WHERE customer_id = :customer_id';
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_STR);
-    $stmt->execute();
-    $lastRequestTimestamp = $stmt->fetchColumn();
+    try {
+        // Get the timestamp of the customer's last request.
+        $sql = 'SELECT last_request FROM customers WHERE customer_id = :customer_id';
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_STR);
+        $stmt->execute();
+        $lastRequestTimestamp = $stmt->fetchColumn();
 
-    // If the last_request is empty, the customer has not made a request before.
-    if (empty($lastRequestTimestamp)) {
-        return ''; // You can return an empty string or any other appropriate response.
-    }
+        // If the last_request is empty, the customer has not made a request before.
+        if (empty($lastRequestTimestamp)) {
+            return ''; // You can return an empty string or any other appropriate response.
+        }
 
-    // Get the current timestamp.
-    $currentTimestamp = time(); // Get the current Unix timestamp.
+        // Get the current timestamp.
+        $currentTimestamp = time(); // Get the current Unix timestamp.
 
-    // Calculate the difference between the current time and the last request time in seconds.
-    $timeDifference = $currentTimestamp - strtotime($lastRequestTimestamp);
+        // Calculate the difference between the current time and the last request time in seconds.
+        $timeDifference = $currentTimestamp - strtotime($lastRequestTimestamp);
 
-    // If the time difference is less than 24 hours (24 hours * 3600 seconds), return an error message.
-    if ($timeDifference < 24 * 3600) {
-        return 'You have already made a request today. Please try again tomorrow.';
-    } else {
-        return ''; // The customer can make a new request.
+        // If the time difference is less than 24 hours (24 hours * 3600 seconds), return an error message.
+        if ($timeDifference < 24 * 3600) {
+            return 'You have already made a request today. Please try again tomorrow.';
+        } else {
+            return ''; // The customer can make a new request.
+        }
+    } catch (Exception $e) {
+        throw new Exception('Validate customer 24 request failed. Error: ' . $e->getMessage());
     }
 }

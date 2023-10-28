@@ -25,12 +25,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the manage equipment page after successful edit the equipment.
-                redirectWithMessage('data_success', ' Equipment number "'.$id.'" has been updated successfully.', '../../../../admin/equipments.php');
+                redirectWithMessage('data_success', ' Equipment number "'.$id.'" has been updated successfully!', '../../../../admin/equipments.php');
                 
             }
         } catch(Exception $e) {
             // throw and error message if editEquipment fails.
-            throw new Exception('Update Equipment Failed. Error: ' . $e->getMessage());
+            throw new Exception('Update equipment failed. Error: ' . $e->getMessage());
         }
     }
 

@@ -159,7 +159,7 @@ function archiveDeletedBooking(
         return true;
     } catch (Exception $e) {
         // Rollback the transaction in case of an error.
-        $pdo->rollback();
-        throw new Exception('Archive Booking Query Failed. Error: ' . $e->getMessage());
+        $pdo->rollBack();
+        throw new Exception('Archive booking query failed. Error: ' . $e->getMessage());
     }
 }

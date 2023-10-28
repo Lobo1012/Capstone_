@@ -7,15 +7,15 @@ if (isset($_POST['id'])) {
     $id = $_POST['id'];
 
     try {
-        $query = "SELECT * FROM eventTypes WHERE eventType_id = '$id'";
+        $query = "SELECT * FROM eventTypes WHERE eventType_id = :eventType_id;";
         $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':eventType_id', $id, PDO::PARAM_INT);
         $stmt->execute();
-
 
         $row = $stmt->fetch();
 
         if (!$row) {
-            throw new Exception('Equipment not found');
+            throw new Exception('Equipment not found.');
         }
 
         echo json_encode($row);
@@ -28,5 +28,3 @@ if (isset($_POST['id'])) {
     // Close the database connection.
     $pdo = null;
 }
-
-?>

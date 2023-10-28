@@ -16,13 +16,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
             // Redirect back to the request approval page if approving success.;
-            redirectWithMessage('data_success', 'Customer Request Rejected! ', '../../../../../approver/customer_requests.php');
+            redirectWithMessage('data_success', 'Customer request rejected!', '../../../../../approver/customer_requests.php');
         }else{
-            redirectWithMessage('data_error', 'Request Reject Error!', '../../../../../approver/customer_requests.php');
+            redirectWithMessage('data_error', 'Request reject error.', '../../../../../approver/customer_requests.php');
         }
     } catch(Exception $e) {
         // throw and error message if approving request fails.
-        throw new Exception('Approving Request Failed. Error: ' . $e->getMessage());
+        throw new Exception('Approving request failed. Error: ' . $e->getMessage());
     }
 
     // Close the database connection.

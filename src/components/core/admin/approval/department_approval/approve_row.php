@@ -7,22 +7,22 @@ if (isset($_POST['id'])) {
     $id = (int)$_POST['id'];
 
     try {
-        $query = "SELECT
-        department_requests.*,
-        department_users.first_name,
-        department_users.last_name
-        FROM department_requests
-        INNER JOIN department_users ON department_requests.department_id = department_users.department_id
-        WHERE request_id = '$id'
-        ";
+        $get_query = <<<'SQL'
+            SELECT department_requests.*, department_users.first_name, department_users.last_name
+            FROM department_requests
+            INNER JOIN department_users
+            ON department_requests.department_id = department_users.department_id
+            WHERE request_id = :request_id
+        SQL;
         
         $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':request_id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
         $row = $stmt->fetch();
 
         if (!$row) {
-            throw new Exception('Departments not found');
+            throw new Exception('Departments not found.');
         }
 
         echo json_encode($row);
@@ -35,5 +35,3 @@ if (isset($_POST['id'])) {
     // Close the database connection.
     $pdo = null;
 }
-
-?>
