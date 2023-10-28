@@ -298,23 +298,24 @@ $(function() {
     }
 });
 
-// Customers Function Jquery
+// Customer Account Function Jquery
 $(function() {
-
-    // Edit customer Modal //
+    // Edit Customer Modal
     $(document).on('click', '.editCustomerbtn', function(e) {
         e.preventDefault();
         $('#editCustomer').modal('show');
         var id = $(this).data('id');
         getCustomerRow(id);
     });
-    // Display customer Modal //
+
+    // Display customer Modal
     $(document).on('click', '.customer_details', function(e) {
         e.preventDefault();
         $('#displayCustomer').modal('show');
         var id = $(this).data('id');
         getCustomerRow(id);
     });
+
     // Delete customer Modal //
     $(document).on('click', '.deleteCustomer_acc', function(e) {
         e.preventDefault();
@@ -323,6 +324,7 @@ $(function() {
         getCustomerRow(id);
     });
 
+    // Get Customer Data
     function getCustomerRow(id) {
         $.ajax({
             type: 'POST',
@@ -337,22 +339,24 @@ $(function() {
                 $('#lname').val(response.last_name);
                 $('#email').val(response.email);
                 $('#phone').val(response.phone);
+                $('#address').val(response.address);
                 $('#image').val(response.profile);
                 $('#role').val(response.role);
                 $('#status').val(response.status);
+                $('#display_fname_').text(response.first_name);
+                $('#display_lname_').text(response.last_name);
                 $('#display_fname').text(response.first_name);
                 $('#display_lname').text(response.last_name);
                 $('#display_email').text(response.email);
                 $('#display_contact').text(response.phone);
+                $('#display_address').text(response.address);
                 $('#display_image').text(response.profile);
                 $('#display_role').text(response.role);
                 $('#display_status').text(response.status);
             }
         });
     }
-
 });
-
 
 // Departments Function Jquery
 $(function() {
@@ -546,7 +550,6 @@ function getCustomerApprovalRow(id) {
 });
 
 $(function() {
-
     // Display Customer Approval Modal //
     $(document).on('click', '.department_details', function(e) {
         e.preventDefault();
@@ -556,32 +559,31 @@ $(function() {
     });
     
     function getDepartmentApprovalRow(id) {
-            $.ajax({
-                type: 'POST',
-                url: '../components/core/admin/approval/department_approval/approve_row.php',
-                data: {
-                    id: id
-                },
-                dataType: 'json',
-                success: function(response) {
-                    $('.id').val(response.request_id);
-                    $('#display_organization').text(response.organization);
-                    $('#display_eventname').text(response.event_name);
-                    $('#display_venue').text(response.venue_name);
-                    $('#display_description').text(response.description);
-                    $('#display_requestedby').text(response.first_name);
-                    $('#display_trequested').text(response.time_requested);
-                    $('#display_tapproved').text(response.time_approved);
-                    $('#display_trejected').text(response.time_rejected);
-                    $('#display_tstarted').text(response.event_started);
-                    $('#display_tended').text(response.event_ended);
-                    $('#display_equipments').text(response.equipments);
-                    $('#display_approver').text(response.approver_id);
-                    
-                }
-            });
-        }
-    });
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/approval/department_approval/approve_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.request_id);
+                $('#display_organization').text(response.organization);
+                $('#display_eventname').text(response.event_name);
+                $('#display_venue').text(response.venue_name);
+                $('#display_description').text(response.description);
+                $('#display_requestedby').text(response.first_name);
+                $('#display_trequested').text(response.time_requested);
+                $('#display_tapproved').text(response.time_approved);
+                $('#display_trejected').text(response.time_rejected);
+                $('#display_tstarted').text(response.event_started);
+                $('#display_tended').text(response.event_ended);
+                $('#display_equipments').text(response.equipments);
+                $('#display_approver').text(response.approver_id);
+            }
+        });
+    }
+});
 
 // Bookings Jquery Function
 $(function() {
@@ -679,10 +681,12 @@ $(function() {
             success: function(response) {
                 // Edit value
                 $('.id').val(response.admin_id);
+                $('#_id').val(response.admin_id);
                 $('#_username').val(response.username);
                 $('#_email').val(response.email);
                 $('#_phone').val(response.phone);
                 // Display value
+                $('#display_id').text(response.admin_id);
                 $('#display_username').text(response.username);
                 $('#display_email').text(response.email);
                 $('#display_phone').text(response.phone);
