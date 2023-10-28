@@ -15,7 +15,7 @@ require_once __DIR__ . "/../components/customer/navbar.php";
 require_once __DIR__ . "/../components/customer/sidebar.php";
 require_once __DIR__ . "/../components/customer/book.php";
 require_once __DIR__ . "/../components/modals/customer/customer_logout.php";
-require_once __DIR__ . "/../components/modals/customer/customer_booking.php";
+require_once __DIR__ . "/../components/modals/customer/approved_token.php";
 require_once __DIR__ . "/../components/modals/profile/customer_profile.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/customer/wrapper_close.php";
