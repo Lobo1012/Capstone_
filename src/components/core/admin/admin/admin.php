@@ -33,7 +33,7 @@ function displayAdmin(object $pdo): array {
  * @return bool Returns true if the admin edit is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function updateAdmin(object $pdo, string $username, string $email, string $phone, int $id): bool {
+function updateAdmin(object $pdo, string $username, string $email, string $phone, int $admin_id): bool {
     try {
         $update_query = <<<'SQL'
             UPDATE admin
@@ -45,7 +45,7 @@ function updateAdmin(object $pdo, string $username, string $email, string $phone
         $stmt->bindParam(':username', $username, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
-        $stmt->bindParam(':admin_id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':admin_id', $admin_id, PDO::PARAM_INT);
 
         $stmt->execute();
 
@@ -81,10 +81,10 @@ function archiveDeletedAdmin(
     string $status,
     int $admin_id
 ): bool {
+    $account_type = 'admin';
+    
     try {
         $pdo->beginTransaction();
-
-        $account_type = 'admin';
         
         $insert_query = <<<'SQL'
             INSERT INTO archive_accounts (account_type, username, email, phone, password, status)

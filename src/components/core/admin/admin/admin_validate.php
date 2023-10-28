@@ -65,7 +65,7 @@ function validateAdminEmail(object $pdo, string $email, int $id): string {
             $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The email address of Admin Id number '.$id.' could not be updated because it is already in use by another account.';
+            return 'Admin ID ' . $id . ' email update failed: already in use.';
         }
             return '';
         } catch (Exception $e) {
@@ -99,7 +99,7 @@ function validateAdminPhone(object $pdo, string $phone, int $id): string {
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'The phone number of Admin Id number '.$id.' could not be updated because it is already in use by another account.';
+                return 'Admin ID ' . $id . ' phone update failed: already in use.';
             }
             return '';
         } catch (Exception $e) {
@@ -133,7 +133,7 @@ function checkIfDataChanged(object $pdo, string $username, string $email, string
             $current_admin['email'] === $email &&
             $current_admin['phone'] === $phone
         ) {
-            return 'No changes were made to the data for Admin Id number '.$id.'.';
+            return 'No changes were made to Admin ID number ' . $id . '.';
         }
         return '';
     } catch (Exception $e) {

@@ -172,8 +172,9 @@ CREATE TABLE equipments (
 CREATE TABLE archive_accounts (
   account_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   account_type ENUM('admin', 'customer', 'department_user', 'approver') NOT NULL,
-  first_name VARCHAR(60) NOT NULL,
-  last_name VARCHAR(60) NOT NULL,
+  username VARCHAR(100) NOT NULL DEFAULT 'N/A',
+  first_name VARCHAR(60) NOT NULL DEFAULT 'N/A',
+  last_name VARCHAR(60) NOT NULL DEFAULT 'N/A',
   email VARCHAR(100) NOT NULL,
   phone VARCHAR(30) NOT NULL,
   password VARCHAR(255) NOT NULL,
