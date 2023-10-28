@@ -2,20 +2,20 @@
 
 $title = 'Approver Accounts';
 
+require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/admin/admin_not_logged_in.php";
-require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/admin/approvers/approver.php";
 require_once __DIR__ . "/../components/admin/header.php";
 require_once __DIR__ . "/../components/admin/wrapper_open.php";
-require_once __DIR__ . "/../components/admin/navbar.php";
+require_once __DIR__ . "/../components/admin/navbar.php"; 
 require_once __DIR__ . "/../components/admin/sidebar.php";
 require_once __DIR__ . "/../components/accounts/approver_manage.php";
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
+require_once __DIR__ . "/../components/modals/approver/approver_register.php";
+require_once __DIR__ . "/../components/modals/approver/approver_edit.php";
 require_once __DIR__ . "/../components/modals/approver/approver_delete.php";
 require_once __DIR__ . "/../components/modals/approver/approver_display.php";
-require_once __DIR__ . "/../components/modals/approver/approver_edit.php";
-require_once __DIR__ . "/../components/modals/approver/approver_register.php";
 require_once __DIR__ . "/../components/modals/profile/admin_profile.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
