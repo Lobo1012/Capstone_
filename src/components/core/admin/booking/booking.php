@@ -49,6 +49,20 @@ function createBooking(
     }
 }
 
+// Select all columns from the customer_requests table where approval_id is equal to the given approve_token
+function selectCustomerRequestsByApprovalToken(PDO $pdo, int $approve_token): PDOStatement
+{
+    // Prepare the SQL statement.
+    $sql = 'SELECT * FROM customer_requests WHERE approve_token = :approve_token';
+
+    // Bind the approval token to the SQL statement.
+    $pdoStatement = $pdo->prepare($sql);
+    $pdoStatement->bindParam(':approve_token', $approve_token);
+
+    // Return the PDOStatement object.
+    return $pdoStatement;
+}
+
 /**
  * Fetch booking.
  *

@@ -16,6 +16,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = $_POST['description'];
     $event_started = $_POST['event_started'];
     $event_ended = $_POST['event_ended'];
+    $venuePrice = getVenuePriceByName($pdo, $venue_name);
+    $eventStartedTime = strtotime($_POST['event_started']);
+    $eventEndedTime = strtotime($_POST['event_ended']);
+    $venueRentalFee = calculateVenueRentalFee($eventStartedTime, $eventEndedTime, $venuePrice);
     $customer_id = (int)$_SESSION['customer_id'];
 
     // Validate user input and check for request errors.
@@ -27,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to create a request if validation passes.
-            $success = createCustomerRequest($pdo, $customer_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended);
+            $success = createCustomerRequest($pdo, $customer_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $venueRentalFee);
 
             if ($success === true) {
                 // Redirect to the login page after successful registration.

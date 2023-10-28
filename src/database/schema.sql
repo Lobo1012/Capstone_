@@ -12,6 +12,8 @@ CREATE TABLE customers (
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'outsider-renter',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  fees float,
+  balance float,
   last_request DATETIME NULL
 );
 
@@ -66,6 +68,7 @@ CREATE TABLE customer_requests (
   venue_name VARCHAR(50) NOT NULL,
   event_started DATETIME NOT NULL,
   event_ended DATETIME DEFAULT NULL,
+  venueTotal_fee DECIMAL(10,2),
   status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP NULL,
@@ -101,11 +104,26 @@ CREATE TABLE bookings (
   organization VARCHAR(100) NOT NULL,
   description TEXT NOT NULL,
   venue_name VARCHAR(100) NOT NULL,
-  equipment_id VARCHAR(50) NULL,
   event_started DATETIME NOT NULL,
-  event_ended DATETIME DEFAULT NULL,
+  event_ended DATETIME NOT NULL,
+  equipments VARCHAR(255) NULL,
+  paymentType_id INT NULL,
+  paymentStatus_id INT NULL,
+  booking_fee DECIMAL(10,2),
   bookedBy VARCHAR(100) NOT NULL,
   role ENUM('department-head', 'outsider-renter') NOT NULL
+);
+
+-- This table stores information about the confirmed venue reservations.
+CREATE TABLE schedule (
+  schedule_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  event_name VARCHAR(100) NOT NULL,
+  event_type VARCHAR(50) NOT NULL,
+  organization VARCHAR(100) NOT NULL,
+  description TEXT NOT NULL,
+  venue_name VARCHAR(100) NOT NULL,
+  event_started DATETIME NOT NULL,
+  event_ended DATETIME NOT NULL
 );
 
 -- This table stores information about the confirmed venue reservations.
@@ -114,12 +132,6 @@ CREATE TABLE customer_bills (
   request_id INT,
   booking_id INT,
   total float
-);
-
--- This table stores information about the different payment types that customers can use to pay their bills.
-CREATE TABLE payment_type (
-  paymentType_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  paymentType VARCHAR(100) UNIQUE NOT NULL
 );
 
 -- This table stores information about the bills that have been paid by customers.
@@ -136,7 +148,7 @@ CREATE TABLE venues (
   venue_name VARCHAR(100) UNIQUE NOT NULL,
   description TEXT,
   image VARCHAR(250),
-  price float,
+  price DECIMAL(10,2),
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -152,7 +164,7 @@ CREATE TABLE equipments (
   equipment_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   equipment_name VARCHAR(100) UNIQUE NOT NULL,
   image VARCHAR(250),
-  price float,
+  price DECIMAL(10,2),
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -185,6 +197,17 @@ CREATE TABLE archive_bookings (
   archived_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- This table stores information about the different payment types that customers can use to pay their bills.
+CREATE TABLE payment_types (
+  paymentType_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  paymentType VARCHAR(100) UNIQUE NOT NULL
+);
+
+CREATE TABLE payment_statuses (
+  paymentStatus_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  payment_status VARCHAR(100) UNIQUE NOT NULL
+);
+
 -- Table Foreign Keys
 
 ALTER TABLE `customer_requests`
@@ -203,9 +226,29 @@ ALTER TABLE `department_requests`
 ADD CONSTRAINT FK_DeptApprovers
 FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
 
+ALTER TABLE `bookings`
+ADD CONSTRAINT FK_PaymentType
+FOREIGN KEY (`paymentType_id`) REFERENCES `payment_type`(`paymentType_id`);
+
+ALTER TABLE `bookings`
+ADD CONSTRAINT FK_PaymentStatus
+FOREIGN KEY (`paymentStatus_id`) REFERENCES `payment_status`(`paymentStatus_id`);
+
 -- Admin Account --
 -- Username: admin
 -- Password: Admin.2023
 
 INSERT INTO `admin` (`admin_id`, `username`, `email`, `phone`, `password`, `created_at`) VALUES
 (1, 'admin', 'adminemail@gmail.com', '09596959669', '$2y$12$ibWgcqjQTaeEswb8bbmljOJSwaNIYiu57QxvrHag7y2S50z4vidyK', '2023-09-28 12:22:51');
+
+
+INSERT INTO payment_types (payment_type)
+VALUES 
+('Cash'),
+('GCash');
+
+INSERT INTO payment_statuses (payment_status)
+VALUES ('Paid in full'),
+('Partially paid'),
+('Unpaid');
+

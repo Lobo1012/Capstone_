@@ -39,7 +39,9 @@ function createCustomerRequest(
     string $event_type,
     string $venue_name, 
     string $event_started,
-    string $event_ended
+    string $event_ended,
+    int $venueRentalFee
+    
 ): bool {
     $date_time = new DateTime();
     $customer_request_time = $date_time->format('Y-m-d H:i:s');
@@ -48,8 +50,10 @@ function createCustomerRequest(
         $pdo->beginTransaction();
 
         $insert_query = <<<'SQL'
-            INSERT INTO customer_requests (customer_id, event_name, organization, description, event_type, venue_name, event_started, event_ended)
-            VALUES (:customer_id, :event_name, :organization, :description, :event_type, :venue_name, :event_started, :event_ended);
+            INSERT INTO customer_requests 
+            (customer_id, event_name, organization, description, event_type, venue_name, event_started, event_ended, venueTotal_fee)
+            VALUES 
+            (:customer_id, :event_name, :organization, :description, :event_type, :venue_name, :event_started, :event_ended, :venueRentalFee);
         SQL;
 
         $update_query = <<<'SQL'
@@ -69,6 +73,7 @@ function createCustomerRequest(
         $insert_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':venueRentalFee', $venueRentalFee, PDO::PARAM_INT);
 
         $update_stmt->bindParam(':last_request', $customer_request_time, PDO::PARAM_STR);
         $update_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
@@ -338,3 +343,47 @@ function getCustomerName(object $pdo, int $customer_id): string {
         throw new Exception('Get customer name query failed. Error: ' . $e->getMessage());
     }
 }
+
+function getVenuePriceByName(object $pdo, string $venue_name): string
+{
+    // Prepare the SQL statement.
+    $sql = 'SELECT price FROM venues WHERE venue_name = :venue_name';
+
+    // Bind the venue name to the SQL statement.
+    $pdoStatement = $pdo->prepare($sql);
+    $pdoStatement->bindParam(':venue_name', $venue_name);
+
+    // Execute the SQL statement.
+    $pdoStatement->execute();
+
+    // Get the venue row from the PDOStatement object.
+    $venueRow = $pdoStatement->fetch();
+
+    // If the venue row is not empty, return the venue price.
+    if ($venueRow) {
+        return $venueRow['price'];
+    }
+
+    // Otherwise, return 0.
+    return 0.0;
+}
+
+
+function calculateVenueRentalFee(int $eventStartedTime, int $eventEndedTime, float $venuePrice): float
+{
+    // Calculate the number of hours between the event start time and end time.
+    $numberOfHours = ($eventEndedTime - $eventStartedTime) / 3600; // 3600 seconds in an hour
+
+    // Calculate the venue rental fee.
+    $venueRentalFee = $numberOfHours * $venuePrice;
+
+    // Round the venue rental fee to 2 decimal places.
+    $roundedVenueRentalFee = round($venueRentalFee, 2);
+
+    // Return the rounded venue rental fee.
+    return $roundedVenueRentalFee;
+}
+
+
+
+
