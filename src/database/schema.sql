@@ -180,6 +180,9 @@ CREATE TABLE archive_accounts (
   password VARCHAR(255) NOT NULL,
   department_name VARCHAR(100) NOT NULL DEFAULT 'N/A',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'inactive',
+  fees float NULL,
+  balance float NULL,
+  last_request DATETIME NULL,
   archived_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -266,4 +269,3 @@ INSERT INTO booking_status (booking_status)
 VALUES ('Confirmed'),
 ('In Progress'),
 ('Completed');
-

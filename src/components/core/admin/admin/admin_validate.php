@@ -159,7 +159,7 @@ function isMasterAdmin(object $pdo, int $admin_id): bool {
         $stmt->execute();
         $admin = $stmt->fetch();
 
-        if ($admin_id && $admin['admin_id'] === 1) {
+        if ($admin_id === 1 && $admin['admin_id'] === 1) {
             return true;
         }
         return false;

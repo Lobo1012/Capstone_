@@ -19,7 +19,7 @@ function displayCustomer(object $pdo): array {
         
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Fetch Venue Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch customer query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -36,11 +36,11 @@ function displayCustomer(object $pdo): array {
  * @return bool Returns true if the booking creation is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function updateCustomer(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone): bool {
+function updateCustomer(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone, string $address): bool {
     try {
         $update_query = <<<'SQL'
             UPDATE customers
-            SET first_name = :first_name, last_name = :last_name, email = :email, phone = :phone
+            SET first_name = :first_name, last_name = :last_name, email = :email, phone = :phone, address = :address
             WHERE customer_id = :id;
         SQL;
 
@@ -49,6 +49,7 @@ function updateCustomer(object $pdo, int $id, string $firstname, string $lastnam
         $stmt->bindParam(':last_name', $lastname, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+        $stmt->bindParam(':address', $address, PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
         $stmt->execute();
@@ -58,56 +59,60 @@ function updateCustomer(object $pdo, int $id, string $firstname, string $lastnam
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update Customer Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Update customer query failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Archice the deleted user.
- *
- * @param object $pdo The database connection.
- * @param string $email The email input.
- * @param string $password The password input.
- * 
- * @return bool Return true if login successful, else return false.
- * @throws Exception If there was an error querying the database.
- */
 function archiveDeletedCustomer(
-    object $pdo, 
-    int $user_id, 
-    string $first_name, 
-    string $last_name, 
-    string $email, 
-    string $phone, 
-    string $password
+    object $pdo,
+    string $first_name,
+    string $last_name,
+    string $email,
+    string $phone,
+    string $address,
+    string $password,
+    string $status,
+    string $fees,
+    string $balance,
+    string $last_request,
+    int $user_id
 ): bool {
     try {
+        $pdo->beginTransaction();
+
         $create_query = <<<'SQL'
-            INSERT INTO deleted_users (first_name, last_name, email, phone, password)
-            VALUES (:first_name, :last_name, :email, :phone, :password);
+            INSERT INTO archive_accounts (first_name, last_name, email, phone, address, password, status, fees, balance, last_request)
+            VALUES (:first_name, :last_name, :email, :phone, :address, :password, :status, :fees, :balance, :last_request);
         SQL;
 
-        // Insert the user information into the deleted_users table.
+        // Insert the customer information into the archive accounts table.
         $stmt = $pdo->prepare($create_query);
         $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
         $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+        $stmt->bindParam(':address', $address, PDO::PARAM_STR);
         $stmt->bindParam(':password', $password, PDO::PARAM_STR);
+        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $stmt->bindParam(':fees', $fees, PDO::PARAM_STR);
+        $stmt->bindParam(':balance', $balance, PDO::PARAM_STR);
+        $stmt->bindParam(':last_request', $last_request, PDO::PARAM_STR);
         $stmt->execute();
 
-        $delete_query = 'DELETE FROM customer WHERE id = :id;';
+        $delete_query = 'DELETE FROM customers WHERE customer_id = :customer_id;';
 
-        // Delete the user from the users table.
+        // Delete the customer account from the customers table.
         $stmt = $pdo->prepare($delete_query);
-        $stmt->bindParam(':id', $user_id, PDO::PARAM_INT);
+        $stmt->bindParam(':customer_id', $user_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {
+            $pdo->commit();
             return true;
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Delete User Query Failed. Error: ' . $e->getMessage());
+        $pdo->rollBack();
+        throw new Exception('Archive customer account query failed. Error: ' . $e->getMessage());
     }
 }

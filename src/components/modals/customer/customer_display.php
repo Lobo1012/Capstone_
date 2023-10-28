@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title">Display Customer Data </h4>
+                <h4 class="modal-title">Customer Account Details</h4>
             </div>
 
             <!-- Details -->
@@ -18,6 +18,8 @@
                         <dd id="display_email"></dd>
                         <dt class="text-muted">Contact Number</dt>
                         <dd id="display_contact"></dd>
+                        <dt class="text-muted">Address</dt>
+                        <dd id="display_address"></dd>
                         <dt class="text-muted">Role</dt>
                         <dd id="display_role"></dd>
                         <dt class="text-muted">Status</dt>
@@ -28,7 +30,7 @@
             
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal"> Close</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
