@@ -232,17 +232,17 @@ ALTER TABLE `department_requests`
 ADD CONSTRAINT FK_DeptApprovers
 FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
 
-ALTER TABLE `bookings`
-ADD CONSTRAINT FK_PaymentType
-FOREIGN KEY (`paymentType_id`) REFERENCES `payment_type`(`paymentType_id`);
+-- ALTER TABLE `bookings`
+-- ADD CONSTRAINT FK_PaymentType
+-- FOREIGN KEY (`paymentType_id`) REFERENCES `payment_type`(`paymentType_id`);
 
-ALTER TABLE `bookings`
-ADD CONSTRAINT FK_PaymentStatus
-FOREIGN KEY (`paymentStatus_id`) REFERENCES `payment_status`(`paymentStatus_id`);
+-- ALTER TABLE `bookings`
+-- ADD CONSTRAINT FK_PaymentStatus
+-- FOREIGN KEY (`paymentStatus_id`) REFERENCES `payment_status`(`paymentStatus_id`);
 
-ALTER TABLE `bookings`
-ADD CONSTRAINT FK_BookingStatus
-FOREIGN KEY (`bookingStatus_id`) REFERENCES `booking_status`(`bookingStatus_id`);
+-- ALTER TABLE `bookings`
+-- ADD CONSTRAINT FK_BookingStatus
+-- FOREIGN KEY (`bookingStatus_id`) REFERENCES `booking_status`(`bookingStatus_id`);
 
 -- Admin Account --
 -- Username: admin
@@ -252,18 +252,18 @@ INSERT INTO `admin` (`admin_id`, `username`, `email`, `phone`, `password`, `crea
 (1, 'admin', 'adminemail@gmail.com', '09596959669', '$2y$12$ibWgcqjQTaeEswb8bbmljOJSwaNIYiu57QxvrHag7y2S50z4vidyK', '2023-09-28 12:22:51');
 
 
-INSERT INTO payment_types (payment_type)
-VALUES 
-('Cash'),
-('GCash');
+-- INSERT INTO payment_types (payment_type)
+-- VALUES 
+-- ('Cash'),
+-- ('GCash');
 
-INSERT INTO payment_status (payment_status)
-VALUES ('Paid in full'),
-('Partially paid'),
-('Unpaid');
+-- INSERT INTO payment_status (payment_status)
+-- VALUES ('Paid in full'),
+-- ('Partially paid'),
+-- ('Unpaid');
 
-INSERT INTO booking_status (booking_status)
-VALUES ('Confirmed'),
-('In Progress'),
-('Completed');
+-- INSERT INTO booking_status (booking_status)
+-- VALUES ('Confirmed'),
+-- ('In Progress'),
+-- ('Completed');
 
