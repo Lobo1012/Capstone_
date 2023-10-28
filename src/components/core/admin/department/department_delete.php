@@ -7,7 +7,6 @@ require_once __DIR__ . '/department.php';
 
 // Archive approver handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $department_id = (int)$_POST['department-id'];
     $first_name = $_POST['first-name'];
     $last_name = $_POST['last-name'];
     $email = $_POST['email'];
@@ -15,13 +14,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'];
     $department_name = $_POST['department-name'];
     $status = $_POST['status'];
+    $last_request = date('Y-m-d H:i:s', strtotime($_POST['last-request']));
+    $department_id = (int)$_POST['delete-id'];
 
     try {
         // Attempt to archive the department account.
-        $success = archiveDeletedDepartmentUser($pdo, $department_id, $first_name, $last_name, $email, $phone, $password, $department_name, $status);
+        $success = archiveDeletedDepartmentUser(
+            $pdo,
+            $first_name, 
+            $last_name, 
+            $email, 
+            $phone, 
+            $password,
+            $department_name,
+            $status,
+            $last_request,
+            $department_id
+        );
 
         if ($success === true) {
-            redirectWithMessage('data_success', 'Department user account ID ' . $department_id . ' deleted successfully!', '../../../../admin/department-account.php');
+            redirectWithMessage('data_success', 'Department account ID ' . $department_id . ' deleted successfully!', '../../../../admin/department-account.php');
         }
     } catch(Exception $e) {
         // Throw an error message if department account archive fails.

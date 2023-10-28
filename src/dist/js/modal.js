@@ -404,11 +404,16 @@ $(function() {
                 $('#email').val(response.email);
                 $('#phone').val(response.phone);
                 $('#dept_name').val(response.department_name);
+                $('#_email_').val(response.email);
+                $('#_phone_').val(response.phone);
+                $('#_dept_name_').val(response.department_name);
                 $('#image').val(response.profile);
                 $('#role').val(response.role);
                 $('#status').val(response.status);
                 $('#display_fname').text(response.first_name);
                 $('#display_lname').text(response.last_name);
+                $('#display_fname_').text(response.first_name);
+                $('#display_lname_').text(response.last_name);
                 $('#display_email').text(response.email);
                 $('#display_contact').text(response.phone);
                 $('#display_deptname').text(response.department_name);
@@ -687,6 +692,7 @@ $(function() {
                 $('#_phone').val(response.phone);
                 // Display value
                 $('#display_id').text(response.admin_id);
+                $('#display_username_').text(response.username);
                 $('#display_username').text(response.username);
                 $('#display_email').text(response.email);
                 $('#display_phone').text(response.phone);

@@ -31,7 +31,6 @@
                                     <th>Id</th>
                                     <th>Name</th>
                                     <th>Email</th>
-                                    <!-- <th>Profile</th> -->
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>
@@ -42,11 +41,8 @@
                                         <td><?= htmlspecialchars($customer['customer_id']) ?></td>
                                         <td><?= htmlspecialchars($customer['first_name']) . ' ' . htmlspecialchars($customer['last_name']) ?></td>
                                         <td><?= htmlspecialchars($customer['email']) ?></td>
-                                        <!-- <td><?= htmlspecialchars($customer['phone']) ?></td> -->
-                                        <!-- <td><img src="../assets/image/<?= $customer['profile'] ?>" w-15 h-15/></td> -->
-                                        <!-- <td><?= htmlspecialchars($customer['role']) ?></td> -->
 
-                                        <!-- // Checks the status of the approval and displays a badge with the corresponding color. -->
+                                        <!-- Checks the status of the approval and displays a badge with the corresponding color. -->
                                         <?php if ($customer['status'] === 'active'): ?>
                                             <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($customer['status'])) ?></span></td>
                                         <?php elseif ($customer['status'] === 'inactive'): ?>

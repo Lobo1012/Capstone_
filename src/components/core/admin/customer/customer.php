@@ -77,16 +77,19 @@ function archiveDeletedCustomer(
     string $last_request,
     int $user_id
 ): bool {
+    $account_type = 'customer';
+
     try {
         $pdo->beginTransaction();
 
         $create_query = <<<'SQL'
-            INSERT INTO archive_accounts (first_name, last_name, email, phone, address, password, status, fees, balance, last_request)
-            VALUES (:first_name, :last_name, :email, :phone, :address, :password, :status, :fees, :balance, :last_request);
+            INSERT INTO archive_accounts (account_type, first_name, last_name, email, phone, address, password, status, fees, balance, last_request)
+            VALUES (:account_type, :first_name, :last_name, :email, :phone, :address, :password, :status, :fees, :balance, :last_request);
         SQL;
 
         // Insert the customer information into the archive accounts table.
         $stmt = $pdo->prepare($create_query);
+        $stmt->bindParam(':account_type', $account_type, PDO::PARAM_STR);
         $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
         $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);

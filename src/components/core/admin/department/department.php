@@ -80,16 +80,19 @@ function displayDepartments(object $pdo): array {
  * @throws Exception If there was an error querying the database.
  */
 function archiveDeletedDepartmentUser(
-    object $pdo, 
-    int $department_id, 
+    object $pdo,
     string $first_name, 
     string $last_name, 
     string $email, 
     string $phone, 
     string $password,
     string $department_name,
-    string $status
+    string $status,
+    string $last_request,
+    int $department_id
 ): bool {
+    $account_type = 'department_user';
+
     try {
         $pdo->beginTransaction();
 
@@ -97,8 +100,8 @@ function archiveDeletedDepartmentUser(
         $status = 'inactive';
         
         $insert_query = <<<'SQL'
-            INSERT INTO archive_accounts (account_type, first_name, last_name, email, phone, password, department_name, status)
-            VALUES (:account_type, :first_name, :last_name, :email, :phone, :password, :department_name, :status);
+            INSERT INTO archive_accounts (account_type, first_name, last_name, email, phone, password, department_name, status, last_request)
+            VALUES (:account_type, :first_name, :last_name, :email, :phone, :password, :department_name, :status, :last_request);
         SQL;
 
         // Insert the department account into archive_accounts table.
@@ -111,6 +114,7 @@ function archiveDeletedDepartmentUser(
         $stmt->bindParam(':password', $password, PDO::PARAM_STR);
         $stmt->bindParam(':department_name', $department_name, PDO::PARAM_STR);
         $stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $stmt->bindParam(':last_request', $last_request, PDO::PARAM_STR);
         $stmt->execute();
 
         $delete_query = 'DELETE FROM department_users WHERE department_id = :department_id;';

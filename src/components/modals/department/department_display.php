@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Display Department Data</b></h4>
+                <h4 class="modal-title"><b>Department Account Details</b></h4>
             </div>
 
             <!-- Details -->
@@ -14,12 +14,12 @@
                         <dd id="display_fname" class="fw-bold fs-4"></dd>
                         <dt class="text-muted">Last Name</dt>
                         <dd id="display_lname"></dd>
-                        <dt class="text-muted">Department Name</dt>
-                        <dd id="display_deptname"></dd>
                         <dt class="text-muted">Email</dt>
                         <dd id="display_email"></dd>
                         <dt class="text-muted">Contact Number</dt>
                         <dd id="display_contact"></dd>
+                        <dt class="text-muted">Department Name</dt>
+                        <dd id="display_deptname"></dd>
                         <dt class="text-muted">Role</dt>
                         <dd id="display_role"></dd>
                         <dt class="text-muted">Status</dt>

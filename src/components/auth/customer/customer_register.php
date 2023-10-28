@@ -2,7 +2,7 @@
 <div class="register-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center">
-            <h4 class="text-gray-900 mt-4"><strong>Create</strong> an Account.</h4>
+            <h4 class="text-gray-900 mt-4"><strong>Create</strong> an Account</h4>
         </div>
 
         <div class="card-body login-card-body rounded-lg">
@@ -11,7 +11,7 @@
                     <!-- First Name Input-->
                     <div class="col">
                         <div class="mb-2">
-                            <label for="firstname">Firstname</label>
+                            <label for="firstname">First Name</label>
                             <input type="text" class="form-control" name="register-first-name" id="firstname">
                         </div>
                     </div>
@@ -19,7 +19,7 @@
                     <!-- Last Name Input -->
                     <div class="col">
                         <div class="mb-2">
-                            <label for="lastname">Lastname</label>
+                            <label for="lastname">Last Name</label>
                             <input type="text" class="form-control" name="register-last-name" id="lastname">
                         </div>
                     </div>
@@ -33,7 +33,7 @@
 
                 <!-- Phone Input -->
                 <div class="mb-2">
-                    <label for="phone">Contact Number.</label>
+                    <label for="phone">Contact Number</label>
                     <input type="number" class="form-control" name="register-phone" id="phone" maxlength="11">
                 </div>
 
@@ -54,7 +54,7 @@
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
                             <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label for="toggle-password">Show password</label>
+                            <label for="toggle-password">Show Password</label>
                         </div>
                     </div>
                 </div>
@@ -68,7 +68,7 @@
             <hr>
 
             <!-- Login Link -->
-            <p class="text-center">Have an Account? <a href="../customer/index.php">Login!</a></p>
+            <p class="text-center">Have an account? <a href="../customer/index.php">Login!</a></p>
         </div>
     </div>
 </div>
