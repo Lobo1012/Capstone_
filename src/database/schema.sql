@@ -88,9 +88,9 @@ CREATE TABLE bookings (
   totalEquipmentFee DECIMAL(10,2) NULL,
   totalPaymetFee DECIMAL(10,2) NULL,
   paymentType_id INT NULL,
-  bookingStatus_id INT 
+  paymentStatus_id INT NULL,
+  bookingStatus_id INT NULL
 );
-
 
 -- This table stores information about the venue reservation requests made by departments.
 CREATE TABLE department_requests (
@@ -111,10 +111,10 @@ CREATE TABLE department_requests (
   approver_id INT
 );
 
-
 -- This table stores information about the confirmed venue reservations.
 CREATE TABLE schedule (
   schedule_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  booking_id INT,
   event_name VARCHAR(100) NOT NULL,
   event_type VARCHAR(50) NOT NULL,
   organization VARCHAR(100) NOT NULL,
@@ -210,12 +210,12 @@ CREATE TABLE payment_types (
 
 CREATE TABLE payment_status (
   paymentStatus_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  payment_status VARCHAR(100) UNIQUE NOT NULL
+  paymentStatus VARCHAR(100) UNIQUE NOT NULL
 );
 
 CREATE TABLE booking_status (
   bookingStatus_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  booking_status VARCHAR(100) UNIQUE NOT NULL
+  bookingStatus VARCHAR(100) UNIQUE NOT NULL
 );
 
 -- Table Foreign Keys
@@ -238,7 +238,7 @@ FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
 
 ALTER TABLE `bookings`
 ADD CONSTRAINT FK_PaymentType
-FOREIGN KEY (`paymentType_id`) REFERENCES `payment_type`(`paymentType_id`);
+FOREIGN KEY (`paymentType_id`) REFERENCES `payment_types`(`paymentType_id`);
 
 ALTER TABLE `bookings`
 ADD CONSTRAINT FK_PaymentStatus
@@ -248,6 +248,11 @@ ALTER TABLE `bookings`
 ADD CONSTRAINT FK_BookingStatus
 FOREIGN KEY (`bookingStatus_id`) REFERENCES `booking_status`(`bookingStatus_id`);
 
+ALTER TABLE `schedule`
+ADD CONSTRAINT FK_BookingID
+FOREIGN KEY (`booking_id`) REFERENCES `bookings`(`booking_id`);
+
+
 -- Admin Account --
 -- Username: admin
 -- Password: Admin.2023
@@ -256,17 +261,18 @@ INSERT INTO `admin` (`admin_id`, `username`, `email`, `phone`, `password`, `crea
 (1, 'admin', 'adminemail@gmail.com', '09596959669', '$2y$12$ibWgcqjQTaeEswb8bbmljOJSwaNIYiu57QxvrHag7y2S50z4vidyK', '2023-09-28 12:22:51');
 
 
-INSERT INTO payment_types (payment_type)
+INSERT INTO `payment_types` (`paymentType`)
 VALUES 
 ('Cash'),
 ('GCash');
 
-INSERT INTO payment_status (payment_status)
+INSERT INTO `payment_status` (`paymentStatus`)
 VALUES ('Paid in full'),
 ('Partially paid'),
 ('Unpaid');
 
-INSERT INTO booking_status (booking_status)
+INSERT INTO `booking_status` (`bookingStatus`)
 VALUES ('Confirmed'),
 ('In Progress'),
 ('Completed');
+
