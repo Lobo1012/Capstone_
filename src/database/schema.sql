@@ -77,6 +77,21 @@ CREATE TABLE customer_requests (
   approver_id INT
 );
 
+-- This table stores information about the confirmed venue reservations.
+CREATE TABLE bookings (
+  booking_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  customerRequest_id INT  NULL,
+  deptRequest_id INT  NULL,
+  customer_id INT  NULL,
+  department_id INT  NULL,
+  equipments VARCHAR(255) NOT NULL DEFAULT 'N/A',
+  totalEquipmentFee DECIMAL(10,2) NULL,
+  totalPaymetFee DECIMAL(10,2) NULL,
+  paymentType_id INT NULL,
+  bookingStatus_id INT 
+);
+
+
 -- This table stores information about the venue reservation requests made by departments.
 CREATE TABLE department_requests (
   request_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
@@ -96,23 +111,6 @@ CREATE TABLE department_requests (
   approver_id INT
 );
 
--- This table stores information about the confirmed venue reservations.
-CREATE TABLE bookings (
-  booking_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  event_name VARCHAR(100) NOT NULL,
-  event_type VARCHAR(50) NOT NULL,
-  organization VARCHAR(100) NOT NULL,
-  description TEXT NOT NULL,
-  venue_name VARCHAR(100) NOT NULL,
-  event_started DATETIME NOT NULL,
-  event_ended DATETIME NOT NULL,
-  equipments VARCHAR(255) NULL,
-  paymentType_id INT NULL,
-  paymentStatus_id INT NULL,
-  booking_fee DECIMAL(10,2),
-  bookedBy VARCHAR(100) NOT NULL,
-  role ENUM('department-head', 'outsider-renter') NOT NULL
-);
 
 -- This table stores information about the confirmed venue reservations.
 CREATE TABLE schedule (
@@ -123,7 +121,9 @@ CREATE TABLE schedule (
   description TEXT NOT NULL,
   venue_name VARCHAR(100) NOT NULL,
   event_started DATETIME NOT NULL,
-  event_ended DATETIME NOT NULL
+  event_ended DATETIME NOT NULL,
+  bookedBy VARCHAR(100) NOT NULL,
+  role ENUM('department-head', 'outsider-renter') NOT NULL
 );
 
 -- This table stores information about the confirmed venue reservations.
@@ -204,9 +204,14 @@ CREATE TABLE payment_types (
   paymentType VARCHAR(100) UNIQUE NOT NULL
 );
 
-CREATE TABLE payment_statuses (
+CREATE TABLE payment_status (
   paymentStatus_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   payment_status VARCHAR(100) UNIQUE NOT NULL
+);
+
+CREATE TABLE booking_status (
+  bookingStatus_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  booking_status VARCHAR(100) UNIQUE NOT NULL
 );
 
 -- Table Foreign Keys
@@ -235,6 +240,10 @@ ALTER TABLE `bookings`
 ADD CONSTRAINT FK_PaymentStatus
 FOREIGN KEY (`paymentStatus_id`) REFERENCES `payment_status`(`paymentStatus_id`);
 
+ALTER TABLE `bookings`
+ADD CONSTRAINT FK_BookingStatus
+FOREIGN KEY (`bookingStatus_id`) REFERENCES `booking_status`(`bookingStatus_id`);
+
 -- Admin Account --
 -- Username: admin
 -- Password: Admin.2023
@@ -248,8 +257,13 @@ VALUES
 ('Cash'),
 ('GCash');
 
-INSERT INTO payment_statuses (payment_status)
+INSERT INTO payment_status (payment_status)
 VALUES ('Paid in full'),
 ('Partially paid'),
 ('Unpaid');
+
+INSERT INTO booking_status (booking_status)
+VALUES ('Confirmed'),
+('In Progress'),
+('Completed');
 

@@ -30,18 +30,38 @@
                             <table id="example" class="table">
                                 <thead>
                                     <tr>
-                                        <th>Event</th>
-                                        <th>Organization</th>
-                                        <th>Description</th>
+                                        <th>Booking ID</th>
                                         <th>Venue</th>
-                                        <th>Event Started</th>
-                                        <th>Event Ended</th>
+                                        <th>Venue Fee</th>
+                                        <th>Equipments</th>
+                                        <th>Equipment Fee</th>
+                                        <th>Total Payment</th>
+                                        <th>Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php displayUserBookings($pdo) ?>
+                                    <?php foreach (getCustomerBookingById($pdo) as $booking): ?>
+                                        <tr>
+                                            <td><?= htmlspecialchars($booking['booking_id']) ?></td>
+                                            <td><?//= htmlspecialchars($booking['venue_name']) ?></td>
+                                            <td>₱<?//= htmlspecialchars($booking['venueTotal_fee']) ?></td>
+                                            
+                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['equipments']))) ?></td>
+                                            
+                                            <td>₱<?= htmlspecialchars($booking['totalEquipmentFee']) ?></td>
+                                            
+                                            <td>₱<?= htmlspecialchars($booking['totalPaymetFee']) ?></td>
+                                            
+                                            <td>  
+                                                <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['booking_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <button class="btn btn-primary btn-sm booking-edit" data-id="<?= $booking['booking_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                                <button class="btn btn-warning btn-sm booking-pay" data-id="<?= $booking['booking_id'] ?>" title="Proceed Payment""><i class="bi bi-credit-card" ></i></button>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
                                 </tbody>
                             </table>
+
                         </div>
                     </div>
                 </div>

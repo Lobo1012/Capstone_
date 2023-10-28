@@ -18,27 +18,21 @@ declare(strict_types=1);
  */
 function createBooking(
     object $pdo,
-    string $event_name,
-    string $organization,
-    string $description,
-    string $venue_name,
-    string $event_started,
-    string $event_ended
+    int $customerRequest_id,
+    int $customer_id,
+    int $totalPaymetFee
 ): bool {
     try {
         // Heredoc syntax
         $insert_query = <<<'SQL'
-            INSERT INTO bookings (event_name, organization, description, venue_name, event_started, event_ended)
-            VALUES (:event_name, :organization, :description, :venue_name, :event_started, :event_ended);
+            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymetFee)
+            VALUES (:customerRequest_id, :customer_id, :totalPaymetFee);
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
-        $stmt->bindParam(':event_name',  $event_name, PDO::PARAM_STR);
-        $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
-        $stmt->bindParam(':description', $description, PDO::PARAM_STR);
-        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
-        $stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+        $stmt->bindParam(':customerRequest_id',  $customerRequest_id, PDO::PARAM_INT);
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $stmt->bindParam(':totalPaymetFee', $totalPaymetFee, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
             return true;
@@ -49,20 +43,69 @@ function createBooking(
     }
 }
 
-// Select all columns from the customer_requests table where approval_id is equal to the given approve_token
-function selectCustomerRequestsByApprovalToken(PDO $pdo, int $approve_token): PDOStatement
-{
-    // Prepare the SQL statement.
-    $sql = 'SELECT * FROM customer_requests WHERE approve_token = :approve_token';
+function getCustomerRequestsID(object $pdo, string $approve_token): string {
+    try {
+        $customerRequest_id = '';
+        $get_query = 'SELECT request_id FROM customer_requests WHERE approve_token = :approve_token';
 
-    // Bind the approval token to the SQL statement.
-    $pdoStatement = $pdo->prepare($sql);
-    $pdoStatement->bindParam(':approve_token', $approve_token);
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':approve_token', $approve_token);
 
-    // Return the PDOStatement object.
-    return $pdoStatement;
+        if ($get_stmt->execute()) {
+            $get_success = $get_stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($get_success) {
+                return $customerRequest_id;
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get RequestsID query failed. Error: ' . $e->getMessage());
+    }
 }
+function getCustomerID(object $pdo, string $approve_token): string {
+    try {
+        $customer_id = '';
+        $get_query = 'SELECT customer_id FROM customer_requests WHERE approve_token = :approve_token';
 
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':approve_token', $approve_token);
+
+        if ($get_stmt->execute()) {
+            $get_success = $get_stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($get_success) {
+                return $customer_id;
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get CustomerID query failed. Error: ' . $e->getMessage());
+    }
+}
+function getVenueTotal_fee(object $pdo, string $approve_token): string {
+    try {
+        $totalPaymetFee = '';
+        $get_query = 'SELECT venueTotal_fee FROM customer_requests WHERE approve_token = :approve_token';
+
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':approve_token', $approve_token);
+
+        if ($get_stmt->execute()) {
+            $get_success = $get_stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($get_success) {
+                return $totalPaymetFee;
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get venueTotal_fee query failed. Error: ' . $e->getMessage());
+    }
+}
 /**
  * Fetch booking.
  *
@@ -82,6 +125,17 @@ function displayBookings(object $pdo): array {
     }
 }
 
+
+function getCustomerBookingById(object $pdo): array {
+    try {
+        $read_query = 'SELECT * FROM bookings;';
+        $stmt = $pdo->prepare($read_query);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        throw new Exception('Fetch Bookings Query Failed. Error: ' . $e->getMessage());
+    }
+}
 /**
  * Display bookings.
  *
