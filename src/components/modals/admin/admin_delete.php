@@ -14,9 +14,9 @@
                     <input type="hidden" name="phone" value="<?= htmlspecialchars($admin['phone']) ?>">
                     <input type="hidden" name="password" value="<?= htmlspecialchars($admin['password']) ?>">
                     <input type="hidden" name="status" value="<?= htmlspecialchars($admin['status'] = 'inactive') ?>">
-
-                    <h5 class="bold description">Are you sure you want to delete <span id="display_username"></span>?</h5>
                 </form>
+                
+                <h5 class="bold description">Are you sure you want to delete <span id="display_username"></span>?</h5>
             </div>
                 
             <div class="modal-footer">
