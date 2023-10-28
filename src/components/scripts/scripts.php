@@ -33,7 +33,7 @@
 <!-- Bootstrap file-->
 <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
 
-<!-- Chart Js -->
+<!-- ApexChart Js -->
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
 <!-- Load Custom Minified JS -->
