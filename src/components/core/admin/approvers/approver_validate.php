@@ -139,6 +139,6 @@ function checkIfDataChanged(object $pdo, int $id, string $firstname, string $las
             return '';
         }
     } catch (Exception $e) {
-        throw new Exception('Apprpvers data check failed. Error: ' . $e->getMessage());
+        throw new Exception('Approvers data check failed. Error: ' . $e->getMessage());
     }
 }

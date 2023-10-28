@@ -33,7 +33,7 @@ function displayApprover(object $pdo): array {
  * @param string $email The email input.
  * @param string $phone The phone datetime.
  *
- * @return bool Returns true if the booking creation is successful, otherwise false.
+ * @return bool Returns true if the approver update is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
 function updateApprover(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone): bool {

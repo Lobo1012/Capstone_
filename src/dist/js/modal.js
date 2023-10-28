@@ -628,7 +628,7 @@ $(function() {
 
 // Customer Profile Update Function
 $(function() {
-    // Confirm Customer Update Profile Modal //
+    // Confirm Customer Update Profile Modal
     $(document).on('click', '#customer-profile-update-btn', function(e) {
         e.preventDefault();
         $('#customer-confirm-update-modal').modal('show');
@@ -637,62 +637,58 @@ $(function() {
 
 // Admin Jquery Function
 $(function() {
-    // Add Admin Modal //
+    // Add Admin Modal
     $(document).on('click', '#add-admin-btn', function(e) {
         e.preventDefault();
         $('#admin-register-modal').modal('show');
     });
 
-    // // Edit Approver Modal //
-    // $(document).on('click', '.editApproverbtn', function(e) {
-    //     e.preventDefault();
-    //     $('#editApprover').modal('show');
-    //     var id = $(this).data('id');
-    //     getApproverRow(id);
-    // });
+    // Display Approver Modal
+    $(document).on('click', '#admin-details-btn', function(e) {
+        e.preventDefault();
+        $('#admin-details-modal').modal('show');
+        var id = $(this).data('id');
+        getAdminRow(id);
+    });
 
-    // // Display Approver Modal //
-    // $(document).on('click', '.approver_details', function(e) {
-    //     e.preventDefault();
-    //     $('#displayApprover').modal('show');
-    //     var id = $(this).data('id');
-    //     getApproverRow(id);
-    // });
+    // Edit Approver Modal
+    $(document).on('click', '#admin-edit-btn', function(e) {
+        e.preventDefault();
+        $('#admin-edit-modal').modal('show');
+        var id = $(this).data('id');
+        getAdminRow(id);
+    });
 
-    // // Delete Approver Modal //
-    // $(document).on('click', '.deleteApprover_acc', function(e) {
-    //     e.preventDefault();
-    //     $('#deleteApprovermodal').modal('show');
-    //     var id = $(this).data('id');
-    //     getApproverRow(id);
-    // });
+    // Delete Approver Modal
+    $(document).on('click', '#admin-delete-btn', function(e) {
+        e.preventDefault();
+        $('#admin-delete-confirm-modal').modal('show');
+        var id = $(this).data('id');
+        getAdminRow(id);
+    });
 
-    // function getApproverRow(id) {
-    //     $.ajax({
-    //         type: 'POST',
-    //         url: '../components/core/admin/approvers/approver_row.php',
-    //         data: {
-    //             id: id
-    //         },
-    //         dataType: 'json',
-    //         success: function(response) {
-    //             $('.id').val(response.approver_id);
-    //             $('#fname').val(response.first_name);
-    //             $('#lname').val(response.last_name);
-    //             $('#email').val(response.email);
-    //             $('#phone').val(response.phone);
-    //             $('#image').val(response.profile);
-    //             $('#role').val(response.role);
-    //             $('#status').val(response.status);
-    //             $('#display_fname').text(response.first_name);
-    //             $('#display_lname').text(response.last_name);
-    //             $('#display_email').text(response.email);
-    //             $('#display_contact').text(response.phone);
-    //             $('#display_image').text(response.profile);
-    //             $('#display_role').text(response.role);
-    //             $('#display_status').text(response.status);
-                
-    //         }
-    //     });
-    // }
+    // Get admin data
+    function getAdminRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/admin/admin_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                // Edit value
+                $('.id').val(response.admin_id);
+                $('#_username').val(response.username);
+                $('#_email').val(response.email);
+                $('#_phone').val(response.phone);
+                // Display value
+                $('#display_username').text(response.username);
+                $('#display_email').text(response.email);
+                $('#display_phone').text(response.phone);
+                $('#display_role').text(response.role);
+                $('#display_status').text(response.status);
+            }
+        });
+    }
 });

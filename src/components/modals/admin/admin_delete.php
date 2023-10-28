@@ -1,0 +1,31 @@
+<!-- Approver account delete -->
+<div class="modal fade" id="admin-delete-confirm-modal" tabindex="-1" role="dialog" aria-labelledby="admin-delete-confirm"aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="admin-delete-confirm"><b>Delete Admin Data</b></h4>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/admin/admin_delete.php" id="delete-form" method="POST">
+                    <input type="hidden" name="delete_id" class="id" value="<?= $approver['approver_id'] ?>">
+                    <input type="hidden" name="first-name" value="<?= $approver['first_name'] ?>">
+                    <input type="hidden" name="last-name" value="<?= $approver['last_name'] ?>">
+                    <input type="hidden" name="email" value="<?= $approver['email'] ?>">
+                    <input type="hidden" name="phone" value="<?= $approver['phone'] ?>">
+                    <input type="hidden" name="password" value="<?= $approver['password'] ?>">
+                    <input type="hidden" name="status" value="<?= $approver['status'] = 'inactive' ?>">
+                </form>
+                    
+                <h5 class="bold description">Do you want to delete this data?</h5>
+            </div>
+                
+            <div class="modal-footer">
+                <!-- No button -->
+                <button class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
+                <!-- Yes Button -->
+                <button class="btn btn-danger btn-sm" form="delete-form">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
