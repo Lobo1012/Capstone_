@@ -25,8 +25,6 @@ var randomizeArray = function (arg) {
 
     return array;
 }
-// Color Pallete //
-var colorPalette = ['#00D8B6', '#008FFB', '#FEB019', '#FF4560', '#775DD0']
 
 // Total Booked Per Months //
 var optionsBar = {
@@ -41,7 +39,15 @@ var optionsBar = {
             columnWidth: '45%',
         }
     },
-    colors: colorPalette,
+    theme: {
+        mode: 'light', 
+        monochrome: {
+            enabled: true,
+            color: '#3b82f6',
+            shadeTo: 'light',
+            shadeIntensity: 0.65
+        },
+    },
     series: [{
         name: "Customers",
         data: [42, 52, 16, 55, 59, 51, 45, 32, 26, 33, 44, 51],
@@ -102,9 +108,19 @@ var optionsBar = {
     plotOptions: {
         bar: {
             columnWidth: '45%',
+            horizontal: 'true'
         }
     },
-    colors: colorPalette,
+    
+    theme: {
+        mode: 'light',  
+        monochrome: {
+            enabled: true,
+            color: '#3b82f6',
+            shadeTo: 'light',
+            shadeIntensity: 0.65
+        },
+    },
     series: [{
         name: "Customers",
         data: [11293, 9273, 39034, 23456, 28945, 34789, 23567, 24567, 26456, 33765, 15643, 18875],
