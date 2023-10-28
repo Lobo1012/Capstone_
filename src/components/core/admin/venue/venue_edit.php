@@ -25,11 +25,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the manage venue page after successful edit the venue.
-                redirectWithMessage('data_success', ' Venue number "'.$id.'" has been updated successfully.', '../../../../admin/manage_venue.php');
-                
+                redirectWithMessage('data_success', 'Venue ID "'.$id.'" has been updated successfully!', '../../../../admin/manage_venue.php');     
             }
         } catch(Exception $e) {
-            // throw and error message if editVenue fails.
+            // Throw and error message if edit venue fails.
             throw new Exception('Update Venue Failed. Error: ' . $e->getMessage());
         }
     }

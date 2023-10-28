@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the login page after successful registration.
-                redirectWithMessage('register-success', 'Registered successfully!', '../../../../customer/index.php');
+                redirectWithMessage('register-success', 'Register success!', '../../../../customer/index.php');
             }
         } catch(Exception $e) {
             // throw and error message if registration fails.

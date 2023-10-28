@@ -45,7 +45,7 @@ function venueCreateValidate(object $pdo, string $venue_name): string {
  */
 function validateVenueEmptyFields(string $venue): string {
     if (empty($venue)) {
-        return 'Fill the venue name field!';
+        return 'Venue name field is required.';
     }
     return '';
 }
@@ -66,11 +66,11 @@ function checkVenueDuplicate(object $pdo, string $id, string $venue): string {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The venue name of Id number '.$id.' could not be updated because it is already exist.';
+            return 'Venue name ID ' . $id . ' update failed: already exists.';
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Check Venue Name Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Check venue name query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -81,11 +81,10 @@ function checkCreateVenueDuplicate(object $pdo, string $venue): string {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The venue '.$venue.' is already exist.';
+            return 'Venue name '.$venue.' is already exists.';
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Check Venue Name Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Check venue name query failed. Error: ' . $e->getMessage());
     }
 }
-

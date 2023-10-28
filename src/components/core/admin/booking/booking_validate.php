@@ -18,9 +18,8 @@ function approvalTokenValidate(PDO $pdo, string $approve_token): string
     // Check if the approval token is valid.
     if ($pdoStatement->rowCount() === 0) {
         // The approval token is not valid.
-        return 'Approve token is not valid';
+        return 'Approve token is not valid.';
     }
-
     // The approval token is valid.
     return '';
 }

@@ -29,7 +29,7 @@ function eventTypeValidate(object $pdo,string $id, string $eventType): string {
 function eventTypeCreateValidate(object $pdo, string $eventType_name): string {
     // Validate the equipment name.
     if ($inputs_error = validateeventTypeEmptyFields($eventType_name)) {
-    return $inputs_error;
+        return $inputs_error;
     }
 
     // Check if the equipment name is already in use.
@@ -70,11 +70,11 @@ function checkEventTypeDuplicate(object $pdo, string $id, string $eventType): st
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The Equipment name of Id number '.$id.' could not be updated because it is already exist.';
+            return 'Event type ID ' . $id . ' update failed: already exists.';
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Check equipment name query failed. Error: ' . $e->getMessage());
+        throw new Exception('Check event type query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -93,10 +93,10 @@ function checkCreateeventTypeDuplicate(object $pdo, string $eventType): string {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The Equipment '.$eventType.' is already exist.';
+            return 'Event type '.$eventType.' is already exists.';
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Check equipment name query failed. Error: ' . $e->getMessage());
+        throw new Exception('Check event type name query failed. Error: ' . $e->getMessage());
     }
 }

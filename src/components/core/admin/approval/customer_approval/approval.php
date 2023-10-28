@@ -344,8 +344,15 @@ function getCustomerName(object $pdo, int $customer_id): string {
     }
 }
 
-function getVenuePriceByName(object $pdo, string $venue_name): string
-{
+/**
+ * Gets the venue price by name.
+ *
+ * @param object $pdo A PDO object that represents a connection to the database.
+ * @param string $venue_name The name of the venue.
+ *
+ * @return float The venue price in dollars, or 0 if the venue does not exist.
+ */
+function getVenuePriceByName(object $pdo, string $venue_name): string {
     // Prepare the SQL statement.
     $sql = 'SELECT price FROM venues WHERE venue_name = :venue_name';
 
@@ -368,9 +375,16 @@ function getVenuePriceByName(object $pdo, string $venue_name): string
     return 0.0;
 }
 
-
-function calculateVenueRentalFee(int $eventStartedTime, int $eventEndedTime, float $venuePrice): float
-{
+/**
+ * Calculates the venue rental fee.
+ *
+ * @param int $eventStartedTime The event start time in seconds.
+ * @param int $eventEndedTime The event end time in seconds.
+ * @param float $venuePrice The venue price per hour.
+ *
+ * @return float The venue rental fee in dollars.
+ */
+function calculateVenueRentalFee(int $eventStartedTime, int $eventEndedTime, float $venuePrice): float {
     // Calculate the number of hours between the event start time and end time.
     $numberOfHours = ($eventEndedTime - $eventStartedTime) / 3600; // 3600 seconds in an hour
 
@@ -383,7 +397,3 @@ function calculateVenueRentalFee(int $eventStartedTime, int $eventEndedTime, flo
     // Return the rounded venue rental fee.
     return $roundedVenueRentalFee;
 }
-
-
-
-

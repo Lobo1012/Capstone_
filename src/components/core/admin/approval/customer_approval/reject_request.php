@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
             // Redirect back to the request approval page if approving success.;
-            redirectWithMessage('data_success', 'Customer request rejected!', '../../../../../approver/customer_requests.php');
+            redirectWithMessage('data_success', 'Customer ID ' . $reject_id . ' request rejected!', '../../../../../approver/customer_requests.php');
         }else{
             redirectWithMessage('data_error', 'Request reject error.', '../../../../../approver/customer_requests.php');
         }

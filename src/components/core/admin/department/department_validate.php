@@ -134,7 +134,7 @@ function checkIfDataChanged(object $pdo, int $id, string $firstname, string $las
         $currentDepartment['phone'] === $phone) {
 
         // No changes were made to the data.
-        return 'No changes were made to the data for Department Id number '.$id.'.';
+        return 'No changes were made to Department user ID number ' . $id . '.';
     } else {
         // Data has changed.
         return '';

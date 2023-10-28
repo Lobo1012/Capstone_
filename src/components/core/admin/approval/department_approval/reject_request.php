@@ -16,9 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
             // Redirect back to the request approval page if approving success.;
-            redirectWithMessage('data_success', 'Department request rejected! ', '../../../../../approver/department_requests.php');
+            redirectWithMessage('data_success', 'Department user ID ' . $reject_id . ' request rejected! ', '../../../../../approver/department_requests.php');
         }else{
-            redirectWithMessage('data_error', 'Request Reject Error.', '../../../../../approver/department_requests.php');
+            redirectWithMessage('data_error', 'Request reject error.', '../../../../../approver/department_requests.php');
         }
     } catch(Exception $e) {
         // throw and error message if approving request fails.

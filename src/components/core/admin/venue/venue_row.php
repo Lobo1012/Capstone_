@@ -14,7 +14,7 @@ if (isset($_POST['id'])) {
         $row = $stmt->fetch();
 
         if (!$row) {
-            throw new Exception('Venue not found');
+            throw new Exception('Venue not found.');
         }
 
         echo json_encode($row);
@@ -27,5 +27,3 @@ if (isset($_POST['id'])) {
     // Close the database connection.
     $pdo = null;
 }
-
-?>

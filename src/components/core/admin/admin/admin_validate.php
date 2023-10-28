@@ -140,3 +140,30 @@ function checkIfDataChanged(object $pdo, string $username, string $email, string
         throw new Exception('Admin data check failed. Error: ' . $e->getMessage());
     }
 }
+
+/**
+ * Checks if the specified admin account is the master admin.
+ *
+ * @param object $pdo A PDO object that represents a connection to the database.
+ * @param int $admin_id The ID of the admin account to check.
+ *
+ * @return bool True if the admin account is the master admin, false otherwise.
+ *
+ * @throws Exception If an error occurs while querying the database.
+ */
+function isMasterAdmin(object $pdo, int $admin_id): bool {
+    try {
+        $fetch_query = 'SELECT * FROM admin;';
+
+        $stmt = $pdo->prepare($fetch_query);
+        $stmt->execute();
+        $admin = $stmt->fetch();
+
+        if ($admin_id && $admin['admin_id'] === 1) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Get master admin query failed. Error: ' . $e->getMessage());
+    }
+}

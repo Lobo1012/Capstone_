@@ -70,7 +70,7 @@ function checkEquipmentDuplicate(object $pdo, string $id, string $equipment): st
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The Equipment name of Id number '.$id.' could not be updated because it is already exist.';
+            return 'Equipment ID ' . $id . ' update failed: already exists.';
         }
         return '';
     } catch (Exception $e) {
@@ -95,7 +95,7 @@ function checkCreateEquipmentDuplicate(object $pdo, string $equipment): string {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The equipment '.$equipment.' is already exist.';
+            return 'Equipment ' . $equipment . ' is already exists.';
         }
         return '';
     } catch (Exception $e) {

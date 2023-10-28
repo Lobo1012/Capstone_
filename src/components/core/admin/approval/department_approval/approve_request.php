@@ -16,12 +16,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
             // Redirect back to the request approval page if approving success.;
-            redirectWithMessage('data_success', 'Department Request Approved! Approval Token Has been Sent to Department user.', '../../../../../approver/department_requests.php');
+            redirectWithMessage('data_success', 'Department request approved! Approval token has been sent to Department user ID ' . $approve_id . '.', '../../../../../approver/department_requests.php');
         }else{
-            redirectWithMessage('data_error', 'Request Approve Error.', '../../../../../approver/department_requests.php');
+            redirectWithMessage('data_error', 'Request approve error.', '../../../../../approver/department_requests.php');
         }
     } catch(Exception $e) {
-        // throw and error message if approving request fails.
+        // Throw and error message if approving request fails.
         throw new Exception('Approving request failed. Error: ' . $e->getMessage());
     }
 

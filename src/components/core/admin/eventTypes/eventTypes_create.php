@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             if ($success === true) {
                 // Redirect to the manage equipment page after successful equipment creation.
-                redirectWithMessage('data_success', 'New Equipment named "'.$eventType.'" has been created successfully!', '../../../../admin/eventTypes.php');
+                redirectWithMessage('data_success', 'New Equipment "'.$eventType.'" has been created successfully!', '../../../../admin/eventTypes.php');
             }
         } catch(Exception $e) {
             // throw and error message if equipment creation fails.

@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = deleteEventTypeName($pdo, $eventType_id);
 
         if ($success === true) {
-            redirectWithMessage('data_success', ' Equipment number "'.$eventType_id.'" has been deleted successfully!', '../../../../admin/eventTypes.php');
+            redirectWithMessage('data_success', ' Equipment ID "'.$eventType_id.'" has been deleted successfully!', '../../../../admin/eventTypes.php');
         }
     } catch(Exception $e) {
         // throw and error message if equipment deletion fails.

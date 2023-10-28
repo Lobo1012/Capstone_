@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = deleteEquipmentName($pdo, $equipment_id);
 
         if ($success === true) {
-            redirectWithMessage('data_success', ' Equipment number "'.$equipment_id.'" has been deleted successfully.', '../../../../admin/equipments.php');
+            redirectWithMessage('data_success', ' Equipment ID "'.$equipment_id.'" has been deleted successfully!', '../../../../admin/equipments.php');
         }
     } catch(Exception $e) {
         // throw and error message if equipment deletion fails.

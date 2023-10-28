@@ -66,7 +66,7 @@ function validateApprovalFields(
         empty($event_started) ||
         empty($event_ended)
     ) {
-        return 'Fill all input fields.';
+        return 'All fields are required.';
     }
     return '';
 }

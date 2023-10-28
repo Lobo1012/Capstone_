@@ -21,7 +21,7 @@ function createVenueName(object $pdo, string $venue_name): bool {
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Create Venue Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Create venue query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -41,7 +41,7 @@ function displayVenueNames(object $pdo): array {
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Fetch Venue Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch venue query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -63,16 +63,14 @@ function updateVenue(object $pdo, int $id, string $venue_name): bool {
         $stmt->bindParam(':venue_id', $id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
-            $_SESSION['venue-success-msg'] =  'The name of Venue number '.$id.'  has been updated successfully.';
             return true;
         }
 
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update Venue Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Update venue query failed. Error: ' . $e->getMessage());
     }
 }
-
 
 /**
  * Delete the venue name.
@@ -91,12 +89,11 @@ function deleteVenueName(object $pdo, string $venue_id): bool {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            $_SESSION['venue-success-msg'] =  'The Venue number '.$venue_id.' has been deleted successfully.';
             return true;
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Delete Venue Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Delete venue query failed. Error: ' . $e->getMessage());
     }
 }
 

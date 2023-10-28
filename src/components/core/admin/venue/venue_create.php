@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             if ($success === true) {
                 // Redirect to the manage venue page after successful venue creation.
-                redirectWithMessage('data_success', 'New Venue named "'.$venue_name.'" has been created successfully.', '../../../../admin/manage_venue.php');
+                redirectWithMessage('data_success', 'New Venue "'.$venue_name.'" has been created successfully!', '../../../../admin/manage_venue.php');
             }
         } catch(Exception $e) {
             // throw and error message if venue creation fails.

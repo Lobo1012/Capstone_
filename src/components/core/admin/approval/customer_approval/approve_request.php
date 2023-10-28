@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
             // Redirect back to the request approval page if approving success.;
-            redirectWithMessage('data_success', 'Customer request approved! Approval token has been sent to customer.', '../../../../../approver/customer_requests.php');
+            redirectWithMessage('data_success', 'Customer request approved! Approval token has been sent to customer ID ' . $approve_id . '.', '../../../../../approver/customer_requests.php');
         }else{
             redirectWithMessage('data_error', 'Request approve error.', '../../../../../approver/customer_requests.php');
         }

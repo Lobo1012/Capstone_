@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = archiveDeletedDepartmentUser($pdo, $department_id, $first_name, $last_name, $email, $phone, $password, $department_name, $status);
 
         if ($success === true) {
-            redirectWithMessage('data_success', 'Department account deleted successfully!', '../../../../admin/department-account.php');
+            redirectWithMessage('data_success', 'Department user account ID ' . $department_id . ' deleted successfully!', '../../../../admin/department-account.php');
         }
     } catch(Exception $e) {
         // Throw an error message if department account archive fails.

@@ -134,7 +134,7 @@ function checkIfDataChanged(object $pdo, int $id, string $firstname, string $las
             $currentApprover['last_name'] === $lastname &&
             $currentApprover['email'] === $email &&
             $currentApprover['phone'] === $phone) {
-            return 'No changes were made to the data for Approver Id number '.$id.'.';
+            return 'No changes were made to Approver ID number ' . $id . '.';
         } else {
             return '';
         }

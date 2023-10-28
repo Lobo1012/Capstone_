@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = archiveDeletedApprover($pdo, $approver_id, $first_name, $last_name, $email, $phone, $password, $status);
 
         if ($success === true) {
-            redirectWithMessage('data_success', 'Approver account deleted successfully!', '../../../../admin/approver-account.php');
+            redirectWithMessage('data_success', 'Approver account ID ' . $approver_id . ' deleted successfully!', '../../../../admin/approver-account.php');
         }
     } catch(Exception $e) {
         // Throw an error message if approver account archive fails.

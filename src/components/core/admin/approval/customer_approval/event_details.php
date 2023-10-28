@@ -28,5 +28,3 @@ if ($statement->rowCount() > 0) {
 
 // Close the MySQL connection.
 $pdo = null;
-
-?>

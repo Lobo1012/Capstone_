@@ -15,7 +15,7 @@ if (isset($_POST['id'])) {
         $row = $stmt->fetch();
 
         if (!$row) {
-            throw new Exception('Department Users not found.');
+            throw new Exception('Department user\'s not found.');
         }
 
         echo json_encode($row);
