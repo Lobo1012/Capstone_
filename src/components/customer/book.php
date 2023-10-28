@@ -46,7 +46,7 @@
                                             <td><?//= htmlspecialchars($booking['venue_name']) ?></td>
                                             <td>₱<?//= htmlspecialchars($booking['venueTotal_fee']) ?></td>
                                             
-                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['equipments']))) ?></td>
+                                            <td><?= htmlspecialchars($booking['equipments']) ?></td>
                                             
                                             <td>₱<?= htmlspecialchars($booking['totalEquipmentFee']) ?></td>
                                             
