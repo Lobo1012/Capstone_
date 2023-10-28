@@ -79,18 +79,40 @@
               </li>
             </ul>
             </li>
-            <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-gear-fill"></i><p class="ml-2">Settings<i class="bi bi-chevron-left right"></i></p></a>
+            <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-stack"></i><p class="ml-2">Pages<i class="bi bi-chevron-left right"></i></p></a>
             <ul class="nav nav-treeview">
               <li class="nav-item">
                 <a href="../admin/page.php" class="nav-link">
+                <i class="nav-icon bi bi-house-fill"></i>
+                  <p class="ml-2">Hero</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../admin/page.php" class="nav-link">
                 <i class="nav-icon bi bi-info-circle-fill"></i>
-                  <p class="ml-2">Page</p>
+                  <p class="ml-2">About</p>
                 </a>
               </li>
               <li class="nav-item">
                 <a href="pages/UI/icons.html" class="nav-link">
-                <i class="nav-icon bi bi-arrow-repeat"></i>
-                  <p class="ml-2">Backups</p>
+                <i class="nav-icon bi bi-tags-fill"></i>
+                  <p class="ml-2">Pricings</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="pages/UI/icons.html" class="nav-link">
+                <i class="nav-icon bi bi-calendar-event-fill"></i>
+                  <p class="ml-2">Events</p>
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-gear-fill"></i><p class="ml-2">Settings<i class="bi bi-chevron-left right"></i></p></a>
+            <ul class="nav nav-treeview">
+              <li class="nav-item">
+                <a href="pages/UI/icons.html" class="nav-link">
+                <i class="nav-icon bi bi-archive-fill"></i>
+                  <p class="ml-2">Archives</p>
                 </a>
               </li>
             </ul>

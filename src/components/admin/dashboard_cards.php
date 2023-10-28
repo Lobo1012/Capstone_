@@ -22,7 +22,7 @@
         <!-- Events -->
         <div class="row">
             <div class="col-lg-3 col-6">
-                <div class="small-box bg-primary shadow">
+                <div class="small-box bg-gradient-primary shadow">
                     <div class="inner">
                         <h3>3</h3>
                         <p>Events</p>
@@ -35,7 +35,7 @@
             </div>
             <!-- Schedules -->
             <div class="col-lg-3 col-6">
-                <div class="small-box bg-warning shadow">
+                <div class="small-box bg-gradient-success shadow">
                     <div class="inner">
                         <h3>53</h3>
                         <p>Schedules</p>
@@ -48,7 +48,7 @@
             </div>
             <!-- User accounts -->
             <div class="col-lg-3 col-6">
-                <div class="small-box bg-info shadow">
+                <div class="small-box bg-gradient-warning shadow">
                     <div class="inner">
                         <h3>44</h3>
                         <p>User Accounts</p>
@@ -61,7 +61,7 @@
             </div>
             <!-- Approved -->
             <div class="col-lg-3 col-6">
-                <div class="small-box bg-danger shadow">
+                <div class="small-box bg-gradient-danger shadow">
                     <div class="inner">
                         <h3>5</h3>
                         <p>Approved</p>
@@ -73,13 +73,36 @@
                 </div>
             </div>
 
-            <div class="row">
-                <div class="col-xs-12">
-                    <span class="pull-right">
-                <a href="../report/report.php" class="btn btn-primary btn-sm"><i class="fa-solid fa-download"></i> Report</a>
-            </span>
-          </div>
-        </div>
+            <!-- Chart Js -->
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header">
+                        <div class="d-flex justify-content-between">
+                            <h3 class="card-title">Sales</h3>
+                            <a href="#">View Report</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex">
+                            <p class="d-flex flex-column">
+                                <span class="text-bold text-lg">100k</span>
+                                <span>Booking over time</span>
+                            </p>
+                        </div>
+                        <!-- /.d-flex -->
+
+                        <div class="position-relative mb-4">
+                            <canvas id="sales-chart" height="250"></canvas>
+                        </div>
+
+                        <div class="d-flex flex-row justify-content-end">
+                            <span class="mr-2">
+                                <i class="bi bi-square-fill text-primary mr-2"></i> Total per month
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-</section>      
+</section>

@@ -8,22 +8,28 @@ require_once __DIR__ . '/booking.php';
 
 // Create booking form handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id = (int)$_POST['id'];
-    $event_name = $_POST['event'];
-    $organization = $_POST['organization'];
-    $description = $_POST['description'];
-    $venue_name = $_POST['venue'];
-    $event_started = $_POST['event_started'];
-    $event_ended = $_POST['event_ended'];
+        // Get the approval token from the POST request.
+    $approve_token = $_POST['approve_token'];
 
-    // Validate user input and check for request errors.
-    $error = bookingValidate($event_name, $organization, $description, $venue_name, $event_started, $event_ended);
+    // Validate the approval token.
+    $error = approvalTokenValidate($pdo, $approve_token);
 
     if ($error > 0) {
         // Redirect to the booking page with an error message.
         redirectWithMessage('data_error', strval($error), "../../../../customer/booking.php");
     } else {
-        if (empty($id)) {
+        if (empty($approve_token)) {
+            // The approval token is valid.
+            // Select all columns from the customer_requests table where approval_id is equal to the given approve_token.
+            $pdoStatement = selectCustomerRequestsByApprovalToken($pdo, $approve_token);
+
+            // Fetch the customer request data from the PDOStatement object.
+            $customerRequest = $pdoStatement->fetch(PDO::FETCH_ASSOC);
+
+            // Put all of the column values in variables.
+            $event_name = $customerRequest['event_name'];
+            $organization = $customerRequest['organization'];
+            $description = $customerRequest['description'];
             try {
                 // Attempt to book a schedule if validation passes.
                 $success = createBooking($pdo, $event_name, $organization, $description, $venue_name, $event_started, $event_ended);
