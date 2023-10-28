@@ -62,7 +62,7 @@ function updateAdmin(object $pdo, string $username, string $email, string $phone
  * Archive the deleted admin account.
  *
  * @param object $pdo The database connection.
- * @param string $approver_id The hidden approver_id input.
+ * @param string $admin_id The hidden admin Id input.
  * @param string $username The hidden username input.
  * @param string $email The hidden email input.
  * @param string $phone The hidden contact number input.
@@ -74,12 +74,12 @@ function updateAdmin(object $pdo, string $username, string $email, string $phone
  */
 function archiveDeletedAdmin(
     object $pdo, 
-    int $approver_id, 
     string $username, 
     string $email, 
     string $phone, 
     string $password,
-    string $status
+    string $status,
+    int $admin_id
 ): bool {
     try {
         $pdo->beginTransaction();
@@ -105,7 +105,7 @@ function archiveDeletedAdmin(
 
         // Delete the admin account.
         $stmt = $pdo->prepare($delete_query);
-        $stmt->bindParam(':admin_id', $approver_id, PDO::PARAM_INT);
+        $stmt->bindParam(':admin_id', $admin_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {
