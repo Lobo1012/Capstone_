@@ -23,38 +23,40 @@
             <div class="col-12">
                 <div class="card card-outline card-dark shadow">
                     <div class="card-header ">
-                        <button class='btn btn-primary btn-sm book'><i class="bi bi-plus-lg"></i> Add account</button>
+                        <button class='btn btn-primary btn-sm' id="add-admin-btn"><i class="bi bi-plus-lg"></i> Add Account</button>
                     </div>
                     <div class="card-body">
                         <table id="example" class="table">
                             <thead>
                                 <tr>
                                     <th>Id</th>
-                                    <th>First Name</th>
-                                    <th>Last Name</th>
+                                    <th>Username</th>
                                     <th>Email</th>
-                                    <th>Contact</th>
-                                    <th>Profile</th>
-                                    <th>Role</th>
                                     <th>Status</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>0</td>
-                                    <td>Michael</td>
-                                    <td>Lobo</td>
-                                    <td>denniskate143@gmail.com</td>
-                                    <td>09123456789</td>
-                                    <td>$image</td>
-                                    <td>Admin</td>
-                                    <td><span class="badge badge-success">Active</span></td>
-                                    <td><button class='btn btn-secondary btn-sm details_admin' title="Details"><i class="bi bi-search"></i></button>
-                                        <button class='btn btn-primary btn-sm edit_admin' title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                        <button class='btn btn-danger btn-sm delete_admin' title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                    </td>
-                                </tr>
+                                <?php foreach (displayAdmin($pdo) as $admin) : ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($admin['admin_id']) ?></td>
+                                        <td><?= htmlspecialchars($admin['username']) ?></td>
+                                        <td><?= htmlspecialchars($admin['email']) ?></td>
+
+                                        <!-- // Checks the status of the approval and displays a badge with the corresponding color. -->
+                                        <?php if ($admin['status'] === 'active'): ?>
+                                            <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($admin['status'])) ?></span></td>
+                                        <?php elseif ($admin['status'] === 'inactive'): ?>
+                                            <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($admin['status'])) ?></span></td>
+                                        <?php endif; ?>
+                                        
+                                        <td>
+                                            <button class="btn btn-secondary btn-sm" id="admin-details-btn" data-id="<?= $admin['admin_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-primary btn-sm" id="admin-edit-btn" data-id="<?= $admin['admin_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm" id="admin-delete-btn" data-id="<?= $admin['admin_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
                             </tbody>
                         </table>
                     </div>
