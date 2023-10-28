@@ -32,8 +32,7 @@ function adminLoginValidator(object $pdo, string $username, string $password): s
  */
 function validateLoginInputs(string $username, string $password): string {
     if (empty($username) || empty($password)) {
-        
-        return 'Fill all input fields!';;
+        return 'All fields are required.';
     }
     return '';
 }
@@ -49,16 +48,20 @@ function validateLoginInputs(string $username, string $password): string {
  */
 function validateLoginUsername(object $pdo, string $username): string {
     try {
+        $pdo->beginTransaction();
+
         $stmt = $pdo->prepare('SELECT * FROM admin WHERE username = :username;');
         $stmt->bindParam(':username', $username, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() === 0) {
-            return 'Username is not registered!';
+            $pdo->commit();
+            return 'Username not found.';
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Username Validate Query Failed. Error: ' . $e->getMessage());
+        $pdo->rollBack();
+        throw new Exception('Username validate query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -74,6 +77,8 @@ function validateLoginUsername(object $pdo, string $username): string {
  */
 function validateLoginPassword(object $pdo, string $username, string $password): string {
     try {
+        $pdo->beginTransaction();
+
         $query = 'SELECT password FROM admin WHERE username = :username;';
         $stmt = $pdo->prepare($query);
         $stmt->bindValue(':username', $username, PDO::PARAM_STR);
@@ -81,10 +86,12 @@ function validateLoginPassword(object $pdo, string $username, string $password):
         $hashed_password = (string) $stmt->fetchColumn();
 
         if (!password_verify($password, $hashed_password)) {
-            return 'Incorrect Password!';
+            $pdo->commit();
+            return 'Incorrect password.';
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Password Validate Query Failed. Error: ' . $e->getMessage());
+        $pdo->rollBack();
+        throw new Exception('Password validate query failed. Error: ' . $e->getMessage());
     }
 }
