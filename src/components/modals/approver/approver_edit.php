@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="EditApprover"><b> Edit Approver Data</b></h4>
+                <h4 class="modal-title" id="EditApprover"><b>Edit Approver Account</b></h4>
             </div>
 
             <div class="modal-body">
@@ -13,26 +13,26 @@
 
                     <!-- First name -->
                     <div class="form-group">
-                        <label>First Name</label>
+                        <label for="fname">First Name</label>
                         <input type="text" name="fname" id="fname" class="form-control" placeholder="Enter First Name">
                     </div>
 
                     <!-- Last name -->
                     <div class="form-group">
-                        <label>Last Name</label>
+                        <label for="lname">Last Name</label>
                         <input type="text" name="lname" id="lname" class="form-control" placeholder="Enter Last Name">
                     </div>
 
                     <!-- Email -->
                     <div class="form-group">
-                        <label>Email</label>
-                        <input type="text" name="email" id="email" class="form-control" placeholder="Enter Email">
+                        <label for="_email_">Email</label>
+                        <input type="text" name="email" id="_email_" class="form-control" placeholder="Enter Email">
                     </div>
 
                     <!-- Phone Number -->
                     <div class="form-group">
-                        <label>Contact Number</label>
-                        <input type="text" name="contact" id="phone" maxlength="11" class="form-control" placeholder="Enter Phone Number">
+                        <label for="_phone_">Contact Number</label>
+                        <input type="text" name="contact" id="_phone_" class="form-control" placeholder="Enter Phone Number" maxlength="11">
                     </div>
                 </form>
             </div>

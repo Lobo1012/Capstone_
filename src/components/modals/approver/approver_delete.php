@@ -17,7 +17,7 @@
                     <input type="hidden" name="status" value="<?= $approver['status'] = 'inactive' ?>">
                 </form>
                     
-                <h5 class="bold description"> Do you want to delete this data? </h5>
+                <h5 class="bold description">Are you sure you want to delete <span id="display_fname_"></span> <span id="display_lname_"></span>?</h5>
             </div>
                 
             <div class="modal-footer">

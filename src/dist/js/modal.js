@@ -470,11 +470,15 @@ $(function() {
                 $('#lname').val(response.last_name);
                 $('#email').val(response.email);
                 $('#phone').val(response.phone);
+                $('#_email_').val(response.email);
+                $('#_phone_').val(response.phone);
                 $('#image').val(response.profile);
                 $('#role').val(response.role);
                 $('#status').val(response.status);
                 $('#display_fname').text(response.first_name);
                 $('#display_lname').text(response.last_name);
+                $('#display_fname_').text(response.first_name);
+                $('#display_lname_').text(response.last_name);
                 $('#display_email').text(response.email);
                 $('#display_contact').text(response.phone);
                 $('#display_image').text(response.profile);
@@ -650,7 +654,7 @@ $(function() {
         $('#admin-register-modal').modal('show');
     });
 
-    // Display Approver Modal
+    // Display Admin Modal
     $(document).on('click', '#admin-details-btn', function(e) {
         e.preventDefault();
         $('#admin-details-modal').modal('show');
@@ -658,7 +662,7 @@ $(function() {
         getAdminRow(id);
     });
 
-    // Edit Approver Modal
+    // Edit Admin Modal
     $(document).on('click', '#admin-edit-btn', function(e) {
         e.preventDefault();
         $('#admin-edit-modal').modal('show');
@@ -666,7 +670,7 @@ $(function() {
         getAdminRow(id);
     });
 
-    // Delete Approver Modal
+    // Delete Admin Modal
     $(document).on('click', '#admin-delete-btn', function(e) {
         e.preventDefault();
         $('#admin-delete-confirm-modal').modal('show');
@@ -674,7 +678,7 @@ $(function() {
         getAdminRow(id);
     });
 
-    // Get admin data
+    // Get Admin Data
     function getAdminRow(id) {
         $.ajax({
             type: 'POST',

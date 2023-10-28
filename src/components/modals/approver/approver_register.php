@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="AddApprover"><b> Register Approver Account</b></h4>
+                <h4 class="modal-title" id="AddApprover"><b>Add Approver Account</b></h4>
             </div>
 
             <div class="modal-body">
@@ -12,7 +12,7 @@
                         <!-- First Name Input-->
                         <div class="col">
                             <div class="mb-2">
-                                <label for="firstname"> Firstname</label>
+                                <label for="firstname">Firstname</label>
                                 <input type="text" class="form-control" name="register-firstname" id="firstname">
                             </div>
                         </div>
@@ -20,7 +20,7 @@
                         <!-- Last Name Input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label for="lastname"> Lastname</label>
+                                <label for="lastname">Lastname</label>
                                 <input type="text" class="form-control" name="register-lastname" id="lastname">
                             </div>
                         </div>
@@ -28,19 +28,19 @@
 
                     <!-- Email Input -->
                     <div class="mb-2">
-                        <label for="email"> Email</label>
+                        <label for="email">Email</label>
                         <input type="email" class="form-control" name="register-email" id="email">
                     </div>
 
                     <!-- Phone Input -->
                     <div class="mb-2">
-                        <label for="phone"> Contact Number</label>
+                        <label for="phone">Contact Number</label>
                         <input type="number" class="form-control" name="register-phone" id="phone" maxlength="11">
                     </div>
 
                     <!-- Password Input -->
                     <div class="mb-2">
-                        <label for="password"> Password</label>
+                        <label for="password">Password</label>
                         <input type="password" class="form-control" name="register-password" id="password">
                     </div>
 
@@ -49,7 +49,7 @@
                         <div class="col-6 d-flex align-items-center">
                             <div class="icheck-primary">
                                 <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                                <label for="toggle-password"> Show password</label>
+                                <label for="toggle-password">Show password</label>
                             </div>
                         </div>
                     </div>
