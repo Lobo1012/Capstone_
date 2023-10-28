@@ -3,27 +3,23 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="ApproveRequest"><b> Approve Request</b></h5>
-
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <h4 class="modal-title" id="ApproveRequest"><b> Approve Request</b></h4>
             </div>
 
             <div class="modal-body">
                 <form action="../components/core/admin/approval/customer_approval/approve_request.php" id="approve-request-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="text" name="approve_id" class="approve_id" id="approve_id" >
+                    <input type="hidden" name="approve_id" class="approve_id" id="approve_id" >
                 </form>
                     
-                <p>Do you want to approve this request?</p>
+                <h5 class="bold description">Do you want to approve this request?</h5>
             </div>
                 
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
                 <!-- Yes Button -->
-                <button class="btn btn-success btn-sm" form="approve-request-form">Approve</button>
+                <button class="btn btn-primary btn-sm" form="approve-request-form">Approve</button>
             </div>
         </div>
     </div>
@@ -33,20 +29,16 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="DisapproveRequest">Disapprove Request</h5>
-
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <h4 class="modal-title" id="DisapproveRequest">Disapprove Request</h4>
             </div>
 
             <div class="modal-body">
                 <form action="../components/core/admin/approval/customer_approval/reject_request.php" id="reject-request-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="text" name="reject_id" class="reject_id" id="reject_id">
+                    <input type="hidden" name="reject_id" class="reject_id" id="reject_id">
                 </form>
                     
-                <h4>Do you want to reject this request?</h4>
+                <h5 class="bold description">Do you want to reject this request?</h5>
             </div>
                 
             <div class="modal-footer">
