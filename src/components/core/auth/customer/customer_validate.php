@@ -68,7 +68,7 @@ function validateRegisterInputs(
         empty($address) || 
         empty($password)
     ) {
-        return 'Fill all input fields!';
+        return 'All fields are required.';
     }
     return '';
 }
@@ -83,17 +83,17 @@ function validateRegisterInputs(
  */
 function validateRegisterFullname(string $first_name,string $last_name): string {
     if (strlen($first_name) < 2) {
-        return 'First name is too short!';
+        return 'First name is too short.';
     } elseif (strlen($first_name) > 50) {
-        return 'First name is too long!';
+        return 'First name is too long.';
     } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $first_name)) {
-        return 'Please enter a valid first name!';
+        return 'Please enter a valid first name.';
     } elseif (strlen($last_name) < 2) {
-        return 'Last name is too short!';
+        return 'Last name is too short.';
     } elseif (strlen($last_name) > 50) {
-        return 'Last name is too long!';
+        return 'Last name is too long.';
     } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $last_name)) {
-        return 'Please enter a valid last name!';
+        return 'Please enter a valid last name.';
     }
     return '';
 }
@@ -108,7 +108,7 @@ function validateRegisterFullname(string $first_name,string $last_name): string 
  */
 function validateRegisterEmail(object $pdo, string $email): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        return 'Please enter a valid email!';
+        return 'Please enter a valid email.';
     } else {
         try {
             $fetch_query = 'SELECT * FROM customers WHERE email = :email;';
@@ -118,11 +118,11 @@ function validateRegisterEmail(object $pdo, string $email): string {
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Email is already exist!';
+                return 'Email is already exist.';
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Email Validate Query Failed. Error: ' . $e->getMessage());
+            throw new Exception('Email validate query failed. Error: ' . $e->getMessage());
         }
     }
 }
@@ -137,9 +137,9 @@ function validateRegisterEmail(object $pdo, string $email): string {
  */
 function validateRegisterPhone(object $pdo, string $phone): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits!';
+        return 'Phone number must be 11 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
-        return 'Phone number can only contain digits!';
+        return 'Phone number can only contain digits.';
     } else {
         try {
             $fetch_query = 'SELECT * FROM customers WHERE phone = :phone;';
@@ -149,11 +149,11 @@ function validateRegisterPhone(object $pdo, string $phone): string {
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Phone is already exist!';
+                return 'Phone is already exist.';
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Phone Validate Query Failed. Error: ' . $e->getMessage());
+            throw new Exception('Phone validate query failed. Error: ' . $e->getMessage());
         }
     }
 }
@@ -168,7 +168,7 @@ function validateRegisterPhone(object $pdo, string $phone): string {
 function validateRegisterAddress(string $address): string {
     // Validate the address format.
     if (!preg_match('/^[a-zA-Z0-9\s\,\-]+$/', $address)) {
-        return 'Address is invalid!';
+        return 'Address is invalid.';
     }
     return '';
 }
@@ -182,17 +182,17 @@ function validateRegisterAddress(string $address): string {
  */
 function validateRegisterPassword(string $password): string {
     if (strlen($password) < 8) {
-        return 'Password must be at least 8 characters long!';
+        return 'Password must be at least 8 characters long.';
     } elseif (strlen($password) > 255) {
-        return 'Password is too long!';
+        return 'Password is too long.';
     } elseif (!preg_match('@[A-Z]@', $password)) {
-        return 'Password must contain an uppercase letter!';
+        return 'Password must contain an uppercase letter.';
     } elseif (!preg_match('@[a-z]@', $password)) {
-        return 'Password must contain a lowercase letter!';
+        return 'Password must contain a lowercase letter.';
     } elseif (!preg_match('@[^\w]@', $password)) {
-        return 'Password must contain a symbol!';
+        return 'Password must contain a symbol.';
     } elseif (!preg_match('@[0-9]@', $password)) {
-        return 'Password must contain a number!';
+        return 'Password must contain a number.';
     }
     return '';
 }
@@ -227,7 +227,7 @@ function customerLoginValidator(object $pdo, string $email, string $password): s
  */
 function validateLoginInputs(string $email, string $password): string {
     if (empty($email) || empty($password)) {
-        return 'Fill all input fields!';
+        return 'All fields are required.';
     }
     return '';
 }
@@ -243,7 +243,7 @@ function validateLoginInputs(string $email, string $password): string {
  */
 function validateLoginEmail(object $pdo, string $email): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        return 'Please enter a valid email!';
+        return 'Please enter a valid email.';
     } else {
         try {
             $fetch_query = 'SELECT * FROM customers WHERE email = :email;';
@@ -253,11 +253,11 @@ function validateLoginEmail(object $pdo, string $email): string {
             $stmt->execute();
 
             if ($stmt->rowCount() === 0) {
-                return 'Email is not registered!';
+                return 'Email is not found.';
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Email Validate Query Failed. Error: ' . $e->getMessage());
+            throw new Exception('Email validate query failed. Error: ' . $e->getMessage());
         }
     }
 }
@@ -279,13 +279,13 @@ function validateLoginPassword(object $pdo, string $email, string $password): st
         $stmt = $pdo->prepare($fetch_query);
         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
-        $hashed_password = (string) $stmt->fetchColumn();
+        $hashed_password = (string)$stmt->fetchColumn();
 
         if (!password_verify($password, $hashed_password)) {
-            return 'Incorrect Password!';
+            return 'Incorrect password.';
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Password Validate Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Password validate query failed. Error: ' . $e->getMessage());
     }
 }

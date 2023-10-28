@@ -28,11 +28,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the login page after successful registration.
-                redirectWithMessage('register-success', 'Registered Successfully!', '../../../../customer/index.php');
+                redirectWithMessage('register-success', 'Registered successfully!', '../../../../customer/index.php');
             }
         } catch(Exception $e) {
             // throw and error message if registration fails.
-            throw new Exception('Customer Register Failed. Error: ' . $e->getMessage());
+            throw new Exception('Customer register failed. Error: ' . $e->getMessage());
         }
     }
 

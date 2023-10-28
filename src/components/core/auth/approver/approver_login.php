@@ -24,11 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the home page after successful login.
-                redirectWithMessage('login-success', 'Login Success!', '../../../../approver/home.php');
+                redirectWithMessage('login-success', 'Login success!', '../../../../approver/home.php');
             }
         } catch(Exception $e) {
             // throw and error message if login fails.
-            throw new Exception('Approver Login Failed. Error: ' . $e->getMessage());
+            throw new Exception('Approver login failed. Error: ' . $e->getMessage());
         }
     }
 

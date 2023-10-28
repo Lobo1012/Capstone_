@@ -46,7 +46,7 @@ function customerRegister(
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Register Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Register query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -84,7 +84,7 @@ function customerLogin(object $pdo, string $email, string $password): bool {
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Sign In Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Sign in query failed. Error: ' . $e->getMessage());
     }
 }
 

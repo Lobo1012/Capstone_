@@ -30,11 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($success === true) {
                 // Redirect to the login page after successful registration.
 
-                redirectWithMessage('data_success', 'Register Success!', '../../../../admin/department-account.php');
+                redirectWithMessage('data_success', 'Register success!', '../../../../admin/department-account.php');
                 }
             } catch(Exception $e) {
             // throw and error message if registration fails.
-            throw new Exception('Department Register Failed. Error: ' . $e->getMessage());
+            throw new Exception('Department register failed. Error: ' . $e->getMessage());
         }
     }
 

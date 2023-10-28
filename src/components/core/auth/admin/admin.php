@@ -27,7 +27,7 @@ function adminLogin(object $pdo, string $username, string $password): bool {
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Admin Sign In Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Admin sign in query failed. Error: ' . $e->getMessage());
     }
 }
 

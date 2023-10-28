@@ -53,7 +53,7 @@ function validateLoginUsername(object $pdo, string $username): string {
         $stmt->execute();
 
         if ($stmt->rowCount() === 0) {
-            return 'Username not found.';
+            return 'Username is not found.';
         }
         return '';
     } catch (Exception $e) {

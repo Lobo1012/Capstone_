@@ -12,7 +12,6 @@ function redirect($url) {
     exit();
 }
 
-
 /**
  * Redirects to the specified URL with the given message and session status.
  *
