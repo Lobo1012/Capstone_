@@ -48,19 +48,15 @@ function validateLoginInputs(string $username, string $password): string {
  */
 function validateLoginUsername(object $pdo, string $username): string {
     try {
-        $pdo->beginTransaction();
-
         $stmt = $pdo->prepare('SELECT * FROM admin WHERE username = :username;');
         $stmt->bindParam(':username', $username, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() === 0) {
-            $pdo->commit();
             return 'Username not found.';
         }
         return '';
     } catch (Exception $e) {
-        $pdo->rollBack();
         throw new Exception('Username validate query failed. Error: ' . $e->getMessage());
     }
 }
@@ -77,8 +73,6 @@ function validateLoginUsername(object $pdo, string $username): string {
  */
 function validateLoginPassword(object $pdo, string $username, string $password): string {
     try {
-        $pdo->beginTransaction();
-
         $query = 'SELECT password FROM admin WHERE username = :username;';
         $stmt = $pdo->prepare($query);
         $stmt->bindValue(':username', $username, PDO::PARAM_STR);
@@ -86,12 +80,10 @@ function validateLoginPassword(object $pdo, string $username, string $password):
         $hashed_password = (string) $stmt->fetchColumn();
 
         if (!password_verify($password, $hashed_password)) {
-            $pdo->commit();
             return 'Incorrect password.';
         }
         return '';
     } catch (Exception $e) {
-        $pdo->rollBack();
         throw new Exception('Password validate query failed. Error: ' . $e->getMessage());
     }
 }
