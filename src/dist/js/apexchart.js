@@ -122,9 +122,13 @@ var optionsBar = {
         },
     },
     series: [{
-        name: "Customers",
+        name: "Profit",
+        data: [9879, 8273, 29034, 17456, 18945, 24789, 20567, 17567, 22456, 28765, 12643, 14875],
+    }, {
+        name: "Revenue",
         data: [11293, 9273, 39034, 23456, 28945, 34789, 23567, 24567, 26456, 33765, 15643, 18875],
-    }],
+    },],
+    
 
     xaxis: {
         labels: {
@@ -135,7 +139,7 @@ var optionsBar = {
         },
         axisTicks: {
             show: false
-        },
+        }
     },
 
     xaxis: {
@@ -155,13 +159,19 @@ var optionsBar = {
         }
     },
     title: {
-        text: 'Total Monthly Profit',
+        text: 'Total Monthly Revenue',
         align: 'left',
         style: {
             fontSize: '18px'
         }
+    },
+    tooltip: {
+        y: {
+            formatter: function (val) {
+                return "$ " + val + " thousands"
+            }
+        }
     }
-
 }
 
 var chartBar = new ApexCharts(document.querySelector('#profit'), optionsBar);
