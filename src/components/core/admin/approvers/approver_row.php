@@ -7,14 +7,15 @@ if (isset($_POST['id'])) {
     $id = $_POST['id'];
 
     try {
-        $query = "SELECT * FROM approvers WHERE approver_id = '$id'";
+        $query = "SELECT * FROM approvers WHERE approver_id = :approver_id;";
         $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':approver_id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
         $row = $stmt->fetch();
 
         if (!$row) {
-            throw new Exception('Approvers not found');
+            throw new Exception('Approvers not found.');
         }
 
         echo json_encode($row);
@@ -27,5 +28,3 @@ if (isset($_POST['id'])) {
     // Close the database connection.
     $pdo = null;
 }
-
-?>

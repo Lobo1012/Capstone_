@@ -39,7 +39,7 @@ function editDepartmentValidator(object $pdo, int $id,  string $firstname, strin
  */
 function validateDepartmentInputs(string $firstname, string $lastname, string $email, string $phone): string {
     if (empty($firstname) || empty($lastname) || empty($email) || empty($phone)) {
-        return 'Fill all input fields!';
+        return 'All fields are required.';
     }
     return '';
 }
@@ -55,7 +55,7 @@ function validateDepartmentInputs(string $firstname, string $lastname, string $e
  */
 function validateDepartmentEmail(object $pdo, int $id, string $email): string {
     if (strpos($email, 'evsu.edu.ph') === false) {
-        return 'Use evsu mail only!';
+        return 'Use EVSU email only.';
     } else {
         try {
             $fetch_query = 'SELECT * FROM department_users WHERE email = :email AND department_id != :id;';
@@ -70,7 +70,7 @@ function validateDepartmentEmail(object $pdo, int $id, string $email): string {
         }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Email Validate Query Failed. Error: ' . $e->getMessage());
+            throw new Exception('Email validate query failed. Error: ' . $e->getMessage());
         }
     }
 }
@@ -87,9 +87,9 @@ function validateDepartmentEmail(object $pdo, int $id, string $email): string {
  */
 function validatePhone( object $pdo, string $phone, int $id): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits!';
+        return 'Phone number must be 11 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
-        return 'Phone number can only contain digits!';
+        return 'Phone number can only contain digits.';
     } else {
         try {
             $fetch_query = 'SELECT * FROM department_users WHERE phone = :phone AND department_id != :id;';
@@ -104,12 +104,23 @@ function validatePhone( object $pdo, string $phone, int $id): string {
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Phone Validation Query Failed. Error: ' . $e->getMessage());
+            throw new Exception('Phone validation query failed. Error: ' . $e->getMessage());
         }
     }
 }
 
-// Check if the data has changed.
+/**
+ * Check if data for a department has changed.
+ *
+ * @param object $pdo PDO object for database connection
+ * @param int $id Department ID
+ * @param string $firstname New first name
+ * @param string $lastname New last name
+ * @param string $email New email
+ * @param string $phone New phone number
+ *
+ * @return string Message indicating changes or no changes
+ */
 function checkIfDataChanged(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone): string {
     // Get the current Department data.
     $currentDepartmentData = $pdo->prepare('SELECT * FROM department_users WHERE department_id = ?');

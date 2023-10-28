@@ -19,7 +19,7 @@ function displayApprover(object $pdo): array {
         
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Fetch Venue Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch venue query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -58,7 +58,7 @@ function updateApprover(object $pdo, int $id, string $firstname, string $lastnam
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update Approver Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Update approver query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -88,6 +88,8 @@ function archiveDeletedApprover(
     string $status
 ): bool {
     try {
+        $pdo->beginTransaction();
+
         $account_type = 'approver';
         
         $insert_query = <<<'SQL'
@@ -95,7 +97,7 @@ function archiveDeletedApprover(
             VALUES (:account_type, :first_name, :last_name, :email, :phone, :password, :status);
         SQL;
 
-        // Insert the approver account into archive_accounts table.
+        // Insert data into archive accounts
         $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':account_type', $account_type, PDO::PARAM_STR);
         $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
@@ -114,10 +116,12 @@ function archiveDeletedApprover(
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {
+            $pdo->commit();
             return true;
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Archive Approver Account Query Failed. Error: ' . $e->getMessage());
+        $pdo->rollBack();
+        throw new Exception('Archive approver account query failed. Error: ' . $e->getMessage());
     }
 }

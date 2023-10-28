@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     } catch(Exception $e) {
         // Throw an error message if department account archive fails.
-        throw new Exception('Department Account Archive failed Failed. Error: ' . $e->getMessage());
+        throw new Exception('Department account archive failed. Error: ' . $e->getMessage());
     }
 
     // Close the database connection.

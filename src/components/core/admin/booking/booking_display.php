@@ -11,7 +11,7 @@ try {
         $sched_res[$row['booking_id']] = $row;
     }
 } catch (Exception $e) {
-    throw new Exception('Fetch Booking Failed. Error: ' . $e->getMessage());
+    throw new Exception('Fetch booking failed. Error: ' . $e->getMessage());
 } finally {
     $pdo = null;
 }

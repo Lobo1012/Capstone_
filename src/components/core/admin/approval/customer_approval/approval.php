@@ -83,7 +83,7 @@ function createCustomerRequest(
         return false;
     } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Create Customer Request Failed. Error: ' . $e->getMessage());
+        throw new Exception('Create customer request failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -99,8 +99,6 @@ function getCustomerPendingRequests(object $pdo): array {
     $status = 'pending';
 
     try {
-        $pdo->beginTransaction();
-
         $get_query = 'SELECT * FROM customer_requests WHERE status = :status;';
 
         $get_stmt = $pdo->prepare($get_query);
@@ -108,13 +106,11 @@ function getCustomerPendingRequests(object $pdo): array {
         $get_success = $get_stmt->execute();
 
         if ($get_success) {
-            $pdo->commit();
             return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
         }
         return [];
     } catch (Exception $e) {
-        $pdo->rollback();
-        throw new Exception('Get Customer Pending Requests Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get customer pending requests query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -122,8 +118,6 @@ function getCustomerApprovedRequests(object $pdo): array {
     $status = 'approved';
 
     try {
-        $pdo->beginTransaction();
-
         $get_query = 'SELECT * FROM customer_requests WHERE status = :status;';
 
         $get_stmt = $pdo->prepare($get_query);
@@ -131,13 +125,11 @@ function getCustomerApprovedRequests(object $pdo): array {
         $get_success = $get_stmt->execute();
 
         if ($get_success) {
-            $pdo->commit();
             return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
         }
         return [];
     } catch (Exception $e) {
-        $pdo->rollback();
-        throw new Exception('Get Customer Approved Requests Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get customer approved requests query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -145,8 +137,6 @@ function getCustomerRejectedRequests(object $pdo): array {
     $status = 'rejected';
 
     try {
-        $pdo->beginTransaction();
-
         $get_query = 'SELECT * FROM customer_requests WHERE status = :status;';
 
         $get_stmt = $pdo->prepare($get_query);
@@ -154,13 +144,11 @@ function getCustomerRejectedRequests(object $pdo): array {
         $get_success = $get_stmt->execute();
 
         if ($get_success) {
-            $pdo->commit();
             return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
         }
         return [];
     } catch (Exception $e) {
-        $pdo->rollback();
-        throw new Exception('Get Customer Rejected Requests Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get customer rejected requests query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -174,21 +162,17 @@ function getCustomerRejectedRequests(object $pdo): array {
  */
 function getCustomerRequests(object $pdo): array {
     try {
-        $pdo->beginTransaction();
-
         $get_query = 'SELECT * FROM customer_requests;';
 
         $get_stmt = $pdo->prepare($get_query);
         $get_success = $get_stmt->execute();
 
         if ($get_success) {
-            $pdo->commit();
             return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
         }
         return [];
     } catch (Exception $e) {
-        $pdo->rollback();
-        throw new Exception('Get Customer Requests Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get customer requests query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -207,9 +191,7 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id):
     $time_approved = date('Y-m-d H:i:s');
     $approval_token = bin2hex(random_bytes(8));
     
-        try {
-        $pdo->beginTransaction();
-    
+    try {    
         $update_query = <<<'SQL'
             UPDATE customer_requests
             SET status = :new_status, time_approved = :time_approved, approve_token = :approval_token, approver_id = :approver_id
@@ -225,17 +207,14 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id):
         $update_success = $update_stmt->execute();
     
         if ($update_success) {
-            $pdo->commit();
             return true;
         }
         return false;
-        } catch (Exception $e) {
-        $pdo->rollback();
-        throw new Exception('Approving Request Failed. Error: ' . $e->getMessage());
-        }
+    } catch (Exception $e) {
+        throw new Exception('Approving request failed. Error: ' . $e->getMessage());
     }
+}
     
-
 /**
  * Dissapprove customer request.
  * 
@@ -248,9 +227,8 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id):
 function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id): bool {
     $new_status = 'rejected';
     $time_rejected = date('Y-m-d H:i:s');
-        try {
-        $pdo->beginTransaction();
-    
+
+    try {
         $update_query = <<<'SQL'
             UPDATE customer_requests
             SET status = :new_status, time_rejected = :time_rejected, approver_id = :approver_id
@@ -265,16 +243,13 @@ function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id): b
         $update_success = $update_stmt->execute();
     
         if ($update_success) {
-            $pdo->commit();
             return true;
         }
         return false;
-        } catch (Exception $e) {
-        $pdo->rollback();
-        throw new Exception('Rejecting Request Failed. Error: ' . $e->getMessage());
-        }
+    } catch (Exception $e) {
+        throw new Exception('Rejecting request failed. Error: ' . $e->getMessage());
     }
-    
+}
 
 /**
  * Get customer request by Id.
@@ -288,8 +263,6 @@ function getCustomerRequestById(object $pdo): array {
     $customer_id = $_SESSION['customer_id'];
     
     try {
-        $pdo->beginTransaction();
-
         $get_query = 'SELECT * FROM customer_requests WHERE customer_id = :customer_id;';
     
         $get_stmt = $pdo->prepare($get_query);
@@ -297,13 +270,11 @@ function getCustomerRequestById(object $pdo): array {
         $get_success = $get_stmt->execute();
 
         if ($get_success) {
-            $pdo->commit();
             return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
         }
         return [];
     } catch (Exception $e) {
-        $pdo->rollback();
-        throw new Exception('Get Customer Request Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get customer request query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -318,8 +289,6 @@ function getCustomerRequestById(object $pdo): array {
  */
 function getApproverName(object $pdo, int $approver_id): string {
     try {
-        $pdo->beginTransaction();
-
         $get_query = 'SELECT first_name, last_name FROM approvers WHERE approver_id = :approver_id;';
 
         $get_stmt = $pdo->prepare($get_query);
@@ -330,17 +299,14 @@ function getApproverName(object $pdo, int $approver_id): string {
 
             if ($get_success) {
                 $fullname = $get_success['first_name'] . ' ' . $get_success['last_name'];
-                $pdo->commit();
                 return $fullname;
             }
         }
         return '';
     } catch (Exception $e) {
-        $pdo->rollback();
-        throw new Exception('Get Approver Name Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get approver name query failed. Error: ' . $e->getMessage());
     }
 }
-
 
 /**
  * Get approver name.
@@ -353,8 +319,6 @@ function getApproverName(object $pdo, int $approver_id): string {
  */
 function getCustomerName(object $pdo, int $customer_id): string {
     try {
-        $pdo->beginTransaction();
-
         $get_query = 'SELECT first_name, last_name FROM customers WHERE customer_id = :customer_id;';
 
         $get_stmt = $pdo->prepare($get_query);
@@ -365,13 +329,12 @@ function getCustomerName(object $pdo, int $customer_id): string {
 
             if ($get_success) {
                 $fullname = $get_success['first_name'] . ' ' . $get_success['last_name'];
-                $pdo->commit();
                 return $fullname;
             }
         }
         return '';
     } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Get Customer Name Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get customer name query failed. Error: ' . $e->getMessage());
     }
 }

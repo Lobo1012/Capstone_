@@ -27,11 +27,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             if ($success === true) {
                 // Redirect to the home page after successful edit approver.
-                redirectWithMessage('data_success', 'The data for ID number '.$id.' has been updated successfully.', '../../../../admin/approver-account.php');
+                redirectWithMessage('data_success', 'The data for Id number '.$id.' has been updated successfully!', '../../../../admin/approver-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if edit approver fails.
-            throw new Exception('Edit approver Failed. Error: ' . $e->getMessage());
+            throw new Exception('Edit approver failed. Error: ' . $e->getMessage());
         }
     }
 

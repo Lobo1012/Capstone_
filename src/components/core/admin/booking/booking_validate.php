@@ -62,7 +62,7 @@ function validateBookingFields(
         empty($event_started) ||
         empty($event_ended)
     ) {
-        return 'Fill all input fields!';
+        return 'All fields are required!';
     }
     return '';
 }
@@ -76,9 +76,9 @@ function validateBookingFields(
  */
 function validateBookingEvent(string $event_name): string {
     if (strlen($event_name) < 2) {
-        return 'Event name is too short!';
+        return 'Event name is too short.';
     } elseif (strlen($event_name) > 50) {
-        return 'Event name is too long!';
+        return 'Event name is too long.';
     }
     return '';
 }
@@ -92,9 +92,9 @@ function validateBookingEvent(string $event_name): string {
  */
 function validateBookingOrganization(string $organization): string {
     if (strlen($organization) < 2) {
-        return 'Organization is too short!';
+        return 'Organization is too short.';
     } elseif (strlen($organization) > 50) {
-        return 'Organization is too long!';
+        return 'Organization is too long.';
     }
     return '';
 }
@@ -108,9 +108,9 @@ function validateBookingOrganization(string $organization): string {
  */
 function validateBookingDescription(string $description): string {
     if (strlen($description) < 4) {
-        return 'Description is too short!';
+        return 'Description is too short.';
     } elseif (strlen($description) > 250) {
-        return 'Description is too long!';
+        return 'Description is too long.';
     }
     return '';
 }
@@ -124,9 +124,9 @@ function validateBookingTime($event_started, $event_ended): string {
     $current_datetime = date('Y-m-d H:i:s');
     
     if ($event_started <= $current_datetime) {
-        return 'The start date and time must be in the future!';
+        return 'The start date and time must be in the future.';
     } elseif ($event_ended <= $event_started) {
-        return 'The end date and time must be after the start date and time!';
+        return 'The end date and time must be after the start date and time.';
     }
     return '';
 }

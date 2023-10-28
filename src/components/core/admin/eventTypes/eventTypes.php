@@ -21,7 +21,7 @@ function createEventTypeName(object $pdo, string $eventType_name): bool {
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Create Equipment Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Create equipment query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -41,10 +41,9 @@ function displayEventTypeNames(object $pdo): array {
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Fetch Equipment Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch equipment query failed. Error: ' . $e->getMessage());
     }
 }
-
 
 /**
  * Update a equipment name.
@@ -63,13 +62,11 @@ function updateEventType(object $pdo, int $id, string $eventType_name): bool {
         $stmt->bindParam(':eventType_id', $id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
-            $_SESSION['eventType-success-msg'] =  'The name of Equipment number '.$id.'  has been updated successfully.';
             return true;
         }
-
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update Equipment Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Update equipment query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -90,12 +87,11 @@ function deleteEventTypeName(object $pdo, string $eventType_id): bool {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            $_SESSION['eventType-success-msg'] =  'The Equipment number '.$eventType_id.' has been deleted successfully.';
             return true;
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Delete Equipment Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Delete equipment query failed. Error: ' . $e->getMessage());
     }
 }
 

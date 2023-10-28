@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     } catch(Exception $e) {
         // Throw an error message if approver account archive fails.
-        throw new Exception('Approver Account Archive Failed. Error: ' . $e->getMessage());
+        throw new Exception('Approver account archive failed. Error: ' . $e->getMessage());
     }
 
     // Close the database connection.
