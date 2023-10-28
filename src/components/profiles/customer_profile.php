@@ -29,8 +29,15 @@
                   <img src="../assets/image/4.png" class="avatar-img rounded-circle"
                     alt="Maxwell Admin">
                 </div>
+
+                <!-- Upload Photo button -->
                 <label for="fileUpload" class="file-upload btn btn-primary btn-sm shadow">
                   <i class="bi bi-cloud-arrow-up-fill"></i> Upload Photo<input id="fileUpload" type="file">
+                </label>
+
+                <!-- Update Password button -->
+                <label for="fileUpload" class="file-upload btn btn-primary btn-sm shadow">
+                  <i class="bi bi-cloud-arrow-up-fill"></i> Change Password
                 </label>
               </div>
             </div>
@@ -49,7 +56,7 @@
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
                   <label for="fname">First Name</label>
-                  <input type="text" class="form-control" name="firstname" id="fname" value="<?= $_SESSION['customer_fname'] ?>" required>
+                  <input type="text" class="form-control" name="firstname" id="fname" value="<?= $first_name = htmlspecialchars($_SESSION['customer_fname']) ?>" required>
                 </div>
               </div>
 
@@ -57,7 +64,7 @@
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
                   <label for="lname">Last Name</label>
-                  <input type="text" class="form-control" name="lastname" id="lname" value="<?= $_SESSION['customer_lname'] ?>" required>
+                  <input type="text" class="form-control" name="lastname" id="lname" value="<?= $last_name = htmlspecialchars($_SESSION['customer_lname']) ?>" required>
                 </div>
               </div>
 
@@ -65,7 +72,7 @@
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
                   <label for="email">Email</label>
-                  <input type="email" class="form-control" name="email" id="email" value="<?= $_SESSION['customer_email'] ?>" required>
+                  <input type="email" class="form-control" name="email" id="email" value="<?= $email = htmlspecialchars($_SESSION['customer_email']) ?>" required>
                 </div>
               </div>
 
@@ -73,7 +80,7 @@
               <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
                   <label for="phone">Phone number</label>
-                  <input type="number" class="form-control" name="phone" id="phone" value="<?= $_SESSION['customer_contact'] ?>" required>
+                  <input type="number" class="form-control" name="phone" id="phone" value="<?= $phone = htmlspecialchars($_SESSION['customer_contact']) ?>" required>
                 </div>
               </div>
 
@@ -81,15 +88,15 @@
               <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                 <div class="form-group">
                   <label for="address">Address</label>
-                  <input type="text" class="form-control" name="address" id="address" value="<?= $_SESSION['customer_address'] ?>" required>
+                  <input type="text" class="form-control" name="address" id="address" value="<?= $address = htmlspecialchars($_SESSION['customer_address']) ?>" required>
                 </div>
               </div>
 
-              <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+              <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
                   <label for="old-password">Old Password</label>
                   <div class="input-group">
-                    <input type="password" class="form-control" name="old-password" id="old-password" required>
+                    <input type="password" class="form-control" name="old-password" id="old-password" value="<?php null // $old_password = null ?>" required>
                     <div class="input-group-append" style="cursor: pointer">
                       <span class="input-group-text">
                         <i class="fas fa-eye" onclick="toggleOldPassword()"></i>
@@ -97,13 +104,13 @@
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> -->
 
-              <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
+              <!-- <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 col-12">
                 <div class="form-group">
                   <label for="new-password">New Password</label>
                   <div class="input-group">
-                    <input type="password" class="form-control" name="new-password" id="new-password" required>
+                    <input type="password" class="form-control" name="new-password" id="new-password" value="<?php null // $new_password = null ?>" required>
                     <div class="input-group-append" style="cursor: pointer">
                       <span class="input-group-text">
                         <i class="fas fa-eye" onclick="toggleNewPassword()"></i>
@@ -111,7 +118,7 @@
                     </div>
                   </div>
                 </div>
-              </div>
+              </div> -->
             </div>  
 
             <div class="row gutters">
