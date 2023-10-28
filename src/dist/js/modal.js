@@ -679,6 +679,7 @@ $(function() {
             success: function(response) {
                 // Edit value
                 $('.id').val(response.admin_id);
+                $('#_id').val(response.admin_id);
                 $('#_username').val(response.username);
                 $('#_email').val(response.email);
                 $('#_phone').val(response.phone);

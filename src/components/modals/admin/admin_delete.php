@@ -15,7 +15,7 @@
                     <input type="hidden" name="password" value="<?= htmlspecialchars($admin['password']) ?>">
                     <input type="hidden" name="status" value="<?= htmlspecialchars($admin['status'] = 'inactive') ?>">
 
-                    <h5 class="bold description">Are you sure you want to delete <?= htmlspecialchars($admin['username']) ?>?</h5>
+                    <h5 class="bold description">Are you sure you want to delete <span id="display_username"></span>?</h5>
                 </form>
             </div>
                 
