@@ -73,36 +73,31 @@
                 </div>
             </div>
 
-            <!-- Chart Js -->
+            <!-- ApexChart Js Total Profit Per month-->
             <div class="col-lg-6">
                 <div class="card shadow">
                     <div class="card-header">
-                        <div class="d-flex justify-content-between">
-                            <h3 class="card-title">Sales</h3>
-                            <a href="#">View Report</a>
-                        </div>
                     </div>
                     <div class="card-body">
-                        <div class="d-flex">
-                            <p class="d-flex flex-column">
-                                <span class="text-bold text-lg">100k</span>
-                                <span>Booking over time</span>
-                            </p>
-                        </div>
-                        <!-- /.d-flex -->
-
                         <div class="position-relative mb-4">
-                            <canvas id="sales-chart" height="250"></canvas>
-                        </div>
-
-                        <div class="d-flex flex-row justify-content-end">
-                            <span class="mr-2">
-                                <i class="bi bi-square-fill text-primary mr-2"></i> Total per month
-                            </span>
+                            <div id="books"></div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- ApexChart Js Total Profit Per month-->
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header">
+                    </div>
+                    <div class="card-body">
+                        <div class="position-relative mb-4">
+                            <div id="profit"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>    
         </div>
     </div>
 </section>

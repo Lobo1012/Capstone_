@@ -34,7 +34,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
 
 <!-- Chart Js -->
-<script src="../plugins/chart.js/Chart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
 <!-- Load Custom Minified JS -->
 <script src="../dist/js/app.min.js"></script>
@@ -46,4 +46,4 @@
 <script src="../dist/js/modal.js"></script>
 <script src="../dist/js/select.min.js"></script>
 <script src="../dist/js/form.min.js"></script>
-<script src="../dist/js/chart.js"></script>
+<script src="../dist/js/apexchart.js"></script>

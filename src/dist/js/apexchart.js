@@ -1,0 +1,152 @@
+Apex.grid = {
+    padding: {
+        right: 0,
+        left: 0
+    }
+}
+
+Apex.dataLabels = {
+    enabled: false
+}
+
+var randomizeArray = function (arg) {
+    var array = arg.slice();
+    var currentIndex = array.length, temporaryValue, randomIndex;
+
+    while (0 !== currentIndex) {
+
+        randomIndex = Math.floor(Math.random() * currentIndex);
+        currentIndex -= 1;
+
+        temporaryValue = array[currentIndex];
+        array[currentIndex] = array[randomIndex];
+        array[randomIndex] = temporaryValue;
+    }
+
+    return array;
+}
+// Color Pallete //
+var colorPalette = ['#00D8B6', '#008FFB', '#FEB019', '#FF4560', '#775DD0']
+
+// Total Booked Per Months //
+var optionsBar = {
+    chart: {
+        type: 'bar',
+        height: 380,
+        width: '100%',
+        stacked: true,
+    },
+    plotOptions: {
+        bar: {
+            columnWidth: '45%',
+        }
+    },
+    colors: colorPalette,
+    series: [{
+        name: "Customers",
+        data: [42, 52, 16, 55, 59, 51, 45, 32, 26, 33, 44, 51],
+    }, {
+        name: "Department",
+        data: [6, 12, 4, 7, 5, 3, 6, 4, 3, 3, 5, 6],
+    }],
+
+    xaxis: {
+        labels: {
+            show: false
+        },
+        axisBorder: {
+            show: false
+        },
+        axisTicks: {
+            show: false
+        },
+    },
+
+    xaxis: {
+        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    },
+    yaxis: {
+        axisBorder: {
+            show: false
+        },
+        axisTicks: {
+            show: false
+        },
+        labels: {
+            style: {
+                colors: '#78909c'
+            }
+        }
+    },
+    title: {
+        text: 'Total Monthly Booked',
+        align: 'left',
+        style: {
+            fontSize: '18px'
+        }
+    }
+
+}
+
+var chartBar = new ApexCharts(document.querySelector('#books'), optionsBar);
+chartBar.render();
+
+// Profit total per months //
+var optionsBar = {
+    chart: {
+        type: 'bar',
+        height: 380,
+        width: '100%',
+        stacked: true,
+    },
+    plotOptions: {
+        bar: {
+            columnWidth: '45%',
+        }
+    },
+    colors: colorPalette,
+    series: [{
+        name: "Customers",
+        data: [11293, 9273, 39034, 23456, 28945, 34789, 23567, 24567, 26456, 33765, 15643, 18875],
+    }],
+
+    xaxis: {
+        labels: {
+            show: false
+        },
+        axisBorder: {
+            show: false
+        },
+        axisTicks: {
+            show: false
+        },
+    },
+
+    xaxis: {
+        categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    },
+    yaxis: {
+        axisBorder: {
+            show: false
+        },
+        axisTicks: {
+            show: false
+        },
+        labels: {
+            style: {
+                colors: '#78909c'
+            }
+        }
+    },
+    title: {
+        text: 'Total Monthly Profit',
+        align: 'left',
+        style: {
+            fontSize: '18px'
+        }
+    }
+
+}
+
+var chartBar = new ApexCharts(document.querySelector('#profit'), optionsBar);
+chartBar.render();
