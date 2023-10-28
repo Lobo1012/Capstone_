@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="admin-delete-confirm"><b>Delete Admin Data</b></h4>
+                <h4 class="modal-title" id="admin-delete-confirm"><b>Delete Admin Account: <span class="text-info"><?= $admin['username'] ?></span></span></b></h4>
             </div>
 
             <div class="modal-body">
@@ -16,7 +16,7 @@
                     <input type="hidden" name="status" value="<?= $admin['status'] = 'inactive' ?>">
                 </form>
                     
-                <h5 class="bold description">Do you want to delete this data?</h5>
+                <h5 class="bold description">Are you sure you want to delete this account?</h5>
             </div>
                 
             <div class="modal-footer">
