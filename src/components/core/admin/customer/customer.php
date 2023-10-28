@@ -72,8 +72,8 @@ function archiveDeletedCustomer(
     string $address,
     string $password,
     string $status,
-    string $fees,
-    string $balance,
+    float $fees,
+    float $balance,
     string $last_request,
     int $user_id
 ): bool {

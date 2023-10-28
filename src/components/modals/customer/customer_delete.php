@@ -25,7 +25,7 @@
                     <input type="hidden" name="last-request" value="<?= $customer['last_request'] ?>">
                 </form>
                     
-                <h5 class="bold description">Are you sure you want to delete <span id="display_fname"></span> <span id="display_lname"></span>?</h5>
+                <h5 class="bold description">Are you sure you want to delete <span id="display_fname_"></span> <span id="display_lname_"></span>?</h5>
             </div>
                 
             <div class="modal-footer">

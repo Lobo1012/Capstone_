@@ -14,9 +14,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $address = $_POST['address'];
     $password = $_POST['password'];
     $status = $_POST['status'];
-    $fees = $_POST['fees'];
-    $balance = $_POST['balance'];
-    $last_request = $_POST['last-request'];
+    $fees = (float)$_POST['fees'];
+    $balance = (float)$_POST['balance'];
+    $last_request = date('Y-m-d H:i:s', strtotime($_POST['last-request']));
     $user_id = $_POST['delete-id'];
 
     // Delete the customer and archive.

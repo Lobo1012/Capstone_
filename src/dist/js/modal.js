@@ -343,6 +343,8 @@ $(function() {
                 $('#image').val(response.profile);
                 $('#role').val(response.role);
                 $('#status').val(response.status);
+                $('#display_fname_').text(response.first_name);
+                $('#display_lname_').text(response.last_name);
                 $('#display_fname').text(response.first_name);
                 $('#display_lname').text(response.last_name);
                 $('#display_email').text(response.email);
