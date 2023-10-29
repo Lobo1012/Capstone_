@@ -714,3 +714,38 @@ $(function() {
         });
     }
 });
+
+// Display Transaction //
+$(function() {
+
+    // Display transaction Modal //
+    $(document).on('click', '.transaction', function(e) {
+        e.preventDefault();
+        $('#displayTransaction').modal('show');
+        var id = $(this).data('id');
+        getCustomerApprovalRow(id);
+    });
+    
+    function getCustomerApprovalRow(id) {
+            $.ajax({
+                type: 'POST',
+                url: '../components/core/admin/approval/customer_approval/approve_row.php',
+                data: {
+                    id: id
+                },
+                dataType: 'json',
+                success: function(response) {
+                    $('.id').val(response.request_id);
+                    $('#display_referenceID').text(response.event_name);
+                    $('#display_transactionDate').text(response.venue_name);
+                    $('#display_customerName').text(response.organization);
+                    $('#display_venue').text(response.description);
+                    $('#display_equipments').text(response.first_name);
+                    $('#display_venueTotal').text(response.time_requested);
+                    $('#display_equipmentTotal').text(response.time_approved);
+                    $('#display_status').text(response.time_rejected);
+                    $('#display_totalAmount').text(response.event_started);
+                }
+            });
+        }
+    });

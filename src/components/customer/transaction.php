@@ -33,6 +33,7 @@
                                         <th>Equipment Total</th>
                                         <th>Status</th>
                                         <th>Total Amount</th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -43,6 +44,7 @@
                                             <td>150</td>
                                             <td><span class="badge badge-success"> Paid</td>
                                             <td>300</td>
+                                            <td> <button class='btn btn-secondary btn-sm transaction' title="Details"><i class="bi bi-search"></i></button></td>
                                         </tr>
                                         <tr>
                                             <td>10/17/23 12:00</td>
@@ -51,6 +53,7 @@
                                             <td>150</td>
                                             <td><span class="badge badge-warning">Partial</td>
                                             <td>350</td>
+                                            <td><button class='btn btn-secondary btn-sm transaction' title="Details"><i class="bi bi-search"></i></button></td>
                                         </tr>
                                 </tbody>
                             </table>
