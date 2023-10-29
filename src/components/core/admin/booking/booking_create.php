@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)$_POST['id'];
         // Get the approval token from the POST request.
     $approve_token = $_POST['approve_token'];
+    $customerRequest = getAllCustomerRequestsByApproveToken($pdo, $approve_token);
 
     // Validate the approval token.
     $error = approvalTokenValidate($pdo, $approve_token);
@@ -20,18 +21,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirectWithMessage('data_error', strval($error), "../../../../customer/booking.php");
     } else {
         if (empty($id)) {
-            // The approval token is valid.
-            $customerRequest_id = (int)getCustomerRequestsID($pdo,$approve_token);
-            $customer_id = (int)getCustomerID($pdo,$approve_token);
-            $totalPaymetFee = (int)getVenueTotal_fee($pdo,$approve_token);
+            
             try {
-
-                // Attempt to book a schedule if validation passes.
-                $success = createBooking($pdo, $customerRequest_id, $customer_id, $totalPaymetFee);
-
-                if ($success === true) {
-                    // Redirect to the booking page after successful book a schedule.
-                    redirectWithMessage('data_success', 'Booked Successfully!', "../../../../customer/booking.php");
+                // Iterate over the customer request and create a booking for each one
+                foreach ($customerRequest as $customerRequest) {
+                    $customerRequest_id = (int)$customerRequest['request_id'];
+                    $customer_id = (int)$customerRequest['customer_id'];
+                    $totalPaymetFee = (int)$customerRequest['venueTotal_fee'];
+                
+                    // Create a booking for the customer request
+                    $success = createBooking($pdo, $customerRequest_id, $customer_id, $totalPaymetFee);
+                
+                    if ($success === true) {
+                        // Delete the approve token column value of the customer request
+                        deleteApproveToken($pdo, $customerRequest_id);
+                        // Redirect to the booking page after successful book a schedule.
+                        redirectWithMessage('data_success', 'Booked Successfully!', "../../../../customer/booking.php");
+                    }
                 }
             } catch(Exception $e) {
                 // throw and error message if the booking fails.

@@ -43,69 +43,49 @@ function createBooking(
     }
 }
 
-function getCustomerRequestsID(object $pdo, string $approve_token): string {
+function deleteApproveToken($pdo, int $customerRequest_id) {
     try {
-        $customerRequest_id = '';
-        $get_query = 'SELECT request_id FROM customer_requests WHERE approve_token = :approve_token';
+        $delete_query = 'UPDATE customer_requests SET approve_token = NULL WHERE request_id = :customerRequest_id';
 
-        $get_stmt = $pdo->prepare($get_query);
-        $get_stmt->bindParam(':approve_token', $approve_token);
+        $stmt = $pdo->prepare($delete_query);
+        $stmt->bindParam(':customerRequest_id', $customerRequest_id, PDO::PARAM_INT);
 
-        if ($get_stmt->execute()) {
-            $get_success = $get_stmt->fetch(PDO::FETCH_ASSOC);
-
-            if ($get_success) {
-                return $customerRequest_id;
-            }
+        if ($stmt->execute()) {
+        return true;
         }
-        return '';
+        return false;
     } catch (Exception $e) {
-        $pdo->rollback();
-        throw new Exception('Get RequestsID query failed. Error: ' . $e->getMessage());
+        throw new Exception('Delete Approve Token Query Failed. Error: ' . $e->getMessage());
     }
 }
-function getCustomerID(object $pdo, string $approve_token): string {
+
+function getAllCustomerRequestsByApproveToken(object $pdo, string $approve_token): array {
     try {
-        $customer_id = '';
-        $get_query = 'SELECT customer_id FROM customer_requests WHERE approve_token = :approve_token';
-
-        $get_stmt = $pdo->prepare($get_query);
-        $get_stmt->bindParam(':approve_token', $approve_token);
-
-        if ($get_stmt->execute()) {
-            $get_success = $get_stmt->fetch(PDO::FETCH_ASSOC);
-
-            if ($get_success) {
-                return $customer_id;
+        $customerRequests = [];
+    
+        // Get all customer requests with the given approve token
+        $getQuery = 'SELECT * FROM customer_requests WHERE approve_token = :approve_token';
+    
+        $getStmt = $pdo->prepare($getQuery);
+        $getStmt->bindParam(':approve_token', $approve_token);
+    
+        if ($getStmt->execute()) {
+            $getSuccess = $getStmt->fetchAll(PDO::FETCH_ASSOC);
+    
+            if ($getSuccess) {
+            foreach ($getSuccess as $customerRequest) {
+                $customerRequests[] = $customerRequest;
+            }
             }
         }
-        return '';
+    
+        return $customerRequests;
     } catch (Exception $e) {
         $pdo->rollback();
-        throw new Exception('Get CustomerID query failed. Error: ' . $e->getMessage());
+        throw new Exception('Get all customer requests by approve token query failed. Error: ' . $e->getMessage());
     }
 }
-function getVenueTotal_fee(object $pdo, string $approve_token): string {
-    try {
-        $totalPaymetFee = '';
-        $get_query = 'SELECT venueTotal_fee FROM customer_requests WHERE approve_token = :approve_token';
-
-        $get_stmt = $pdo->prepare($get_query);
-        $get_stmt->bindParam(':approve_token', $approve_token);
-
-        if ($get_stmt->execute()) {
-            $get_success = $get_stmt->fetch(PDO::FETCH_ASSOC);
-
-            if ($get_success) {
-                return $totalPaymetFee;
-            }
-        }
-        return '';
-    } catch (Exception $e) {
-        $pdo->rollback();
-        throw new Exception('Get venueTotal_fee query failed. Error: ' . $e->getMessage());
-    }
-}
+  
 /**
  * Fetch booking.
  *
@@ -116,7 +96,7 @@ function getVenueTotal_fee(object $pdo, string $approve_token): string {
  */
 function displayBookings(object $pdo): array {
     try {
-        $read_query = 'SELECT * FROM bookings;';
+        $read_query = 'SELECT * FROM schedule;';
         $stmt = $pdo->prepare($read_query);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);

@@ -10,11 +10,12 @@
                 <form action="../components/core/admin/venue/venue_edit.php" id="edit-form" method="POST">
                     <!-- Hiddent ID -->
                     <input type="hidden" name="venue_id" class="id">
+                    
 
                     <!-- Venue name -->
                     <div class="form-group">
                         <label>Venue Name</label>
-                        <input type="text" name="venue_name" id="venue_name" class="form-control">
+                        <input type="text" name="venue_name" id="venueName" class="form-control">
                     </div>
                 </form>
             </div>

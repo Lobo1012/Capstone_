@@ -85,19 +85,27 @@ $(function() {
     });
 
     function getVenueRow(id) {
-        $.ajax({
-            type: 'POST',
-            url: '../components/core/admin/venue/venue_row.php',
-            data: {
-                id: id
-            },
-            dataType: 'json',
-            success: function(response) {
-                $('.id').val(response.venue_id);
-                $('#venue_name').val(response.venue_name);
+        try {
+            $.ajax({
+                type: 'POST',
+                url: '../components/core/admin/venue/venue_row.php',
+                data: {
+                    id: id
+                },
+                dataType: 'json',
+                success: function(response) {
+                    $('.id').val(response.venue_id);
+                    $('#venueName').val(response.venue_name);
+                    
+                },
+                error(error) {
+                  console.log(error);
+                }
+              });
+            } catch (e) {
+              console.log(e);
             }
-        });
-    }
+          }
 });
 
 // EventType Function jQuery  //
@@ -134,7 +142,7 @@ function getEvent_typeRow(id) {
         dataType: 'json',
         success: function(response) {
             $('.id').val(response.eventType_id);
-            $('#eventType_edit').val(response.eventType_name);
+            $('#eventType').val(response.eventType_name);
         }
     });
 }
