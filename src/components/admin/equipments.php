@@ -42,7 +42,9 @@
                                 <tr>
                                     <td><?= $equipment['equipment_id'] ?></td>
                                     <td><?= $equipment['equipment_name'] ?></td>
-                                    <td>$image</td>
+                                    <td>
+                                        <img src='../assets/image/profile.jpg' class="img-fluid rounded-sm" width='30px' height='30px'>
+                                    </td>
                                     <td>$30</td>
                                     <td>
                                         <button class='btn btn-primary btn-sm editEquipmentbtn' data-id='<?= $equipment['equipment_id'] ?>' title="Edit"><i class="bi bi-pen-fill"></i></button>
