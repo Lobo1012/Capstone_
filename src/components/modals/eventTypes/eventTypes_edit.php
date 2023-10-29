@@ -14,7 +14,7 @@
                     <!-- Event type name -->
                     <div class="form-group">
                         <label>Event Type</label>
-                        <input type="text" name="eventType" id="eventType" class="form-control">
+                        <input type="text" name="eventType" id="event_type" class="form-control">
                     </div>
                 </form>
             </div>

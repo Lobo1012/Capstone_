@@ -15,7 +15,7 @@ if (isset($_POST['id'])) {
         $row = $stmt->fetch();
 
         if (!$row) {
-            throw new Exception('Equipment not found.');
+            throw new Exception('eventType not found.');
         }
 
         echo json_encode($row);

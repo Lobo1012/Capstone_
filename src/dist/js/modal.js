@@ -142,7 +142,7 @@ function getEvent_typeRow(id) {
         dataType: 'json',
         success: function(response) {
             $('.id').val(response.eventType_id);
-            $('#eventType').val(response.eventType_name);
+            $('#event_type').val(response.eventType_name);
         }
     });
 }
@@ -182,8 +182,8 @@ $(function() {
             dataType: 'json',
             success: function(response) {
                 $('.id').val(response.equipment_id);
-                $('#equipment').val(response.equipment_name);
-                $('#price').val(response.price);
+                $('#equipment_name').val(response.equipment_name);
+                $('#equipment_price').val(response.price);
             }
         });
     }
