@@ -149,6 +149,24 @@ function getDepartmentBookingById(object $pdo): array {
         throw new Exception('Get Department Booking query failed. Error: ' . $e->getMessage());
     }
 }
+
+function getDepartmentRequestById(object $pdo, string $request_id): array {
+    
+    try {
+        $get_query = 'SELECT * FROM department_requests WHERE request_id = :request_id;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':request_id', $request_id, PDO::PARAM_INT);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get department request query failed. Error: ' . $e->getMessage());
+    }
+}
 /**
  * Display bookings.
  *

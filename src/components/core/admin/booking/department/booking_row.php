@@ -9,10 +9,10 @@ if (isset($_POST['id'])) {
     $id = $_POST['id'];
 
     try {
-        $query = "SELECT bookings.*, customer_requests.*
+        $query = "SELECT bookings.*, department_requests.*
         FROM bookings
-        INNER JOIN customer_requests
-        ON bookings.deptRequest_id = customer_requests.request_id
+        INNER JOIN department_requests
+        ON bookings.deptRequest_id = department_requests.request_id
         WHERE deptRequest_id = :deptRequest_id;";
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':deptRequest_id', $id, PDO::PARAM_INT);

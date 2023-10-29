@@ -42,8 +42,10 @@
                                         <tr>
                                             <td><?= htmlspecialchars($booking['booking_id']) ?></td>
                                             <?php $request_id = $booking['deptRequest_id']?>
-                                            <td><?//= htmlspecialchars($booking['event_name']) ?></td>
-                                            <td><?//= htmlspecialchars($booking['venue_name']) ?></td>
+                                            <?php foreach (getDepartmentRequestById( $pdo, $request_id)as $request): ?>
+                                                <td><?= htmlspecialchars($request['event_name']) ?></td>
+                                                <td><?= htmlspecialchars($request['venue_name']) ?></td>
+                                            <?php endforeach; ?>
                                             <td><?= htmlspecialchars($booking['equipments']) ?></td>
                                             <td>  
                                                 <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
