@@ -28,8 +28,9 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th>Id</th>
+                                    <th>ID</th>
                                     <th>Name</th>
+                                    <th>Photo</th>
                                     <th>Email</th>
                                     <th>Status</th>
                                     <th>Action</th>
@@ -40,6 +41,9 @@
                                     <tr>
                                         <td><?= htmlspecialchars($customer['customer_id']) ?></td>
                                         <td><?= htmlspecialchars($customer['first_name']) . ' ' . htmlspecialchars($customer['last_name']) ?></td>
+                                        <td>
+                                            <img src='../assets/image/profile.jpg' class="img-fluid rounded-sm" width='30px' height='30px'>
+                                        </td>
                                         <td><?= htmlspecialchars($customer['email']) ?></td>
 
                                         <!-- Checks the status of the approval and displays a badge with the corresponding color. -->

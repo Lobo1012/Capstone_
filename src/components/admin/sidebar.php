@@ -102,25 +102,19 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a href="../admin/page.php" class="nav-link">
+              <a href="../admin/hero.php" class="nav-link">
                 <i class="nav-icon bi bi-house-fill"></i>
                 <p class="ml-2">Hero</p>
               </a>
             </li>
             <li class="nav-item">
-              <a href="../admin/page.php" class="nav-link">
+              <a href="../admin/about.php" class="nav-link">
                 <i class="nav-icon bi bi-info-circle-fill"></i>
                 <p class="ml-2">About</p>
               </a>
             </li>
             <li class="nav-item">
-              <a href="pages/UI/icons.html" class="nav-link">
-                <i class="nav-icon bi bi-tags-fill"></i>
-                <p class="ml-2">Pricings</p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="pages/UI/icons.html" class="nav-link">
+              <a href="../admin/sched.php" class="nav-link">
                 <i class="nav-icon bi bi-calendar-event-fill"></i>
                 <p class="ml-2">Events</p>
               </a>

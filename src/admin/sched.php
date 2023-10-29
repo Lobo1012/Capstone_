@@ -1,6 +1,6 @@
 <?php
 
-$title = 'Page Customization';
+$title = 'Page Events';
 
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/functions/session.php";
@@ -9,7 +9,6 @@ require_once __DIR__ . "/../components/admin/header.php";
 require_once __DIR__ . "/../components/admin/wrapper_open.php";
 require_once __DIR__ . "/../components/admin/navbar.php";
 require_once __DIR__ . "/../components/admin/sidebar.php";
-require_once __DIR__ . "/../../index.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
 require_once __DIR__ . "/../components/scripts/scripts.php";

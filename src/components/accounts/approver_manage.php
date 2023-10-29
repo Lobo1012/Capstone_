@@ -29,8 +29,9 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th>Id</th>
+                                    <th>ID</th>
                                     <th>Name</th>
+                                    <th>Photo</th>
                                     <th>Email</th>
                                     <th>Status</th>
                                     <th>Action</th>
@@ -41,6 +42,9 @@
                                     <tr>
                                         <td><?= htmlspecialchars($approver['approver_id']) ?></td>
                                         <td><?= htmlspecialchars($approver['first_name']) . ' ' . htmlspecialchars($approver['last_name']) ?></td>
+                                        <td>
+                                            <img src='../assets/image/profile.jpg' class="img-fluid rounded-sm" width='30px' height='30px'>
+                                        </td>
                                         <td><?= htmlspecialchars($approver['email']) ?></td>
                                         <!-- <td><?= htmlspecialchars($approver['phone']) ?></td> -->
                                         <!-- <td><img src="../assets/image/<?= $approver['profile'] ?>" w-15 h-15/></td> -->
@@ -52,7 +56,6 @@
                                         <?php elseif ($approver['status'] === 'inactive'): ?>
                                             <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approver['status'])) ?></span></td>
                                         <?php endif; ?>
-                                        
                                         <td>
                                             <button class="btn btn-secondary btn-sm approver_details" data-id="<?= $approver['approver_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                             <button class="btn btn-primary btn-sm editApproverbtn" data-id="<?= $approver['approver_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>

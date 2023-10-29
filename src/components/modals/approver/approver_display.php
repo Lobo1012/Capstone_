@@ -6,6 +6,9 @@
                 <h4 class="modal-title"><b>Approver Account Details</b></h4>
             </div>
 
+            <div class="modal-body text-center">
+                <img class="img-fluid mt-3 rounded-sm" src="../assets/image/profile.jpg" width="150px" height="150px">
+            </div>
             <!-- Details -->
             <div class="modal-body">
                 <div class="container-fluid">

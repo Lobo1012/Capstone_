@@ -29,8 +29,9 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th>Id</th>
+                                    <th>ID</th>
                                     <th>Username</th>
+                                    <th>Photo</th>
                                     <th>Email</th>
                                     <th>Status</th>
                                     <th>Action</th>
@@ -41,6 +42,9 @@
                                     <tr>
                                         <td><?= htmlspecialchars($admin['admin_id']) ?></td>
                                         <td><?= htmlspecialchars($admin['username']) ?></td>
+                                        <td>
+                                            <img src='../assets/image/profile.jpg' class="img-fluid rounded-sm" width='30px' height='30px'>
+                                        </td>
                                         <td><?= htmlspecialchars($admin['email']) ?></td>
 
                                         <!-- // Checks the status of the approval and displays a badge with the corresponding color. -->

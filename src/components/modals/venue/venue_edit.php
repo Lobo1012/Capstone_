@@ -11,11 +11,16 @@
                     <!-- Hiddent ID -->
                     <input type="hidden" name="venue_id" class="id">
                     
-
                     <!-- Venue name -->
                     <div class="form-group">
                         <label>Venue Name</label>
                         <input type="text" name="venue_name" id="venueName" class="form-control">
+                    </div>
+
+                    <!-- Price per hour -->
+                    <div class="form-group">
+                        <label>Price per hour</label>
+                        <input type="number" name="venue_price" id="venue_price" class="form-control">
                     </div>
                 </form>
             </div>
