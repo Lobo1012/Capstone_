@@ -8,7 +8,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/booking/booking_create.php" class="form-horizontal" id="book-form" method="POST" autocomplete="on">
+                <form action="../components/core/admin/booking/customer/booking_create.php" class="form-horizontal" id="book-form" method="POST" autocomplete="on">
                 <input type="hidden" class="id" name="id">
                     <!-- Approve Token -->
                         <div class="col">

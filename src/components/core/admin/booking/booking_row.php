@@ -7,15 +7,15 @@ if (isset($_POST['id'])) {
     $id = $_POST['id'];
 
     try {
-        $query = "SELECT * FROM bookings WHERE booking_id = :booking_id;";
+        $query = "SELECT * FROM schedule WHERE schedule_id = :schedule_id;";
         $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':booking_id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':schedule_id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
         $row = $stmt->fetch();
 
         if (!$row) {
-            throw new Exception('Bookings not found.');
+            throw new Exception('Schedules not found.');
         }
 
         echo json_encode($row);

@@ -107,15 +107,24 @@ function displayBookings(object $pdo): array {
 
 
 function getCustomerBookingById(object $pdo): array {
+    $customer_id = $_SESSION['customer_id'];
+    
     try {
-        $read_query = 'SELECT * FROM bookings;';
-        $stmt = $pdo->prepare($read_query);
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $get_query = 'SELECT * FROM bookings WHERE customer_id = :customer_id;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
     } catch (Exception $e) {
-        throw new Exception('Fetch Bookings Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Get Customer Booking query failed. Error: ' . $e->getMessage());
     }
 }
+
 /**
  * Display bookings.
  *

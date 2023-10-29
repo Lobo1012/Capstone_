@@ -16,7 +16,7 @@
                 <img src="../assets/image/evsu-2.png" class="user-image rounded-circle shadow" alt="User Image" title="Profile"/>
                 <span class="d-none d-md-inline ml-1">
                     <b?>
-                        <?= $_SESSION['department_username'] ?></b>
+                        <?= $_SESSION['department_name'] ?></b>
                 </span>
             </a>
             <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
@@ -24,7 +24,7 @@
                 <li class="user-header bg-light">
                     <img src="../assets/image/2.jpg" class="rounded-circle" alt="User Image" />
                     <p>
-                        <?= $_SESSION['department_username'] ?>
+                        <?= $_SESSION['department_name'] ?>
                         <small>Member since Nov. 2023</small>
                     </p>
                 </li>

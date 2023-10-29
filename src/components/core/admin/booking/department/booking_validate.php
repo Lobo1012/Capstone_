@@ -6,7 +6,7 @@ declare(strict_types=1);
 function approvalTokenValidate(PDO $pdo, string $approve_token): string
 {
     // Prepare the SQL statement.
-    $sql = 'SELECT * FROM customer_requests WHERE approve_token = :approve_token';
+    $sql = 'SELECT * FROM department_requests WHERE approve_token = :approve_token';
 
     // Bind the approval token to the SQL statement.
     $pdoStatement = $pdo->prepare($sql);

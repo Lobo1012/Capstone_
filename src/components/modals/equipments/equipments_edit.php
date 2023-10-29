@@ -20,7 +20,7 @@
                     <!-- Equipment Price -->
                     <div class="form-group">
                         <label> Equipments </label>
-                        <input type="number" name="equipment_price" id="price" class="form-control" placeholder="Enter Price">
+                        <input type="number" name="price" id="equipment_price" class="form-control" placeholder="Enter Price">
                     </div>
 
                     <!-- Equipment Photo -->

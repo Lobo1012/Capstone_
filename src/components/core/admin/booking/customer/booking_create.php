@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($error > 0) {
         // Redirect to the booking page with an error message.
-        redirectWithMessage('data_error', strval($error), "../../../../customer/booking.php");
+        redirectWithMessage('data_error', strval($error), "../../../../../customer/booking.php");
     } else {
         if (empty($id)) {
             
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         // Delete the approve token column value of the customer request
                         deleteApproveToken($pdo, $customerRequest_id);
                         // Redirect to the booking page after successful book a schedule.
-                        redirectWithMessage('data_success', 'Booked Successfully!', "../../../../customer/booking.php");
+                        redirectWithMessage('data_success', 'Booked Successfully!', "../../../../../customer/booking.php");
                     }
                 }
             } catch(Exception $e) {
