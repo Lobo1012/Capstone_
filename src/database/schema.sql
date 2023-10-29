@@ -91,7 +91,6 @@ CREATE TABLE bookings (
   paymentStatus_id INT NULL,
   bookingStatus_id INT NULL
 );
-
 -- This table stores information about the venue reservation requests made by departments.
 CREATE TABLE department_requests (
   request_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
@@ -247,6 +246,15 @@ FOREIGN KEY (`paymentStatus_id`) REFERENCES `payment_status`(`paymentStatus_id`)
 ALTER TABLE `bookings`
 ADD CONSTRAINT FK_BookingStatus
 FOREIGN KEY (`bookingStatus_id`) REFERENCES `booking_status`(`bookingStatus_id`);
+
+ALTER TABLE `bookings`
+ADD CONSTRAINT FK_DeptRequestID
+FOREIGN KEY (`deptRequest_id`) REFERENCES `department_requests`(`request_id`);
+
+ALTER TABLE `bookings`
+ADD CONSTRAINT FK_customerRequestID
+FOREIGN KEY (`customerRequest_id`) REFERENCES `customer_requests`(`request_id`);
+
 
 ALTER TABLE `schedule`
 ADD CONSTRAINT FK_BookingID

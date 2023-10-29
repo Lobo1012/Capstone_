@@ -23,3 +23,6 @@ function approvalTokenValidate(PDO $pdo, string $approve_token): string
     // The approval token is valid.
     return '';
 }
+
+
+

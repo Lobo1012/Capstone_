@@ -41,15 +41,14 @@
                                     <?php foreach (getDepartmentBookingById($pdo) as $booking): ?>
                                         <tr>
                                             <td><?= htmlspecialchars($booking['booking_id']) ?></td>
+                                            <?php $request_id = $booking['deptRequest_id']?>
                                             <td><?//= htmlspecialchars($booking['event_name']) ?></td>
                                             <td><?//= htmlspecialchars($booking['venue_name']) ?></td>
-                                            
                                             <td><?= htmlspecialchars($booking['equipments']) ?></td>
-                                            
                                             <td>  
-                                                <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['booking_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                <button class="btn btn-primary btn-sm booking-edit" data-id="<?= $booking['booking_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                                <button class="btn btn-success btn-sm booking-confirm" data-id="<?= $booking['booking_id'] ?>" title="Confirm Booking""><i class="bi bi-check-square-fill" ></i></button>
+                                                <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <button class="btn btn-primary btn-sm deptbook-edit" data-id="<?= $request_id ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                                <button class="btn btn-success btn-sm deptbook-confirm" data-id="<?= $request_id ?>" title="Confirm Booking""><i class="bi bi-check-square-fill" ></i></button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

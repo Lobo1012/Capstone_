@@ -3,6 +3,17 @@
 declare(strict_types=1);
 
 /**
+ * Serialize an array of selected equipments into a comma-separated string.
+ *
+ * @param array $selected_equipments An array of selected equipments to be serialized.
+ * @return string The serialized string containing selected equipments separated by commas.
+ */
+function serializeSelectedEquipments(array $selected_equipments): string {
+    $serialized_equipments = implode(',', $selected_equipments);
+    return $serialized_equipments;
+}
+
+/**
  * Create approval request.
  * 
  * @param object $pdo The database connection.
@@ -56,6 +67,23 @@ function deleteApproveToken($pdo, int $departmentRequest_id) {
         throw new Exception('Delete Approve Token Query Failed. Error: ' . $e->getMessage());
     }
 }
+
+function updateBookingEquipment(object $pdo, int $id, string $serializedEquipments): bool {
+    try {
+        $stmt = $pdo->prepare('UPDATE bookings SET equipments= :equipments WHERE booking_id = :booking_id;');
+        $stmt->bindParam(':equipments', $serializedEquipments, PDO::PARAM_STR);
+        $stmt->bindParam(':booking_id', $id, PDO::PARAM_INT);
+
+        if ($stmt->execute()) {
+            return true;
+        }
+
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Update Equipment Query Failed. Error: ' . $e->getMessage());
+    }
+}
+    
 
 function getAllDepartmentRequestsByApproveToken(object $pdo, string $approve_token): array {
     try {

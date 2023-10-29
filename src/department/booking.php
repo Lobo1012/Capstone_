@@ -7,6 +7,7 @@ require_once __DIR__ . "/../components/core/auth/department/department_not_logge
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/admin/booking/department/booking.php";
 require_once __DIR__ . "/../components/core/admin/venue/venue.php";
+require_once __DIR__ . "/../components/core/admin/equipments/equipments.php";
 require_once __DIR__ . "/../components/department/header.php";
 require_once __DIR__ . "/../components/department/wrapper_open.php";
 require_once __DIR__ . "/../components/department/navbar.php";
@@ -14,6 +15,8 @@ require_once __DIR__ . "/../components/department/sidebar.php";
 require_once __DIR__ . "/../components/department/book.php";
 require_once __DIR__ . "/../components/modals/department/department_logout.php";
 require_once __DIR__ . "/../components/modals/department/approved_token.php";
+require_once __DIR__ . "/../components/modals/booking/department_booking.php";
+require_once __DIR__ . "/../components/modals/booking/deptbook_edit.php";
 require_once __DIR__ . "/../components/modals/profile/department_profile.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/department/wrapper_close.php";
