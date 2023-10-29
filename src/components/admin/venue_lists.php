@@ -32,6 +32,7 @@
                                     <tr>
                                         <th>ID</th>
                                         <th>Venue Name</th>
+                                        <th>Price per hour</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -40,6 +41,7 @@
                                 <tr>
                                     <td><?= $venue['venue_id'] ?></td>
                                     <td><?= $venue['venue_name'] ?></td>
+                                    <td>300</td>
                                     <td>
                                         <button class='btn btn-primary btn-sm editVenuebtn' data-id='<?= $venue['venue_id'] ?>' title="Edit"><i class="bi bi-pen-fill"></i></button>
                                         <button class='btn btn-danger btn-sm deleteVenuebtn' data-id='<?= $venue['venue_id'] ?>' title="Delete"><i class="bi bi-trash-fill"></i></button>
