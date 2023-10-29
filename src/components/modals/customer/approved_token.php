@@ -10,15 +10,11 @@
             <div class="modal-body">
                 <form action="../components/core/admin/booking/booking_create.php" class="form-horizontal" id="book-form" method="POST" autocomplete="on">
                 <input type="hidden" class="id" name="id">
-                    <!-- Approve Token -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label> Enter Approved Token</label>
-                                <input type="text" name="approve_token" class="form-control" id="approve_token" >
-                            </div>
-                        </div>
-
-                        
+                <!-- Approve Token -->
+                <div class="form-group">
+                    <label> Enter Approved Token</label>
+                        <input type="text" name="approve_token" class="form-control" id="approve_token" >
+                    </div>
                 </form>
             </div>
             <div class="modal-footer">

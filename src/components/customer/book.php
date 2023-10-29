@@ -55,7 +55,7 @@
                                             <td>  
                                                 <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['booking_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <button class="btn btn-primary btn-sm booking-edit" data-id="<?= $booking['booking_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                                <button class="btn btn-warning btn-sm booking-pay" data-id="<?= $booking['booking_id'] ?>" title="Proceed Payment""><i class="bi bi-credit-card" ></i></button>
+                                                <button class="btn btn-success btn-sm booking-pay" data-id="<?= $booking['booking_id'] ?>" title="Proceed Payment""><i class="bi bi-credit-card-fill"></i></button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
