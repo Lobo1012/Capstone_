@@ -16,6 +16,12 @@
                         <dd id="display_transactionDate"></dd>
                         <dt class="text-muted">Name</dt>
                         <dd id="display_customerName"></dd>
+                        <!-- Original Venue hr Price -->
+                        <dt class="text-muted">Venue Price (Hr/s)</dt>
+                        <dd id="display_venuePrice"></dd>
+                        <!-- Original Equipment Price -->
+                        <dt class="text-muted">Equipment Price</dt>
+                        <dd id="display_equipmentPrice"></dd>
                         <dt class="text-muted">Venue</dt>
                         <dd id="display_venue"></dd>
                         <dt class="text-muted">Equipments</dt>
