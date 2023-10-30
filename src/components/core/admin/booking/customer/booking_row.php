@@ -3,13 +3,19 @@
 require_once __DIR__ . '/../../../functions/session.php';
 require_once __DIR__ . '/../../../../../database/conn.php';
 
+
+
 if (isset($_POST['id'])) {
     $id = $_POST['id'];
 
     try {
-        $query = "SELECT * FROM bookings WHERE booking_id = :booking_id;";
+        $query = "SELECT bookings.*, customer_requests.*
+        FROM bookings
+        INNER JOIN customer_requests
+        ON bookings.customerRequest_id = customer_requests.request_id
+        WHERE customerRequest_id = :customerRequest_id;";
         $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':booking_id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':customerRequest_id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
         $row = $stmt->fetch();

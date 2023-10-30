@@ -35,36 +35,31 @@
                         <textarea type="text" name="description" class="form-control" id="description"></textarea>
                     </div>
 
+                    <div class="form-group">
+                        <label>Event Type</label>
+                            <select name="event_type" class="form-select" id="event_type">
+                                <option value="">None</option>
+                                <?php displayOptions($pdo) ?>
+                            </select>
+                    </div>
+
                     <!-- select venue -->
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6">Event Type</label>
-                                    <select name="event_type" class="form-select" id="event_type">
-                                        <option value="">None</option>
-                                            <?php displayOptions($pdo) ?>
-                                        </select>
-                                    </div>
-                                </div>
-                    
-                        <!-- Select venue -->
-                        <div class="col">
-                            <div class="mb-2">
-<<<<<<< Updated upstream
-                                <label>Select Venue</label>
-                                <select name="venue_name" class="form-select" id="request_venue">
-                                <option value="">None</option>
-                                <?php displayVenueOptions($pdo) ?>
-=======
                                 <label class="h6">Select Venue</label>
                                 <select name="venue_name" class="form-select" id="venue">
                                     <option value="">None</option>
                                     <?php displayVenueOptions($pdo) ?>
->>>>>>> Stashed changes
                                 </select>
                             </div>
                         </div>
-
+                        <div class="col">
+                            <div class="mb-2">
+                                <label>Venue Price</label>
+                                <input type="text" name="venue_price" class="form-control" id="venue_price" readonly>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Date started -->
@@ -83,31 +78,6 @@
                         </div>
                     </div>
 
-                    <div class="form-group">
-                        <label>Select Equipments</label>
-                            <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments">
-                                <option value=""data-price="0">None</option>
-                                <?php displayEquipmentOptions($pdo) ?>
-                            </select>
-                    </div>
-
-                    <div class="row">
-                        <div class="col">
-                            <div class="mb-2">
-                                <label>Venue Price</label>
-                                <input type="text" name="venue_price" class="form-control" id="venue_price" readonly>
-                            </div>
-                        </div>
-                    
-                        <!-- Select venue -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label>Equipment Price</label>
-                                <input type="text" name="equip_price" class="form-control" id="equip_price" readonly>
-                            </div>
-                        </div>
-
-                    </div>
                 </form>
             </div>
             

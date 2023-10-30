@@ -1,3 +1,4 @@
+
 $(function() {
     $('#request_venue').change(function() {
         const selectedVenue = $('#request_venue option:selected');
@@ -14,17 +15,17 @@ $(function() {
         }).get();
     
         // Calculate the total price of the selected equipment
-        let totalPrice = 0;
+        let totalEquipmentPrice = 0;
         for (const equipmentId of equipmentIds) {
             // Get the price of the equipment
             const equipmentPrice = parseInt($('#equipments option[value="' + equipmentId + '"]').data('price'));
     
             // Add the equipment price to the total price
-            totalPrice += equipmentPrice;
+            totalEquipmentPrice += equipmentPrice;
         }
     
         // Set the total price in the input field
-        $('#equip_price').val(totalPrice);
+        $('#equip_price').val(totalEquipmentPrice);
     });
 });
 
@@ -128,13 +129,13 @@ $(function() {
                     
                 },
                 error(error) {
-                  console.log(error);
+                    console.log(error);
                 }
-              });
+            });
             } catch (e) {
-              console.log(e);
+                console.log(e);
             }
-          }
+        }
 });
 
 // EventType Function jQuery  //
@@ -845,37 +846,65 @@ $(function() {
 
 
 // Invoice jQuery //
-$(function() {
-
-    // Edit Equipment //
-    $(document).on('click', '.booking-pay', function(e) {
-        e.preventDefault();
-        $('#invoice').modal('show');
-        var id = $(this).data('id');
-        getInvoiceRow(id);
-    });
-
-    // Delete Equipment //
-    $(document).on('click', '.deleteEquipmentbtn', function(e) {
-        e.preventDefault();
-        $('#deleteEquipment_modal').modal('show');
-        var id = $(this).data('id');
-        getInvoiceRow(id);
-    });
-
-    function getEquipmentsRow(id) {
-        $.ajax({
-            type: 'POST',
-            url: '../components/core/admin/equipments/equipments_row.php',
-            data: {
-                id: id
-            },
-            dataType: 'json',
-            success: function(response) {
-                $('.id').val(response.equipment_id);
-                $('#equipment_name').val(response.equipment_name);
-                $('#equipment_price').val(response.price);
-            }
+    // Bookings Jquery Function
+    $(function() {
+        // Display Customer Booking Modal
+        $(document).on('click', '.customerBook-details', function(e) {
+            e.preventDefault();
+            $('#displayCustomerBookingModal').modal('show');
+            var id = $(this).data('id');
+            getCustomerBookingRow(id);
         });
-    }
-});
+        
+    
+        // Edit Customer Booking Modal
+        $(document).on('click', '.customerBook-edit', function(e) {
+            e.preventDefault();
+            $('#customerBookEditModal').modal('show');
+            var id = $(this).data('id');
+            getCustomerBookingRow(id);
+        });
+    
+        // Confirm Customer Booking Modal
+        $(document).on('click', '.booking-pay', function(e) {
+            e.preventDefault();
+            $('#customerBookPaymentModal').modal('show');
+            var id = $(this).data('id');
+            getCustomerBookingRow(id);
+        });
+        
+    
+        // Display Booking Data
+        function getCustomerBookingRow(id) {
+            $.ajax({
+                type: 'POST',
+                url: '../components/core/admin/booking/customer/booking_row.php',
+                data: {
+                    id: id
+                },
+                dataType: 'json',
+                success: function(response) {
+                    $('.id').val(response.booking_id);
+                    $('#requestID').val(response.customerRequest_id);
+                    $('#venueName').val(response.venue_name);
+                    $('#equipments_').val(response.equipments);
+                    $('#eventName').val(response.event_name);
+                    $('#event_type').val(response.event_type);
+                    $('#org').val(response.organization);
+                    $('#description').val(response.description);
+                    $('#event_started').val(response.event_started);
+                    $('#event_ended').val(response.event_ended);
+                    $('#total_payment').val(response.totalPaymetFee);
+                    $('#display_event_name').text(response.event_name);
+                    $('#display_event_type').text(response.event_type);
+                    $('#display_organization').text(response.organization);
+                    $('#display_discription').text(response.description);
+                    $('#display_venue_name').text(response.venue_name);
+                    $('#display_equipments').text(response.equipments);
+                    $('#display_event_started').text(response.event_started);
+                    $('#display_event_ended').text(response.event_ended);
+                }
+            });
+        }
+    });
+
