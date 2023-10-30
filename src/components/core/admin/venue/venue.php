@@ -98,7 +98,10 @@ function deleteVenueName(object $pdo, string $venue_id): bool {
 }
 
 function displayVenueOptions(object $pdo): void {
-    foreach (displayVenueNames($pdo) as $venue) {
-        echo '<option value=\'' . htmlspecialchars(ucfirst($venue['venue_name'])) . '\'>' . htmlspecialchars(ucfirst($venue['venue_name'])) . '</option>';
-    } 
+    $venues = displayVenueNames($pdo);
+
+    foreach ($venues as $venue) {
+        echo '<option value="' . htmlspecialchars(ucfirst($venue['venue_name'])) . '" data-price="' . htmlspecialchars($venue['price']) . '">' . htmlspecialchars(ucfirst($venue['venue_name'])) . '</option>';
+    }
 }
+

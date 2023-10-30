@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function() {
         Object.keys(scheds).forEach(k => {
             const row = scheds[k];
             events.push({
-                id: row.id,
+                id: row.schedule_id,
                 title: row.event_name,
                 start: row.event_started,
                 end: row.event_ended,

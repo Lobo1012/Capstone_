@@ -31,7 +31,7 @@ function approvalValidate(
         return $oragnization_error;
     } elseif ($description_error = validateApprovalDescription($description)) {
         return $description_error;
-    } elseif ($date_time_error = validateApprovalTime($event_started, $event_ended)) {
+    } elseif ($date_time_error = validateApprovalTime($pdo, $event_started, $event_ended)) {
         return $date_time_error;
     } elseif ($request_error = hasCustomerMadeRequestInPast24Hours($pdo, $customer_id)) {
         return $request_error;
@@ -124,30 +124,35 @@ function validateApprovalDescription(string $description): string {
  *
  * @return string Returns an error message if the start or end datetime is invalid, otherwise an empty string.
  */
-function validateApprovalTime($event_started, $event_ended): string {
+function validateApprovalTime($pdo, $event_started, $event_ended): string {
     // Check if the event start date and time is in the future.
     $current_datetime = date('Y-m-d H:i:s');
-        if ($event_started <= $current_datetime) {
+    if ($event_started <= $current_datetime) {
         return 'The start date and time must be in the future.';
-        }
-        // Check if the event end date and time is after the start date and time.
-        if ($event_ended <= $event_started) {
+    }
+
+    // Check if the event end date and time is after the start date and time.
+    if ($event_ended <= $event_started) {
         return 'The end date and time must be after the start date and time.';
-        }
-        // Check if the event start and end times are between the start and end times of any other existing events.
-        $sql = "SELECT event_started, event_ended FROM schedule WHERE event_started < :event_started AND event_ended > :event_ended";
-        $stmt = $pdo->prepare($sql);
-        $stmt->bindParam(':event_started', $event_started);
-        $stmt->bindParam(':event_ended', $event_ended);
-        $stmt->execute();
-        $results = $stmt->fetchAll();
-        foreach ($results as $result) {
-        if (isBetweenTime($event_started, $result['event_started'], $result['event_ended']) || isBetweenTime($event_ended, $result['event_started'], $result['event_ended'])) {
-            return 'The event time conflicts with another event.';
-        }
-        }
+    }
+
+    // Check for conflicts with existing events.
+    $sql = "SELECT event_started, event_ended FROM schedule WHERE
+            (event_started <= :event_ended AND event_ended >= :event_started) OR
+            (event_started >= :event_started AND event_ended <= :event_ended)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':event_started', $event_started);
+    $stmt->bindParam(':event_ended', $event_ended);
+    $stmt->execute();
+    $results = $stmt->fetchAll();
+
+    if (!empty($results)) {
+        return 'The event time conflicts with another event.';
+    }
+
     return '';
 }
+
 
 
 /**

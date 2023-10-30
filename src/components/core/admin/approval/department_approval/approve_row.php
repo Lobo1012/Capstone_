@@ -15,8 +15,8 @@ if (isset($_POST['id'])) {
             WHERE request_id = :request_id
         SQL;
         
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':request_id', $id, PDO::PARAM_INT);
+        $stmt = $pdo->prepare($get_query); // Use the correct variable name here
+        $stmt->bindParam(':request_id', $id, PDO::PARAM_INT); // Correct usage of bindParam
         $stmt->execute();
 
         $row = $stmt->fetch();

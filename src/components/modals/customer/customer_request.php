@@ -51,12 +51,13 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label>Select Venue</label>
-                                <select name="venue_name" class="form-select" id="venue">
-                                    <option value="">None</option>
-                                    <?php displayVenueOptions($pdo) ?>
+                                <select name="venue_name" class="form-select" id="request_venue">
+                                <option value="">None</option>
+                                <?php displayVenueOptions($pdo) ?>
                                 </select>
                             </div>
                         </div>
+
                     </div>
 
                     <!-- Date started -->
@@ -73,6 +74,32 @@
                         <div class="input-group" id="event_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
                             <input id="event_ended" name="event_ended" type="datetime-local" class="form-control" data-td-target="#event_ended"/>
                         </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Equipments</label>
+                            <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments">
+                                <option value=""data-price="0">None</option>
+                                <?php displayEquipmentOptions($pdo) ?>
+                            </select>
+                    </div>
+
+                    <div class="row">
+                        <div class="col">
+                            <div class="mb-2">
+                                <label>Venue Price</label>
+                                <input type="text" name="venue_price" class="form-control" id="venue_price" readonly>
+                            </div>
+                        </div>
+                    
+                        <!-- Select venue -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label>Equipment Price</label>
+                                <input type="text" name="equip_price" class="form-control" id="equip_price" readonly>
+                            </div>
+                        </div>
+
                     </div>
                 </form>
             </div>

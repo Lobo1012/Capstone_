@@ -108,8 +108,10 @@ function deleteEquipmentName(object $pdo, string $equipment_id): bool {
  * @return void.
  */
 function displayEquipmentOptions(object $pdo): void {
-    foreach (displayEquipmentNames($pdo) as $equipment) {
-        echo '<option value=\'' . ($equipment['equipment_name']) . '\'>' . htmlspecialchars(ucfirst($equipment['equipment_name'])) . '</option>';
-    } 
+    $equipments = displayEquipmentNames($pdo);
+    foreach ($equipments as $equipment) {
+        echo '<option value="' . htmlspecialchars($equipment['equipment_name']) . '" data-price="' . htmlspecialchars($equipment['price']) . '">' . htmlspecialchars(ucfirst($equipment['equipment_name'])) . '</option>';
+    }
 }
+
 

@@ -1,6 +1,35 @@
-// Jquery //
+$(function() {
+    $('#request_venue').change(function() {
+        const selectedVenue = $('#request_venue option:selected');
+        const venuePrice = selectedVenue.attr('data-price');
+    
+        $('#venue_price').val(venuePrice);
+    });
+});
+$(function() {
+    $('#equipments').change(function() {
+        const selectedEquipment = $('#equipments option:selected');
+        const equipmentIds = selectedEquipment.map(function() {
+            return $(this).val();
+        }).get();
+    
+        // Calculate the total price of the selected equipment
+        let totalPrice = 0;
+        for (const equipmentId of equipmentIds) {
+            // Get the price of the equipment
+            const equipmentPrice = parseInt($('#equipments option[value="' + equipmentId + '"]').data('price'));
+    
+            // Add the equipment price to the total price
+            totalPrice += equipmentPrice;
+        }
+    
+        // Set the total price in the input field
+        $('#equip_price').val(totalPrice);
+    });
+});
 
 $(function() {
+
     // Edit Modal //
     $(document).on('click', '.edit', function(e) {
         e.preventDefault();
