@@ -71,7 +71,9 @@ function departmentLogin(object $pdo, string $email, string $password): bool {
         if ($department && password_verify($password, $department['password'])) {
             session_regenerate_id();
             $_SESSION['department_id'] = $department['department_id'];
+            $_SESSION['department_role'] = $department['role'];
             $_SESSION['department_name'] = $department['first_name'] . ' ' . $department['last_name'];
+
             return true;
         }
         return false;

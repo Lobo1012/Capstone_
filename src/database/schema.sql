@@ -69,7 +69,7 @@ CREATE TABLE customer_requests (
   event_started DATETIME NOT NULL,
   event_ended DATETIME DEFAULT NULL,
   venueTotal_fee DECIMAL(10,2),
-  status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
+  status ENUM('pending', 'approved', 'rejected', 'cancelled','scheduled') NOT NULL DEFAULT 'pending',
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP NULL,
   time_rejected TIMESTAMP NULL,
@@ -89,7 +89,7 @@ CREATE TABLE bookings (
   totalPaymetFee DECIMAL(10,2) NULL,
   paymentType_id INT NULL,
   paymentStatus_id INT NULL,
-  bookingStatus_id INT NULL
+  status ENUM('pending', 'approved', 'rejected', 'cancelled','scheduled') NOT NULL
 );
 -- This table stores information about the venue reservation requests made by departments.
 CREATE TABLE department_requests (
@@ -102,7 +102,7 @@ CREATE TABLE department_requests (
   venue_name VARCHAR(50) NOT NULL,
   event_started DATETIME NOT NULL,
   event_ended DATETIME DEFAULT NULL,
-  status ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
+  status ENUM('pending', 'approved', 'rejected', 'cancelled','scheduled') NOT NULL DEFAULT 'pending',
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP NULL,
   time_rejected TIMESTAMP NULL,
@@ -212,10 +212,6 @@ CREATE TABLE payment_status (
   paymentStatus VARCHAR(100) UNIQUE NOT NULL
 );
 
-CREATE TABLE booking_status (
-  bookingStatus_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  bookingStatus VARCHAR(100) UNIQUE NOT NULL
-);
 
 -- Table Foreign Keys
 
@@ -242,10 +238,6 @@ FOREIGN KEY (`paymentType_id`) REFERENCES `payment_types`(`paymentType_id`);
 ALTER TABLE `bookings`
 ADD CONSTRAINT FK_PaymentStatus
 FOREIGN KEY (`paymentStatus_id`) REFERENCES `payment_status`(`paymentStatus_id`);
-
-ALTER TABLE `bookings`
-ADD CONSTRAINT FK_BookingStatus
-FOREIGN KEY (`bookingStatus_id`) REFERENCES `booking_status`(`bookingStatus_id`);
 
 ALTER TABLE `bookings`
 ADD CONSTRAINT FK_DeptRequestID
@@ -279,8 +271,4 @@ VALUES ('Paid in full'),
 ('Partially paid'),
 ('Unpaid');
 
-INSERT INTO `booking_status` (`bookingStatus`)
-VALUES ('Confirmed'),
-('In Progress'),
-('Completed');
 

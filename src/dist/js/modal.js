@@ -762,11 +762,20 @@ $(function() {
         var id = $(this).data('id');
         getDeptBookingRow(id);
     });
+    
 
     // Edit Department Booking Modal
     $(document).on('click', '.deptbook-edit', function(e) {
         e.preventDefault();
         $('#deptbookEditModal').modal('show');
+        var id = $(this).data('id');
+        getDeptBookingRow(id);
+    });
+
+    // Confirm Department Booking Modal
+    $(document).on('click', '.deptbook-confirm', function(e) {
+        e.preventDefault();
+        $('#deptbookConfirmModal').modal('show');
         var id = $(this).data('id');
         getDeptBookingRow(id);
     });
@@ -783,9 +792,15 @@ $(function() {
             dataType: 'json',
             success: function(response) {
                 $('.id').val(response.booking_id);
-                $('#venue').val(response.venue_name);
-                $('#equipments_').val(response.equipments);
-                $('#eventname').val(response.event_name);
+                $('#requestID').val(response.deptRequest_id);
+                $('#venueName').val(response.venue_name);
+                $('#equipments').val(response.equipments);
+                $('#eventName').val(response.event_name);
+                $('#event_type').val(response.event_type);
+                $('#org').val(response.organization);
+                $('#description').val(response.description);
+                $('#event_started').val(response.event_started);
+                $('#event_ended').val(response.event_ended);
                 $('#display_event_name').text(response.event_name);
                 $('#display_event_type').text(response.event_type);
                 $('#display_organization').text(response.organization);

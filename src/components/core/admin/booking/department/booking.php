@@ -68,6 +68,40 @@ function deleteApproveToken($pdo, int $departmentRequest_id) {
     }
 }
 
+function createBookingSchedule($pdo, $booking_id, $event_name, 
+    $organization, $description, $event_type, $venue_name, 
+    $event_started, $event_ended, $booked_by, $role) {
+    // Prepare the SQL query
+    $sql = "INSERT INTO schedule (booking_id, event_name, 
+        organization, description, event_type, venue_name, 
+        event_started, event_ended, bookedBy, role) 
+        VALUES (:booking_id, :event_name, :organization, 
+        :description, :event_type, :venue_name, :event_started, 
+        :event_ended, :bookedBy, :role)";
+
+    // Create a prepared statement
+    $stmt = $pdo->prepare($sql);
+
+    // Bind the parameters
+    $stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+    $stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
+    $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
+    $stmt->bindParam(':description', $description, PDO::PARAM_STR);
+    $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
+    $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+    $stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+    $stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+    $stmt->bindParam(':bookedBy', $booked_by, PDO::PARAM_STR);
+    $stmt->bindParam(':role', $role, PDO::PARAM_STR);
+
+    // Execute the statement
+    $stmt->execute();
+
+    // Return the number of rows affected
+    return $stmt->rowCount();
+}
+
+
 function updateBookingEquipment(object $pdo, int $id, string $serializedEquipments): bool {
     try {
         $stmt = $pdo->prepare('UPDATE bookings SET equipments= :equipments WHERE booking_id = :booking_id;');

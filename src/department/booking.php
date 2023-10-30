@@ -17,6 +17,7 @@ require_once __DIR__ . "/../components/modals/department/department_logout.php";
 require_once __DIR__ . "/../components/modals/department/approved_token.php";
 require_once __DIR__ . "/../components/modals/booking/department_booking.php";
 require_once __DIR__ . "/../components/modals/booking/deptbook_edit.php";
+require_once __DIR__ . "/../components/modals/booking/deptbook_confirm.php";
 require_once __DIR__ . "/../components/modals/profile/department_profile.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/department/wrapper_close.php";
