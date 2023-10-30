@@ -13,14 +13,12 @@
                     <!-- Approve Token -->
                         <div class="col">
                             <div class="mb-2">
-                                <label> Enter Approved Token</label>
+                                <label class="h6"> Enter Approved Token</label>
                                 <input type="text" name="approve_token" class="form-control" id="approve_token" >
                             </div>
-                        </div>
-
-                        
-                </form>
-            </div>
+                        </div> 
+                    </form>
+                </div>
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>

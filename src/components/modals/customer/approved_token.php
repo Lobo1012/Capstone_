@@ -12,7 +12,7 @@
                 <input type="hidden" class="id" name="id">
                 <!-- Approve Token -->
                 <div class="form-group">
-                    <label> Enter Approved Token</label>
+                    <label class="h6"> Enter Approved Token</label>
                         <input type="text" name="approve_token" class="form-control" id="approve_token" >
                     </div>
                 </form>

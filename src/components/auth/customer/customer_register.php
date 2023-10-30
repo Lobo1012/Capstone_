@@ -11,7 +11,7 @@
                     <!-- First Name Input-->
                     <div class="col">
                         <div class="mb-2">
-                            <label for="firstname">First Name</label>
+                            <label class="h6" for="firstname">First Name</label>
                             <input type="text" class="form-control" name="register-first-name" id="firstname">
                         </div>
                     </div>
@@ -19,7 +19,7 @@
                     <!-- Last Name Input -->
                     <div class="col">
                         <div class="mb-2">
-                            <label for="lastname">Last Name</label>
+                            <label class="h6" for="lastname">Last Name</label>
                             <input type="text" class="form-control" name="register-last-name" id="lastname">
                         </div>
                     </div>
@@ -33,19 +33,19 @@
 
                 <!-- Phone Input -->
                 <div class="mb-2">
-                    <label for="phone">Contact Number</label>
+                    <label class="h6" for="phone">Contact Number</label>
                     <input type="number" class="form-control" name="register-phone" id="phone" maxlength="11">
                 </div>
 
                 <!-- Address Input -->
                 <div class="mb-2">
-                    <label for="address">Address</label>
+                    <label class="h6" for="address">Address</label>
                     <input type="text" class="form-control" name="register-address" id="address">
                 </div>
 
                 <!-- Password Input -->
                 <div class="mb-2">
-                    <label for="password">Password</label>
+                    <label class="h6" for="password">Password</label>
                     <input type="password" class="form-control" name="register-password" id="password">
                 </div>
 
@@ -54,7 +54,7 @@
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
                             <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label for="toggle-password">Show Password</label>
+                            <label fclass="h6" or="toggle-password">Show Password</label>
                         </div>
                     </div>
                 </div>
@@ -68,7 +68,7 @@
             <hr>
 
             <!-- Login Link -->
-            <p class="text-center">Have an account? <a href="../customer/index.php">Login!</a></p>
+            <p class="text-center small">Have an account? <a href="../customer/index.php">Login!</a></p>
         </div>
     </div>
 </div>

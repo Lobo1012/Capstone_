@@ -10,24 +10,24 @@
             <div class="modal-body">
                 <div class="container-fluid">
                     <dl>
-                        <dt class="text-muted">Event Name</dt>
-                        <dd id="display_event_name" class="fw-bold fs-4"></dd>
-                        <dt class="text-muted">Event Type</dt>
-                        <dd id="display_event_type"></dd>
-                        <dt class="text-muted">Organization</dt>
-                        <dd id="display_organization"></dd>
-                        <dt class="text-muted">Description</dt>
-                        <dd id="display_discription"></dd>
-                        <dt class="text-muted">Venue Name</dt>
-                        <dd id="display_venue_name"></dd>
-                        <dt class="text-muted">Event Started</dt>
-                        <dd id="display_event_started"></dd>
-                        <dt class="text-muted">Event Ended</dt>
-                        <dd id="display_event_ended"></dd>
-                        <dt class="text-muted">Booked By</dt>
-                        <dd id="display_booked_by"></dd>
-                        <dt class="text-muted">Role</dt>
-                        <dd id="display_role"></dd>
+                        <dt class="text-muted h6">Event Name</dt>
+                        <dd id="display_event_name" class="small"></dd>
+                        <dt class="text-muted h6">Event Type</dt>
+                        <dd id="display_event_type" class="small"></dd>
+                        <dt class="text-muted h6">Organization</dt>
+                        <dd id="display_organization" class="small"></dd>
+                        <dt class="text-muted h6">Description</dt>
+                        <dd id="display_discription" class="small"></dd>
+                        <dt class="text-muted h6">Venue Name</dt>
+                        <dd id="display_venue_name" class="small"></dd>
+                        <dt class="text-muted h6">Event Started</dt>
+                        <dd id="display_event_started" class="small"></dd>
+                        <dt class="text-muted h6">Event Ended</dt>
+                        <dd id="display_event_ended" class="small"></dd>
+                        <dt class="text-muted h6">Booked By</dt>
+                        <dd id="display_booked_by" class="small"></dd>
+                        <dt class="text-muted h6">Role</dt>
+                        <dd id="display_role" class="small"></dd>
                     </dl>
                 </div>
             </div>

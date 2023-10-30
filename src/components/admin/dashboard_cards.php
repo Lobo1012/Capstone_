@@ -3,13 +3,13 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1 class="m-0">Dashboard</h1>
+                <h3>Dashboard</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="../admin/home.php">Home</a></li>
-                    <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">Dashboards</li>
+                    <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
+                    <li class="breadcrumb-item active"><p class="small">Dashboards</p></li>
                 </ol>
             </div>
         </div>
@@ -25,12 +25,12 @@
                 <div class="small-box bg-gradient-primary shadow">
                     <div class="inner">
                         <h3>3</h3>
-                        <p>Events</p>
+                        <p class="small">Events</p>
                     </div>
                     <div class="icon">
                         <i class="bi bi-calendar-event-fill"></i>
                     </div>
-                    <a href="#" class="small-box-footer">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="#" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- Schedules -->
@@ -38,12 +38,12 @@
                 <div class="small-box bg-gradient-success shadow">
                     <div class="inner">
                         <h3>53</h3>
-                        <p>Schedules</p>
+                        <p class="small">Schedules</p>
                     </div>
                     <div class="icon">
                         <i class="bi bi-clock-fill"></i>
                     </div>
-                    <a href="#" class="small-box-footer">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="#" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- User accounts -->
@@ -51,12 +51,12 @@
                 <div class="small-box bg-gradient-warning shadow">
                     <div class="inner">
                         <h3>44</h3>
-                        <p>User Accounts</p>
+                        <p class="small">User Accounts</p>
                     </div>
                     <div class="icon">
                         <i class="bi bi-people-fill"></i>
                     </div>
-                    <a href="#" class="small-box-footer">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="#" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- Approved -->
@@ -64,12 +64,12 @@
                 <div class="small-box bg-gradient-danger shadow">
                     <div class="inner">
                         <h3>5</h3>
-                        <p>Approved</p>
+                        <p class="small">Approved</p>
                     </div>
                     <div class="icon">
                         <i class="bi bi-clipboard2-check-fill"></i>
                     </div>
-                    <a href="#" class="small-box-footer">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="#" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
 

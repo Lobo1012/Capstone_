@@ -14,7 +14,7 @@
         <li class="nav-item dropdown user-menu">
             <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
                 <img src="../assets/image/evsu-2.png" class="user-image rounded-circle shadow" alt="User Image" title="Profile"/>
-                <span class="d-none d-md-inline ml-1">
+                <span class="d-none d-md-inline ml-1 h6">
                     <b?>
                         <?= $_SESSION['customer_name'] ?></b>
                 </span>
@@ -23,7 +23,7 @@
                 <!-- User image -->
                 <li class="user-header bg-light">
                     <img src="../assets/image/2.jpg" class="rounded-circle" alt="User Image" />
-                    <p>
+                    <p class="h6">
                         <?= $_SESSION['customer_name'] ?>
                         <small>Member since Nov. 2023</small>
                     </p>

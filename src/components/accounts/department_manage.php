@@ -3,13 +3,13 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1>Department Accounts</h1>
+                <h3>Department Accounts</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="home.php">Home</a></li>
-                    <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">Department Accounts</li>
+                    <li class="breadcrumb-item"><a href="home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
+                    <li class="breadcrumb-item active"><p class="small">Department Accounts</p></li>
                 </ol>
             </div>
         </div>
@@ -29,29 +29,29 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Name</th>
-                                    <th>Photo</th>
-                                    <th>Email</th>
-                                    <th>Status</th>
-                                    <th>Action</th>
+                                    <th><h6>ID</h6></th>
+                                    <th><h6>Name</h6></th>
+                                    <th><h6>Photo</h6></th>
+                                    <th><h6>Email</h6></th>
+                                    <th><h6>Status</h6></th>
+                                    <th><h6>Action</h6></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php foreach (displayDepartments($pdo) as $department) : ?>
                                     <tr>
-                                        <td><?= htmlspecialchars($department['department_id']) ?></td>
-                                        <td><?= htmlspecialchars($department['first_name']) . ' ' . htmlspecialchars($department['last_name']) ?></td>
+                                        <td><p class="small"><?= htmlspecialchars($department['department_id']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars($department['first_name']) . ' ' . htmlspecialchars($department['last_name']) ?></p></td>
                                         <td>
                                             <img src='../assets/image/profile.jpg' class="img-fluid rounded-sm" width='30px' height='30px'>
                                         </td>
-                                        <td><?= htmlspecialchars($department['email']) ?></td>
+                                        <td><p class="small"><?= htmlspecialchars($department['email']) ?></p></td>
 
                                         <!-- Checks the status of the approval and displays a badge with the corresponding color. -->
                                         <?php if ($department['status'] === 'active'): ?>
-                                            <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></td>
+                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></p></td>
                                         <?php elseif ($department['status'] === 'inactive'): ?>
-                                            <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></td>
+                                            <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></p></td>
                                         <?php endif; ?>
 
                                         <td>

@@ -9,13 +9,13 @@
             <form action="../components/core/auth/customer/customer_login.php" id="login-form" method="post" autocomplete="on">
                 <!-- Email Input -->
                 <div class="mb-3">
-                    <label for="email">Email</label>
+                    <label fclass="h6" or="email">Email</label>
                     <input type="email" class="form-control" name="login-email" id="email">
                 </div>
 
                 <!-- Password Input -->
                 <div class="mb-3">
-                    <label for="password">Password</label>
+                    <label class="h6" for="password">Password</label>
                     <input type="password" class="form-control" name="login-password" id="password">
                 </div>
 
@@ -24,7 +24,7 @@
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
                             <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label for="toggle-password">Show password</label>
+                            <label class="h6" for="toggle-password">Show password</label>
                         </div>
                     </div>
                 </div>
@@ -43,7 +43,7 @@
             </p>
 
             <!-- register Link -->
-            <p class="text-center">Don't have an Account? <a href="../customer/register.php">Register!</a></p>
+            <p class="text-center small">Don't have an Account? <a href="../customer/register.php">Register!</a></p>
         </div>
     </div>
 </div>

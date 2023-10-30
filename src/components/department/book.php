@@ -3,13 +3,13 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1>My Bookings</h1>
+                <h3>My Bookings</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="../customer/home.php">Home</a></li>
-                    <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">My Bookings</li>
+                    <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
+                    <li class="breadcrumb-item active"><p class="small">My Bookings</p></li>
                 </ol>
             </div>
         </div>
@@ -30,23 +30,23 @@
                             <table id="example" class="table">
                                 <thead>
                                     <tr>
-                                        <th>Booking ID</th>
-                                        <th>Event Name</th>
-                                        <th>Venue</th>
-                                        <th>Equipments</th>
-                                        <th>Actions</th>
+                                        <th><h6>Booking ID</h6></th>
+                                        <th><h6>Event Name</h6></th>
+                                        <th><h6>Venue</h6></th>
+                                        <th><h6>Equipments</h6></th>
+                                        <th><h6>Actions</h6></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php foreach (getDepartmentBookingById($pdo) as $booking): ?>
                                         <tr>
-                                            <td><?= htmlspecialchars($booking['booking_id']) ?></td>
+                                            <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
                                             <?php $request_id = $booking['deptRequest_id']?>
                                             <?php foreach (getDepartmentRequestById( $pdo, $request_id)as $request): ?>
-                                                <td><?= htmlspecialchars($request['event_name']) ?></td>
-                                                <td><?= htmlspecialchars($request['venue_name']) ?></td>
+                                                <td><p class="small"><?= htmlspecialchars($request['event_name']) ?></p></td>
+                                                <td><p class="small"><?= htmlspecialchars($request['venue_name']) ?></p></td>
                                             <?php endforeach; ?>
-                                            <td><?= htmlspecialchars($booking['equipments']) ?></td>
+                                            <td><p class="small"><?= htmlspecialchars($booking['equipments']) ?></p></td>
                                             <td>  
                                                 <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <button class="btn btn-primary btn-sm deptbook-edit" data-id="<?= $request_id ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>

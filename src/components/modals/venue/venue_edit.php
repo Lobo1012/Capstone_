@@ -13,13 +13,13 @@
                     
                     <!-- Venue name -->
                     <div class="form-group">
-                        <label>Venue Name</label>
+                        <label class="h6">Venue Name</label>
                         <input type="text" name="venue_name" id="venueName" class="form-control">
                     </div>
 
                     <!-- Price per hour -->
                     <div class="form-group">
-                        <label>Price per hour</label>
+                        <label class="h6">Price per hour</label>
                         <input type="number" name="venue_price" id="venue_price" class="form-control">
                     </div>
                 </form>

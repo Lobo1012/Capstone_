@@ -8,12 +8,12 @@
             <form action="../components/core/auth/department/department_login.php" id="login-form" method="post" autocomplete="on">
                 <!-- Email -->
                 <div class="mb-3">
-                    <label for="email">Evsu Email</label>
+                    <label class="h6" for="email">Evsu Email</label>
                     <input type="text" name="department-email" id="email" class="form-control">
                 </div>
                 <!-- Password -->
                 <div class="mb-3">
-                    <label for="password">Password</label>
+                    <label class="h6" for="password">Password</label>
                     <input type="password" name="department-password" id="password" class="form-control">
                 </div>
                 <!-- Show password -->
@@ -21,18 +21,18 @@
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
                             <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label for="toggle-password">Show password</label>
+                            <label class="h6" for="toggle-password">Show password</label>
                         </div>
                     </div>
                 </div>
                 <!-- Login button -->
                 <div class="text-center mt-2 mb-3">
-                    <button class="btn btn-block btn-primary">LOGIN</button>
+                    <button class="btn btn-block btn-primary">Login</button>
                 </div>
             </form>
             <hr>
             <!-- Link to forgot password -->
-            <p class="text-center">
+            <p class="text-center small">
                 <a href="../admin/forgot_pass.php">Forgot password?</a>
             </p>
         </div>

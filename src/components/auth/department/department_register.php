@@ -10,14 +10,14 @@
                     <!-- First name -->
                     <div class="col">
                         <div class="mb-2">
-                            <label for="firstname">Firstname</label>
+                            <label class="h6" for="firstname">Firstname</label>
                             <input type="text" class="form-control" name="register-first-name" id="firstname">
                         </div>
                     </div>
                     <!-- Last name -->
                     <div class="col">
                         <div class="mb-2">
-                            <label for="lastname">Lastname</label>
+                            <label class="h6" for="lastname">Lastname</label>
                             <input type="text" class="form-control" name="register-last-name" id="lastname">
                         </div>
                     </div>
@@ -26,26 +26,26 @@
                     <div class="col">
                         <!-- Contact -->
                         <div class="mb-2">
-                            <label for="phone">Contact no.</label>
+                            <label class="h6" for="phone">Contact no.</label>
                             <input type="number" class="form-control" name="register-phone" id="phone">
                         </div>
                     </div>
                     <div class="col">
                         <!-- Email -->
                         <div class="mb-2">
-                            <label for="email">Email</label>
+                            <label class="h6" for="email">Email</label>
                             <input type="email" class="form-control" name="register-email" id="email">
                         </div>
                     </div>
                 </div>
                 <!-- Department Name -->
                 <div class="mb-2">
-                    <label for="dept_name">Department Name</label>
+                    <label class="h6" for="dept_name">Department Name</label>
                     <input type="text" class="form-control" name="register-dept_name" id="dept_name">
                 </div>
                 <!-- Password -->
                 <div class="mb-2">
-                    <label for="password">Password</label>
+                    <label class="h6" for="password">Password</label>
                     <input type="password" class="form-control" name="register-password" id="password">
                 </div>
                 <!-- Show password -->
@@ -53,18 +53,18 @@
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
                             <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label for="toggle-password">Show password</label>
+                            <label class="h6" for="toggle-password">Show password</label>
                         </div>
                     </div>
                 </div>
                 <!-- Register button -->
                 <div class="text-center mt-2 mb-3">
-                    <button class="btn btn-block btn-primary">REGISTER</button>
+                    <button class="btn btn-block btn-primary">Register</button>
                 </div>
             </form>
             <hr>
             <!-- Link to login -->
-            <p class="text-center">Have an Account? <a href="../department/index.php">Login!</a></p>
+            <p class="text-center small">Have an Account? <a href="../department/index.php">Login!</a></p>
         </div>
     </div>
 </div>

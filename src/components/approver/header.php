@@ -21,6 +21,7 @@
     
     <!-- Minified Css -->
     <link rel="stylesheet" href="../dist/style/index.min.css">
+    <link rel="stylesheet" href="../dist/style/datatable.min.css">
     <link rel="stylesheet" href="../dist/style/custom_button.min.css">
     <link rel="stylesheet" href="../dist/style/loader.min.css">
     <link rel="stylesheet" href="../dist/style/icon.min.css">

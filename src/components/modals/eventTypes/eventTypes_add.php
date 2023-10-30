@@ -10,7 +10,7 @@
                 <form action="../components/core/admin/eventTypes/eventTypes_create.php" id="eventType_create" method="POST">
                     <!-- EventType name -->
                     <div class="form-group">
-                        <label>Event Type</label>
+                        <label class="h6">Event Type</label>
                         <input type="text" name="eventType" id="eventType" class="form-control">
                     </div>
                 </form>               

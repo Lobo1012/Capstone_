@@ -4,9 +4,6 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="EditCustomer">Edit Customer Account</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
             </div>
 
             <div class="modal-body">
@@ -16,19 +13,19 @@
 
                     <!-- First name -->
                     <div class="form-group">
-                        <label for="fname">First Name</label>
+                        <label class="h6" for="fname">First Name</label>
                         <input type="text" name="fname" id="fname" class="form-control" placeholder="Enter First Name">
                     </div>
 
                     <!-- Last name -->
                     <div class="form-group">
-                        <label for="lname">Last Name</label>
+                        <label class="h6" for="lname">Last Name</label>
                         <input type="text" name="lname" id="lname" class="form-control" placeholder="Enter Last Name">
                     </div>
 
                     <!-- Email -->
                     <div class="form-group">
-                        <label for="email">Email</label>
+                        <label class="h6" for="email">Email</label>
                         <input type="text" name="email" id="email" class="form-control" placeholder="Enter Email">
                     </div>
 
@@ -40,7 +37,7 @@
 
                     <!-- Address -->
                     <div class="form-group">
-                        <label for="address">Address</label>
+                        <label class="h6" for="address">Address</label>
                         <input type="text" name="address" id="address" maxlength="11" class="form-control" placeholder="Enter Address">
                     </div>
                 </form>

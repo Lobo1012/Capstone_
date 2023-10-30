@@ -3,13 +3,13 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1>My Bookings</h1>
+                <h3>My Bookings</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="../customer/home.php">Home</a></li>
-                    <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">My Bookings</li>
+                    <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
+                    <li class="breadcrumb-item active"><p class="small">My Bookings</p></li>
                 </ol>
             </div>
         </div>
@@ -30,27 +30,27 @@
                             <table id="example" class="table">
                                 <thead>
                                     <tr>
-                                        <th>Booking ID</th>
-                                        <th>Venue</th>
-                                        <th>Venue Fee</th>
-                                        <th>Equipments</th>
-                                        <th>Equipment Fee</th>
-                                        <th>Total Payment</th>
-                                        <th>Actions</th>
+                                        <th class="h6">Booking ID</th>
+                                        <th class="h6">Venue</th>
+                                        <th class="h6">Venue Fee</th>
+                                        <th class="h6">Equipments</th>
+                                        <th class="h6">Equipment Fee</th>
+                                        <th class="h6">Total Payment</th>
+                                        <th class="h6">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php foreach (getCustomerBookingById($pdo) as $booking): ?>
                                         <tr>
-                                            <td><?= htmlspecialchars($booking['booking_id']) ?></td>
-                                            <td><?//= htmlspecialchars($booking['venue_name']) ?></td>
-                                            <td>₱<?//= htmlspecialchars($booking['venueTotal_fee']) ?></td>
+                                            <td class="small"><?= htmlspecialchars($booking['booking_id']) ?></td>
+                                            <td class="small"><?//= htmlspecialchars($booking['venue_name']) ?></td>
+                                            <td class="small">₱<?//= htmlspecialchars($booking['venueTotal_fee']) ?></td>
                                             
-                                            <td><?= htmlspecialchars($booking['equipments']) ?></td>
+                                            <td class="small"><?= htmlspecialchars($booking['equipments']) ?></td>
                                             
-                                            <td>₱<?= htmlspecialchars($booking['totalEquipmentFee']) ?></td>
+                                            <td class="small">₱<?= htmlspecialchars($booking['totalEquipmentFee']) ?></td>
                                             
-                                            <td>₱<?= htmlspecialchars($booking['totalPaymetFee']) ?></td>
+                                            <td class="small">₱<?= htmlspecialchars($booking['totalPaymetFee']) ?></td>
                                             
                                             <td>  
                                                 <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['booking_id'] ?>" title="Details"><i class="bi bi-search"></i></button>

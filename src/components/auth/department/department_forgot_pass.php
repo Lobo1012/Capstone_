@@ -7,7 +7,7 @@
         <div class="card-body login-card-body rounded-lg">
             <form action="../../index3.html" method="post">
                 <div class="mb-3">
-                    <label>Email</label>
+                    <label class="h6">Email</label>
                     <input type="email" class="form-control">
                 </div>
             </form>
@@ -15,7 +15,7 @@
                 <a href="../admin/home.php" class="btn btn-block btn-primary"> Request new password</a>
             </div>
             <hr>
-            <p class="text-center">
+            <p class="text-center small">
                 <a href="../department/index.php">Login</a>
             </p>
         </div>

@@ -21,6 +21,6 @@ require_once __DIR__ . "/../components/modals/booking/deptbook_confirm.php";
 require_once __DIR__ . "/../components/modals/profile/department_profile.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/department/wrapper_close.php";
-require_once __DIR__ . "/../components/scripts/scripts.php";
+require_once __DIR__ . "/../components/scripts/dept_scripts.php";
 require_once __DIR__ . "/../components/alerts/alerts.php";
 require_once __DIR__ . "/../components/department/foot.php";

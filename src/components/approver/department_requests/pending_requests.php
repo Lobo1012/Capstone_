@@ -3,13 +3,13 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1>Department Pending Requests</h1>
+                <h3>Department Pending Requests</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="home.php">Home</a></li>
-                    <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">Department Pending Request List</li>
+                    <li class="breadcrumb-item"><a href="home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
+                    <li class="breadcrumb-item active"><p class="small">Department Pending Request List</p></li>
                 </ol>
             </div>
         </div>
@@ -26,28 +26,28 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th>ID</th>
-                                    <th>Organization</th>
-                                    <th>Venue</th>
-                                    <th>Purpose</th>
-                                    <th>Status</th>
-                                    <th>Time Requested</th>
-                                    <th>Actions</th>
+                                    <th><h6>ID</h6></th>
+                                    <th><h6>Organization</h6></th>
+                                    <th><h6>Venue</h6></th>
+                                    <th><h6>Purpose</h6></th>
+                                    <th><h6>Status</h6></th>
+                                    <th><h6>Time Requested</h6></th>
+                                    <th><h6>Actions</h6></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php foreach (getDepartmentPendingRequests($pdo) as $approval): ?>
                                     <tr>
-                                        <td><?= htmlspecialchars($approval['request_id']) ?></td>
-                                        <td><?= htmlspecialchars($approval['organization']) ?></td>
-                                        <td><?= htmlspecialchars($approval['venue_name']) ?></td>
+                                        <td><p class="small"><?= htmlspecialchars($approval['request_id']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars($approval['organization']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars($approval['venue_name']) ?></p></td>
 
                                         <?php if ($approval['status'] === 'pending'): ?>
-                                            <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                            <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></p></td>
                                         <?php elseif ($approval['status'] === 'approved'): ?>
-                                            <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></p></td>
                                         <?php elseif ($approval['status'] === 'rejected'): ?>
-                                            <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                            <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></p></td>
                                         <?php endif; ?>
                                         
                                         <?php    
@@ -59,8 +59,8 @@
                                             }
                                         ?>
 
-                                        <td><?= htmlspecialchars($department_name) ?></td>
-                                        <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td>
+                                        <td><p class="small"><?= htmlspecialchars($department_name) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></p></td>
                                         
                                         <td>
                                             <button class="btn btn-secondary btn-sm department_details" data-id="<?= $approval['request_id'] ?>" title="Details"><i class="bi bi-search"></i></button>

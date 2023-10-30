@@ -15,7 +15,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label> Firstname</label>
+                                <label class="h6"> Firstname</label>
                                 <input type="text" name="firstname" class="form-control" id="firstname">
                             </div>
                         </div>
@@ -23,7 +23,7 @@
                         <!-- Lastname -->
                         <div class="col">
                             <div class="mb-2">
-                                <label> Lastname</label>
+                                <label class="h6"> Lastname</label>
                                 <input type="text" name="lastname" class="form-control" id="lastname">
                             </div>
                         </div>
@@ -33,7 +33,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label> Email</label>
+                                <label class="h6"> Email</label>
                                 <input type="email" name="email" class="form-control" id="email">
                             </div>
                         </div>
@@ -41,7 +41,7 @@
                         <!-- Phone Number -->
                         <div class="col">
                             <div class="mb-2">
-                                <label> Phone Number</label>
+                                <label class="h6"> Phone Number</label>
                                 <input type="number" name="phone" class="form-control" id="phone">
                             </div>
                         </div>
@@ -49,13 +49,13 @@
 
                     <!-- Address -->
                     <div class="form-group">
-                        <label> Address</label>
+                        <label class="h6"> Address</label>
                         <input type="text" name="address" id="address" class="form-control">
                     </div>
 
                     <!-- Profile Photo -->
                     <div class="form-group">
-                        <label>Profile Photo</label>
+                        <label class="h6">Profile Photo</label>
                             <div class="custom-file">
                                 <input type="file" class="custom-file-input" id="customFile">
                             <label class="custom-file-label" for="customFile">Choose file</label>
@@ -66,7 +66,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label> Old Password</label>
+                                <label class="h6"> Old Password</label>
                                 <input type="text" name="old_pass" class="form-control" id="old_pass">
                             </div>
                         </div>
@@ -74,7 +74,7 @@
                         <!-- New Password -->
                         <div class="col">
                             <div class="mb-2">
-                                <label> New Password</label>
+                                <label class="h6"> New Password</label>
                                 <input type="text" name="new_pass" class="form-control" id="new_pass">
                             </div>
                         </div>

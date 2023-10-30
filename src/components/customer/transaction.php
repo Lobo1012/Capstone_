@@ -3,13 +3,13 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1>My Transactions</h1>
+                <h3>My Transactions</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="../customer/home.php">Home</a></li>
-                    <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">My Transactions</li>
+                    <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></p></i></li>
+                    <li class="breadcrumb-item active"><p class="small">My Transactions</p></li>
                 </ol>
             </div>
         </div>
@@ -27,32 +27,23 @@
                             <table id="example" class="table">
                                 <thead>
                                     <tr>
-                                        <th>Transaction Date</th>
-                                        <th>Name</th>
-                                        <th>Venue Total</th>
-                                        <th>Equipment Total</th>
-                                        <th>Status</th>
-                                        <th>Total Amount</th>
-                                        <th>Action</th>
+                                        <th><h6>Transaction Date</h6></th>
+                                        <th><h6>Name</h6></th>
+                                        <th><h6>Venue Total</h6></th>
+                                        <th><h6>Equipment Total</h6></th>
+                                        <th><h6>Status</h6></th>
+                                        <th><h6>Total Amount</h6></th>
+                                        <th><h6>Action</h6></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                         <tr>
-                                            <td>10/15/23 23:00</td>
-                                            <td> $Customer name</td>
-                                            <td>150</td>
-                                            <td>150</td>
-                                            <td><span class="badge badge-success"> Paid</td>
-                                            <td>300</td>
-                                            <td> <button class='btn btn-secondary btn-sm transaction' title="Details"><i class="bi bi-search"></i></button></td>
-                                        </tr>
-                                        <tr>
-                                            <td>10/17/23 12:00</td>
-                                            <td> $Customer name</td>
-                                            <td>200</td>
-                                            <td>150</td>
-                                            <td><span class="badge badge-warning">Partial</td>
-                                            <td>350</td>
+                                            <td><p class="small">10/15/23 23:00</p></td>
+                                            <td><p class="small">$Customer name</p></td>
+                                            <td><p class="small">150</p></td>
+                                            <td><p class="small">150</p></td>
+                                            <td><p class="small"><span class="badge badge-success"> Paid</p></td>
+                                            <td><p class="small">300</p></td>
                                             <td><button class='btn btn-secondary btn-sm transaction' title="Details"><i class="bi bi-search"></i></button></td>
                                         </tr>
                                 </tbody>

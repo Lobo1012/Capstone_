@@ -10,30 +10,30 @@
             <div class="modal-body">
                 <div class="container-fluid">
                     <dl>
-                        <dt class="text-muted">Reference ID</dt>
-                        <dd id="display_referenceID" class="fw-bold fs-4"></dd>
-                        <dt class="text-muted">Transaction Date</dt>
-                        <dd id="display_transactionDate"></dd>
-                        <dt class="text-muted">Name</dt>
-                        <dd id="display_customerName"></dd>
+                        <dt class="text-muted h6">Reference ID</dt>
+                        <dd id="display_referenceID" class="small"></dd>
+                        <dt class="text-muted h6">Transaction Date</dt>
+                        <dd id="display_transactionDate" class="small"></dd>
+                        <dt class="text-muted h6">Name</dt>
+                        <dd id="display_customerName" class="small"></dd>
                         <!-- Original Venue hr Price -->
-                        <dt class="text-muted">Venue Price (Hr/s)</dt>
-                        <dd id="display_venuePrice"></dd>
+                        <dt class="text-muted h6">Venue Price (Hr/s)</dt>
+                        <dd id="display_venuePrice" class="small"></dd>
                         <!-- Original Equipment Price -->
-                        <dt class="text-muted">Equipment Price</dt>
-                        <dd id="display_equipmentPrice"></dd>
-                        <dt class="text-muted">Venue</dt>
-                        <dd id="display_venue"></dd>
-                        <dt class="text-muted">Equipments</dt>
-                        <dd id="display_equipments"></dd>
-                        <dt class="text-muted">Venue Total</dt>
-                        <dd id="display_venueTotal"></dd>
-                        <dt class="text-muted">Equipments Total</dt>
-                        <dd id="display_equipmentTotal"></dd>
-                        <dt class="text-muted">Status</dt>
-                        <dd id="display_status"></dd>
-                        <dt class="text-muted">Total Amount</dt>
-                        <dd id="display_totalAmount"></dd>
+                        <dt class="text-muted h6">Equipment Price</dt>
+                        <dd id="display_equipmentPrice" class="small"></dd>
+                        <dt class="text-muted h6">Venue</dt>
+                        <dd id="display_venue" class="small"></dd>
+                        <dt class="text-muted h6">Equipments</dt>
+                        <dd id="display_equipments" class="small"></dd>
+                        <dt class="text-muted h6">Venue Total</dt>
+                        <dd id="display_venueTotal" class="small"></dd>
+                        <dt class="text-muted h6">Equipments Total</dt>
+                        <dd id="display_equipmentTotal" class="small"></dd>
+                        <dt class="text-muted h6">Status</dt>
+                        <dd id="display_status" class="small"></dd>
+                        <dt class="text-muted h6">Total Amount</dt>
+                        <dd id="display_totalAmount" class="small"></dd>
                     </dl>
                 </div>
             </div>

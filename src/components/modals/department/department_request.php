@@ -15,7 +15,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label> Event Name</label>
+                                <label class="h6"> Event Name</label>
                                 <input type="text" name="event_name" class="form-control" id="event">
                             </div>
                         </div>
@@ -23,7 +23,7 @@
                         <!-- Organization -->
                         <div class="col">
                             <div class="mb-2">
-                                <label> Organization</label>
+                                <label class="h6"> Organization</label>
                                 <input type="text" name="organization" class="form-control" id="organization">
                             </div>
                         </div>      
@@ -31,7 +31,7 @@
 
                     <!-- Description -->
                     <div class="form-group">
-                        <label> Description</label>
+                        <label class="h6"> Description</label>
                         <textarea type="text" name="description" class="form-control" id="description"></textarea>
                     </div>
 
@@ -39,7 +39,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label> Event Type</label>
+                                <label class="h6"> Event Type</label>
                                 <select name="event_type" class="form-select" id="event_type">
                                     <option value="">None</option>
                                     <?php displayOptions($pdo) ?>
@@ -50,7 +50,7 @@
                         <!-- Venue -->
                         <div class="col">
                             <div class="mb-2">
-                                <label> Select Venue</label>
+                                <label class="h6"> Select Venue</label>
                                 <select name="venue_name" class="form-select" id="venue">
                                     <option value="">None</option>
                                     <?php displayVenueOptions($pdo) ?>
@@ -61,7 +61,7 @@
 
                     <!-- Date and time -->
                     <div class="form-group">
-                        <label> Event Started</label>
+                        <label class="h6"> Event Started</label>
                         <div class="input-group" id="event_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
                             <input id="event_started" name="event_started" type="datetime-local" class="form-control" data-td-target="#event_started"/>
                         </div>
@@ -69,7 +69,7 @@
 
                     <!-- Event ended -->
                     <div class="form-group">
-                        <label> Event Ended</label>
+                        <label class="h6"> Event Ended</label>
                         <div class="input-group" id="event_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
                             <input id="event_ended" name="event_ended" type="datetime-local" class="form-control" data-td-target="#event_ended"/>
                         </div>

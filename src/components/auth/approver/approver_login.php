@@ -9,13 +9,13 @@
             <form action="../components/core/auth/approver/approver_login.php" id="login-form" method="post" autocomplete="on">
                 <!-- Email Input -->
                 <div class="mb-3">
-                     <label for="email">Email</label>
+                    <label class="h6" for="email">Email</label>
                     <input type="email" class="form-control" name="login-email" id="email">
                 </div>
 
                 <!-- Password Input -->
                 <div class="mb-3">
-                    <label for="password">Password</label>
+                    <label class="h6" for="password">Password</label>
                     <input type="password" class="form-control" name="login-password" id="password">
                 </div>
 
@@ -24,21 +24,21 @@
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
                             <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label for="toggle-password">Show password</label>
+                            <label class="h6" for="toggle-password">Show password</label>
                         </div>
                     </div>
                 </div>
 
                 <!-- Login Button -->
                 <div class="text-center mt-2 mb-3">
-                    <button class="btn btn-block btn-primary">LOGIN</button>
+                    <button class="btn btn-block btn-primary">Login</button>
                 </div>
             </form>
             
             <hr>
 
             <!-- Forgot Password Link -->
-            <p class="text-center">
+            <p class="text-center small">
                 <a href="../approver/forgot-password.php">Forgot password?</a>
             </p>
         </div>

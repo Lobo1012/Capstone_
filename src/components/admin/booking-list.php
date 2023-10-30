@@ -3,14 +3,14 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1>Booking List</h1>
+                <h3>Booking List</h3>
             </div>
 
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="../admin/home.php">Home</a></li>
-                    <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">Booking List</li>
+                    <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
+                    <li class="breadcrumb-item active"><p class="small">Booking List</p></li>
                 </ol>
             </div>
         </div>
@@ -27,23 +27,23 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th>Id</th>
-                                    <th>Event Name</th>
-                                    <th>Venue Name</th>
-                                    <th>Booked By</th>
-                                    <th>Actions</th>
+                                    <th><h6>ID</h6></th>
+                                    <th><h6>Event Name</h6></th>
+                                    <th><h6>Venue Name</h6></th>
+                                    <th><h6>Booked By</h6></th>
+                                    <th><h6>Actions</h6></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <!-- Iterates over the approval requests and displays them in a table. -->
                                 <?php foreach(displayBookings($pdo) as $booking): ?>
                                     <tr>
-                                        <td><?= htmlspecialchars($booking['booking_id']) ?></td>
-                                        <td><?= htmlspecialchars($booking['event_name']) ?></td>
-                                        <td><?= htmlspecialchars($booking['venue_name']) ?></td>
-                                        <!-- <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_started']))) ?></td> -->
-                                        <!-- <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_ended']))) ?></td> -->
-                                        <td><?= htmlspecialchars($booking['bookedBy']) ?></td>
+                                        <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars($booking['event_name']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars($booking['venue_name']) ?></p></td>
+                                        <!-- <td><p class="small"><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_started']))) ?></p></td> -->
+                                        <!-- <td><p class="small"><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_ended']))) ?></p></td> -->
+                                        <td><p class="small"><?= htmlspecialchars($booking['bookedBy']) ?></p></td>
                                         <td>    
                                             <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['booking_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                             <button class="btn btn-danger btn-sm booking-delete" data-id="<?= $booking['booking_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>

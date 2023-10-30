@@ -13,25 +13,25 @@
 
                     <!-- First name -->
                     <div class="form-group">
-                        <label for="fname">First Name</label>
+                        <label class="h6" for="fname">First Name</label>
                         <input type="text" name="fname" id="fname" class="form-control" placeholder="Enter First Name">
                     </div>
 
                     <!-- Last name -->
                     <div class="form-group">
-                        <label for="lname">Last Name</label>
+                        <label class="h6" for="lname">Last Name</label>
                         <input type="text" name="lname" id="lname" class="form-control" placeholder="Enter Last Name">
                     </div>
 
                     <!-- Email -->
                     <div class="form-group">
-                        <label for="_email_">Email</label>
+                        <label class="h6" for="_email_">Email</label>
                         <input type="text" name="email" id="_email_" class="form-control" placeholder="Enter Email">
                     </div>
 
                     <!-- Phone Number -->
                     <div class="form-group">
-                        <label for="_phone_">Contact Number</label>
+                        <label class="h6" for="_phone_">Contact Number</label>
                         <input type="text" name="contact" id="_phone_" class="form-control" placeholder="Enter Phone Number" maxlength="11">
                     </div>
                 </form>

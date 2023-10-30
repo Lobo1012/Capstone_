@@ -8,7 +8,7 @@
             <form action="../../index3.html" method="post">
                 <!-- Email -->
                 <div class="mb-3">
-                    <label>Email</label>
+                    <label class="h6">Email</label>
                     <input type="email" class="form-control">
                 </div>
             </form>
@@ -17,7 +17,7 @@
             </div>
             <hr>
             <!-- Link to login -->
-            <p class="text-center">
+            <p class="text-center small">
                 <a href="../admin/index.php">Login</a>
             </p>
         </div>

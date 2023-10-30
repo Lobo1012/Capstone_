@@ -842,3 +842,40 @@ $(function() {
         });
     }
 });
+
+
+// Invoice jQuery //
+$(function() {
+
+    // Edit Equipment //
+    $(document).on('click', '.booking-pay', function(e) {
+        e.preventDefault();
+        $('#invoice').modal('show');
+        var id = $(this).data('id');
+        getInvoiceRow(id);
+    });
+
+    // Delete Equipment //
+    $(document).on('click', '.deleteEquipmentbtn', function(e) {
+        e.preventDefault();
+        $('#deleteEquipment_modal').modal('show');
+        var id = $(this).data('id');
+        getInvoiceRow(id);
+    });
+
+    function getEquipmentsRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '../components/core/admin/equipments/equipments_row.php',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+                $('.id').val(response.equipment_id);
+                $('#equipment_name').val(response.equipment_name);
+                $('#equipment_price').val(response.price);
+            }
+        });
+    }
+});

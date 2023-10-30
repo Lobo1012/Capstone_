@@ -13,19 +13,19 @@
 
                     <!-- Username input -->
                     <div class="form-group">
-                        <label for="username">Username</label>
+                        <label class="h6" for="username">Username</label>
                         <input type="text" name="username" id="_username" class="form-control" placeholder="Enter Username">
                     </div>
 
                     <!-- Email input -->
                     <div class="form-group">
-                        <label for="email">Email</label>
+                        <label class="h6" for="email">Email</label>
                         <input type="text" name="email" id="_email" class="form-control" placeholder="Enter Email">
                     </div>
 
                     <!-- Phone number input -->
                     <div class="form-group">
-                        <label for="phone">Contact Number</label>
+                        <label class="h6" for="phone">Contact Number</label>
                         <input type="text" name="phone" id="_phone" maxlength="11" class="form-control" placeholder="Enter Phone Number">
                     </div>
                 </form>

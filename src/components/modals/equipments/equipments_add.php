@@ -10,19 +10,19 @@
                 <form action="../components/core/admin/equipments/equipments_create.php" id="equipment_create" method="POST">
                     <!-- Equipment name -->
                     <div class="form-group">
-                        <label> Equipments </label>
+                        <label class="h6"> Equipments </label>
                         <input type="text" name="equipment" id="equipment" class="form-control" placeholder="Equipment name">
                     </div>
 
                     <!-- Equipment Price -->
                     <div class="form-group">
-                        <label> Price </label>
+                        <label class="h6"> Price </label>
                         <input type="number" name="price" id="price" class="form-control" placeholder="Enter Price">
                     </div>
 
                     <!-- Equipment Photo -->
                     <div class="form-group">
-                        <label>Equipment Photo</label>
+                        <label class="h6">Equipment Photo</label>
                         <div class="custom-file">
                             <input type="file" class="custom-file-input" id="customFile">
                             <label class="custom-file-label" for="customFile">Choose file</label>

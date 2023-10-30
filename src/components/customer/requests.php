@@ -3,13 +3,13 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1>My Request</h1>
+                <h3>My Request</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="../customer/home.php">Home</a></li>
-                    <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">My Request</li>
+                    <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
+                    <li class="breadcrumb-item active"><p class="small">My Request</p></li>
                 </ol>
             </div>
         </div>
@@ -31,32 +31,31 @@
                             <table id="example" class="table">
                                 <thead>
                                     <tr>
-                                        <th>Organization</th>
-                                        <th>Venue</th>
-                                        <th>Event Type</th>
-                                        <th>Payment Amount</th>
-                                        <th>Status</th>
-                                        <th>Time Requested</th>
-
+                                        <th><h6>Organization</h6></th>
+                                        <th><h6>Venue</h6></th>
+                                        <th><h6>Event Type</h6></th>
+                                        <th><h6>Payment Amount</h6></th>
+                                        <th><h6>Status</h6></th>
+                                        <th><h6>Time Requested</h6></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <?php foreach (getCustomerRequestById($pdo) as $approval): ?>
                                         <tr>
-                                            <td><?= htmlspecialchars($approval['organization']) ?></td>
-                                            <td><?= htmlspecialchars($approval['venue_name']) ?></td>
-                                            <td><?= htmlspecialchars($approval['event_type']) ?></td>
-                                            <td>₱<?= htmlspecialchars($approval['venueTotal_fee']) ?></td>
+                                            <td><p class="small"><?= htmlspecialchars($approval['organization']) ?></p></td>
+                                            <td><p class="small"><?= htmlspecialchars($approval['venue_name']) ?></p></td>
+                                            <td><p class="small"><?= htmlspecialchars($approval['event_type']) ?></p></td>
+                                            <td><p class="small">₱<?= htmlspecialchars($approval['venueTotal_fee']) ?></p></td>
 
                                             <?php if ($approval['status'] === 'pending'): ?>
-                                                <td><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></p></td>
                                             <?php elseif ($approval['status'] === 'approved'): ?>
-                                                <td><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></p></td>
                                             <?php elseif ($approval['status'] === 'rejected'): ?>
-                                                <td><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></td>
+                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></p></td>
                                             <?php endif; ?>
 
-                                            <td><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></td>
+                                            <td><p class="small"><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></p></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>

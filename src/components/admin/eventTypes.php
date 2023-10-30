@@ -2,13 +2,13 @@
         <div class="container-fluid">
             <div class="row mb-2">
                 <div class="col-sm-6">
-                    <h1>Event Types</h1>
+                    <h3>Event Types</h3>
                 </div>
                 <div class="col-sm-6">
                     <ol class="breadcrumb float-sm-right">
-                        <li class="breadcrumb-item"><a href="../admin.home.php">Home</a></li>
-                        <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                        <li class="breadcrumb-item active">Event types</li>
+                        <li class="breadcrumb-item"><a href="../admin.home.php"><p class="small">Home</p></a></li>
+                        <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
+                        <li class="breadcrumb-item active"><p class="small">Event types</p></li>
                     </ol>
                 </div>
             </div>
@@ -30,16 +30,16 @@
                             <table id="example" class="table">
                                 <thead>
                                     <tr>
-                                        <th>ID</th>
-                                        <th>Event Types</th>
-                                        <th>Actions</th>
+                                        <th><h6>ID</h6></th>
+                                        <th><h6>Event Types</h6></th>
+                                        <th><h6>Actions</h6></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                 <?php foreach (displayEventTypeNames($pdo) as $eventType) : ?>
                                 <tr>
-                                    <td><?= $eventType['eventType_id'] ?></td>
-                                    <td><?= $eventType['eventType_name'] ?></td>
+                                    <td><p class="small"><?= $eventType['eventType_id'] ?></p></td>
+                                    <td><p class="small"><?= $eventType['eventType_name'] ?></p></td>
                                     <td>
                                         <button class='btn btn-primary btn-sm editEvent_typebtn' data-id='<?= $eventType['eventType_id'] ?>' title="Edit"><i class="bi bi-pen-fill"></i></button>
                                         <button class='btn btn-danger btn-sm deleteEvent_typebtn' data-id='<?= $eventType['eventType_id'] ?>' title="Delete"><i class="bi bi-trash-fill"></i></button>

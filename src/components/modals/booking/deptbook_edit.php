@@ -17,7 +17,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label> Event Name</label>
+                                <label class="h6"> Event Name</label>
                                 <input type="text" name="event_name" class="form-control" id="eventname" readonly>
                             </div>
                         </div>
@@ -26,21 +26,21 @@
                         <!-- venue -->
                         <div class="col">
                             <div class="mb-2">
-                                <label>Venue</label>
+                                <label class="h6">Venue</label>
                                 <input type="text" name="venue_name" class="form-control" id="venue" readonly>
                             </div>
                         </div>
                     </div>
                     <!-- Equipments Multiple Select -->
                     <div class="form-group">
-                        <label>Equipments</label>
+                        <label class="h6">Equipments</label>
                         <input type="text" name="venue_name" class="form-control" id="equipments_" readonly>
                     </div>
 
 
                     <!-- Equipments Multiple Select -->
                     <div class="form-group">
-                        <label>Update Equipments</label>
+                        <label class="h6">Update Equipments</label>
                             <select class="select2bs4" name="equipments[]" multiple="multiple"  >
                             <option value="" >None</option>
                                 <?php displayEquipmentOptions($pdo) ?>

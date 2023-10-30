@@ -9,13 +9,13 @@
             <form action="../components/core/auth/admin/admin_login.php" method="post">
                 <!-- Username input -->
                 <div class="mb-3">
-                    <label for="username">Username</label>
+                    <label class="h6" for="username">Username</label>
                     <input type="text" name="admin-username" id="username" class="form-control" autocomplete="off">
                 </div>
 
                 <!-- Password input -->
                 <div class="mb-3">
-                    <label for="password">Password</label>
+                    <label class="h6" for="password">Password</label>
                     <input type="password" name="admin-password" id="password" class="form-control"autocomplete="off">
                 </div>
 
@@ -24,7 +24,7 @@
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
                             <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label for="toggle-password">Show Password</label>
+                            <label class="h6" for="toggle-password">Show Password</label>
                         </div>
                     </div>
                 </div>
@@ -38,7 +38,7 @@
             <hr>
 
             <!-- Link to forgot password -->
-            <p class="text-center">
+            <p class="text-center small">
                 <a href="../admin/forgot_pass.php">Forgot password?</a>
             </p>
         </div>

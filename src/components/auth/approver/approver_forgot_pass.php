@@ -9,7 +9,7 @@
             <form action="#" method="post">
                 <!-- Email Input -->
                 <div class="mb-3">
-                    <label>Email</label>
+                    <label class="h6">Email</label>
                     <input type="email" class="form-control">
                 </div>
             </form>
@@ -22,7 +22,7 @@
             <hr>
 
             <!-- Login Link -->
-            <p class="text-center">
+            <p class="text-center small">
                 <a href="../approver/index.php">Login</a>
             </p>
         </div>

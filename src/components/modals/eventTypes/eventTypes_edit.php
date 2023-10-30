@@ -13,7 +13,7 @@
 
                     <!-- Event type name -->
                     <div class="form-group">
-                        <label>Event Type</label>
+                        <label class="h6">Event Type</label>
                         <input type="text" name="eventType" id="event_type" class="form-control">
                     </div>
                 </form>

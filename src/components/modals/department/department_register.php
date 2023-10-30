@@ -4,10 +4,6 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="AddDepartment"><b>Add Department Account</b></h4>
-                
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
             </div>
 
             <div class="modal-body">
@@ -16,7 +12,7 @@
                         <!-- First name -->
                         <div class="col">
                             <div class="mb-2">
-                                <label for="firstname">Firstname</label>
+                                <label class="h6" for="firstname">Firstname</label>
                                 <input type="text" class="form-control" name="register-first-name" id="firstname">
                             </div>
                         </div>
@@ -24,7 +20,7 @@
                         <!-- Last name -->
                         <div class="col">
                             <div class="mb-2">
-                                <label for="lastname">Lastname</label>
+                                <label class="h6" for="lastname">Lastname</label>
                                 <input type="text" class="form-control" name="register-last-name" id="lastname">
                             </div>
                         </div>
@@ -34,7 +30,7 @@
                         <!-- Phone Input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label for="phone">Contact Number</label>
+                                <label class="h6" for="phone">Contact Number</label>
                                 <input type="number" class="form-control" name="register-phone" id="phone" maxlength="11">
                             </div>
                         </div>
@@ -42,7 +38,7 @@
                         <!-- Email -->
                         <div class="col">
                             <div class="mb-2">
-                                <label for="email">Email</label>
+                                <label class="h6" for="email">Email</label>
                                 <input type="email" class="form-control" name="register-email" id="email">
                             </div>
                         </div>
@@ -50,13 +46,13 @@
 
                     <!-- Department Name -->
                     <div class="mb-2">
-                        <label for="dept_name">Department Name</label>
+                        <label class="h6" for="dept_name">Department Name</label>
                         <input type="text" class="form-control" name="register-dept_name" id="dept_name">
                     </div>
 
                     <!-- Password -->
                     <div class="mb-2">
-                        <label for="password">Password</label>
+                        <label class="h6" for="password">Password</label>
                         <input type="password" class="form-control" name="register-password" id="password">
                     </div>
 
@@ -65,7 +61,7 @@
                         <div class="col-6 d-flex align-items-center">
                             <div class="icheck-primary">
                                 <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                                <label for="toggle-password">Show password</label>
+                                <label class="h6" for="toggle-password">Show password</label>
                             </div>
                         </div>
                     </div>

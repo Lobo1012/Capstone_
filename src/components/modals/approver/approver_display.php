@@ -13,18 +13,18 @@
             <div class="modal-body">
                 <div class="container-fluid">
                     <dl>
-                        <dt class="text-muted">First Name</dt>
-                        <dd id="display_fname" class="fw-bold fs-4"></dd>
-                        <dt class="text-muted">Last Name</dt>
-                        <dd id="display_lname"></dd>
-                        <dt class="text-muted">Email</dt>
-                        <dd id="display_email"></dd>
-                        <dt class="text-muted">Contact Number</dt>
-                        <dd id="display_contact"></dd>
-                        <dt class="text-muted">Role</dt>
-                        <dd id="display_role"></dd>
-                        <dt class="text-muted">Status</dt>
-                        <dd id="display_status"></dd>
+                        <dt class="text-muted h6">First Name</dt>
+                        <dd id="display_fname" class="small"></dd>
+                        <dt class="text-muted h6">Last Name</dt>
+                        <dd id="display_lname" class="small"></dd>
+                        <dt class="text-muted h6">Email</dt>
+                        <dd id="display_email" class="small"></dd>
+                        <dt class="text-muted h6">Contact Number</dt>
+                        <dd id="display_contact" class="small"></dd>
+                        <dt class="text-muted h6">Role</dt>
+                        <dd id="display_role" class="small"></dd>
+                        <dt class="text-muted h6">Status</dt>
+                        <dd id="display_status" class="small"></dd>
                     </dl>
                 </div>
             </div>
