@@ -10,6 +10,7 @@ require_once __DIR__ . '/equipments.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_POST['equipment_id'];
     $equipment = $_POST['equipment'];
+    $equipment_price = $_POST['price'];
     
     // Validate equipment input and check for editequipment errors.
     $error = equipmentValidate($pdo, $id, $equipment);
@@ -21,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to update the equipment name if validation passes.
-            $success = updateEquipment($pdo, $id, $equipment);
+            $success = updateEquipment($pdo, $id, $equipment, $equipment_price);
 
             if ($success === true) {
                 // Redirect to the manage equipment page after successful edit the equipment.

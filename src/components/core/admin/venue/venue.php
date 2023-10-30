@@ -101,7 +101,10 @@ function displayVenueOptions(object $pdo): void {
     $venues = displayVenueNames($pdo);
 
     foreach ($venues as $venue) {
-        echo '<option value="' . htmlspecialchars(ucfirst($venue['venue_name'])) . '" data-price="' . htmlspecialchars($venue['price']) . '">' . htmlspecialchars(ucfirst($venue['venue_name'])) . '</option>';
+        echo '<option value="' . htmlspecialchars(ucfirst($venue['venue_name'])) . '" 
+            data-price="' . htmlspecialchars($venue['price']) . '">
+            ' . htmlspecialchars(ucfirst($venue['venue_name'])) . '
+            - <span>₱' . htmlspecialchars(ucfirst($venue['price'])) . '/h.</span></option>';
     }
 }
 

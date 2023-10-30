@@ -11,10 +11,11 @@ declare(strict_types=1);
  * @return bool Returns true if the equipment name creation is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function createEquipmentName(object $pdo, string $equipment_name): bool {
+function createEquipmentName(object $pdo, string $equipment_name, $equipment_price): bool {
     try {
-        $stmt = $pdo->prepare('INSERT INTO equipments (equipment_name) VALUES (:equipment_name);');
+        $stmt = $pdo->prepare('INSERT INTO equipments (equipment_name, price) VALUES (:equipment_name, :price);');
         $stmt->bindParam(':equipment_name', $equipment_name, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $equipment_price, PDO::PARAM_STR);
         
         if ($stmt->execute()) {
             return true;
@@ -56,11 +57,12 @@ function displayEquipmentNames(object $pdo): array {
  * @return bool Returns true if the equipment name update is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function updateEquipment(object $pdo, int $id, string $equipment_name): bool {
+function updateEquipment(object $pdo, int $id, string $equipment_name, string $equipment_price): bool {
     try {
-        $stmt = $pdo->prepare('UPDATE equipments SET equipment_name = :equipment_name WHERE equipment_id = :equipment_id;');
+        $stmt = $pdo->prepare('UPDATE equipments SET equipment_name = :equipment_name, price = :price WHERE equipment_id = :equipment_id;');
         $stmt->bindParam(':equipment_name', $equipment_name, PDO::PARAM_STR);
         $stmt->bindParam(':equipment_id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':price', $equipment_price, PDO::PARAM_STR);
 
         if ($stmt->execute()) {
             $_SESSION['equipment-success-msg'] =  'The name of Equipment number '.$id.'  has been updated successfully.';

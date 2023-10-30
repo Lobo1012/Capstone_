@@ -65,7 +65,7 @@ function validateEquipmentEmptyFields(string $equipment): string {
  */
 function checkEquipmentDuplicate(object $pdo, string $id, string $equipment): string {   
     try {
-        $stmt = $pdo->prepare('SELECT * FROM equipments WHERE equipment_name = :equipment_name;');
+        $stmt = $pdo->prepare('SELECT * FROM equipments WHERE equipment_name = :equipment_name AND equipment_name != :equipment_name;');
         $stmt->bindParam(':equipment_name', $equipment, PDO::PARAM_STR);
         $stmt->execute();
 

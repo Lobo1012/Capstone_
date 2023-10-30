@@ -9,7 +9,7 @@ require_once __DIR__ . '/equipments.php';
 // Register equipment form handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $equipment = $_POST['equipment'];
-
+    $equipment_price = $_POST['price'];
     // Validate equipment input and check for venue creation errors.
     $error = equipmentCreateValidate($pdo, $equipment);
 
@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to add the equipment if validation passes.
-            $success = createEquipmentName($pdo, $equipment);
+            $success = createEquipmentName($pdo, $equipment,$equipment_price);
             
             if ($success === true) {
                 // Redirect to the manage equipment page after successful equipment creation.
