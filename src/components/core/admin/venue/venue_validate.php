@@ -61,7 +61,7 @@ function validateVenueEmptyFields(string $venue): string {
  */
 function checkVenueDuplicate(object $pdo, string $id, string $venue): string {   
     try {
-        $stmt = $pdo->prepare('SELECT * FROM venues WHERE venue_name = :venue_name;');
+        $stmt = $pdo->prepare('SELECT * FROM venues WHERE venue_name = :venue_name AND venue_name != :venue_name;');
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->execute();
 
@@ -76,7 +76,7 @@ function checkVenueDuplicate(object $pdo, string $id, string $venue): string {
 
 function checkCreateVenueDuplicate(object $pdo, string $venue): string {   
     try {
-        $stmt = $pdo->prepare('SELECT * FROM venues WHERE venue_name = :venue_name;');
+        $stmt = $pdo->prepare('SELECT * FROM venues WHERE venue_name = :venue_name AND venue_name != :venue_name;');
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->execute();
 

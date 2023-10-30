@@ -27,10 +27,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 foreach ($customerRequest as $customerRequest) {
                     $customerRequest_id = (int)$customerRequest['request_id'];
                     $customer_id = (int)$customerRequest['customer_id'];
-                    $totalPaymetFee = (int)$customerRequest['venueTotal_fee'];
                 
                     // Create a booking for the customer request
-                    $success = createBooking($pdo, $customerRequest_id, $customer_id, $totalPaymetFee);
+                    $success = createBooking($pdo, $customerRequest_id, $customer_id);
                 
                     if ($success === true) {
                         // Delete the approve token column value of the customer request

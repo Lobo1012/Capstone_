@@ -17,7 +17,7 @@
                     <!-- Price per hour -->
                     <div class="form-group">
                         <label class="h6">Price per hour</label>
-                        <input type="number" name="venue_price" id="venue_price" class="form-control">
+                        <input type="number" name="price" id="venue_price" class="form-control">
                     </div>
                 </form>               
             </div>

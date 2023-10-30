@@ -11,10 +11,11 @@ declare(strict_types=1);
  * @return bool Returns true if the venue name creation is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function createVenueName(object $pdo, string $venue_name): bool {
+function createVenueName(object $pdo, string $venue_name, string $price): bool {
     try {
-        $stmt = $pdo->prepare('INSERT INTO venues (venue_name) VALUES (:venue_name);');
+        $stmt = $pdo->prepare('INSERT INTO venues (venue_name, price) VALUES (:venue_name, :price);');
         $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $price, PDO::PARAM_STR);
         
         if ($stmt->execute()) {
             return true;
@@ -56,10 +57,11 @@ function displayVenueNames(object $pdo): array {
  * @return bool Returns true if the venue name update is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function updateVenue(object $pdo, int $id, string $venue_name): bool {
+function updateVenue(object $pdo, int $id, string $venue_name, string $price): bool {
     try {
-        $stmt = $pdo->prepare('UPDATE venues SET venue_name = :venue_name WHERE venue_id = :venue_id;');
+        $stmt = $pdo->prepare('UPDATE venues SET venue_name = :venue_name, price = :price WHERE venue_id = :venue_id;');
         $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $price, PDO::PARAM_STR);
         $stmt->bindParam(':venue_id', $id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {

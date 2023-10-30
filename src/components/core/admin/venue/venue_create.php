@@ -9,6 +9,7 @@ require_once __DIR__ . '/venue.php';
 // Register venue form handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $venue_name = $_POST['venue_name'];
+    $price = $_POST['price'];
 
     // Validate venue input and check for venue creation errors.
     $error = venueCreateValidate($pdo, $venue_name);
@@ -19,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to add the venue if validation passes.
-            $success = createVenueName($pdo, $venue_name);
+            $success = createVenueName($pdo, $venue_name, $price);
             
             if ($success === true) {
                 // Redirect to the manage venue page after successful venue creation.
