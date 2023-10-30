@@ -239,15 +239,6 @@ ALTER TABLE `bookings`
 ADD CONSTRAINT FK_PaymentStatus
 FOREIGN KEY (`paymentStatus_id`) REFERENCES `payment_status`(`paymentStatus_id`);
 
-ALTER TABLE `bookings`
-ADD CONSTRAINT FK_DeptRequestID
-FOREIGN KEY (`deptRequest_id`) REFERENCES `department_requests`(`request_id`);
-
-ALTER TABLE `bookings`
-ADD CONSTRAINT FK_customerRequestID
-FOREIGN KEY (`customerRequest_id`) REFERENCES `customer_requests`(`request_id`);
-
-
 ALTER TABLE `schedule`
 ADD CONSTRAINT FK_BookingID
 FOREIGN KEY (`booking_id`) REFERENCES `bookings`(`booking_id`);
