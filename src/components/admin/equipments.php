@@ -45,8 +45,7 @@
                                     <td>
                                         <img src='../assets/image/profile.jpg' class="img-fluid rounded-sm" width='30px' height='30px'>
                                     </td>
-                                    <td><?= $equipment['price'] ?></td>
-                                    <td><p class="small">$30</p></td>
+                                    <td><p class="small"><?= $equipment['price'] ?></p></td>
                                     <td>
                                         <button class='btn btn-primary btn-sm editEquipmentbtn' data-id='<?= $equipment['equipment_id'] ?>' title="Edit"><i class="bi bi-pen-fill"></i></button>
                                         <button class='btn btn-danger btn-sm deleteEquipmentbtn' data-id='<?= $equipment['equipment_id'] ?>' title="Delete"><i class="bi bi-trash-fill"></i></button>
