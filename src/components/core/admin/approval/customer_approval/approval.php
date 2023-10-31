@@ -191,10 +191,9 @@ function getCustomerRequests(object $pdo): array {
  * @return bool Returns true if customer request is approved, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id): bool {
+function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id, string $approval_token): bool {
     $new_status = 'approved';
     $time_approved = date('Y-m-d H:i:s');
-    $approval_token = bin2hex(random_bytes(8));
     
     try {    
         $update_query = <<<'SQL'
@@ -212,6 +211,7 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id):
         $update_success = $update_stmt->execute();
     
         if ($update_success) {
+
             return true;
         }
         return false;
@@ -335,6 +335,27 @@ function getCustomerName(object $pdo, int $customer_id): string {
             if ($get_success) {
                 $fullname = $get_success['first_name'] . ' ' . $get_success['last_name'];
                 return $fullname;
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get customer name query failed. Error: ' . $e->getMessage());
+    }
+}
+function getCustomerEmail(object $pdo, int $customer_id): string {
+    try {
+        $get_query = 'SELECT email FROM customers WHERE customer_id = :customer_id;';
+
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':customer_id', $customer_id);
+
+        if ($get_stmt->execute()) {
+            $get_success = $get_stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($get_success) {
+                $email = $get_success['email'];
+                return $email;
             }
         }
         return '';

@@ -10,6 +10,7 @@
                 <form action="../components/core/admin/approval/department_approval/approve_request.php" id="approve-request-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="approve_id" class="approve_id" id="approve_id" >
+                    <input type="hidden" name="department_id" id="user_id" >
                 </form>
                     
                 <h5 class="bold description">Do you want to approve this request?</h5>

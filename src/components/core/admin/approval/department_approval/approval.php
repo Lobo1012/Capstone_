@@ -200,10 +200,9 @@ function getDepartmentRequests(object $pdo): array {
  * @return bool Returns true if department request is approved, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id): bool {
+function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id, string $approval_token): bool {
     $new_status = 'approved';
     $time_approved = date('Y-m-d H:i:s');
-    $approval_token = bin2hex(random_bytes(8));
     
     try {    
         $update_query = <<<'SQL'
@@ -346,6 +345,27 @@ function getDepartmentName(object $pdo, int $department_id): string {
             if ($get_success) {
                 $fullname = $get_success['first_name'] . ' ' . $get_success['last_name'];
                 return $fullname;
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get department name query failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getDepartmentEmail(object $pdo, int $department_id): string {
+    try {
+        $get_query = 'SELECT email FROM department_users WHERE department_id = :department_id;';
+
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':department_id', $department_id);
+
+        if ($get_stmt->execute()) {
+            $get_success = $get_stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($get_success) {
+                $email = $get_success['email'];
+                return $email;
             }
         }
         return '';

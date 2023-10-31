@@ -540,6 +540,7 @@ $(function() {
             }).get();
             console.log(data);
             $('#approve_id').val(data[0]);
+            $('#user_id').val(data[1]);
             
     });
 

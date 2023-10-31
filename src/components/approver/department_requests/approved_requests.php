@@ -26,7 +26,8 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th><h6>ID</h6></th>
+                                    <th><h6>Request ID</h6></th>
+                                    <th><h6>Department ID</h6></th>
                                     <th><h6>Organization</h6></th>
                                     <th><h6>Venue</h6></th>
                                     <th><h6>Status</h6></th>
@@ -40,6 +41,7 @@
                                 <?php foreach (getDepartmentApprovedRequests($pdo) as $approval): ?>
                                     <tr>
                                         <td><p class="small"><?= htmlspecialchars($approval['request_id']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars($approval['department_id']) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($approval['organization']) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($approval['venue_name']) ?></p></td>
 
