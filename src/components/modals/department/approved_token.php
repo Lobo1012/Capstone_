@@ -11,19 +11,17 @@
                 <form action="../components/core/admin/booking/department/booking_create.php" class="form-horizontal" id="book-form" method="POST" autocomplete="on">
                 <input type="hidden" class="id" name="id">
                     <!-- Approve Token -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label class="h6"> Enter Approved Token</label>
-                                <input type="text" name="approve_token" class="form-control" id="approve_token" >
-                            </div>
-                        </div> 
+                    <div class="form-group">
+                        <label class="h6"> Enter Approved Token</label>
+                            <input type="text" name="approve_token" class="form-control" id="approve_token" >
+                        </div>
                     </form>
                 </div>
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- book button -->
-                <button class="btn btn-primary btn-sm" form="book-form">book</button>
+                <button class="btn btn-primary btn-sm" form="book-form">Book</button>
             </div>
 
         </div>

@@ -16,7 +16,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label> Event Name</label>
+                                <label class="h6"> Event Name</label>
                                 <input type="text" name="event_name" class="form-control" id="eventName" readonly>
                             </div>
                         </div>
@@ -24,7 +24,7 @@
                         <!-- Organization -->
                         <div class="col">
                             <div class="mb-2">
-                                <label> Organization</label>
+                                <label class="h6"> Organization</label>
                                 <input type="text" name="organization" class="form-control" id="org" readonly>
                             </div>
                         </div>      
@@ -34,14 +34,14 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label>Event Type</label>
+                                <label class="h6">Event Type</label>
                                 <input type="text" name="event_type" class="form-control" id="event_type" readonly>
                             </div>
                         </div>
                         <!--  venue -->
                         <div class="col">
                             <div class="mb-2">
-                                <label>Venue</label>
+                                <label class="h6">Venue</label>
                                 <input type="text" name="venue" class="form-control" id="venueName" readonly>
                             </div>
                         </div>
@@ -50,43 +50,39 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label>Event Started</label>
+                                <label class="h6">Event Started</label>
                                 <input id="event_started" name="event_started" class="form-control" readonly>
                             </div>
                         </div>
 
                         <div class="col">
                             <div class="mb-2">
-                                <label>Event Ended</label>
+                                <label class="h6">Event Ended</label>
                                 <input id="event_ended" name="event_ended" class="form-control" readonly>
                             </div>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label>Equipments</label>
+                        <label class="h6">Equipments</label>
                             <input id="equipments_" name="equipment" class="form-control" readonly>
                     </div>
 
                     <div class="form-group">
-                        <label>Update Equipments</label>
+                        <label class="h6">Update Equipments</label>
                             <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments">
                                 <option value=""data-price="0">None</option>
                                 <?php displayEquipmentOptions($pdo) ?>
                             </select>
-                    </div>
+                        </div>
 
                     <div class="row">
-
                         <div class="col">
                             <div class="mb-2">
-                                <label>Equipment Price</label>
+                                <label class="h6">Equipment Price</label>
                                 <input type="text" name="equip_price" class="form-control" id="equip_price" readonly>
                             </div>
                         </div>
-
-                        
-
                     </div>
                 </form>
             </div>
@@ -95,7 +91,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- book button -->
-                <button class="btn btn-primary btn-sm" form="bookedit-form">Save</button>
+                <button class="btn btn-primary btn-sm" form="bookedit-form">Update</button>
             </div>
         </div>
     </div>

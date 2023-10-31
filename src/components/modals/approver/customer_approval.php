@@ -48,7 +48,7 @@
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
                 <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="reject-request-form">Reject</button>
+                <button class="btn btn-danger btn-sm" form="reject-request-form">Disapprove</button>
             </div>
         </div>
     </div>

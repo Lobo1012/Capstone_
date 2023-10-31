@@ -27,7 +27,7 @@
 
                 <!-- Email Input -->
                 <div class="mb-2">
-                    <label for="email">Email</label>
+                    <label class="h6" for="email">Email</label>
                     <input type="email" class="form-control" name="register-email" id="email">
                 </div>
 
@@ -54,7 +54,7 @@
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
                             <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label fclass="h6" or="toggle-password">Show Password</label>
+                            <label class="h6" or="toggle-password">Show Password</label>
                         </div>
                     </div>
                 </div>

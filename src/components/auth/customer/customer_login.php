@@ -9,7 +9,7 @@
             <form action="../components/core/auth/customer/customer_login.php" id="login-form" method="post" autocomplete="on">
                 <!-- Email Input -->
                 <div class="mb-3">
-                    <label fclass="h6" or="email">Email</label>
+                    <label class="h6" or="email">Email</label>
                     <input type="email" class="form-control" name="login-email" id="email">
                 </div>
 
@@ -38,7 +38,7 @@
             <hr>
 
             <!-- Forgot Password Link -->
-            <p class="text-center">
+            <p class="text-center small">
                 <a href="../customer/forgot-password.php">Forgot password?</a>
             </p>
 

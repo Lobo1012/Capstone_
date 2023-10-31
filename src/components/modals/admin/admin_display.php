@@ -8,25 +8,23 @@
             <div class="modal-body text-center">
                 <img class="img-fluid mt-3 rounded-sm" src="../assets/image/profile.jpg" width="150px" height="150px">
             </div>
-            
+
             <!-- Details -->
             <div class="modal-body">
-                <div class="container-fluid">
-                    <dl>
-                        <dt class="text-muted h6">Username</dt>
-                        <dd id="display_username" class="small"></dd>
-                        <dt class="text-muted h6" class="small">Email</dt>
-                        <dd id="display_email" class="small"></dd>
-                        <dt class="text-muted h6" class="small">Contact Number</dt>
-                        <dd id="display_phone" class="small"></dd>
-                        <dt class="text-muted h6" class="small">Role</dt>
-                        <dd id="display_role" class="small"></dd>
-                        <dt class="text-muted h6" class="small">Status</dt>
-                        <dd id="display_status" class="small"></dd>
-                    </dl>
-                </div>
+                <dl class="row">
+                    <dt class="col-sm-3">Username: </dt>
+                    <dd id="display_username" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Email: </dt>
+                    <dd id="display_email" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Contact No: </dt>
+                    <dd id="display_phone" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Role: </dt>
+                    <dd id="display_role" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Status: </dt>
+                    <dd id="display_status" class="col-sm-9 font-weight-normal"></dd>
+                </dl>
             </div>
-            
+
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>

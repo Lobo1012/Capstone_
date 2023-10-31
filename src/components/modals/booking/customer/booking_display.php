@@ -8,32 +8,31 @@
 
             <!-- Booking details -->
             <div class="modal-body">
-                <div class="container-fluid">
-                    <dl>
-                        <dt class="text-muted">Event Name</dt>
-                        <dd id="display_event_name" class="fw-bold fs-4"></dd>
-                        <dt class="text-muted">Event Type</dt>
-                        <dd id="display_event_type"></dd>
-                        <dt class="text-muted">Organization</dt>
-                        <dd id="display_organization"></dd>
-                        <dt class="text-muted">Description</dt>
-                        <dd id="display_discription"></dd>
-                        <dt class="text-muted">Venue Name</dt>
-                        <dd id="display_venue_name"></dd>
-                        <dt class="text-muted">Equipments</dt>
-                        <dd id="display_equipments"></dd>
-                        <dt class="text-muted">Event Started</dt>
-                        <dd id="display_event_started"></dd>
-                        <dt class="text-muted">Event Ended</dt>
-                        <dd id="display_event_ended"></dd>
-                    </dl>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <!-- Close button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <dl class="row h6">
+                    <dt class="col-sm-3">Event Name: </dt>
+                    <dd id="display_event_name" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Event Type: </dt>
+                    <dd id="display_event_type" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Organization: </dt>
+                    <dd id="display_organization" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Description: </dt>
+                    <dd id="display_discription" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Venue Name: </dt>
+                    <dd id="display_venue_name" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Equipments: </dt>
+                    <dd id="display_equipments" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Event Started: </dt>
+                    <dd id="display_event_started" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Event Ended: </dt>
+                    <dd id="display_event_ended" class="col-sm-9 font-weight-normal"></dd>
+                </dl>
             </div>
         </div>
+
+        <div class="modal-footer">
+            <!-- Close button -->
+            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+        </div>
     </div>
+</div>
 </div>
