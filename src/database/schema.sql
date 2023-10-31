@@ -161,9 +161,8 @@ CREATE TABLE eventTypes (
 -- This table stores information about the different types of equipment that can be rented for events.
 CREATE TABLE equipments (
   equipment_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  equipment_name VARCHAR(100) UNIQUE NOT NULL,
-  image VARCHAR(250),
-  price DECIMAL(10,2),
+  name VARCHAR(100) UNIQUE NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -212,6 +211,15 @@ CREATE TABLE payment_status (
   paymentStatus VARCHAR(100) UNIQUE NOT NULL
 );
 
+CREATE TABLE equipment_images (
+  id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+  equipment_image_id INT NULL,
+  image_file_name VARCHAR(255) NULL,
+  image_file_size INT NULL, 
+  image_content_type VARCHAR(255) NULL,
+  image_updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (equipment_image_id) REFERENCES equipments(equipment_id)
+);
 
 -- Table Foreign Keys
 
@@ -243,14 +251,12 @@ ALTER TABLE `schedule`
 ADD CONSTRAINT FK_BookingID
 FOREIGN KEY (`booking_id`) REFERENCES `bookings`(`booking_id`);
 
-
 -- Admin Account --
 -- Username: admin
 -- Password: Admin.2023
 
 INSERT INTO `admin` (`admin_id`, `username`, `email`, `phone`, `password`, `created_at`) VALUES
 (1, 'admin', 'adminemail@gmail.com', '09596959669', '$2y$12$ibWgcqjQTaeEswb8bbmljOJSwaNIYiu57QxvrHag7y2S50z4vidyK', '2023-09-28 12:22:51');
-
 
 INSERT INTO `payment_types` (`paymentType`)
 VALUES 
@@ -261,5 +267,3 @@ INSERT INTO `payment_status` (`paymentStatus`)
 VALUES ('Paid in full'),
 ('Partially paid'),
 ('Unpaid');
-
-

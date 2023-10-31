@@ -13,22 +13,22 @@
 
                     <!-- Equipment name -->
                     <div class="form-group">
-                        <label class="h6"> Equipments </label>
-                        <input type="text" name="equipment" id="equipment_name" class="form-control" placeholder="Equipment name">
+                        <label class="h6" for="equipment_name">Equipments</label>
+                        <input type="text" name="equipment" id="equipment_name_" class="form-control" placeholder="Equipment name">
                     </div>
 
                     <!-- Equipment Price -->
                     <div class="form-group">
-                        <label class="h6"> Equipments </label>
-                        <input type="number" name="price" id="equipment_price" class="form-control" placeholder="Enter Price">
+                        <label class="h6" for="equipment_price">Price</label>
+                        <input type="number" name="price" id="equipment_price_" class="form-control" placeholder="Enter Price">
                     </div>
 
                     <!-- Equipment Photo -->
                     <div class="form-group">
-                        <label class="h6"> Equipment Photo </label>
+                        <label class="h6" for="customFile">Equipment Photo</label>
                         <div class="custom-file">
                             <input type="file" class="custom-file-input" id="customFile">
-                            <label class="custom-file-label" for="customFile">Choose file</label>
+                            <label class="custom-file-label" for="customFile">Select Photo</label>
                         </div>
                     </div>
                 </form>

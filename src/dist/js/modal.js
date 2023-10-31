@@ -178,15 +178,14 @@ function getEvent_typeRow(id) {
 }
 });
 
-// Equipment Function jQuery //
+// Equipment Function jQuery
 $(function() {
-
-    // Add Equipment //
+    // Add Equipment
     $(document).on('click', '#addEquipmentBtn', function () {
         $('#addEquipment_modal').modal('show');
     });
 
-    // Edit Equipment //
+    // Edit Equipment
     $(document).on('click', '.editEquipmentbtn', function(e) {
         e.preventDefault();
         $('#editEquipment_modal').modal('show');
@@ -194,7 +193,7 @@ $(function() {
         getEquipmentsRow(id);
     });
 
-    // Delete Equipment //
+    // Delete Equipment
     $(document).on('click', '.deleteEquipmentbtn', function(e) {
         e.preventDefault();
         $('#deleteEquipment_modal').modal('show');
@@ -212,8 +211,14 @@ $(function() {
             dataType: 'json',
             success: function(response) {
                 $('.id').val(response.equipment_id);
-                $('#equipment_name').val(response.equipment_name);
+                // Edit display
+                $('#equipment_name').val(response.name);
                 $('#equipment_price').val(response.price);
+                $('#equipment_image').val(response.image);
+                // Datatable display
+                $('#equipment_id_').text(response.equipment_id);
+                $('#equipment_name_').text(response.name);
+                $('#equipment_price_').text(response.price);
             }
         });
     }

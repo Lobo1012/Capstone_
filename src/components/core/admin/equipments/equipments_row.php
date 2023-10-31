@@ -12,14 +12,13 @@ if (isset($_POST['id'])) {
         $stmt->bindParam(':equipment_id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
-
         $row = $stmt->fetch();
 
         if (!$row) {
             throw new Exception('Equipment not found.');
         }
 
-        echo json_encode($row);
+        echo htmlspecialchars(json_encode($row));
     } catch (Exception $e) {
         echo json_encode([
             'error' => $e->getMessage()

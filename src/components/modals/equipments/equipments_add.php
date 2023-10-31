@@ -3,37 +3,37 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="addEquipmenttype"><b> Add Equipment</b></h4>
+                <h4 class="modal-title" id="addEquipmenttype"><b>Add Equipment</b></h4>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/equipments/equipments_create.php" id="equipment_create" method="POST">
+                <form action="../components/core/admin/equipments/equipments_create.php" id="equipment_create" method="POST" enctype="multipart/form-data">
                     <!-- Equipment name -->
                     <div class="form-group">
-                        <label class="h6"> Equipments </label>
-                        <input type="text" name="equipment" id="equipment" class="form-control" placeholder="Equipment name">
+                        <label for="equipment">Equipment Name</label>
+                        <input type="text" name="equipment" id="equipment" class="form-control" required>
                     </div>
 
                     <!-- Equipment Price -->
                     <div class="form-group">
-                        <label class="h6"> Price </label>
-                        <input type="number" name="price" id="price" class="form-control" placeholder="Enter Price">
+                        <label for="price">Equipment Price</label>
+                        <input type="number" name="price" id="price" class="form-control" required>
                     </div>
 
                     <!-- Equipment Photo -->
                     <div class="form-group">
-                        <label class="h6">Equipment Photo</label>
+                        <label for="file">Equipment Photo</label>
                         <div class="custom-file">
-                            <input type="file" class="custom-file-input" id="customFile">
-                            <label class="custom-file-label" for="customFile">Choose file</label>
+                            <input type="file" name="image"  id="file" class="form-control custom-file-input" required>
+                            <label class="custom-file-label" for="file">Select Photo</label>
                         </div>
                     </div>
-                </form>               
+                </form>
             </div>
                     
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal"> Close</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Create button -->
                 <button name="addequipment" class="btn btn-primary btn-sm" form="equipment_create">Create</button>
             </div>

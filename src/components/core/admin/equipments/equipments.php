@@ -3,26 +3,67 @@
 declare(strict_types=1);
 
 /**
- * Create a equipment name.
- * 
- * @param object $pdo The database connection.
- * @param string $name The equipment name input.
+ * Create a new equipment record in the database.
  *
- * @return bool Returns true if the equipment name creation is successful, otherwise false.
- * @throws Exception If there was an error querying the database.
+ * @param object $pdo The database connection.
+ * @param string $equipment The name of the equipment.
+ * @param float $price The price of the equipment.
+ * @param array $file The path to the equipment's image.
+ *
+ * @return bool True if the equipment was successfully created, false otherwise.
+ * @throws Exception If there was an error during the database operation.
  */
-function createEquipmentName(object $pdo, string $equipment_name, $equipment_price): bool {
+function createEquipment(object $pdo, string $equipment, float $price, array $image): bool {
     try {
-        $stmt = $pdo->prepare('INSERT INTO equipments (equipment_name, price) VALUES (:equipment_name, :price);');
-        $stmt->bindParam(':equipment_name', $equipment_name, PDO::PARAM_STR);
-        $stmt->bindParam(':price', $equipment_price, PDO::PARAM_STR);
-        
-        if ($stmt->execute()) {
-            return true;
+        $pdo->beginTransaction();
+
+        $insert_equipment_query = <<<'SQL'
+            INSERT INTO equipments (name, price)
+            VALUES (:name, :price);
+        SQL;
+
+        $stmt = $pdo->prepare($insert_equipment_query);
+        $stmt->bindParam(':name', $equipment, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $price, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $equipment_id = $pdo->lastInsertId();
+
+        $file_name = $image['name'];
+        $file_type = $image['type'];
+        $file_size = $image['size'];
+
+        $unique_name = uniqid() . '.' . pathinfo($file_name, PATHINFO_EXTENSION);
+        $upload_folder = '../../../../uploads/equipments'; // folder path
+        $equipments_folder = $upload_folder . '/' . $equipment_id;
+
+        if (!file_exists($equipments_folder)) {
+            mkdir($equipments_folder, 0755, true);
         }
-        return false;
+
+        $image_path = $equipments_folder . '/' . $unique_name;
+
+        if (move_uploaded_file($image['tmp_name'], $image_path)) {
+            $insert_image_query = <<<'SQL'
+                INSERT INTO equipment_images (equipment_image_id, image_file_name, image_file_size, image_content_type)
+                VALUES (:id, :name, :size, :type);
+            SQL;
+
+            $stmt = $pdo->prepare($insert_image_query);
+            $stmt->bindParam(':id', $equipment_id, PDO::PARAM_INT);
+            $stmt->bindParam(':name', $unique_name, PDO::PARAM_STR);
+            $stmt->bindParam(':size', $file_size, PDO::PARAM_INT);
+            $stmt->bindParam(':type', $file_type, PDO::PARAM_STR);
+            $stmt->execute();
+        } else {
+            return false;
+        }
+
+        $pdo->commit();
+        return true;
     } catch (Exception $e) {
-        throw new Exception('Create Equipment Query Failed. Error: ' . $e->getMessage());
+        $pdo->rollBack();
+        throw new Exception('Create equipment query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -42,10 +83,21 @@ function displayEquipmentNames(object $pdo): array {
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Fetch Equipment Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch equipment query failed. Error: ' . $e->getMessage());
     }
 }
 
+function displayEquipmentPhotos(object $pdo): array {
+    try {
+        $query = 'SELECT * FROM equipment_images;';
+        $stmt = $pdo->prepare($query);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        throw new Exception('Fetch equipment images query failed. Error: ' . $e->getMessage());
+    }
+}
 
 /**
  * Update a equipment name.
@@ -65,16 +117,13 @@ function updateEquipment(object $pdo, int $id, string $equipment_name, string $e
         $stmt->bindParam(':price', $equipment_price, PDO::PARAM_STR);
 
         if ($stmt->execute()) {
-            $_SESSION['equipment-success-msg'] =  'The name of Equipment number '.$id.'  has been updated successfully.';
             return true;
         }
-
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update Equipment Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Update equipment query failed. Error: ' . $e->getMessage());
     }
 }
-
 
 /**
  * Delete the equipment name.
@@ -85,7 +134,7 @@ function updateEquipment(object $pdo, int $id, string $equipment_name, string $e
  * @return string Returns true if the equipment is deleted successfully, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function deleteEquipmentName(object $pdo, string $equipment_id): bool {
+function deleteEquipment(object $pdo, string $equipment_id): bool {
     try {
         $query = 'DELETE FROM equipments WHERE equipment_id = :equipment_id;';
         $stmt = $pdo->prepare($query);
@@ -93,12 +142,11 @@ function deleteEquipmentName(object $pdo, string $equipment_id): bool {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            $_SESSION['equipment-success-msg'] =  'The Equipment number '.$equipment_id.' has been deleted successfully.';
             return true;
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Delete Equipment Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Delete equipment query failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -115,5 +163,3 @@ function displayEquipmentOptions(object $pdo): void {
         echo '<option value="' . htmlspecialchars($equipment['equipment_name']) . '" data-price="' . htmlspecialchars($equipment['price']) . '">' . htmlspecialchars(ucfirst($equipment['equipment_name'])) . '</option>';
     }
 }
-
-
