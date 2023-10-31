@@ -48,7 +48,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6">Select Venue</label>
-                                <select name="venue_name" class="form-select" id="venue">
+                                <select name="venue_name" class="form-select" id="request_venue">
                                     <option value="">None</option>
                                     <?php displayVenueOptions($pdo) ?>
                                 </select>
