@@ -31,12 +31,12 @@
 
                     <!-- Description -->
                     <div class="form-group">
-                        <label> Description</label>
+                        <label class="h6" > Description</label>
                         <textarea type="text" name="description" class="form-control" id="description"></textarea>
                     </div>
 
                     <div class="form-group">
-                        <label>Event Type</label>
+                        <label class="h6" >Event Type</label>
                             <select name="event_type" class="form-select" id="event_type">
                                 <option value="">None</option>
                                 <?php displayOptions($pdo) ?>
@@ -56,7 +56,7 @@
                         </div>
                         <div class="col">
                             <div class="mb-2">
-                                <label>Venue Price</label>
+                                <label class="h6" >Venue Price</label>
                                 <input type="text" name="venue_price" class="form-control" id="venue_price" readonly>
                             </div>
                         </div>
