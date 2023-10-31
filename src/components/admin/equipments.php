@@ -43,7 +43,7 @@
                                     <th>Id</th>
                                     <th>Equipment</th>
                                     <th>Price</th>
-                                    <th>Image</th>
+                                    <th>Photo</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
