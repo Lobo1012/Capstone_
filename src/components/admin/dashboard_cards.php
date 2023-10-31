@@ -43,7 +43,7 @@
                     <div class="icon">
                         <i class="bi bi-clock-fill"></i>
                     </div>
-                    <a href="#" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../admin/calendar.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- User accounts -->
@@ -56,7 +56,7 @@
                     <div class="icon">
                         <i class="bi bi-people-fill"></i>
                     </div>
-                    <a href="#" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../admin/customer-account.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- Approved -->
