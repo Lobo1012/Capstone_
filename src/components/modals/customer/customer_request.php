@@ -16,7 +16,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6"> Event Name</label>
-                                <input type="text" name="event_name" class="form-control" id="event">
+                                <input type="text" name="event_name" class="form-control" id="event" required>
                             </div>
                         </div>
 
@@ -24,7 +24,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6"> Organization</label>
-                                <input type="text" name="organization" class="form-control" id="organization">
+                                <input type="text" name="organization" class="form-control" id="organization" required>
                             </div>
                         </div>      
                     </div>
@@ -32,12 +32,12 @@
                     <!-- Description -->
                     <div class="form-group">
                         <label class="h6" > Description</label>
-                        <textarea type="text" name="description" class="form-control" id="description"></textarea>
+                        <textarea type="text" name="description" class="form-control" id="description" required></textarea>
                     </div>
 
                     <div class="form-group">
                         <label class="h6" >Event Type</label>
-                            <select name="event_type" class="form-select" id="event_type">
+                            <select name="event_type" class="form-select" id="event_type" required>
                                 <option value="">None</option>
                                 <?php displayOptions($pdo) ?>
                             </select>
@@ -48,7 +48,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6">Select Venue</label>
-                                <select name="venue_name" class="form-select" id="request_venue">
+                                <select name="venue_name" class="form-select" id="request_venue" required>
                                     <option value="">None</option>
                                     <?php displayVenueOptions($pdo) ?>
                                 </select>
@@ -56,7 +56,7 @@
                         </div>
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" >Venue Price</label>
+                                <label class="h6" >Venue Rate/hour.</label>
                                 <input type="text" name="venue_price" class="form-control" id="venue_price" readonly>
                             </div>
                         </div>
@@ -66,7 +66,7 @@
                     <div class="form-group">
                         <label class="h6">Event Started</label>
                         <div class="input-group" id="event_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                            <input id="event_started" name="event_started" type="datetime-local" class="form-control" data-td-target="#event_started"/>
+                            <input id="event_started" name="event_started" type="datetime-local" class="form-control" data-td-target="#event_started" required/>
                         </div>
                     </div>
 
@@ -74,7 +74,7 @@
                     <div class="form-group">
                         <label class="h6">Event Ended</label>
                         <div class="input-group" id="event_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                            <input id="event_ended" name="event_ended" type="datetime-local" class="form-control" data-td-target="#event_ended"/>
+                            <input id="event_ended" name="event_ended" type="datetime-local" class="form-control" data-td-target="#event_ended" required/>
                         </div>
                     </div>
 

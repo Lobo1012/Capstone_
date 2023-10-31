@@ -33,7 +33,11 @@ function approvalValidate(
         return $description_error;
     } elseif ($date_time_error = validateApprovalTime($pdo ,$event_started, $event_ended)) {
         return $date_time_error;
-    } elseif ($request_error = hasDepartmentMadeRequestInPast24Hours($pdo, $department_id)) {
+    } elseif ($dept_time_error = validateTimeInDeptRequests($pdo, $event_started, $event_ended)) {
+        return $dept_time_error;
+    } elseif ($customer_time_error = validateTimeInCustomerRequests($pdo, $event_started, $event_ended)) {
+        return $customer_time_error;
+    }elseif ($request_error = hasDepartmentMadeRequestInPast24Hours($pdo, $department_id)) {
         return $request_error;
     }
     return '';
@@ -147,7 +151,44 @@ function validateApprovalTime($pdo, $event_started, $event_ended): string {
     $results = $stmt->fetchAll();
 
     if (!empty($results)) {
-        return 'The event time conflicts with another event.';
+        return "I'm sorry, but the event time you requested conflicts with an upcoming event.";
+    }
+
+    return '';
+}
+function validateTimeInDeptRequests($pdo, $event_started, $event_ended): string {
+
+    // Check for conflicts with existing events.
+    $sql = "SELECT event_started, event_ended FROM department_requests WHERE
+            (event_started <= :event_ended AND event_ended >= :event_started) OR
+            (event_started >= :event_started AND event_ended <= :event_ended)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':event_started', $event_started);
+    $stmt->bindParam(':event_ended', $event_ended);
+    $stmt->execute();
+    $results = $stmt->fetchAll();
+
+    if (!empty($results)) {
+        return 'The event time you selected conflicts with other requests.';
+    }
+
+    return '';
+}
+
+function validateTimeInCustomerRequests($pdo, $event_started, $event_ended): string {
+
+    // Check for conflicts with existing events.
+    $sql = "SELECT event_started, event_ended FROM customer_requests WHERE
+            (event_started <= :event_ended AND event_ended >= :event_started) OR
+            (event_started >= :event_started AND event_ended <= :event_ended)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':event_started', $event_started);
+    $stmt->bindParam(':event_ended', $event_ended);
+    $stmt->execute();
+    $results = $stmt->fetchAll();
+
+    if (!empty($results)) {
+        return 'The event time you selected conflicts with other requests.';
     }
 
     return '';
