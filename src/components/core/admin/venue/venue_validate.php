@@ -3,49 +3,15 @@
 declare(strict_types=1);
 
 /**
- * Validate all venue inputs.
- * 
- * @param object $pdo The database connection.
- * @param string $venue The venue name input.
- *
- * @return string An error messages for the methods, otherwise empty string.
- */
-function venueValidate(object $pdo, string $id, string $venue): string {
-    if ($inputs_error = validateVenueEmptyFields($venue)) {
-        return $inputs_error;
-    } elseif ($venue_error = checkVenueDuplicate($pdo, $id, $venue)) {
-        return $venue_error;
-    }
-    return '';
-}
-
-/**
- * Validate venue creation.
- * 
- * @param object $pdo The database connection.
- * @param string $venue The venue name input.
- *
- * @return string An error messages for the methods, otherwise empty string.
- */
-function venueCreateValidate(object $pdo, string $venue_name): string {
-    if ($inputs_error = validateVenueEmptyFields($venue_name)) {
-        return $inputs_error;
-    } elseif ($venue_error = checkCreateVenueDuplicate($pdo, $venue_name)) {
-        return $venue_error;
-    }
-    return '';
-}
-
-/**
  * Validate input fields.
  * 
  * @param string $venue_name The venue name input.
  *
  * @return string An error message if there is an empty inputs, otherwise empty string.
  */
-function validateVenueEmptyFields(string $venue): string {
-    if (empty($venue)) {
-        return 'Venue name field is required.';
+function validateFields(string $venue, float $price): string {
+    if (empty($venue) || $price === 0) {
+        return 'All fields are required.';
     }
     return '';
 }
@@ -59,14 +25,14 @@ function validateVenueEmptyFields(string $venue): string {
  * @return string An error message if the venue name is already exist, otherwise empty string.
  * @throws Exception If there was an error querying the database.
  */
-function checkVenueDuplicate(object $pdo, string $id, string $venue): string {   
+function validateUpdateEmail(object $pdo, string $id, string $venue): string {   
     try {
         $stmt = $pdo->prepare('SELECT * FROM venues WHERE venue_name = :venue_name AND venue_name != :venue_name;');
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'Venue name ID ' . $id . ' update failed: already exists.';
+            return 'Venue ID ' . $id . ' update failed: already exists.';
         }
         return '';
     } catch (Exception $e) {
@@ -74,17 +40,35 @@ function checkVenueDuplicate(object $pdo, string $id, string $venue): string {
     }
 }
 
-function checkCreateVenueDuplicate(object $pdo, string $venue): string {   
+function validateCreateEmail(object $pdo, string $venue): string {   
     try {
         $stmt = $pdo->prepare('SELECT * FROM venues WHERE venue_name = :venue_name AND venue_name != :venue_name;');
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'Venue name '.$venue.' is already exists.';
+            return 'Venue '.$venue.' is already exists.';
         }
         return '';
     } catch (Exception $e) {
         throw new Exception('Check venue name query failed. Error: ' . $e->getMessage());
     }
+}
+
+/**
+ * Validates the price.
+ * 
+ * @param float $price The price to validate.
+ * 
+ * @return string An error message if the price is invalid, or an empty string if the price is valid.
+ */
+function validatePrice(float $price): string {
+    if (!is_numeric($price)) {
+        return 'The price must be a number.';
+    } elseif ($price < 0) {
+        return 'The price cannot be negative.';
+    } elseif (abs($price) < 0.00001) {
+        return 'The price cannot be zero.';
+    }
+    return '';
 }

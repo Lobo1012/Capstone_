@@ -126,7 +126,8 @@ $(function() {
                 success: function(response) {
                     $('.id').val(response.venue_id);
                     $('#venueName').val(response.venue_name);
-                    
+                    $('#venuePrice').val(response.price);
+                    $('#venue_name_').text(response.venue_name);
                 },
                 error(error) {
                     console.log(error);

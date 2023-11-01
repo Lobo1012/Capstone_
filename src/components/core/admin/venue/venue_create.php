@@ -8,28 +8,23 @@ require_once __DIR__ . '/venue.php';
 
 // Register venue form handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $venue_name = $_POST['venue_name'];
-    $price = $_POST['price'];
+    $venue = $_POST['venue_name'];
+    $price = (float)$_POST['price'];
 
-    // Validate venue input and check for venue creation errors.
-    $error = venueCreateValidate($pdo, $venue_name);
+    if ($error = validateFields($venue, $price)) {
+        redirectWithMessage('data_error', $error, '../../../../admin/manage_venue.php');
+    }
 
-    if ($error > 0) {
-        // Redirect to the venue creation page with an error message.
-        redirectWithMessage('data_error', strval($error), '../../../../admin/manage_venue.php');
-    } else {
-        try {
-            // Attempt to add the venue if validation passes.
-            $success = createVenueName($pdo, $venue_name, $price);
-            
-            if ($success === true) {
-                // Redirect to the manage venue page after successful venue creation.
-                redirectWithMessage('data_success', 'New Venue "'.$venue_name.'" has been created successfully!', '../../../../admin/manage_venue.php');
-            }
-        } catch(Exception $e) {
-            // throw and error message if venue creation fails.
-            throw new Exception('Create Venue Failed. Error: ' . $e->getMessage());
-        }
+    if ($error = validateCreateEmail($pdo, $venue)) {
+        redirectWithMessage('data_error', $error, '../../../../admin/manage_venue.php');
+    }
+
+    if ($error = validatePrice($price)) {
+        redirectWithMessage('data_error', $error, '../../../../admin/manage_venue.php');
+    }
+        
+    if (createVenue($pdo, $venue, $price)) {
+        redirectWithMessage('data_success', 'New Venue '.$venue.' added successfully!', '../../../../admin/manage_venue.php');
     }
 
     // Close the database connection.

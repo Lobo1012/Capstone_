@@ -6,15 +6,15 @@ declare(strict_types=1);
  * Create a venue name.
  * 
  * @param object $pdo The database connection.
- * @param string $venue_name The venue name input.
+ * @param string $venue The venue name input.
  *
  * @return bool Returns true if the venue name creation is successful, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function createVenueName(object $pdo, string $venue_name, string $price): bool {
+function createVenue(object $pdo, string $venue, string $price): bool {
     try {
         $stmt = $pdo->prepare('INSERT INTO venues (venue_name, price) VALUES (:venue_name, :price);');
-        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_STR);
         
         if ($stmt->execute()) {
@@ -78,16 +78,16 @@ function updateVenue(object $pdo, int $id, string $venue_name, string $price): b
  * Delete the venue name.
  *
  * @param object $pdo The database connection.
- * @param int $venue_id The venue ID.
+ * @param int $id The venue ID.
  * 
  * @return string Returns true if the venue is deleted successfully, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
-function deleteVenueName(object $pdo, string $venue_id): bool {
+function deleteVenueName(object $pdo, string $id): bool {
     try {
         $query = 'DELETE FROM venues WHERE venue_id = :venue_id;';
         $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':venue_id', $venue_id, PDO::PARAM_INT);
+        $stmt->bindParam(':venue_id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {

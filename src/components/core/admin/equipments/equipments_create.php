@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
     }
         
-    if ($success =  createEquipment($pdo, $equipment, $price, $image)) {
+    if (createEquipment($pdo, $equipment, $price, $image)) {
         redirectWithMessage('data_success', 'New equipment '.$equipment.' added successfully!', '../../../../admin/equipments.php');
     }
 
