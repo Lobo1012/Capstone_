@@ -41,13 +41,6 @@
                             <div class="mb-2">
                                 <label class="h6">Multiple</label>
                                     <select multiple data-placeholder="Choose equipment" data-allow-clear="1" id="equipment">
-                                        <option>Alabama</option>
-                                        <option>Alaska</option>
-                                        <option>California</option>
-                                        <option>Delaware</option>
-                                        <option>Tennessee</option>
-                                        <option>Texas</option>
-                                        <option>Washington</option>
                                     </select>
                                 </div>
                             </div>

@@ -874,6 +874,14 @@ $(function() {
             var id = $(this).data('id');
             getCustomerBookingRow(id);
         });
+
+        // Edit Payments Modal
+        $(document).on('click', '.booking-pay', function(e) {
+            e.preventDefault();
+            $('#customerBookPayModal').modal('show');
+            var id = $(this).data('id');
+            getCustomerBookingRow(id);
+        });
     
         // Confirm Customer Booking Modal
         $(document).on('click', '.booking-pay', function(e) {

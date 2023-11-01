@@ -66,7 +66,7 @@
                     <div class="form-group">
                         <label class="h6">Equipments</label>
                             <input id="equipments_" name="equipment" class="form-control" readonly>
-                    </div>
+                        </div>
 
                     <div class="row">
                         <div class="col">
@@ -80,7 +80,6 @@
                     <div class="form-group">
                         <label class="h6" >Payment Options</label>
                             <select name="payment_option" class="form-select" id="payment_option" required>
-                                <option value="">None</option>
                             </select>
                         </div>
                     </form>
@@ -90,7 +89,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- book button -->
-                <button class="btn btn-primary btn-sm" form="bookedit-form">Update</button>
+                <button class="btn btn-primary btn-sm" form="bookedit-form">Pay now</button>
             </div>
         </div>
     </div>

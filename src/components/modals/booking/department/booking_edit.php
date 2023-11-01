@@ -41,8 +41,7 @@
                     <!-- Equipments Multiple Select -->
                     <div class="form-group">
                         <label class="h6">Update Equipments</label>
-                            <select class="select2bs4" name="equipments[]" multiple="multiple"  >
-                            <option value="" >None</option>
+                            <select class="select2bs4" name="equipments[]" multiple="multiple">
                                 <?php displayEquipmentOptions($pdo) ?>
                             </select>
                         </select>

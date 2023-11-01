@@ -71,14 +71,11 @@
 
                     <!-- Equipments Multiple Select -->
                     <div class="form-group">
-                    <div class="form-group">
                         <label class="h6">Equipments</label>
-                            <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments" >
-                            <option value="">None</option>
+                            <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments">
                                 <?php displayEquipmentOptions($pdo) ?>
                             </select>
                         </select>
-                    </div>
                     </div>
 
                     <!-- Date started -->
