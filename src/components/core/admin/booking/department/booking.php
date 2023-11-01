@@ -68,15 +68,16 @@ function deleteApproveToken($pdo, int $departmentRequest_id) {
     }
 }
 
-function createBookingSchedule($pdo, $booking_id, $event_name, 
-    $organization, $description, $event_type, $venue_name, 
-    $event_started, $event_ended, $booked_by, $role) {
+function createBookingSchedule($pdo, $booking_id, $event_name,
+    $organization, $description, $event_type, $venue_name,
+    $event_started, $event_ended, $booked_by, $role): bool {
+
     // Prepare the SQL query
-    $sql = "INSERT INTO schedule (booking_id, event_name, 
-        organization, description, event_type, venue_name, 
-        event_started, event_ended, bookedBy, role) 
-        VALUES (:booking_id, :event_name, :organization, 
-        :description, :event_type, :venue_name, :event_started, 
+    $sql = "INSERT INTO schedule (booking_id, event_name,
+        organization, description, event_type, venue_name,
+        event_started, event_ended, bookedBy, role)
+        VALUES (:booking_id, :event_name, :organization,
+        :description, :event_type, :venue_name, :event_started,
         :event_ended, :bookedBy, :role)";
 
     // Create a prepared statement
@@ -94,12 +95,27 @@ function createBookingSchedule($pdo, $booking_id, $event_name,
     $stmt->bindParam(':bookedBy', $booked_by, PDO::PARAM_STR);
     $stmt->bindParam(':role', $role, PDO::PARAM_STR);
 
-    // Execute the statement
-    $stmt->execute();
+    // Try to execute the statement
+    try {
+        $stmt->execute();
+        $status = 'scheduled';
 
-    // Return the number of rows affected
-    return $stmt->rowCount();
+        // Update the status of the booking to 'scheduled'
+        $update_query = "UPDATE bookings SET status = :status WHERE booking_id = :booking_id";
+        $update_stmt = $pdo->prepare($update_query);
+        $update_stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $update_stmt->execute();
+
+        return true;
+    } catch (Exception $e) {
+        // Catch any exceptions that are thrown
+        return false;
+    }
 }
+
+
+
 
 
 function updateBookingEquipment(object $pdo, int $id, string $serializedEquipments): bool {
@@ -165,14 +181,17 @@ function displayBookings(object $pdo): array {
     }
 }
 
+
 function getDepartmentBookingById(object $pdo): array {
+    $status = 'pending';
     $department_id = $_SESSION['department_id'];
     
     try {
-        $get_query = 'SELECT * FROM bookings WHERE department_id = :department_id;';
+        $get_query = 'SELECT * FROM bookings WHERE department_id = :department_id AND status = :status;';
     
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $get_success = $get_stmt->execute();
 
         if ($get_success) {

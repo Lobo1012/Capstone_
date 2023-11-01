@@ -10,9 +10,8 @@
                 <form action="../components/core/admin/booking/department/booking_confirm.php" id="confirm-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="booking_id" class="id">
-                    <input type="hidden" name="venue_name"  id="venueName" >
-                    <input type="hidden" name="equipments"  id="equipments" >
-                    <input type="hidden" name="event_name"  id="eventName" >
+                    <input type="hidden" name="venue_name"  id="venueNameConfirm" >
+                    <input type="hidden" name="event_name"  id="eventNameConfirm" >
                     <input type="hidden" name="eventType"  id="event_type" >
                     <input type="hidden" name="organization"  id="org" >
                     <input type="hidden" name="description"  id="description" >

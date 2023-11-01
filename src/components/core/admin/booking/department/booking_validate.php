@@ -4,13 +4,15 @@ declare(strict_types=1);
 
 function scheduleValidate($pdo, $booking_id, $event_started, $event_ended) {
   // Prepare the SQL query
-  $sql = "SELECT * FROM schedule WHERE booking_id = :booking_id AND event_started = :event_started AND event_ended = :event_ended";
+  $sql = "SELECT event_started, event_ended FROM schedule WHERE
+  (event_started <= :event_ended AND event_ended >= :event_started) OR
+  (event_started >= :event_started AND event_ended <= :event_ended)";
 
   // Create a prepared statement
   $stmt = $pdo->prepare($sql);
 
   // Bind the parameters
-  $stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+  // $stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
   $stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
   $stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
 

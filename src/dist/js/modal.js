@@ -830,8 +830,10 @@ $(function() {
                 $('.id').val(response.booking_id);
                 $('#requestID').val(response.deptRequest_id);
                 $('#venueName').val(response.venue_name);
+                $('#venueNameConfirm').val(response.venue_name);
                 $('#equipments').val(response.equipments);
                 $('#eventName').val(response.event_name);
+                $('#eventNameConfirm').val(response.event_name);
                 $('#event_type').val(response.event_type);
                 $('#org').val(response.organization);
                 $('#description').val(response.description);

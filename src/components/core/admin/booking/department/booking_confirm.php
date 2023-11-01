@@ -32,12 +32,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $success = createBookingSchedule($pdo, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $booked_by, $role );
 
             if ($success === true) {
-                redirectWithMessage('data_success', 'Request Sent!', '../../../../../department/booking.php');
+                redirectWithMessage('data_success', 'Your booking is succesfully scheduled. You can wait until it starts.', '../../../../../department/booking.php');
+            }else{
+                redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../department/booking.php');
             }
         } catch(Exception $e) {
             // throw and error message if the request fails.
             throw new Exception('Department user request failed. Error: ' . $e->getMessage());
-            redirectWithMessage('data_error', 'Error!', '../../../../../department/booking.php');
         }
     }
 

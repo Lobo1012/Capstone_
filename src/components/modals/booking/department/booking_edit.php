@@ -18,7 +18,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6"> Event Name</label>
-                                <input type="text" name="event_name" class="form-control" id="eventname" readonly>
+                                <input type="text" name="event_name" class="form-control" id="eventName" readonly>
                             </div>
                         </div>
 
@@ -27,14 +27,14 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6">Venue</label>
-                                <input type="text" name="venue_name" class="form-control" id="venue" readonly>
+                                <input type="text" name="venue_name" class="form-control" id="venueName" readonly>
                             </div>
                         </div>
                     </div>
                     <!-- Equipments Multiple Select -->
                     <div class="form-group">
                         <label class="h6">Equipments</label>
-                        <input type="text" name="venue_name" class="form-control" id="equipments_" readonly>
+                        <input type="text" name="venue_name" class="form-control" id="equipments" readonly>
                     </div>
 
 

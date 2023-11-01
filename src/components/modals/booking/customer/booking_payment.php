@@ -16,8 +16,8 @@
                     <input type="hidden" name="eventType"  id="event_type" >
                     <input type="hidden" name="organization"  id="org" >
                     <input type="hidden" name="description"  id="description" >
-                    <input type="hidden" name="book_by"  value="<?=$_SESSION['department_name']?>">
-                    <input type="hidden" name="role"  value="<?=$_SESSION['department_role']?>">
+                    <input type="hidden" name="book_by"  value="<?=$_SESSION['customer_name']?>">
+                    <input type="hidden" name="role"  value="<?=$_SESSION['customer_role']?>">
                     <input type="hidden" name="event_start"  id="event_started" >
                     <input type="hidden" name="event_end"  id="event_ended" >
                 </form>
