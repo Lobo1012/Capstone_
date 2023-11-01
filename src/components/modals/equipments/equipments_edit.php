@@ -22,15 +22,6 @@
                         <label class="h6" for="price_">Price</label>
                         <input type="number" name="price" id="price_" class="form-control" placeholder="Enter Price">
                     </div>
-
-                    <!-- Equipment Photo -->
-                    <div class="form-group">
-                        <label class="h6" for="customFile">Equipment Photo</label>
-                        <div class="custom-file">
-                            <input type="file" name="image" class="custom-file-input" id="customFile">
-                            <label class="custom-file-label" for="customFile">Select Photo</label>
-                        </div>
-                    </div>
                 </form>
             </div>
                     

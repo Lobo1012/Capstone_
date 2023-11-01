@@ -32,7 +32,6 @@
                                     <th>Id</th>
                                     <th>Equipment</th>
                                     <th>Price</th>
-                                    <th>Photo</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
@@ -43,13 +42,8 @@
                                         <td><?= htmlspecialchars($equipment['name']) ?></td>
                                         <td><?= htmlspecialchars($equipment['price']) ?></td>
                                         <td>
-                                            <?php foreach (displayEquipmentPhotos($pdo) as $img): ?>
-                                                <img src="<?= '../../src/uploads/equipments/' . htmlspecialchars($equipment['equipment_id']) . '/' . htmlspecialchars($img['image_file_name']) ?>" class="img-fluid rounded-sm" style="cursor:pointer;" width="30px" height="30px" alt="equipment" title="Click to view">
-                                            <?php endforeach; ?>
-                                        </td>
-                                        <td>
-                                            <button class="btn btn-primary btn-sm editEquipmentbtn" data-id="<?= htmlspecialchars($equipment['equipment_id']) ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm deleteEquipmentbtn" data-id="<?= htmlspecialchars($equipment['equipment_id']) ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                            <button class="btn btn-primary btn-sm editEquipmentbtn" data-id="<?= $equipment['equipment_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm deleteEquipmentbtn" data-id="<?= $equipment['equipment_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>

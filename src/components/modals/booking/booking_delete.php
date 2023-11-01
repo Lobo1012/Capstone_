@@ -8,7 +8,7 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/booking/booking_delete.php" id="delete-form" method="POST">
-                    <input type="hidden" name="booking-id" class="id" value="<?= $booking['booking_id'] ?>">
+                    <input type="hidden" name="booking-id" class="id">
                     <input type="hidden" name="event-name" value="<?= $booking['event_name'] ?>">
                     <input type="hidden" name="event-type" value="<?= $booking['event_type'] ?>">
                     <input type="hidden" name="organization" value="<?= $booking['organization'] ?>">

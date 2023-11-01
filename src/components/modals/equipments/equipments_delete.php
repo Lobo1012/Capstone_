@@ -8,7 +8,7 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/equipments/equipments_delete.php" id="delete-form" method="POST">
-                    <input type="hidden" name="delete-id" class="id" value="<?= htmlspecialchars($admin['equipment_id']) ?>">
+                    <input type="hidden" name="delete-id" class="id">
                 </form>
 
                 <h5 class="bold description">Are you sure you want to delete <span id="display_equipment_name"></span>?</h5>

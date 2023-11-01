@@ -8,7 +8,7 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/admin/admin_delete.php" id="delete-form" method="POST">
-                    <input type="hidden" name="delete-id" class="id" value="<?= htmlspecialchars($admin['admin_id']) ?>">
+                    <input type="hidden" name="delete-id" class="id">
                     <input type="hidden" name="username" value="<?= htmlspecialchars($admin['username']) ?>">
                     <input type="hidden" name="email" value="<?= htmlspecialchars($admin['email']) ?>">
                     <input type="hidden" name="phone" value="<?= htmlspecialchars($admin['phone']) ?>">

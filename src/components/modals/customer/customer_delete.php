@@ -12,7 +12,7 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/customer/customer_delete.php" id="delete-form" method="POST">
-                    <input type="hidden" name="delete-id" class="id" value="<?= $customer['customer_id'] ?>">
+                    <input type="hidden" name="delete-id" class="id">
                     <input type="hidden" name="first-name" value="<?= $customer['first_name'] ?>">
                     <input type="hidden" name="last-name" value="<?= $customer['last_name'] ?>">
                     <input type="hidden" name="email" value="<?= $customer['email'] ?>">

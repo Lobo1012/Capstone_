@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/equipments_validate.php';
 require_once __DIR__ . '/equipments.php';
 
-
+// Edit equipment handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_POST['equipment-id'];
     $equipment = $_POST['equipment'];
@@ -16,13 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($error = validatePrice($price)) {
         redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
     }
-
-    if ($error = validateFileUpload($image)) {
-        redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
-    }
         
-    if ($success =  updateEquipment($pdo, $equipment, $price, $image, $id)) {
-        redirectWithMessage('data_success', 'Equipment '.$id.' updated successfully!', '../../../../admin/equipments.php');
+    if ($success =  updateEquipment($pdo, $equipment, $price, $id)) {
+        redirectWithMessage('data_success', 'Equipment ID '.$id.' updated successfully!', '../../../../admin/equipments.php');
     }
 
     // Close the database connection.

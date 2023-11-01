@@ -10,17 +10,12 @@ require_once __DIR__ . '/equipments.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $equipment = $_POST['equipment'];
     $price = (float)$_POST['price'];
-    $image = $_FILES['image'];
 
-    if ($error = validateInputFields($equipment, $price, $image)) {
+    if ($error = validateInputFields($equipment, $price)) {
         redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
     }
 
     if ($error = validateCreateEquipmentName($pdo, $equipment)) {
-        redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
-    }
-
-    if ($error = validateFileUpload($image)) {
         redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
     }
 

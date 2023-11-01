@@ -8,15 +8,12 @@ declare(strict_types=1);
  * @param object $pdo The database connection.
  * @param string $equipment The name of the equipment.
  * @param float $price The price of the equipment.
- * @param array $file The path to the equipment's image.
  *
  * @return bool True if the equipment was successfully created, false otherwise.
  * @throws Exception If there was an error during the database operation.
  */
-function createEquipment(object $pdo, string $equipment, float $price, array $image): bool {
+function createEquipment(object $pdo, string $equipment, float $price): bool {
     try {
-        $pdo->beginTransaction();
-
         $insert_equipment_query = <<<'SQL'
             INSERT INTO equipments (name, price)
             VALUES (:name, :price);
@@ -26,43 +23,8 @@ function createEquipment(object $pdo, string $equipment, float $price, array $im
         $stmt->bindParam(':name', $equipment, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_INT);
         $stmt->execute();
-
-        $equipment_id = $pdo->lastInsertId();
-
-        $file_name = $image['name'];
-        $file_type = $image['type'];
-        $file_size = $image['size'];
-
-        $unique_name = uniqid() . '.' . pathinfo($file_name, PATHINFO_EXTENSION);
-        $upload_folder = '../../../../uploads/equipments'; // folder path
-        $equipments_folder = $upload_folder . '/' . $equipment_id;
-
-        if (!file_exists($equipments_folder)) {
-            mkdir($equipments_folder, 0755, true);
-        }
-
-        $image_path = $equipments_folder . '/' . $unique_name;
-
-        if (move_uploaded_file($image['tmp_name'], $image_path)) {
-            $insert_image_query = <<<'SQL'
-                INSERT INTO equipment_images (equipment_image_id, image_file_name, image_file_size, image_content_type)
-                VALUES (:id, :name, :size, :type);
-            SQL;
-
-            $stmt = $pdo->prepare($insert_image_query);
-            $stmt->bindParam(':id', $equipment_id, PDO::PARAM_INT);
-            $stmt->bindParam(':name', $unique_name, PDO::PARAM_STR);
-            $stmt->bindParam(':size', $file_size, PDO::PARAM_INT);
-            $stmt->bindParam(':type', $file_type, PDO::PARAM_STR);
-            $stmt->execute();
-        } else {
-            return false;
-        }
-
-        $pdo->commit();
         return true;
     } catch (Exception $e) {
-        $pdo->rollBack();
         throw new Exception('Create equipment query failed. Error: ' . $e->getMessage());
     }
 }
@@ -88,26 +50,6 @@ function displayEquipmentNames(object $pdo): array {
 }
 
 /**
- * Displays all equipment photos.
- *
- * @param object $pdo A PDO object.
- * @return array An array of equipment photo data.
- *
- * @throws Exception If the equipment photos could not be fetched.
- */
-function displayEquipmentPhotos(object $pdo): array {
-    try {
-        $query = 'SELECT * FROM equipment_images;';
-        $stmt = $pdo->prepare($query);
-        $stmt->execute();
-
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } catch (Exception $e) {
-        throw new Exception('Fetch equipment images query failed. Error: ' . $e->getMessage());
-    }
-}
-
-/**
  * Creates a new piece of equipment.
  *
  * @param object $pdo A PDO object.
@@ -119,59 +61,21 @@ function displayEquipmentPhotos(object $pdo): array {
  *
  * @throws Exception If the equipment could not be created.
  */
-function updateEquipment(object $pdo, string $equipment, float $price, array $image, int $id): bool {
+function updateEquipment(object $pdo, string $equipment, float $price, int $id): bool {
     try {
-        $pdo->beginTransaction();
-
-        $update_equipment_query = <<<'SQL'
+        $update_query = <<<'SQL'
             UPDATE equipments
             SET name = :name, price = :price
             WHERE equipment_id = :id;
         SQL;
 
-        $stmt = $pdo->prepare($update_equipment_query);
+        $stmt = $pdo->prepare($update_query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->bindParam(':name', $equipment, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_INT);
         $stmt->execute();
-
-        if ($image !== null) {
-            $file_name = $image['name'];
-            $file_type = $image['type'];
-            $file_size = $image['size'];
-
-            $unique_name = uniqid() . '.' . pathinfo($file_name, PATHINFO_EXTENSION);
-            $upload_folder = '../../../../uploads/equipments'; // folder path
-            $equipments_folder = $upload_folder . '/' . $id;
-
-            if (!file_exists($equipments_folder)) {
-                mkdir($equipments_folder, 0755, true);
-            }
-
-            $image_path = $equipments_folder . '/' . $unique_name;
-
-            if (move_uploaded_file($image['tmp_name'], $image_path)) {
-                $update_image_query = <<<'SQL'
-                    UPDATE equipment_images
-                    SET image_file_name = :name, image_file_size = :size, image_content_type = :type
-                    WHERE equipment_image_id = :id;
-                SQL;
-
-                $stmt = $pdo->prepare($update_image_query);
-                $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-                $stmt->bindParam(':name', $unique_name, PDO::PARAM_STR);
-                $stmt->bindParam(':size', $file_size, PDO::PARAM_INT);
-                $stmt->bindParam(':type', $file_type, PDO::PARAM_STR);
-                $stmt->execute();
-            } else {
-                return false;
-            }
-        }
-
-        $pdo->commit();
         return true;
     } catch (Exception $e) {
-        $pdo->rollBack();
         throw new Exception('Update equipment query failed. Error: ' . $e->getMessage());
     }
 }
@@ -185,33 +89,18 @@ function updateEquipment(object $pdo, string $equipment, float $price, array $im
  * @return bool True if the equipment was successfully deleted, false otherwise.
  * @throws Exception If there was an error during the database operation.
  */
-function deleteEquipment(object $pdo, int $id): bool
-{
+function deleteEquipment(object $pdo, int $id): bool {
     try {
-        $pdo->beginTransaction();
-
-        $delete_equipment_query = <<<'SQL'
+        $delete_query = <<<'SQL'
             DELETE FROM equipments
             WHERE equipment_id = :id;
         SQL;
 
-        $stmt = $pdo->prepare($delete_equipment_query);
+        $stmt = $pdo->prepare($delete_query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
-
-        $delete_equipment_image_query = <<<'SQL'
-            DELETE FROM equipment_images
-            WHERE equipment_image_id = :id;
-        SQL;
-
-        $stmt = $pdo->prepare($delete_equipment_image_query);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-        $stmt->execute();
-
-        $pdo->commit();
         return true;
     } catch (Exception $e) {
-        $pdo->rollBack();
         throw new Exception('Delete equipment query failed. Error: ' . $e->getMessage());
     }
 }

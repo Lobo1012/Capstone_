@@ -9,8 +9,8 @@ declare(strict_types=1);
  *
  * @return string An error message if there is an empty inputs, otherwise empty string.
  */
-function validateInputFields(string $equipment, float $price, array $image): string {
-    if (empty($equipment) || $price === 0 || empty($image) || $image['error'] === UPLOAD_ERR_NO_FILE) {
+function validateInputFields(string $equipment, float $price): string {
+    if (empty($equipment) || $price === 0) {
       return 'All fields are required.';
     }
     return '';
@@ -76,26 +76,8 @@ function validatePrice(float $price): string {
         return 'The price must be a number.';
     } elseif ($price < 0) {
         return 'The price cannot be negative.';
-    }
-    return '';
-}
-
-/**
- * Validate a file upload to ensure it's an allowed image type and within size limits.
- *
- * @param array $image The file data from the uploaded file ($_FILES)
- * @return string An error message or an empty string if the file is valid.
- */
-function validateFileUpload(array $image): string {
-    $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
-    $maxSize = 1 * 1024 * 1024; // 1MB
-
-    $imageType = strtolower(pathinfo($image['name'], PATHINFO_EXTENSION));
-
-    if (!in_array($imageType, $allowedExtensions)) {
-        return 'Invalid image type. Allowed: jpg, jpeg, png, gif.';
-    } elseif ($image['size'] > $maxSize) {
-        return 'Image is too large. Maximum 1MB.';
+    } elseif (abs($price) < 0.00001) {
+        return 'The price cannot be zero.';
     }
     return '';
 }

@@ -19,15 +19,6 @@
                         <label for="price">Equipment Price</label>
                         <input type="number" name="price" id="price" class="form-control">
                     </div>
-
-                    <!-- Equipment Photo -->
-                    <div class="form-group">
-                        <label for="file">Equipment Photo</label>
-                        <div class="custom-file">
-                            <input type="file" name="image" id="file" class="form-control custom-file-input">
-                            <label class="custom-file-label" for="file">Select Photo</label>
-                        </div>
-                    </div>
                 </form>
             </div>
                     

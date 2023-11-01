@@ -8,7 +8,7 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/approvers/approver_delete.php" id="delete-form" method="POST">
-                    <input type="hidden" name="delete_id" class="id" value="<?= $approver['approver_id'] ?>">
+                    <input type="hidden" name="delete_id" class="id">
                     <input type="hidden" name="first-name" value="<?= $approver['first_name'] ?>">
                     <input type="hidden" name="last-name" value="<?= $approver['last_name'] ?>">
                     <input type="hidden" name="email" value="<?= $approver['email'] ?>">

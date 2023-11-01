@@ -9,7 +9,7 @@
             <div class="modal-body">
                 <form action="../components/core/admin/department/department_delete.php" id="delete-form" method="POST">
                     <!-- Hidden inputs -->
-                    <input type="hidden" name="delete-id" class="id" value="<?= $department['department_id'] ?>">
+                    <input type="hidden" name="delete-id" class="id">
                     <input type="hidden" name="first-name" value="<?= $department['first_name'] ?>">
                     <input type="hidden" name="last-name" value="<?= $department['last_name'] ?>">
                     <input type="hidden" name="email" value="<?= $department['email'] ?>">

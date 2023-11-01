@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/equipments.php';
 
-// Delete equipment name handler.
+// Delete equipment handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_POST['delete-id'];
 
