@@ -27,7 +27,6 @@
                     <dd id="display_event_ended" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
             </div>
-        </div>
 
         <div class="modal-footer">
             <!-- Close button -->

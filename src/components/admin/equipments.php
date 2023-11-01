@@ -2,13 +2,13 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h1>Equipments</h1>
+                <h3>Equipments</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="../admin/home.php">Home</a></li>
-                    <li class="breadcrumb-item"><i class="bi bi-chevron-right"></i></li>
-                    <li class="breadcrumb-item active">Equipments</li>
+                    <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
+                    <li class="breadcrumb-item active"><p class="small">Equipments</p></li>
                 </ol>
             </div>
         </div>
@@ -29,18 +29,18 @@
                         <table class="table">
                             <thead>
                                 <tr>
-                                    <th>Id</th>
-                                    <th>Equipment</th>
-                                    <th>Price</th>
-                                    <th>Actions</th>
+                                    <th><h6>ID</h6></th>
+                                    <th><h6>Equipment</h6></th>
+                                    <th><h6>Price</h6></th>
+                                    <th><h6>Actions</h6></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <?php foreach (displayEquipmentNames($pdo) as $equipment): ?>
                                     <tr>
-                                        <td><?= htmlspecialchars($equipment['equipment_id']) ?></td>
-                                        <td><?= htmlspecialchars($equipment['name']) ?></td>
-                                        <td><?= htmlspecialchars($equipment['price']) ?></td>
+                                        <td><p class="small"><?= htmlspecialchars($equipment['equipment_id']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars($equipment['name']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars($equipment['price']) ?></p></td>
                                         <td>
                                             <button class="btn btn-primary btn-sm editEquipmentbtn" data-id="<?= $equipment['equipment_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
                                             <button class="btn btn-danger btn-sm deleteEquipmentbtn" data-id="<?= $equipment['equipment_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
