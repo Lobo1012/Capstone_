@@ -10,13 +10,13 @@
                 <form action="../components/core/admin/venue/venue_create.php" id="venue_create" method="POST">
                     <!-- Venue name -->
                     <div class="form-group">
-                        <label class="h6">Venue Name</label>
+                        <label class="h6" for="venue_name">Venue Name</label>
                         <input type="text" name="venue_name" id="venue_name" class="form-control">
                     </div>
 
                     <!-- Price per hour -->
                     <div class="form-group">
-                        <label class="h6">Price per hour</label>
+                        <label class="h6" for="venue_price">Price Per Hour</label>
                         <input type="number" name="price" id="venue_price" class="form-control">
                     </div>
                 </form>               

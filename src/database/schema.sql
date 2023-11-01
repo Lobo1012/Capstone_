@@ -145,8 +145,6 @@ CREATE TABLE payed_bills (
 CREATE TABLE venues (
   venue_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   venue_name VARCHAR(100) UNIQUE NOT NULL,
-  description TEXT,
-  image VARCHAR(250),
   price DECIMAL(10,2),
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
