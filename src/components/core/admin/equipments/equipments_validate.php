@@ -32,7 +32,7 @@ function validateCreateEquipmentName(object $pdo, string $equipment): string {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'Equipment ' . $equipment . ' add failed: already exists.';
+            return 'Equipment "' . $equipment . '" create failed: already exists.';
         }
         return '';
     } catch (Exception $e) {
@@ -56,7 +56,7 @@ function validateUpdateEquipmentName(object $pdo, string $equipment): string {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'Equipment ' . $equipment . ' update failed: already exists.';
+            return 'Equipment "' . $equipment . '" update failed: already exists.';
         }
         return '';
     } catch (Exception $e) {

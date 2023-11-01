@@ -140,10 +140,13 @@ function validateApprovalTime($pdo, $event_started, $event_ended): string {
     }
 
     // Check for conflicts with existing events.
-    $sql = "SELECT event_started, event_ended FROM schedule WHERE
-            (event_started <= :event_ended AND event_ended >= :event_started) OR
-            (event_started >= :event_started AND event_ended <= :event_ended)";
-    $stmt = $pdo->prepare($sql);
+    $get_query = <<<'SQL'
+        SELECT event_started, event_ended
+        FROM schedule
+        WHERE (event_started <= :event_ended AND event_ended >= :event_started) OR(event_started >= :event_started AND event_ended <= :event_ended);
+    SQL;
+
+    $stmt = $pdo->prepare($get_query);
     $stmt->bindParam(':event_started', $event_started);
     $stmt->bindParam(':event_ended', $event_ended);
     $stmt->execute();
@@ -156,13 +159,26 @@ function validateApprovalTime($pdo, $event_started, $event_ended): string {
     return '';
 }
 
+/**
+ * Validates the event time in department requests.
+ *
+ * @param object $pdo The PDO object.
+ * @param string $eventStarted The start date and time of the event.
+ * @param string $eventEnded The end date and time of the event.
+ *
+ * @return string An error message if the event time conflicts with existing events, or an empty string if the event time is valid.
+ *
+ * @throws Exception If the department requests query fails.
+ */
 function validateTimeInDeptRequests($pdo, $event_started, $event_ended): string {
-
     // Check for conflicts with existing events.
-    $sql = "SELECT event_started, event_ended FROM department_requests WHERE
-            (event_started <= :event_ended AND event_ended >= :event_started) OR
-            (event_started >= :event_started AND event_ended <= :event_ended)";
-    $stmt = $pdo->prepare($sql);
+    $get_query = <<<'SQL'
+        SELECT event_started, event_ended
+        FROM department_requests
+        WHERE(event_started <= :event_ended AND event_ended >= :event_started) OR (event_started >= :event_started AND event_ended <= :event_ended);
+    SQL;    
+
+    $stmt = $pdo->prepare($get_query);
     $stmt->bindParam(':event_started', $event_started);
     $stmt->bindParam(':event_ended', $event_ended);
     $stmt->execute();
@@ -176,12 +192,14 @@ function validateTimeInDeptRequests($pdo, $event_started, $event_ended): string 
 }
 
 function validateTimeInCustomerRequests($pdo, $event_started, $event_ended): string {
-
     // Check for conflicts with existing events.
-    $sql = "SELECT event_started, event_ended FROM customer_requests WHERE
-            (event_started <= :event_ended AND event_ended >= :event_started) OR
-            (event_started >= :event_started AND event_ended <= :event_ended)";
-    $stmt = $pdo->prepare($sql);
+    $get_query = <<<'SQL'
+        SELECT event_started, event_ended
+        FROM customer_requests
+        WHERE (event_started <= :event_ended AND event_ended >= :event_started) OR (event_started >= :event_started AND event_ended <= :event_ended);
+    SQL;
+
+    $stmt = $pdo->prepare($get_query);
     $stmt->bindParam(':event_started', $event_started);
     $stmt->bindParam(':event_ended', $event_ended);
     $stmt->execute();
@@ -190,12 +208,8 @@ function validateTimeInCustomerRequests($pdo, $event_started, $event_ended): str
     if (!empty($results)) {
         return 'The event time you selected conflicts with other requests.';
     }
-
     return '';
 }
-
-
-
 
 /**
  * Checks if a customer has made a request in the past 24 hours.

@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
             include '../../../mail/send_approve-token.php';
+            
             // Redirect back to the request approval page if approving success.;
             redirectWithMessage('data_success', 'Customer request approved! Approval token has been sent to customer ID ' . $approve_id . '.', '../../../../../approver/customer_requests.php');
         }else{

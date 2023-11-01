@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $success = updateCustomer($pdo, $id, $firstname, $lastname, $email, $phone, $address);
             if ($success === true) {
                 // Redirect to the customer accounts page after successful edit customer.
-                redirectWithMessage('data_success', 'Customer account ID ' . $id . ' updated successfully!', '../../../../admin/customer-account.php');
+                redirectWithMessage('data_success', 'Customer account ID "' . $id . '" updated successfully!', '../../../../admin/customer-account.php');
             }
         } catch(Exception $e) {
             // Throw and error message if edit customer fails.

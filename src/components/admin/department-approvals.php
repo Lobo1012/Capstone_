@@ -5,6 +5,7 @@
             <div class="col-sm-6">
                 <h3>Department Approval List</h3>
             </div>
+
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
@@ -38,8 +39,10 @@
                                     <tr>
                                         <td><p class="small"><?= htmlspecialchars($approval['organization']) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($approval['venue_name']) ?></p></td>
+                                        
                                         <?php    
-                                            $approver_id = $approval['approver_id'];   
+                                            $approver_id = $approval['approver_id'];
+
                                             if ($approver_id === null) {
                                                 $approver_name = 'N/A';
                                             } else {
@@ -48,7 +51,6 @@
                                         ?>
 
                                         <td><p class="small"><?= htmlspecialchars($approver_name) ?></p></td>
-                                        <!-- <td><?= htmlspecialchars($approval['purpose']) ?></td> -->
 
                                         <?php if ($approval['status'] === 'pending'): ?>
                                             <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></p></td>
@@ -58,16 +60,6 @@
                                             <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></p></td>
                                         <?php endif; ?>
 
-                                        <!-- <td><p class="small"><?= '2 days<?= ' ?></p></td> -->
-                                        <!-- <td><p class="small"><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></p></td> -->
-
-                                        <?php if ($approval['time_approved'] && $approval['time_rejected'] !== null): ?>
-                                            <!-- <td><p class="small"><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_approved']))) ?></p></td> -->
-                                            <!-- <td><p class="small"><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_rejected']))) ?></p></td> -->
-                                        <?php else: ?>
-                                            <!-- <td></td> -->
-                                            <!-- <td></td> -->
-                                        <?php endif; ?>
                                         <td>    
                                             <button class="btn btn-secondary btn-sm department_details" data-id="<?= $approval['request_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                         </td>

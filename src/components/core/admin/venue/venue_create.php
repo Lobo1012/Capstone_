@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirectWithMessage('data_error', $error, '../../../../admin/manage_venue.php');
     }
 
-    if ($error = validateCreateEmail($pdo, $venue)) {
+    if ($error = validateCreateVenue($pdo, $venue)) {
         redirectWithMessage('data_error', $error, '../../../../admin/manage_venue.php');
     }
 
@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
         
     if (createVenue($pdo, $venue, $price)) {
-        redirectWithMessage('data_success', 'New Venue '.$venue.' added successfully!', '../../../../admin/manage_venue.php');
+        redirectWithMessage('data_success', 'New Venue "' . $venue . '" created successfully!', '../../../../admin/manage_venue.php');
     }
 
     // Close the database connection.

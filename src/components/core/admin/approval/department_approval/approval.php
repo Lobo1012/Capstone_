@@ -353,6 +353,16 @@ function getDepartmentName(object $pdo, int $department_id): string {
     }
 }
 
+/**
+ * Gets the email address of the department with the given ID.
+ *
+ * @param object $pdo The PDO object.
+ * @param int $departmentId The ID of the department.
+ *
+ * @return string The department's email address, or an empty string if the department could not be found.
+ *
+ * @throws Exception If the department query fails.
+ */
 function getDepartmentEmail(object $pdo, int $department_id): string {
     try {
         $get_query = 'SELECT email FROM department_users WHERE department_id = :department_id;';

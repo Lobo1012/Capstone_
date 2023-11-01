@@ -66,7 +66,7 @@ function validateApproverEmail(object $pdo, int $id, string $email): string {
             $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The email address of Approver Id number '.$id.' could not be updated because it is already in use by another account.';
+            return 'Approver email update failed: already exists.';
         }
             return '';
         } catch (Exception $e) {
@@ -100,7 +100,7 @@ function validatePhone( object $pdo, string $phone, int $id): string {
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'The phone number of Approver Id number '.$id.' could not be updated because it is already in use by another account.';
+                return 'Approver contact number update failed: already exists.';
             }
             return '';
         } catch (Exception $e) {
@@ -134,7 +134,7 @@ function checkIfDataChanged(object $pdo, int $id, string $firstname, string $las
             $currentApprover['last_name'] === $lastname &&
             $currentApprover['email'] === $email &&
             $currentApprover['phone'] === $phone) {
-            return 'No changes were made to Approver ID number ' . $id . '.';
+            return 'No changes were made to Approver ID number "' . $id . '".';
         } else {
             return '';
         }

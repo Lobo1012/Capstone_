@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
         
     if ($success =  updateEquipment($pdo, $equipment, $price, $id)) {
-        redirectWithMessage('data_success', 'Equipment ID '.$id.' updated successfully!', '../../../../admin/equipments.php');
+        redirectWithMessage('data_success', 'Equipment ID "' . $id . '" updated successfully!', '../../../../admin/equipments.php');
     }
 
     // Close the database connection.

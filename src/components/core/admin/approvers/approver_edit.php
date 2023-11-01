@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             if ($success === true) {
                 // Redirect to the home page after successful edit approver.
-                redirectWithMessage('data_success', 'Approver account ID ' . $id . ' updated successfully!', '../../../../admin/approver-account.php');
+                redirectWithMessage('data_success', 'Approver account ID "' . $id . '" updated successfully!', '../../../../admin/approver-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if edit approver fails.

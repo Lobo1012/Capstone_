@@ -343,6 +343,17 @@ function getCustomerName(object $pdo, int $customer_id): string {
         throw new Exception('Get customer name query failed. Error: ' . $e->getMessage());
     }
 }
+
+/**
+ * Gets the email address of the customer with the given ID.
+ *
+ * @param object $pdo The PDO object.
+ * @param int $customerId The ID of the customer.
+ *
+ * @return string The customer's email address, or an empty string if the customer could not be found.
+ *
+ * @throws Exception If the customer query fails.
+ */
 function getCustomerEmail(object $pdo, int $customer_id): string {
     try {
         $get_query = 'SELECT email FROM customers WHERE customer_id = :customer_id;';

@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = deleteEquipment($pdo, $id);
 
         if ($success === true) {
-            redirectWithMessage('data_success', ' Equipment ID ' . $id . ' deleted successfully!', '../../../../admin/equipments.php');
+            redirectWithMessage('data_success', 'Equipment ID "' . $id . '" deleted successfully!', '../../../../admin/equipments.php');
         }
     } catch(Exception $e) {
 
