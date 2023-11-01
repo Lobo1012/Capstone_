@@ -65,26 +65,24 @@
 
             <!-- Details -->
             <div class="modal-body">
-                <div class="container-fluid">
                     <dl>
-                        <dt class="text-muted h6">Event Name</dt>
-                        <dd id="display_eventname" class="small"></dd>
-                        <dt class="text-muted h6">Organization</dt>
-                        <dd id="display_organization" class="small"></dd>
-                        <dt class="text-muted h6">Venue</dt>
-                        <dd id="display_venue" class="small"></dd>
-                        <dt class="text-muted h6">Description</dt>
-                        <dd id="display_description" class="small"></dd>
-                        <dt class="text-muted h6">Requested By</dt>
-                        <dd id="display_requestedby" class="small"></dd>
-                        <dt class="text-muted h6">Time Requested</dt>
-                        <dd id="display_trequested" class="small"></dd>
-                        <dt class="text-muted h6">Event Start</dt>
-                        <dd id="display_tstarted" class="small"></dd>
-                        <dt class="text-muted h6">Event End</dt>
-                        <dd id="display_tended" class="small"></dd>        
+                        <dt class="col-sm-3">Event Name: </dt>
+                        <dd id="display_eventname" class="col-sm-9 font-weight-normal"></dd>
+                        <dt class="col-sm-3">Organization: </dt>
+                        <dd id="display_organization" class="col-sm-9 font-weight-normal"></dd>
+                        <dt class="col-sm-3">Venue: </dt>
+                        <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
+                        <dt class="col-sm-3">Description: </dt>
+                        <dd id="display_description" class="col-sm-9 font-weight-normal"></dd>
+                        <dt class="col-sm-3">Requested By: </dt>
+                        <dd id="display_requestedby" class="col-sm-9 font-weight-normal"></dd>
+                        <dt class="col-sm-3">Time Requested: </dt>
+                        <dd id="display_trequested" class="col-sm-9 font-weight-normal"></dd>
+                        <dt class="col-sm-3">Event Start: </dt>
+                        <dd id="display_tstarted" class="col-sm-9 font-weight-normal"></dd>
+                        <dt class="col-sm-3">Event End: </dt>
+                        <dd id="display_tended" class="col-sm-9 font-weight-normal"></dd>        
                     </dl>
-                </div>
             </div>
             
             <div class="modal-footer">

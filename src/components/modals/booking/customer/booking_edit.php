@@ -75,7 +75,6 @@
                     <div class="form-group">
                         <label class="h6" for="equipments">Update Equipments</label>
                         <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments">
-                            <option value=""data-price="0">None</option>
                             <?php displayEquipmentOptions($pdo) ?>
                         </select>
                     </div>

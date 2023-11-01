@@ -55,7 +55,7 @@
                             </div>
                         </div>
 
-                         <!-- Event end datetime -->
+                        <!-- Event end datetime -->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="event-end">Event Ended</label>
@@ -64,7 +64,7 @@
                         </div>
                     </div>
 
-                     <!-- Equipments input -->
+                    <!-- Equipments input -->
                     <div class="form-group">
                         <label class="h6" for="equipment">Equipments</label>
                             <input id="equipments_" name="equipment" id="equipment" class="form-control" readonly>
@@ -84,7 +84,6 @@
                     <div class="form-group">
                         <label class="h6" for="payment_option">Payment Options</label>
                             <select name="payment_option" class="form-select" id="payment_option" required>
-                                <option value="">None</option>
                             </select>
                         </div>
                     </form>
@@ -94,7 +93,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- book button -->
-                <button class="btn btn-primary btn-sm" form="bookedit-form">Update</button>
+                <button class="btn btn-primary btn-sm" form="bookedit-form">Pay now</button>
             </div>
         </div>
     </div>

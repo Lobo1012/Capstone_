@@ -24,7 +24,7 @@
                 <div class="box">
                     <div class="card card-outline card-dark shadow">
                         <div class="card-header ">
-                            <button class='btn btn-primary btn-sm book'><i class="bi bi-plus-lg"></i>Book</button>
+                            <button class='btn btn-primary btn-sm book'><i class="bi bi-plus-lg"></i> Book</button>
                         </div>
                         <div class="card-body">
                         <table id="example" class="table">
