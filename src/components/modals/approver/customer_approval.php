@@ -4,7 +4,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="ApproveRequest"><b> Approve Request</b></h4>
+                <h4 class="modal-title" id="ApproveRequest"><b>Approve Request</b></h4>
             </div>
 
             <div class="modal-body">
@@ -58,13 +58,12 @@
     </div>
 </div>
 
-
 <!-- Customer Request list Display -->
 <div class="modal fade" id="displayCustomerApproval">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b> Customer Request Details</b></h4>
+                <h4 class="modal-title"><b>Customer Request Details</b></h4>
             </div>
 
             <!-- Details -->

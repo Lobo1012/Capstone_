@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="deleteBooking"><b>Confirm Booking Deletion</b></h4>
+                <h4 class="modal-title" id="deleteBooking"><b>Confirm Delete Booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -20,7 +20,7 @@
                     <input type="hidden" name="role" value="<?= $booking['role'] ?>">
                 </form>
                     
-                <h5 class="bold description">Are you sure you want to delete this booking?</h5>
+                <h5 class="bold description">Are you sure you want to Delete this booking?</h5>
             </div>
                 
             <div class="modal-footer">

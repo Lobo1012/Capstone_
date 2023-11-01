@@ -18,7 +18,7 @@
                     <dd id="display_lname" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Email: </dt>
                     <dd id="display_email" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Contact No: </dt>
+                    <dt class="col-sm-3">Contact Number: </dt>
                     <dd id="display_contact" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Role: </dt>
                     <dd id="display_role" class="col-sm-9 font-weight-normal"></dd>

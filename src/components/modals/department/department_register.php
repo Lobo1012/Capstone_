@@ -9,7 +9,7 @@
             <div class="modal-body">
                 <form action="../components/core/auth/department/department_register.php" id="register-form" method="post" autocomplete="on">
                     <div class="row">
-                        <!-- First name -->
+                        <!-- First name input -->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="firstname">Firstname</label>
@@ -17,7 +17,7 @@
                             </div>
                         </div>
 
-                        <!-- Last name -->
+                        <!-- Last name input -->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="lastname">Lastname</label>
@@ -35,7 +35,7 @@
                             </div>
                         </div>
 
-                        <!-- Email -->
+                        <!-- Email input -->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="email">Email</label>
@@ -44,19 +44,19 @@
                         </div>
                     </div>
 
-                    <!-- Department Name -->
+                    <!-- Department Name input -->
                     <div class="mb-2">
                         <label class="h6" for="dept_name">Department Name</label>
                         <input type="text" class="form-control" name="register-dept_name" id="dept_name">
                     </div>
 
-                    <!-- Password -->
+                    <!-- Password input-->
                     <div class="mb-2">
                         <label class="h6" for="password">Password</label>
                         <input type="password" class="form-control" name="register-password" id="password">
                     </div>
 
-                    <!-- Show password -->
+                    <!-- Show password input -->
                     <div class="row">
                         <div class="col-6 d-flex align-items-center">
                             <div class="icheck-primary">

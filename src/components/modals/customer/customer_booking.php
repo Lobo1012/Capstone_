@@ -1,67 +1,65 @@
-
 <!-- Customer event book form -->
 <div class="modal fade" id="book">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Book new</b></h4>
+                <h4 class="modal-title"><b>Book New</b></h4>
             </div>
 
             <div class="modal-body">
                 <form action="../components/core/admin/booking/booking_create.php" class="form-horizontal" id="book-form" method="POST" autocomplete="on">
-                    <!-- Hidden ID -->
+                    <!-- Hidden Id -->
                     <input type="hidden" class="id" name="id">
 
-                    <!-- Approved Toker -->
-                    <!-- Event started -->
+                    <!-- Event token input-->
                     <div class="form-group">
-                        <label class="h6"> Approved Token</label>
+                        <label class="h6" for="approved_token">Approved Token</label>
                         <div class="input-group" id="approved_token">
-                            <input type="text" id="approved_toker" name="approved_token" class="form-control"/>
+                            <input type="text" id="approved_token" name="approved_token" class="form-control"/>
                         </div>
                     </div>
 
-                    <!-- Event Name -->
                     <div class="row">
+                        <!-- Event name input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6"> Event Name</label>
+                                <label class="h6" for="event">Event Name</label>
                                 <input type="text" name="event_name" class="form-control" id="event">
                             </div>
                         </div>
 
-                        <!-- Organization -->
+                        <!-- Organization input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6"> Organization</label>
+                                <label class="h6" for="organization">Organization</label>
                                 <input type="text" name="organization" class="form-control" id="organization">
                             </div>
                         </div>      
                     </div>
 
-                    <!-- Description -->
+                    <!-- Description textarea -->
                     <div class="form-group">
-                        <label class="h6"> Description</label>
+                        <label class="h6" for="description">Description</label>
                         <textarea type="text" name="description" class="form-control" id="description"></textarea>
                     </div>
 
-                    <!-- select venue -->
+                    <!-- Select venue -->
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6">Event Type</label>
-                                    <select name="event_type" class="form-select" id="event_type">
-                                        <option value="">None</option>
-                                            <?php displayOptions($pdo) ?>
-                                        </select>
-                                    </div>
-                                </div>
+                                <label class="h6" for="event_type">Event Type</label>
+                                <select name="event_type" class="form-select" id="event_type">
+                                    <option value="">None</option>
+                                    <?php displayOptions($pdo) ?>
+                                </select>
+                            </div>
+                        </div>
                     
                         <!-- Select venue -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6">Select Venue</label>
-                                <select name="venue_name" class="form-select" id="venue">
+                                <label class="h6" for="select_venue">Select Venue</label>
+                                <select name="venue_name" class="form-select" id="select_venue">
                                     <option value="">None</option>
                                     <?php displayVenueOptions($pdo) ?>
                                 </select>
@@ -69,28 +67,28 @@
                         </div>
                     </div>
 
-                    <!-- Equipments Multiple Select -->
+                    <!-- Equipments multiple select -->
                     <div class="form-group">
-                        <label class="h6">Equipments</label>
+                        <label class="h6" for="equipments">Equipments</label>
                             <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments">
                                 <?php displayEquipmentOptions($pdo) ?>
                             </select>
                         </select>
                     </div>
 
-                    <!-- Date started -->
+                    <!-- Date started datetime -->
                     <div class="form-group">
-                        <label class="h6">Event Started</label>
+                        <label class="h6" for="event-start">Event Started</label>
                         <div class="input-group" id="event_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                            <input id="event_started" name="event_started" type="datetime-local" class="form-control" data-td-target="#event_started"/>
+                            <input id="event_started" name="event_started" type="datetime-local" id="event-start" class="form-control" data-td-target="#event_started"/>
                         </div>
                     </div>
 
                     <!-- Event ended -->
                     <div class="form-group">
-                        <label class="h6">Event Ended</label>
+                        <label class="h6" for="event-end">Event Ended</label>
                         <div class="input-group" id="event_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                            <input id="event_ended" name="event_ended" type="datetime-local" class="form-control" data-td-target="#event_ended"/>
+                            <input id="event_ended" name="event_ended" type="datetime-local" id="event-end" class="form-control" data-td-target="#event_ended"/>
                         </div>
                     </div>
                 </form>

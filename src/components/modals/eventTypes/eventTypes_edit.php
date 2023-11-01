@@ -3,17 +3,17 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="editEvent_type"><b> Edit Event Type</b></h4>
+                <h4 class="modal-title" id="editEvent_type"><b>Edit Event Type</b></h4>
             </div>
 
             <div class="modal-body">
                 <form action="../components/core/admin/eventTypes/eventTypes_edit.php" id="edit-form" method="POST">
-                    <!-- Hidden ID -->
+                    <!-- Hidden Id -->
                     <input type="hidden" name="eventType_id" class="id">
 
-                    <!-- Event type name -->
+                    <!-- Event type input -->
                     <div class="form-group">
-                        <label class="h6">Event Type</label>
+                        <label class="h6" for="event_type">Event Type</label>
                         <input type="text" name="eventType" id="event_type" class="form-control">
                     </div>
                 </form>
