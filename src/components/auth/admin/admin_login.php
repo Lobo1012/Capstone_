@@ -24,7 +24,7 @@
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
                             <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label class="h6" for="toggle-password">Show Password</label>
+                            <label class="h6" for="toggle-password">ShowpPassword</label>
                         </div>
                     </div>
                 </div>

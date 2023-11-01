@@ -11,13 +11,13 @@
                     <!-- Hidden ID -->
                     <input type="hidden" name="equipment-id" class="id">
 
-                    <!-- Equipment name -->
+                    <!-- Equipment name input -->
                     <div class="form-group">
-                        <label class="h6" for="name_">Equipments</label>
+                        <label class="h6" for="name_">Equipment</label>
                         <input type="text" name="equipment" id="name_" class="form-control" placeholder="Equipment Name">
                     </div>
 
-                    <!-- Equipment Price -->
+                    <!-- Equipment Price input -->
                     <div class="form-group">
                         <label class="h6" for="price_">Price</label>
                         <input type="number" name="price" id="price_" class="form-control" placeholder="Enter Price">

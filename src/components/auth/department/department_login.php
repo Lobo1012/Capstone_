@@ -2,21 +2,24 @@
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center mt-4">
-            <h4 class="text-gray-900 mt-4"><strong>Sign</strong> in.</h4>
+            <h4 class="text-gray-900 mt-4"><strong>Sign</strong> In</h4>
         </div>
+
         <div class="card-body login-card-body rounded-lg">
             <form action="../components/core/auth/department/department_login.php" id="login-form" method="post" autocomplete="on">
-                <!-- Email -->
+                <!-- Email input -->
                 <div class="mb-3">
                     <label class="h6" for="email">Evsu Email</label>
                     <input type="text" name="department-email" id="email" class="form-control">
                 </div>
-                <!-- Password -->
+
+                <!-- Password input -->
                 <div class="mb-3">
                     <label class="h6" for="password">Password</label>
                     <input type="password" name="department-password" id="password" class="form-control">
                 </div>
-                <!-- Show password -->
+
+                <!-- Show password input -->
                 <div class="row">
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
@@ -25,13 +28,16 @@
                         </div>
                     </div>
                 </div>
+                
                 <!-- Login button -->
                 <div class="text-center mt-2 mb-3">
                     <button class="btn btn-block btn-primary">Login</button>
                 </div>
             </form>
+
             <hr>
-            <!-- Link to forgot password -->
+            
+            <!-- Forgot password link -->
             <p class="text-center small">
                 <a href="../admin/forgot_pass.php">Forgot password?</a>
             </p>

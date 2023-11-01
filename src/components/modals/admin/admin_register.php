@@ -34,7 +34,7 @@
 
                     <!-- Password Input -->
                     <div class="mb-2">
-                        <label class="h6" for="password"> Password</label>
+                        <label class="h6" for="password">Password</label>
                         <input type="password" class="form-control" name="register-password" id="password">
                     </div>
 
@@ -43,7 +43,7 @@
                         <div class="col-6 d-flex align-items-center">
                             <div class="icheck-primary">
                                 <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                                <label class="h6" for="toggle-password"> Show password</label>
+                                <label class="h6" for="toggle-password">Show password</label>
                             </div>
                         </div>
                     </div>

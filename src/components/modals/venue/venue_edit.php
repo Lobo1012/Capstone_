@@ -8,16 +8,16 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/venue/venue_edit.php" id="edit-form" method="POST">
-                    <!-- Hiddent ID -->
+                    <!-- Hiddent Id -->
                     <input type="hidden" name="venue_id" class="id">
                     
-                    <!-- Venue name -->
+                    <!-- Venue name input -->
                     <div class="form-group">
-                        <label class="h6" for="venueName">Venue Name</label>
+                        <label class="h6" for="venueName">Venue</label>
                         <input type="text" name="venue_name" id="venueName" class="form-control">
                     </div>
 
-                    <!-- Price per hour -->
+                    <!-- Price/hour input -->
                     <div class="form-group">
                         <label class="h6" for="venuePrice">Price Per Hour</label>
                         <input type="number" name="price" id="venuePrice" class="form-control">

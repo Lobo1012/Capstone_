@@ -4,7 +4,7 @@
         <div class="modal-content">
             <!-- Logout Title -->
             <div class="modal-header">
-                <h4 class="modal-title"><b> Logout</b></h4>
+                <h4 class="modal-title"><b>Logout</b></h4>
             </div>
 
             <!-- Logout Content -->

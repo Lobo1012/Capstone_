@@ -8,7 +8,7 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/venue/venue_delete.php" id="venue_delete" method="POST">
-                    <!-- Hidden ID -->
+                    <!-- Hidden Id -->
                     <input type="hidden" name="delete-id" class="id">
                 </form>
 

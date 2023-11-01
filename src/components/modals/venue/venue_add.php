@@ -8,13 +8,13 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/venue/venue_create.php" id="venue_create" method="POST">
-                    <!-- Venue name -->
+                    <!-- Venue name input-->
                     <div class="form-group">
                         <label class="h6" for="venue_name">Venue Name</label>
                         <input type="text" name="venue_name" id="venue_name" class="form-control">
                     </div>
 
-                    <!-- Price per hour -->
+                    <!-- Price/hour input -->
                     <div class="form-group">
                         <label class="h6" for="venue_price">Price Per Hour</label>
                         <input type="number" name="price" id="venue_price" class="form-control">

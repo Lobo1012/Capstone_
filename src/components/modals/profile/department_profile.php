@@ -8,73 +8,73 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/approval/customer_approval/create_request.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
-                    <!-- Hidden ID -->
+                    <!-- Hidden Id -->
                     <input type="hidden" class="id" name="id">
 
-                    <!-- Firstname -->
                     <div class="row">
+                        <!-- First name input-->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6"> Firstname</label>
+                                <label class="h6" for="firstname">First Name</label>
                                 <input type="text" name="firstname" class="form-control" id="firstname">
                             </div>
                         </div>
 
-                        <!-- Lastname -->
+                        <!-- Last name input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6"> Lastname</label>
+                                <label class="h6" for="lastname">Last Name</label>
                                 <input type="text" name="lastname" class="form-control" id="lastname">
                             </div>
                         </div>
                     </div>
 
-                    <!-- Email -->
                     <div class="row">
+                        <!-- Email input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6"> Email</label>
+                                <label class="h6" for="email">Email</label>
                                 <input type="email" name="email" class="form-control" id="email">
                             </div>
                         </div>
 
-                        <!-- Phone Number -->
+                        <!-- Phone number input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6"> Phone Number</label>
+                                <label class="h6" for="phone">Phone Number</label>
                                 <input type="number" name="phone" class="form-control" id="phone">
                             </div>
                         </div>
                     </div>
 
-                    <!-- Address -->
+                    <!-- Address input -->
                     <div class="form-group">
-                        <label class="h6"> Address</label>
+                        <label class="h6" for="address">Address</label>
                         <input type="text" name="address" id="address" class="form-control">
                     </div>
 
-                    <!-- Profile Photo -->
+                    <!-- Profile photo file -->
                     <div class="form-group">
-                        <label class="h6">Profile Photo</label>
+                        <label class="h6" for="customFile">Profile Photo</label>
                             <div class="custom-file">
                                 <input type="file" class="custom-file-input" id="customFile">
                             <label class="custom-file-label" for="customFile">Choose file</label>
                         </div>
                     </div>
                         
-                    <!-- Old Password -->
                     <div class="row">
+                        <!-- Old password input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6"> Old Password</label>
+                                <label class="h6" for="old_pass">Old Password</label>
                                 <input type="text" name="old_pass" class="form-control" id="old_pass">
                             </div>
                         </div>
 
-                        <!-- New Password -->
+                        <!-- New password input-->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6"> New Password</label>
+                                <label class="h6" for="new_pass">New Password</label>
                                 <input type="text" name="new_pass" class="form-control" id="new_pass">
                             </div>
                         </div>

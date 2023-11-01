@@ -8,34 +8,34 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/customer/customer_edit.php" id="customer-edit" method="POST">
-                    <!-- Hiddent ID -->
+                    <!-- Hiddent Id -->
                     <input type="hidden" name="id" class="id">
 
-                    <!-- First name -->
+                    <!-- First name input -->
                     <div class="form-group">
                         <label class="h6" for="fname">First Name</label>
                         <input type="text" name="fname" id="fname" class="form-control" placeholder="Enter First Name">
                     </div>
 
-                    <!-- Last name -->
+                    <!-- Last name input -->
                     <div class="form-group">
                         <label class="h6" for="lname">Last Name</label>
                         <input type="text" name="lname" id="lname" class="form-control" placeholder="Enter Last Name">
                     </div>
 
-                    <!-- Email -->
+                    <!-- Email input -->
                     <div class="form-group">
                         <label class="h6" for="email">Email</label>
                         <input type="text" name="email" id="email" class="form-control" placeholder="Enter Email">
                     </div>
 
-                    <!-- Phone Number -->
+                    <!-- Phone number input -->
                     <div class="form-group">
                         <label for="phone">Contact Number</label>
                         <input type="text" name="contact" id="phone" maxlength="11" class="form-control" placeholder="Enter Phone Number">
                     </div>
 
-                    <!-- Address -->
+                    <!-- Address input -->
                     <div class="form-group">
                         <label class="h6" for="address">Address</label>
                         <input type="text" name="address" id="address" maxlength="11" class="form-control" placeholder="Enter Address">

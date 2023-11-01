@@ -12,7 +12,7 @@
                         <!-- First Name Input-->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="firstname">Firstname</label>
+                                <label class="h6" for="firstname">First Name</label>
                                 <input type="text" class="form-control" name="register-firstname" id="firstname">
                             </div>
                         </div>
@@ -20,7 +20,7 @@
                         <!-- Last Name Input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="lastname">Lastname</label>
+                                <label class="h6" for="lastname">Last Name</label>
                                 <input type="text" class="form-control" name="register-lastname" id="lastname">
                             </div>
                         </div>

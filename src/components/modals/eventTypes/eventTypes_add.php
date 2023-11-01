@@ -8,9 +8,9 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/eventTypes/eventTypes_create.php" id="eventType_create" method="POST">
-                    <!-- EventType name -->
+                    <!-- Event type input -->
                     <div class="form-group">
-                        <label class="h6">Event Type</label>
+                        <label class="h6" for="eventType">Event Type</label>
                         <input type="text" name="eventType" id="eventType" class="form-control">
                     </div>
                 </form>               

@@ -8,15 +8,15 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/equipments/equipments_create.php" id="equipment_create" method="POST" enctype="multipart/form-data">
-                    <!-- Equipment name -->
+                    <!-- Equipment name input -->
                     <div class="form-group">
-                        <label for="equipment">Equipment Name</label>
+                        <label for="equipment" for="equipment">Equipment</label>
                         <input type="text" name="equipment" id="equipment" class="form-control">
                     </div>
 
-                    <!-- Equipment Price -->
+                    <!-- Equipment price input -->
                     <div class="form-group">
-                        <label for="price">Equipment Price</label>
+                        <label for="price" for="price">Price</label>
                         <input type="number" name="price" id="price" class="form-control">
                     </div>
                 </form>
