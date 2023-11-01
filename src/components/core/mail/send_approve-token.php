@@ -1,8 +1,11 @@
 <?php 
 use PHPMailer\PHPMailer\PHPMailer;
-require 'PHPMailer/src/PHPMailer.php';
-require 'PHPMailer/src/SMTP.php';
-require 'PHPMailer/src/Exception.php';
+require '../../../../vendor/phpmailer/phpmailer/src/PHPMailer.php';
+require '../../../../vendor/phpmailer/phpmailer/src/SMTP.php';
+require '../../../../vendor/phpmailer/phpmailer/src/Exception.php';
+// require 'PHPMailer/src/PHPMailer.php';
+// require 'PHPMailer/src/SMTP.php';
+// require 'PHPMailer/src/Exception.php';
 
 
 $developmentMode = false;
