@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
     }
 
-    if ($error = validateEquipmentName($pdo, $equipment)) {
+    if ($error = validateCreateEquipmentName($pdo, $equipment)) {
         redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
     }
 
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
         
     if ($success =  createEquipment($pdo, $equipment, $price, $image)) {
-        redirectWithMessage('data_success', 'New equipment '.$equipment.' has been added successfully!', '../../../../admin/equipments.php');
+        redirectWithMessage('data_success', 'New equipment '.$equipment.' added successfully!', '../../../../admin/equipments.php');
     }
 
     // Close the database connection.

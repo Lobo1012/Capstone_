@@ -87,6 +87,14 @@ function displayEquipmentNames(object $pdo): array {
     }
 }
 
+/**
+ * Displays all equipment photos.
+ *
+ * @param object $pdo A PDO object.
+ * @return array An array of equipment photo data.
+ *
+ * @throws Exception If the equipment photos could not be fetched.
+ */
 function displayEquipmentPhotos(object $pdo): array {
     try {
         $query = 'SELECT * FROM equipment_images;';
@@ -100,52 +108,110 @@ function displayEquipmentPhotos(object $pdo): array {
 }
 
 /**
- * Update a equipment name.
- * 
- * @param object $pdo The database connection.
- * @param int $id The equipment ID.
- * @param string $equipment_name The equipment name input.
+ * Creates a new piece of equipment.
  *
- * @return bool Returns true if the equipment name update is successful, otherwise false.
- * @throws Exception If there was an error querying the database.
+ * @param object $pdo A PDO object.
+ * @param string $equipment The name of the equipment.
+ * @param float $price The price of the equipment.
+ * @param array $image An array of image data.
+ * @param int $equipment_id The ID of the equipment to update.
+ * @return bool True if the equipment was created successfully, false otherwise.
+ *
+ * @throws Exception If the equipment could not be created.
  */
-function updateEquipment(object $pdo, int $id, string $equipment_name, string $equipment_price): bool {
+function updateEquipment(object $pdo, string $equipment, float $price, array $image, int $id): bool {
     try {
-        $stmt = $pdo->prepare('UPDATE equipments SET equipment_name = :equipment_name, price = :price WHERE equipment_id = :equipment_id;');
-        $stmt->bindParam(':equipment_name', $equipment_name, PDO::PARAM_STR);
-        $stmt->bindParam(':equipment_id', $id, PDO::PARAM_INT);
-        $stmt->bindParam(':price', $equipment_price, PDO::PARAM_STR);
+        $pdo->beginTransaction();
 
-        if ($stmt->execute()) {
-            return true;
+        $update_equipment_query = <<<'SQL'
+            UPDATE equipments
+            SET name = :name, price = :price
+            WHERE equipment_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($update_equipment_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':name', $equipment, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $price, PDO::PARAM_INT);
+        $stmt->execute();
+
+        if ($image !== null) {
+            $file_name = $image['name'];
+            $file_type = $image['type'];
+            $file_size = $image['size'];
+
+            $unique_name = uniqid() . '.' . pathinfo($file_name, PATHINFO_EXTENSION);
+            $upload_folder = '../../../../uploads/equipments'; // folder path
+            $equipments_folder = $upload_folder . '/' . $id;
+
+            if (!file_exists($equipments_folder)) {
+                mkdir($equipments_folder, 0755, true);
+            }
+
+            $image_path = $equipments_folder . '/' . $unique_name;
+
+            if (move_uploaded_file($image['tmp_name'], $image_path)) {
+                $update_image_query = <<<'SQL'
+                    UPDATE equipment_images
+                    SET image_file_name = :name, image_file_size = :size, image_content_type = :type
+                    WHERE equipment_image_id = :id;
+                SQL;
+
+                $stmt = $pdo->prepare($update_image_query);
+                $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+                $stmt->bindParam(':name', $unique_name, PDO::PARAM_STR);
+                $stmt->bindParam(':size', $file_size, PDO::PARAM_INT);
+                $stmt->bindParam(':type', $file_type, PDO::PARAM_STR);
+                $stmt->execute();
+            } else {
+                return false;
+            }
         }
-        return false;
+
+        $pdo->commit();
+        return true;
     } catch (Exception $e) {
+        $pdo->rollBack();
         throw new Exception('Update equipment query failed. Error: ' . $e->getMessage());
     }
 }
 
 /**
- * Delete the equipment name.
+ * Deletes an equipment record from the database.
  *
  * @param object $pdo The database connection.
- * @param int $id The equipment ID.
- * 
- * @return string Returns true if the equipment is deleted successfully, otherwise false.
- * @throws Exception If there was an error querying the database.
+ * @param int $id The ID of the equipment to delete.
+ *
+ * @return bool True if the equipment was successfully deleted, false otherwise.
+ * @throws Exception If there was an error during the database operation.
  */
-function deleteEquipment(object $pdo, string $equipment_id): bool {
+function deleteEquipment(object $pdo, int $id): bool
+{
     try {
-        $query = 'DELETE FROM equipments WHERE equipment_id = :equipment_id;';
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':equipment_id', $equipment_id, PDO::PARAM_INT);
+        $pdo->beginTransaction();
+
+        $delete_equipment_query = <<<'SQL'
+            DELETE FROM equipments
+            WHERE equipment_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($delete_equipment_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
-        if ($stmt->rowCount() > 0) {
-            return true;
-        }
-        return false;
+        $delete_equipment_image_query = <<<'SQL'
+            DELETE FROM equipment_images
+            WHERE equipment_image_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($delete_equipment_image_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $pdo->commit();
+        return true;
     } catch (Exception $e) {
+        $pdo->rollBack();
         throw new Exception('Delete equipment query failed. Error: ' . $e->getMessage());
     }
 }
@@ -159,7 +225,8 @@ function deleteEquipment(object $pdo, string $equipment_id): bool {
  */
 function displayEquipmentOptions(object $pdo): void {
     $equipments = displayEquipmentNames($pdo);
+
     foreach ($equipments as $equipment) {
-        echo '<option value="' . htmlspecialchars($equipment['equipment_name']) . '" data-price="' . htmlspecialchars($equipment['price']) . '">' . htmlspecialchars(ucfirst($equipment['equipment_name'])) . '</option>';
+        echo '<option value="' . htmlspecialchars($equipment['name']) . '" data-price="' . htmlspecialchars($equipment['price']) . '">' . htmlspecialchars(ucfirst($equipment['name'])) . '</option>';
     }
 }

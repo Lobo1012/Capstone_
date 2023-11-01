@@ -11,20 +11,20 @@
                     <!-- Equipment name -->
                     <div class="form-group">
                         <label for="equipment">Equipment Name</label>
-                        <input type="text" name="equipment" id="equipment" class="form-control" required>
+                        <input type="text" name="equipment" id="equipment" class="form-control">
                     </div>
 
                     <!-- Equipment Price -->
                     <div class="form-group">
                         <label for="price">Equipment Price</label>
-                        <input type="number" name="price" id="price" class="form-control" required>
+                        <input type="number" name="price" id="price" class="form-control">
                     </div>
 
                     <!-- Equipment Photo -->
                     <div class="form-group">
                         <label for="file">Equipment Photo</label>
                         <div class="custom-file">
-                            <input type="file" name="image"  id="file" class="form-control custom-file-input" required>
+                            <input type="file" name="image" id="file" class="form-control custom-file-input">
                             <label class="custom-file-label" for="file">Select Photo</label>
                         </div>
                     </div>

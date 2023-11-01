@@ -212,13 +212,14 @@ $(function() {
             success: function(response) {
                 $('.id').val(response.equipment_id);
                 // Edit display
-                $('#equipment_name').val(response.name);
-                $('#equipment_price').val(response.price);
-                $('#equipment_image').val(response.image);
+                $('#name_').val(response.name);
+                $('#price_').val(response.price);
                 // Datatable display
                 $('#equipment_id_').text(response.equipment_id);
                 $('#equipment_name_').text(response.name);
                 $('#equipment_price_').text(response.price);
+                // delete display
+                $('#display_equipment_name').text(response.name);
             }
         });
     }

@@ -25,7 +25,7 @@ function validateInputFields(string $equipment, float $price, array $image): str
  * @return string An error message if the equipment name is already exist, otherwise empty string.
  * @throws Exception If there was an error querying the database.
  */
-function validateEquipmentName(object $pdo, string $equipment): string {   
+function validateCreateEquipmentName(object $pdo, string $equipment): string {   
     try {
         $stmt = $pdo->prepare('SELECT * FROM equipments WHERE name = :name AND name != :name;');
         $stmt->bindParam(':name', $equipment, PDO::PARAM_STR);
@@ -33,6 +33,30 @@ function validateEquipmentName(object $pdo, string $equipment): string {
 
         if ($stmt->rowCount() > 0) {
             return 'Equipment ' . $equipment . ' add failed: already exists.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Check equipment name query failed. Error: ' . $e->getMessage());
+    }
+}
+
+/**
+ * Validate the edit equipment name 
+ *
+ * @param object $pdo The database connection.
+ * @param string $equipment_name The equipment name input.
+ * 
+ * @return string An error message if the equipment name is already exist, otherwise empty string.
+ * @throws Exception If there was an error querying the database.
+ */
+function validateUpdateEquipmentName(object $pdo, string $equipment): string {   
+    try {
+        $stmt = $pdo->prepare('SELECT * FROM equipments WHERE name = :name AND name != :name;');
+        $stmt->bindParam(':name', $equipment, PDO::PARAM_STR);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return 'Equipment ' . $equipment . ' update failed: already exists.';
         }
         return '';
     } catch (Exception $e) {
@@ -63,19 +87,15 @@ function validatePrice(float $price): string {
  * @return string An error message or an empty string if the file is valid.
  */
 function validateFileUpload(array $image): string {
-    if ($image['error'] === UPLOAD_ERR_NO_FILE) {
-        return ''; // No error if no file was uploaded (empty file is allowed).
-    }
-
     $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif'];
-    $maxSize = 10 * 1024 * 1024; // 10MB
+    $maxSize = 1 * 1024 * 1024; // 1MB
 
     $imageType = strtolower(pathinfo($image['name'], PATHINFO_EXTENSION));
 
     if (!in_array($imageType, $allowedExtensions)) {
         return 'Invalid image type. Allowed: jpg, jpeg, png, gif.';
     } elseif ($image['size'] > $maxSize) {
-        return 'Image is too large. Maximum 10MB.';
+        return 'Image is too large. Maximum 1MB.';
     }
     return '';
 }

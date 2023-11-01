@@ -7,18 +7,17 @@ require_once __DIR__ . '/equipments.php';
 
 // Delete equipment name handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Get the user id from the form.
-    $equipment_id = $_POST['delete_id'];
+    $id = $_POST['delete-id'];
 
     try {
         // Delete the equipment name.
-        $success = deleteEquipmentName($pdo, $equipment_id);
+        $success = deleteEquipment($pdo, $id);
 
         if ($success === true) {
-            redirectWithMessage('data_success', ' Equipment ID "'.$equipment_id.'" has been deleted successfully!', '../../../../admin/equipments.php');
+            redirectWithMessage('data_success', ' Equipment ID ' . $id . ' deleted successfully!', '../../../../admin/equipments.php');
         }
     } catch(Exception $e) {
-        // throw and error message if equipment deletion fails.
+
         throw new Exception('Delete equipment failed. Error: ' . $e->getMessage());
     }
 

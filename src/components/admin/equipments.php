@@ -26,17 +26,6 @@
                         <button type="button" class="btn btn-primary btn-sm" id="addEquipmentBtn"><i class="bi bi-plus-lg"></i> Add Equipment</button>
                     </div>
                     <div class="card-body">
-                        <style>
-                            .table img {
-                                width: 30px;
-                                height: 30px;
-                                transition: transform 0.3s ease-in-out;
-                            }
-
-                            .table img:hover {
-                                transform: scale(12);
-                            }
-                        </style>
                         <table class="table">
                             <thead>
                                 <tr>
@@ -55,7 +44,7 @@
                                         <td><?= htmlspecialchars($equipment['price']) ?></td>
                                         <td>
                                             <?php foreach (displayEquipmentPhotos($pdo) as $img): ?>
-                                                <img src="<?= '../../src/uploads/equipments/' . htmlspecialchars($equipment['equipment_id']) . '/' . htmlspecialchars($img['image_file_name']) ?>" class="img-fluid rounded-sm" width="30px" height="30px" alt="equipment">
+                                                <img src="<?= '../../src/uploads/equipments/' . htmlspecialchars($equipment['equipment_id']) . '/' . htmlspecialchars($img['image_file_name']) ?>" class="img-fluid rounded-sm" style="cursor:pointer;" width="30px" height="30px" alt="equipment" title="Click to view">
                                             <?php endforeach; ?>
                                         </td>
                                         <td>

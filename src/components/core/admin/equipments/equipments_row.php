@@ -7,7 +7,7 @@ if (isset($_POST['id'])) {
     $id = $_POST['id'];
 
     try {
-        $query = "SELECT * FROM equipments WHERE equipment_id = :equipment_id;";
+        $query = 'SELECT * FROM equipments WHERE equipment_id = :equipment_id;';
         $stmt = $pdo->prepare($query);
         $stmt->bindParam(':equipment_id', $id, PDO::PARAM_INT);
         $stmt->execute();
@@ -18,7 +18,7 @@ if (isset($_POST['id'])) {
             throw new Exception('Equipment not found.');
         }
 
-        echo htmlspecialchars(json_encode($row));
+        echo json_encode($row);
     } catch (Exception $e) {
         echo json_encode([
             'error' => $e->getMessage()

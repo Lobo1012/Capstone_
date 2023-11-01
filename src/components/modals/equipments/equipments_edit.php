@@ -3,31 +3,31 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="editEquipmenttype"><b> Edit Equipment<b></h4>
+                <h4 class="modal-title" id="editEquipmenttype"><b>Edit Equipment<b></h4>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/equipments/equipments_edit.php" id="edit-form" method="POST">
+                <form action="../components/core/admin/equipments/equipments_edit.php" id="edit-form" method="POST" enctype="multipart/form-data">
                     <!-- Hidden ID -->
-                    <input type="hidden" name="equipment_id" class="id">
+                    <input type="hidden" name="equipment-id" class="id">
 
                     <!-- Equipment name -->
                     <div class="form-group">
-                        <label class="h6" for="equipment_name">Equipments</label>
-                        <input type="text" name="equipment" id="equipment_name_" class="form-control" placeholder="Equipment name">
+                        <label class="h6" for="name_">Equipments</label>
+                        <input type="text" name="equipment" id="name_" class="form-control" placeholder="Equipment Name">
                     </div>
 
                     <!-- Equipment Price -->
                     <div class="form-group">
-                        <label class="h6" for="equipment_price">Price</label>
-                        <input type="number" name="price" id="equipment_price_" class="form-control" placeholder="Enter Price">
+                        <label class="h6" for="price_">Price</label>
+                        <input type="number" name="price" id="price_" class="form-control" placeholder="Enter Price">
                     </div>
 
                     <!-- Equipment Photo -->
                     <div class="form-group">
                         <label class="h6" for="customFile">Equipment Photo</label>
                         <div class="custom-file">
-                            <input type="file" class="custom-file-input" id="customFile">
+                            <input type="file" name="image" class="custom-file-input" id="customFile">
                             <label class="custom-file-label" for="customFile">Select Photo</label>
                         </div>
                     </div>

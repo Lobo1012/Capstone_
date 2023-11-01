@@ -166,6 +166,16 @@ CREATE TABLE equipments (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE equipment_images (
+  id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
+  equipment_image_id INT NULL,
+  image_file_name VARCHAR(255) NULL,
+  image_file_size INT NULL, 
+  image_content_type VARCHAR(255) NULL,
+  image_updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (equipment_image_id) REFERENCES equipments(equipment_id)
+);
+
 -- Archive accounts
 CREATE TABLE archive_accounts (
   account_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
@@ -209,16 +219,6 @@ CREATE TABLE payment_types (
 CREATE TABLE payment_status (
   paymentStatus_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   paymentStatus VARCHAR(100) UNIQUE NOT NULL
-);
-
-CREATE TABLE equipment_images (
-  id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
-  equipment_image_id INT NULL,
-  image_file_name VARCHAR(255) NULL,
-  image_file_size INT NULL, 
-  image_content_type VARCHAR(255) NULL,
-  image_updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  FOREIGN KEY (equipment_image_id) REFERENCES equipments(equipment_id)
 );
 
 -- Table Foreign Keys

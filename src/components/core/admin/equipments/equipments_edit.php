@@ -8,31 +8,21 @@ require_once __DIR__ . '/equipments.php';
 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id = $_POST['equipment_id'];
+    $id = $_POST['equipment-id'];
     $equipment = $_POST['equipment'];
-    $equipment_price = $_POST['price'];
-    
-    // Validate equipment input and check for editequipment errors.
-    $error = equipmentValidate($pdo, $id, $equipment);
+    $price = $_POST['price'];
+    $image = $_FILES['image'];
 
-    if ($error > 0) {
-        // Redirect to the equipment page with an error message.
-        redirectWithMessage('data_error', strval($error), '../../../../admin/equipments.php');
-                
-    } else {
-        try {
-            // Attempt to update the equipment name if validation passes.
-            $success = updateEquipment($pdo, $id, $equipment, $equipment_price);
+    if ($error = validatePrice($price)) {
+        redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
+    }
 
-            if ($success === true) {
-                // Redirect to the manage equipment page after successful edit the equipment.
-                redirectWithMessage('data_success', ' Equipment ID "'.$id.'" has been updated successfully!', '../../../../admin/equipments.php');
-                
-            }
-        } catch(Exception $e) {
-            // throw and error message if editEquipment fails.
-            throw new Exception('Update equipment failed. Error: ' . $e->getMessage());
-        }
+    if ($error = validateFileUpload($image)) {
+        redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
+    }
+        
+    if ($success =  updateEquipment($pdo, $equipment, $price, $image, $id)) {
+        redirectWithMessage('data_success', 'Equipment '.$id.' updated successfully!', '../../../../admin/equipments.php');
     }
 
     // Close the database connection.
