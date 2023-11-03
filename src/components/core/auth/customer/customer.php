@@ -23,14 +23,15 @@ function customerRegister(
     string $email, 
     string $phone, 
     string $address, 
-    string $password
+    string $password,
+    int $otp
 ): bool {
     try {
         $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         
         $signup_query = <<<'SQL'
-            INSERT INTO customers (first_name, last_name, email, phone, address, password)
-            VALUES (:first_name, :last_name, :email, :phone, :address, :password);
+            INSERT INTO customers (first_name, last_name, email, phone, address, password, otp)
+            VALUES (:first_name, :last_name, :email, :phone, :address, :password, :otp);
         SQL;
 
         $stmt = $pdo->prepare($signup_query);
@@ -40,6 +41,7 @@ function customerRegister(
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':address', $address, PDO::PARAM_STR);
         $stmt->bindParam(':password', $hash, PDO::PARAM_STR);
+        $stmt->bindParam(':otp', $otp, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
             return true;
@@ -49,6 +51,70 @@ function customerRegister(
         throw new Exception('Register query failed. Error: ' . $e->getMessage());
     }
 }
+
+function customerVerify(
+    object $pdo,
+    int $customer_id
+): bool {
+    try {
+       
+        $verify_query = <<<'SQL'
+            UPDATE customers SET is_verified = 1  WHERE customer_id = :customer_id;
+        SQL;
+
+        $stmt = $pdo->prepare($verify_query);
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Verify query failed. Error: ' . $e->getMessage());
+    }
+}
+
+function deleteOTP($pdo, int $customer_id) {
+    try {
+        $delete_query = 'UPDATE customers SET otp = NULL WHERE customer_id = :customer_id';
+
+        $stmt = $pdo->prepare($delete_query);
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+
+        if ($stmt->execute()) {
+        return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Delete Approve Token Query Failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getAllCustomerIDByOTP(object $pdo, string $entered_otp): int {
+    try {
+        $customer_id = null;
+    
+        // Get all customer requests with the given approve token
+        $getQuery = 'SELECT customer_id FROM customers WHERE otp = :entered_otp';
+    
+        $getStmt = $pdo->prepare($getQuery);
+        $getStmt->bindParam(':entered_otp', $entered_otp);
+    
+        if ($getStmt->execute()) {
+            $getSuccess = $getStmt->fetch(PDO::FETCH_ASSOC);
+    
+            if ($getSuccess) {
+            $customer_id = $getSuccess['customer_id'];
+            }
+        }
+    
+        return $customer_id;
+        } catch (Exception $e) {
+        $pdo->rollback();
+        throw new Exception('Get all customer requests by approve token query failed. Error: ' . $e->getMessage());
+        }
+}
+
 
 /**
  * Login in the customer.

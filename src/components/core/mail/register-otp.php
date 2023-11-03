@@ -40,9 +40,9 @@ $bodyContent .= "<meta charset='utf-8'>";
 $bodyContent .= "</head>";
 $bodyContent .= "<body>";
 $bodyContent .= "<br>";
-$bodyContent .= "Your request has been approved!";
-$bodyContent .= "<p>Here is your approval token: <b>$approval_token</b></p>";
-$bodyContent .= "<h4>Do not share this token with anyone.</h4>";
+$bodyContent .= "Your account has been successfully registered!";
+$bodyContent .= "<p>Your OTP is: <b>$otp</b></p>";
+$bodyContent .= "<b>Do not share this OTP with anyone.</b>";
 $bodyContent .= "</body>";
 $bodyContent .= "</html>";
 

@@ -213,6 +213,8 @@ function customerLoginValidator(object $pdo, string $email, string $password): s
         return $email_error;
     } elseif ($password_error = validateloginPassword($pdo, $email, $password)) {
         return $password_error;
+    } elseif ($isVerified_error = customerIsVerified($pdo, $email)) {
+        return $isVerified_error;
     }
     return '';
 }
@@ -289,3 +291,48 @@ function validateLoginPassword(object $pdo, string $email, string $password): st
         throw new Exception('Password validate query failed. Error: ' . $e->getMessage());
     }
 }
+
+function customerIsVerified(object $pdo, string $email): string
+{
+    try {
+        // Get the customer's is_verified status from the database.
+        $sql = 'SELECT is_verified FROM customers WHERE email = :email';
+        $query = $pdo->prepare($sql);
+        $query->bindParam(':email', $email, PDO::PARAM_STR);
+        $query->execute();
+
+        // Check if the customer is verified.
+        $isVerified = $query->fetchColumn();
+        if ($isVerified === 0) {
+        return 'Your email is not verified.';
+        } else {
+        return '';
+        }
+    } catch (Exception $e) {
+        throw new Exception('Customer is verified query failed. Error: ' . $e->getMessage());
+    }
+}
+
+
+// Validate OTP
+function customerOTPValidator(PDO $pdo, int $entered_otp): string
+{
+    // Prepare the SQL statement.
+    $sql = 'SELECT * FROM customers WHERE otp = :otp';
+
+    // Bind the OTP to the SQL statement.
+    $pdoStatement = $pdo->prepare($sql);
+    $pdoStatement->bindParam(':otp', $entered_otp);
+
+    // Execute the SQL statement.
+    $pdoStatement->execute();
+
+    // Check if the OTP is valid.
+    if ($pdoStatement->rowCount() === 0) {
+        // The OTP is not valid.
+        return 'OTP is not valid.';
+    }
+    // The OTP is valid.
+    return '';
+}
+

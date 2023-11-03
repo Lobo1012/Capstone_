@@ -5,7 +5,7 @@
             <h4 class="text-gray-900 mt-4">Register</h4>
             <p class="small">Enter the OTP sent to your email to register.</p>
 
-            <form action="../components/core/auth/customer/customer_register.php" method="post" autocomplete="off">
+            <form action="../components/core/auth/customer/verify_otp.php" method="post" autocomplete="off">
                 <div class="otp mb-4">
                     <input type="number" name="otp-1" />
                     <input type="number" name="otp-2" disabled />

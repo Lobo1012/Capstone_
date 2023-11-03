@@ -13,10 +13,9 @@ CREATE TABLE customers (
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'outsider-renter',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  fees float,
-  balance float,
   last_request DATETIME NULL,
-  $otp INT NOT NULL
+  $otp INT NOT NULL,
+  is_verified tinyint(1) NOT NULL DEFAULT 0
 );
 
 -- This table stores information about the department users who use the venue reservation system.
