@@ -65,6 +65,7 @@ function adminLogin(object $pdo, string $username, string $password): bool {
             session_regenerate_id();
             $_SESSION['admin_id'] = $admin['admin_id'];
             $_SESSION['admin_username'] = $admin['username'];
+            $_SESSION['admin_photo'] = $admin['photo'];
             return true;
         }
         return false;

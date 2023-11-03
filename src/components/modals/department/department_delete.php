@@ -19,7 +19,7 @@
                     <input type="hidden" name="status" value="<?= $department['status'] = 'inactive' ?>">
                     <input type="hidden" name="last-request" value="<?= $department['last_request'] ?>">
                     
-                    <h5 class="bold description">Are you sure you want to delete <span id="display_fname_"></span><span id="display_lname_"></span>?</h5>
+                    <h5 class="bold description">Are you sure you want to delete <span id="display_fname_"></span> <span id="display_lname_"></span>?</h5>
                 </form>
             </div>
                 

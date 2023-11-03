@@ -14,15 +14,15 @@
             <div class="modal-body">
                 <dl class="row">
                     <dt class="col-sm-3">Username: </dt>
-                    <dd id="display_username" class="col-sm-9 font-weight-normal"></dd>
+                    <dd id="username-detail" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Email: </dt>
-                    <dd id="display_email" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Contact Number: </dt>
-                    <dd id="display_phone" class="col-sm-9 font-weight-normal"></dd>
+                    <dd id="email-detail" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Contact: </dt>
+                    <dd id="phone-detail" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Role: </dt>
-                    <dd id="display_role" class="col-sm-9 font-weight-normal"></dd>
+                    <dd id="role-detail" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Status: </dt>
-                    <dd id="display_status" class="col-sm-9 font-weight-normal"></dd>
+                    <dd id="status-detail" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
             </div>
 

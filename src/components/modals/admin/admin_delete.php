@@ -16,7 +16,7 @@
                     <input type="hidden" name="status" value="<?= htmlspecialchars($admin['status'] = 'inactive') ?>">
                 </form>
                 
-                <h5 class="bold description">Are you sure you want to delete <span id="_equipment_name_"></span>?</h5>
+                <h5 class="bold description">Are you sure you want to delete <span id="username-delete"></span>?</h5>
             </div>
                 
             <div class="modal-footer">
