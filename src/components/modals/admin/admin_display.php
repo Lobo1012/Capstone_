@@ -12,12 +12,12 @@
 
             <!-- Details -->
             <div class="modal-body">
-                <dl class="row">
+                <dl class="row h6">
                     <dt class="col-sm-3">Username: </dt>
                     <dd id="username-detail" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Email: </dt>
                     <dd id="email-detail" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Contact: </dt>
+                    <dt class="col-sm-3">Contact No: </dt>
                     <dd id="phone-detail" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Role: </dt>
                     <dd id="role-detail" class="col-sm-9 font-weight-normal"></dd>

@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } catch(Exception $e) {
             // throw and error message if registration fails.
-            throw new Exception('Customer register failed. Error: ' . $e->getMessage());
+            throw new Exception('Register failed. Error: ' . $e->getMessage());
         }
     }
 
