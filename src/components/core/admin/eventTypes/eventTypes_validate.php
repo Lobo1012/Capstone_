@@ -49,7 +49,7 @@ function eventTypeCreateValidate(object $pdo, string $eventType_name): string {
  */
 function validateeventTypeEmptyFields(string $eventType): string {
     if (empty($eventType)) {
-        return 'Equipment name field is required.';
+        return 'Event Type field is required.';
     }
     return '';
 }
@@ -70,7 +70,7 @@ function checkEventTypeDuplicate(object $pdo, string $id, string $eventType): st
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'Event type ID ' . $id . ' update failed: already exists.';
+            return 'Event Type ID "' . $id . '" update failed: already exists.';
         }
         return '';
     } catch (Exception $e) {
@@ -93,7 +93,7 @@ function checkCreateeventTypeDuplicate(object $pdo, string $eventType): string {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'Event type '.$eventType.' is already exists.';
+            return 'Event type "' . $eventType . '" create failed: already exists.';
         }
         return '';
     } catch (Exception $e) {

@@ -18,14 +18,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = isMasterAdmin($pdo, $admin_id);
 
     if ($error === true) {
-        redirectWithMessage('data_error', 'Master Admin ID ' . $admin_id . ' cannot be deleted.', '../../../../admin/admin-account.php');
+        redirectWithMessage('data_error', 'Master Admin ID "' . $admin_id . '" cannot be deleted.', '../../../../admin/admin-account.php');
     } else {
         try {
             // Attempt to archive the admin account.
             $success = archiveDeletedAdmin($pdo, $username, $email, $phone, $password, $status, $admin_id);
     
             if ($success === true) {
-                redirectWithMessage('data_success', 'Admin account ID ' . $admin_id . ' deleted successfully!', '../../../../admin/admin-account.php');
+                redirectWithMessage('data_success', 'Admin account ID "' . $admin_id . '" deleted successfully!', '../../../../admin/admin-account.php');
             }
         } catch(Exception $e) {
             // Throw an error message if approver account archive fails.

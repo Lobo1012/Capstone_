@@ -12,7 +12,7 @@ if (isset($_POST['id'])) {
             FROM customer_requests
             INNER JOIN customers
             ON customer_requests.customer_id = customers.customer_id
-            WHERE request_id = :request_id
+            WHERE request_id = :request_id;
         SQL;
         
         $stmt = $pdo->prepare($get_query);

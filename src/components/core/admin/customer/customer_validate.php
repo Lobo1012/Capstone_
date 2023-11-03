@@ -63,7 +63,7 @@ function validateCustomerEmail(object $pdo, int $id, string $email): string {
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'The email address of Customer Id number '.$id.' could not be updated because it is already in use by another account.';
+            return 'Customer email update failed: already exists.';
         }
         return '';
     } catch (Exception $e) {
@@ -96,7 +96,7 @@ function validatePhone( object $pdo, string $phone, int $id): string {
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'The phone number of Customer Id number '.$id.' could not be updated because it is already in use by another account.';
+                return 'Customer contact number update failed: already exists.';
             }
             return '';
         } catch (Exception $e) {
@@ -105,7 +105,18 @@ function validatePhone( object $pdo, string $phone, int $id): string {
     }
 }
 
-// Check if the data has changed.
+/**
+ * Checks if any changes were made to the customer data.
+ *
+ * @param object $pdo The PDO object.
+ * @param int $id The ID of the customer.
+ * @param string $firstname The customer's first name.
+ * @param string $lastname The customer's last name.
+ * @param string $email The customer's email address.
+ * @param string $phone The customer's phone number.
+ *
+ * @return string A message indicating whether or not any changes were made to the data.
+ */
 function checkIfDataChanged(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone): string {
     // Get the current customer data.
     $currentCustomerData = $pdo->prepare('SELECT * FROM customers WHERE customer_id = ?');
@@ -119,7 +130,7 @@ function checkIfDataChanged(object $pdo, int $id, string $firstname, string $las
         $currentCustomer['phone'] === $phone) {
 
         // No changes were made to the data.
-        return 'No changes were made to the data for Customer Id number '.$id.'.';
+        return 'No changes were made to the data for Customer Id number "'.$id.'".';
     } else {
         // Data has changed.
         return '';

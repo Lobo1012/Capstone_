@@ -25,14 +25,14 @@ function validateFields(string $venue, float $price): string {
  * @return string An error message if the venue name is already exist, otherwise empty string.
  * @throws Exception If there was an error querying the database.
  */
-function validateUpdateEmail(object $pdo, string $id, string $venue): string {   
+function validateUpdateVenue(object $pdo, string $venue): string {   
     try {
         $stmt = $pdo->prepare('SELECT * FROM venues WHERE venue_name = :venue_name AND venue_name != :venue_name;');
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'Venue ID ' . $id . ' update failed: already exists.';
+            return 'Venue "' . $venue . '" update failed: already exists.';
         }
         return '';
     } catch (Exception $e) {
@@ -40,14 +40,14 @@ function validateUpdateEmail(object $pdo, string $id, string $venue): string {
     }
 }
 
-function validateCreateEmail(object $pdo, string $venue): string {   
+function validateCreateVenue(object $pdo, string $venue): string {   
     try {
         $stmt = $pdo->prepare('SELECT * FROM venues WHERE venue_name = :venue_name AND venue_name != :venue_name;');
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'Venue '.$venue.' is already exists.';
+            return 'Venue "' . $venue . '" update failed: already exists.';
         }
         return '';
     } catch (Exception $e) {

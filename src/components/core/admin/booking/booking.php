@@ -39,10 +39,20 @@ function createBooking(
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Create Booking Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Create booking query failed. Error: ' . $e->getMessage());
     }
 }
 
+/**
+ * Deletes the approve token for the customer request with the given ID.
+ *
+ * @param object $pdo The PDO object.
+ * @param int $customerRequestId The ID of the customer request.
+ *
+ * @return bool True if the deletion was successful, or false otherwise.
+ *
+ * @throws Exception If the deletion query fails.
+ */
 function deleteApproveToken($pdo, int $customerRequest_id) {
     try {
         $delete_query = 'UPDATE customer_requests SET approve_token = NULL WHERE request_id = :customerRequest_id';
@@ -51,7 +61,7 @@ function deleteApproveToken($pdo, int $customerRequest_id) {
         $stmt->bindParam(':customerRequest_id', $customerRequest_id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
-        return true;
+            return true;
         }
         return false;
     } catch (Exception $e) {
@@ -59,6 +69,16 @@ function deleteApproveToken($pdo, int $customerRequest_id) {
     }
 }
 
+/**
+ * Gets all customer requests by the given approve token.
+ *
+ * @param object $pdo The PDO object.
+ * @param string $approveToken The approve token.
+ *
+ * @return array An array containing the customer requests data, or an empty array if no customer requests are found.
+ *
+ * @throws Exception If the customer requests query fails.
+ */
 function getAllCustomerRequestsByApproveToken(object $pdo, string $approve_token): array {
     try {
         $customerRequests = [];
@@ -73,12 +93,11 @@ function getAllCustomerRequestsByApproveToken(object $pdo, string $approve_token
             $getSuccess = $getStmt->fetchAll(PDO::FETCH_ASSOC);
     
             if ($getSuccess) {
-            foreach ($getSuccess as $customerRequest) {
-                $customerRequests[] = $customerRequest;
-            }
+                foreach ($getSuccess as $customerRequest) {
+                    $customerRequests[] = $customerRequest;
+                }
             }
         }
-    
         return $customerRequests;
     } catch (Exception $e) {
         $pdo->rollback();
@@ -101,11 +120,20 @@ function displayBookings(object $pdo): array {
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Fetch Bookings Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch bookings query failed. Error: ' . $e->getMessage());
     }
 }
 
-
+/**
+ * Gets all customer requests by the given approve token.
+ *
+ * @param object $pdo The PDO object.
+ * @param string $approveToken The approve token.
+ *
+ * @return array An array containing the customer requests data, or an empty array if no customer requests are found.
+ *
+ * @throws Exception If the customer requests query fails.
+ */
 function getCustomerBookingById(object $pdo): array {
     try {
         $read_query = 'SELECT * FROM bookings;';
@@ -113,9 +141,10 @@ function getCustomerBookingById(object $pdo): array {
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
-        throw new Exception('Fetch Bookings Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch bookings query failed. Error: ' . $e->getMessage());
     }
 }
+
 /**
  * Display bookings.
  *
@@ -138,7 +167,7 @@ function displayUserBookings(object $pdo): void {
             echo '</tr>';
         }
     } catch (Exception $e) {
-        throw new Exception('Fetch Bookings Data Failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch bookings data failed. Error: ' . $e->getMessage());
     }
 }
 

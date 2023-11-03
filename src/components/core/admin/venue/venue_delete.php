@@ -10,7 +10,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_POST['delete-id'];
 
     if (deleteVenueName($pdo, $id)) {
-        redirectWithMessage('data_success', 'Venue ID ' . $id . ' deleted successfully!', '../../../../admin/manage_venue.php');
+        redirectWithMessage('data_success', 'Venue ID "' . $id . '" deleted successfully!', '../../../../admin/manage_venue.php');
     }
 
     // Close the database connection.

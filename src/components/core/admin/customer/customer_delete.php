@@ -38,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($success === true) {
-            redirectWithMessage('data_success', 'Customer account ID ' . $user_id . ' deleted successfully!', '../../../../admin/customer-account.php');
+            redirectWithMessage('data_success', 'Customer account ID "' . $user_id . '" deleted successfully!', '../../../../admin/customer-account.php');
         }
     } catch(Exception $e) {
         // Throw and error message if the request fails.

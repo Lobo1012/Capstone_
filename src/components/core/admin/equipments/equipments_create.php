@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
         
     if (createEquipment($pdo, $equipment, $price, $image)) {
-        redirectWithMessage('data_success', 'New equipment '.$equipment.' added successfully!', '../../../../admin/equipments.php');
+        redirectWithMessage('data_success', 'New equipment "' . $equipment . '" created successfully!', '../../../../admin/equipments.php');
     }
 
     // Close the database connection.

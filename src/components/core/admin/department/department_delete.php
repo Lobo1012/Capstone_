@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($success === true) {
-            redirectWithMessage('data_success', 'Department account ID ' . $department_id . ' deleted successfully!', '../../../../admin/department-account.php');
+            redirectWithMessage('data_success', 'Department account ID "' . $department_id . '" deleted successfully!', '../../../../admin/department-account.php');
         }
     } catch(Exception $e) {
         // Throw an error message if department account archive fails.

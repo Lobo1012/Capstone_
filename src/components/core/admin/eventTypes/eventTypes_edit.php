@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the manage equipment page after successful edit the equipment.
-                redirectWithMessage('data_success', ' Equipment ID "'.$id.'" has been updated successfully!', '../../../../admin/eventTypes.php');
+                redirectWithMessage('data_success', ' Event Type ID "' . $id . '" updated successfully!', '../../../../admin/eventTypes.php');
                 
             }
         } catch(Exception $e) {

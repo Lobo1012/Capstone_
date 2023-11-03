@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             if ($success === true) {
                 // Redirect to the admin accounts page after successful edit the admin.
-                redirectWithMessage('data_success', 'Admin account ID ' . $admin_id . ' updated successfully!', '../../../../admin/admin-account.php');
+                redirectWithMessage('data_success', 'Admin account ID "' . $admin_id . '" updated successfully!', '../../../../admin/admin-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if edit admin fails.

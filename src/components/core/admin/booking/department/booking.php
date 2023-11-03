@@ -48,10 +48,20 @@ function createBooking(
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Create Booking Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Create booking query failed. Error: ' . $e->getMessage());
     }
 }
 
+/**
+ * Deletes the approve token for the department request with the given ID.
+ *
+ * @param object $pdo The PDO object.
+ * @param int $departmentRequestId The ID of the department request.
+ *
+ * @return bool True if the deletion was successful, or false otherwise.
+ *
+ * @throws Exception If the deletion query fails.
+ */
 function deleteApproveToken($pdo, int $departmentRequest_id) {
     try {
         $delete_query = 'UPDATE department_requests SET approve_token = NULL WHERE request_id = :departmentRequest_id';
@@ -60,44 +70,70 @@ function deleteApproveToken($pdo, int $departmentRequest_id) {
         $stmt->bindParam(':departmentRequest_id', $departmentRequest_id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
-        return true;
+            return true;
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Delete Approve Token Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Delete approve token query failed. Error: ' . $e->getMessage());
     }
 }
 
-function createBookingSchedule($pdo, $booking_id, $event_name,
-    $organization, $description, $event_type, $venue_name,
-    $event_started, $event_ended, $booked_by, $role): bool {
-
-    // Prepare the SQL query
-    $sql = "INSERT INTO schedule (booking_id, event_name,
-        organization, description, event_type, venue_name,
-        event_started, event_ended, bookedBy, role)
-        VALUES (:booking_id, :event_name, :organization,
-        :description, :event_type, :venue_name, :event_started,
-        :event_ended, :bookedBy, :role)";
-
-    // Create a prepared statement
-    $stmt = $pdo->prepare($sql);
-
-    // Bind the parameters
-    $stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
-    $stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
-    $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
-    $stmt->bindParam(':description', $description, PDO::PARAM_STR);
-    $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
-    $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-    $stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
-    $stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
-    $stmt->bindParam(':bookedBy', $booked_by, PDO::PARAM_STR);
-    $stmt->bindParam(':role', $role, PDO::PARAM_STR);
-
-    // Try to execute the statement
+/**
+ * Creates a booking schedule for the given booking ID.
+ *
+ * @param object $pdo The PDO object.
+ * @param int $bookingId The ID of the booking.
+ * @param string $eventName The name of the event.
+ * @param string $organization The organization that is booking the event.
+ * @param string $description A description of the event.
+ * @param string $eventType The type of event.
+ * @param string $venueName The name of the venue.
+ * @param string $eventStarted The start date and time of the event.
+ * @param string $eventEnded The end date and time of the event.
+ * @param string $bookedBy The person who booked the event.
+ * @param string $role The role of the person who booked the event.
+ *
+ * @return bool True if the booking schedule was created successfully, or false otherwise.
+ *
+ * @throws Exception If the booking schedule query fails.
+ */
+function createBookingSchedule(
+    object $pdo,
+    int $booking_id,
+    string $event_name,
+    string $organization,
+    string $description,
+    string $event_type,
+    string $venue_name,
+    string $event_started,
+    string $event_ended,
+    string $booked_by,
+    string $role
+): bool {
     try {
+        $pdo->beginTransaction();
+
+        $insert_query = <<<'SQL'
+            INSERT INTO schedule (booking_id, event_name, organization, description, event_type, venue_name, event_started, event_ended, bookedBy, role)
+            VALUES (:booking_id, :event_name, :organization, :description, :event_type, :venue_name, :event_started, :event_ended, :bookedBy, :role);
+        SQL;
+
+        // Create a prepared statement
+        $stmt = $pdo->prepare($insert_query);
+
+        // Bind the parameters
+        $stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
+        $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
+        $stmt->bindParam(':description', $description, PDO::PARAM_STR);
+        $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
+        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+        $stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+        $stmt->bindParam(':bookedBy', $booked_by, PDO::PARAM_STR);
+        $stmt->bindParam(':role', $role, PDO::PARAM_STR);
         $stmt->execute();
+        
         $status = 'scheduled';
 
         // Update the status of the booking to 'scheduled'
@@ -107,17 +143,25 @@ function createBookingSchedule($pdo, $booking_id, $event_name,
         $update_stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $update_stmt->execute();
 
+        $pdo->commit();
         return true;
     } catch (Exception $e) {
-        // Catch any exceptions that are thrown
-        return false;
+        $pdo->rollBack();
+        throw new Exception('Create booking schedule query Failed. Error: ' . $e->getMessage());
     }
 }
 
-
-
-
-
+/**
+ * Updates the equipment for the booking with the given ID.
+ *
+ * @param object $pdo The PDO object.
+ * @param int $id The ID of the booking.
+ * @param string $serializedEquipments The serialized equipment data.
+ *
+ * @return bool True if the update was successful, or false otherwise.
+ *
+ * @throws Exception If the update query fails.
+ */
 function updateBookingEquipment(object $pdo, int $id, string $serializedEquipments): bool {
     try {
         $stmt = $pdo->prepare('UPDATE bookings SET equipments= :equipments WHERE booking_id = :booking_id;');
@@ -130,11 +174,20 @@ function updateBookingEquipment(object $pdo, int $id, string $serializedEquipmen
 
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update Equipment Query Failed. Error: ' . $e->getMessage());
+        throw new Exception('Update equipment query failed. Error: ' . $e->getMessage());
     }
 }
     
-
+/**
+ * Gets all department requests by the given approve token.
+ *
+ * @param object $pdo The PDO object.
+ * @param string $approveToken The approve token.
+ *
+ * @return array An array containing the department requests data, or an empty array if no department requests are found.
+ *
+ * @throws Exception If the department requests query fails.
+ */
 function getAllDepartmentRequestsByApproveToken(object $pdo, string $approve_token): array {
     try {
         $departmentRequests = [];
@@ -149,12 +202,11 @@ function getAllDepartmentRequestsByApproveToken(object $pdo, string $approve_tok
             $getSuccess = $getStmt->fetchAll(PDO::FETCH_ASSOC);
     
             if ($getSuccess) {
-            foreach ($getSuccess as $departmentRequest) {
-                $departmentRequests[] = $departmentRequest;
-            }
+                foreach ($getSuccess as $departmentRequest) {
+                    $departmentRequests[] = $departmentRequest;
+                }
             }
         }
-    
         return $departmentRequests;
     } catch (Exception $e) {
         $pdo->rollback();
@@ -181,7 +233,16 @@ function displayBookings(object $pdo): array {
     }
 }
 
-
+/**
+ * Gets a department booking by its ID.
+ *
+ * @param object $pdo The PDO object.
+ * @param int $departmentId The ID of the department.
+ *
+ * @return array An array containing the department booking data, or an empty array if the department booking is not found.
+ *
+ * @throws Exception If the department booking query fails.
+ */
 function getDepartmentBookingById(object $pdo): array {
     $status = 'pending';
     $department_id = $_SESSION['department_id'];
@@ -199,12 +260,21 @@ function getDepartmentBookingById(object $pdo): array {
         }
         return [];
     } catch (Exception $e) {
-        throw new Exception('Get Department Booking query failed. Error: ' . $e->getMessage());
+        throw new Exception('Get department booking query failed. Error: ' . $e->getMessage());
     }
 }
 
+/**
+ * Gets a department request by its ID.
+ *
+ * @param object $pdo The PDO object.
+ * @param string $requestId The ID of the department request.
+ *
+ * @return array An array containing the department request data, or an empty array if the department request is not found.
+ *
+ * @throws Exception If the department request query fails.
+ */
 function getDepartmentRequestById(object $pdo, string $request_id): array {
-    
     try {
         $get_query = 'SELECT * FROM department_requests WHERE request_id = :request_id;';
     
@@ -220,6 +290,7 @@ function getDepartmentRequestById(object $pdo, string $request_id): array {
         throw new Exception('Get department request query failed. Error: ' . $e->getMessage());
     }
 }
+
 /**
  * Display bookings.
  *
@@ -242,7 +313,7 @@ function displayUserBookings(object $pdo): void {
             echo '</tr>';
         }
     } catch (Exception $e) {
-        throw new Exception('Fetch Bookings Data Failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch bookings data failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -310,7 +381,6 @@ function archiveDeletedBooking(
 
         return true;
     } catch (Exception $e) {
-        // Rollback the transaction in case of an error.
         $pdo->rollBack();
         throw new Exception('Archive booking query failed. Error: ' . $e->getMessage());
     }

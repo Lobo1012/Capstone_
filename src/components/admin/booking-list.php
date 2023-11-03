@@ -35,14 +35,12 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <!-- Iterates over the approval requests and displays them in a table. -->
+                                <!-- Iterates over the approval requests and displays them in a table -->
                                 <?php foreach(displayBookings($pdo) as $booking): ?>
                                     <tr>
                                         <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($booking['event_name']) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($booking['venue_name']) ?></p></td>
-                                        <!-- <td><p class="small"><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_started']))) ?></p></td> -->
-                                        <!-- <td><p class="small"><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($booking['event_ended']))) ?></p></td> -->
                                         <td><p class="small"><?= htmlspecialchars($booking['bookedBy']) ?></p></td>
                                         <td>    
                                             <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['booking_id'] ?>" title="Details"><i class="bi bi-search"></i></button>

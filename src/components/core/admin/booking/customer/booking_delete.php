@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($success === true) {
-            redirectWithMessage('data_success', 'Booking ID ' . $booking_id . ' deleted successfully!', '../../../../admin/booking-list.php');
+            redirectWithMessage('data_success', 'Booking ID "' . $booking_id . '" deleted successfully!', '../../../../admin/booking-list.php');
         }
     } catch(Exception $e) {
         // Throw an error message if booking archive fails.
