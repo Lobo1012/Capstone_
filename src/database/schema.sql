@@ -14,7 +14,7 @@ CREATE TABLE customers (
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   last_request DATETIME NULL,
-  $otp INT NOT NULL,
+  otp INT NOT NULL,
   is_verified tinyint(1) NOT NULL DEFAULT 0
 );
 
