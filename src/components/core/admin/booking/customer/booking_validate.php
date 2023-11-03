@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+
 // Validate approval token
 function approvalTokenValidate(PDO $pdo, string $approve_token): string
 {

@@ -31,11 +31,11 @@ function approvalValidate(
         return $oragnization_error;
     } elseif ($description_error = validateApprovalDescription($description)) {
         return $description_error;
-    } elseif ($date_time_error = validateApprovalTime($pdo, $event_started, $event_ended)) {
+    } elseif ($date_time_error = validateApprovalTime($pdo, $event_started, $event_ended, $venue_name)) {
         return $date_time_error;
-    } elseif ($dept_time_error = validateTimeInDeptRequests($pdo, $event_started, $event_ended)) {
+    } elseif ($dept_time_error = validateTimeInDeptRequests($pdo, $event_started, $event_ended, $venue_name)) {
         return $dept_time_error;
-    } elseif ($customer_time_error = validateTimeInCustomerRequests($pdo, $event_started, $event_ended)) {
+    } elseif ($customer_time_error = validateTimeInCustomerRequests($pdo, $event_started, $event_ended, $venue_name)) {
         return $customer_time_error;
     }elseif ($request_error = hasCustomerMadeRequestInPast24Hours($pdo, $customer_id)) {
         return $request_error;
@@ -127,7 +127,7 @@ function validateApprovalDescription(string $description): string {
  *
  * @return string Returns an error message if the start or end datetime is invalid, otherwise an empty string.
  */
-function validateApprovalTime($pdo, $event_started, $event_ended): string {
+function validateApprovalTime($pdo, $event_started, $event_ended, $venue_name): string {
     // Check if the event start date and time is in the future.
     $current_datetime = date('Y-m-d H:i:s');
     if ($event_started <= $current_datetime) {
@@ -141,14 +141,16 @@ function validateApprovalTime($pdo, $event_started, $event_ended): string {
 
     // Check for conflicts with existing events.
     $get_query = <<<'SQL'
-        SELECT event_started, event_ended
+        SELECT event_started, event_ended, venue_name
         FROM schedule
-        WHERE (event_started <= :event_ended AND event_ended >= :event_started) OR(event_started >= :event_started AND event_ended <= :event_ended);
+        WHERE (event_started <= :event_ended AND event_ended >= :event_started AND venue_name = :venue_name) 
+        OR (event_started >= :event_started AND event_ended <= :event_ended AND venue_name = :venue_name);
     SQL;
 
     $stmt = $pdo->prepare($get_query);
     $stmt->bindParam(':event_started', $event_started);
     $stmt->bindParam(':event_ended', $event_ended);
+    $stmt->bindParam(':venue_name', $venue_name);
     $stmt->execute();
     $results = $stmt->fetchAll();
 
@@ -170,17 +172,19 @@ function validateApprovalTime($pdo, $event_started, $event_ended): string {
  *
  * @throws Exception If the department requests query fails.
  */
-function validateTimeInDeptRequests($pdo, $event_started, $event_ended): string {
+function validateTimeInDeptRequests($pdo, $event_started, $event_ended, $venue_name): string {
     // Check for conflicts with existing events.
     $get_query = <<<'SQL'
-        SELECT event_started, event_ended
+        SELECT event_started, event_ended, venue_name
         FROM department_requests
-        WHERE(event_started <= :event_ended AND event_ended >= :event_started) OR (event_started >= :event_started AND event_ended <= :event_ended);
+        WHERE(event_started <= :event_ended AND event_ended >= :event_started AND venue_name = :venue_name) OR (event_started >= :event_started 
+        AND event_ended <= :event_ended AND venue_name = :venue_name);
     SQL;    
 
     $stmt = $pdo->prepare($get_query);
     $stmt->bindParam(':event_started', $event_started);
     $stmt->bindParam(':event_ended', $event_ended);
+    $stmt->bindParam(':venue_name', $venue_name);
     $stmt->execute();
     $results = $stmt->fetchAll();
 
@@ -191,17 +195,19 @@ function validateTimeInDeptRequests($pdo, $event_started, $event_ended): string 
     return '';
 }
 
-function validateTimeInCustomerRequests($pdo, $event_started, $event_ended): string {
+function validateTimeInCustomerRequests($pdo, $event_started, $event_ended, $venue_name): string {
     // Check for conflicts with existing events.
     $get_query = <<<'SQL'
         SELECT event_started, event_ended
         FROM customer_requests
-        WHERE (event_started <= :event_ended AND event_ended >= :event_started) OR (event_started >= :event_started AND event_ended <= :event_ended);
+        WHERE (event_started <= :event_ended AND event_ended >= :event_started AND venue_name = :venue_name) OR (event_started >= :event_started 
+        AND event_ended <= :event_ended AND venue_name = :venue_name);
     SQL;
 
     $stmt = $pdo->prepare($get_query);
     $stmt->bindParam(':event_started', $event_started);
     $stmt->bindParam(':event_ended', $event_ended);
+    $stmt->bindParam(':venue_name', $venue_name);
     $stmt->execute();
     $results = $stmt->fetchAll();
 

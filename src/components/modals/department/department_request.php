@@ -74,6 +74,13 @@
                             <input id="event_ended" name="event_ended" type="datetime-local" id="event-end" class="form-control" data-td-target="#event_ended"/>
                         </div>
                     </div>
+
+                    <div class="form-group">
+                        <label class="h6" for="equipments">Select Equipments</label>
+                            <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments">
+                                <?php displayEquipmentOptions($pdo) ?>
+                            </select>
+                    </div>
                 </form>
             </div>
             

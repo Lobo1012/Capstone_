@@ -17,9 +17,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $event_started = $_POST['event_started'];
     $event_ended = $_POST['event_ended'];
     $venuePrice = getVenuePriceByName($pdo, $venue_name);
+    $selectedEquipments = $_POST['equipments'];
+    $serializedEquipments = serializeSelectedEquipments($selectedEquipments);
+    $equipmentTotalPrice = $_POST['equipment_price'];
     $eventStartedTime = strtotime($_POST['event_started']);
     $eventEndedTime = strtotime($_POST['event_ended']);
-    $venueRentalFee = calculateVenueRentalFee($eventStartedTime, $eventEndedTime, $venuePrice);
+    $event_duration = calculateVenueRentalDuration($eventStartedTime, $eventEndedTime);
+    $venueRentalFee = $event_duration * $venuePrice;
+    $totalPayment = $venueRentalFee + $equipmentTotalPrice;
     $customer_id = (int)$_SESSION['customer_id'];
 
     // Validate user input and check for request errors.
@@ -31,7 +36,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to create a request if validation passes.
-            $success = createCustomerRequest($pdo, $customer_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $venueRentalFee);
+            $success = createCustomerRequest($pdo, $customer_id, $event_name, 
+            $organization, $description, $event_type, $venue_name, $event_started, 
+            $event_ended, $event_duration, $venueRentalFee, $serializedEquipments, $equipmentTotalPrice, $totalPayment);
 
             if ($success === true) {
                 // Redirect to the login page after successful registration.

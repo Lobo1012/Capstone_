@@ -45,7 +45,7 @@
                                             <td><p class="small"><?= htmlspecialchars($approval['organization']) ?></p></td>
                                             <td><p class="small"><?= htmlspecialchars($approval['venue_name']) ?></p></td>
                                             <td><p class="small"><?= htmlspecialchars($approval['event_type']) ?></p></td>
-                                            <td><p class="small">₱<?= htmlspecialchars($approval['venueTotal_fee']) ?></p></td>
+                                            <td><p class="small">₱<?= htmlspecialchars($approval['totalPaymetFee']) ?></p></td>
 
                                             <?php if ($approval['status'] === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></p></td>

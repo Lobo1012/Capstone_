@@ -1,30 +1,33 @@
 <!-- Customer event book form -->
-<div class="modal fade" id="customerBookPayModal">
+<div class="modal fade" id="customerBookPaymentModal">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Edit Booking</b></h4>
+                <h4 class="modal-title"><b>Booking Information</b></h4>
             </div>
 
             <div class="modal-body">
-            <form action="../components/core/admin/approval/customer_approval/create_request.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
+            <form action="../components/core/admin/booking/customer/payment.php" class="form-horizontal" id="bookpayment" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
-                    <input type="hidden" class="id" name="id">
+                    <input type="hidden" class="id" name="booking_id">
+                    <input type="hidden" name="book_by"  value="<?=$_SESSION['customer_name']?>">
+                    <input type="hidden" name="role"  value="<?=$_SESSION['customer_role']?>">
+                    <input type="hidden" id="description" name="description">
 
                     <!-- Event Name input -->
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="eventName">Event Name</label>
-                                <input type="text" name="event_name" class="form-control" id="eventName" readonly>
+                                <label class="h6" >Event Name</label>
+                                <input type="text" name="event_name" class="form-control" id="bookEventName" readonly>
                             </div>
                         </div>
 
                         <!-- Organization input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="org">Organization</label>
-                                <input type="text" name="organization" class="form-control" id="org" readonly>
+                                <label class="h6">Organization</label>
+                                <input type="text" name="organization" class="form-control" id="bookOrg" readonly>
                             </div>
                         </div>      
                     </div>
@@ -33,15 +36,15 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="event_type">Event Type</label>
-                                <input type="text" name="event_type" class="form-control" id="event_type" readonly>
+                                <label class="h6">Event Type</label>
+                                <input type="text" name="event_type" class="form-control" id="bookEventType" readonly>
                             </div>
                         </div>
                         <!-- venue input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="venueName">Venue</label>
-                                <input type="text" name="venue" class="form-control" id="venueName" readonly>
+                                <label class="h6">Venue</label>
+                                <input type="text" name="venue_name" class="form-control" id="bookVenueName" readonly>
                             </div>
                         </div>
                     </div>
@@ -50,42 +53,48 @@
                         <!-- Event start datetime -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="event-start">Event Started</label>
-                                <input id="event_started" name="event_started" id="event-start" class="form-control" readonly>
+                                <label class="h6" >Event Started</label>
+                                <input  name="event_start" id="bookEventStart" class="form-control" readonly>
                             </div>
                         </div>
 
                         <!-- Event end datetime -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="event-end">Event Ended</label>
-                                <input id="event_ended" name="event_ended" id="event-end" class="form-control" readonly>
+                                <label class="h6" >Event Ended</label>
+                                <input  name="event_end" id="bookEventEnd" class="form-control" readonly>
                             </div>
                         </div>
                     </div>
 
                     <!-- Equipments input -->
                     <div class="form-group">
-                        <label class="h6" for="equipment">Equipments</label>
-                            <input id="equipments_" name="equipment" id="equipment" class="form-control" readonly>
+                        <label class="h6" >Equipments</label>
+                            <input  name="equipment" id="bookEquipments" class="form-control" readonly>
                     </div>
 
                     <!-- Total price input -->
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="total_price">Total Price</label>
-                                <input type="text" name="total_price" class="form-control" id="total_price" readonly>
+                                <label class="h6" >Total Payment Price</label>
+                                <input type="text" name="total_price" class="form-control" id="bookTotal_payment" readonly>
                             </div>
                         </div>
                     </div>
-
+                    <hr>
                     <!-- Payment option select -->
                     <div class="form-group">
                         <label class="h6" for="payment_option">Payment Options</label>
-                            <select name="payment_option" class="form-select" id="payment_option" required>
-                            </select>
-                        </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input " type="radio" name="payment_option" id="payment_option1" value = 'Cash'>
+                                <label class="form-check-label" for="payment_option1">Cash (Walk-in Payment)</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'GCash' checked>
+                                <label class="form-check-label" for="payment_option2">GCash (Online Payment)</label>
+                            </div>
+                    </div>
                     </form>
                 </div>
             
@@ -93,7 +102,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- book button -->
-                <button class="btn btn-primary btn-sm" form="bookedit-form">Pay now</button>
+                <button class="btn btn-primary btn-sm" form="bookpayment">Pay now</button>
             </div>
         </div>
     </div>

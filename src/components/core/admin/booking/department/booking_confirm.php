@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../../../functions/session.php';
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
-require_once __DIR__ . '/booking_validate.php';
+require_once __DIR__ . '/schedule_validate.php';
 require_once __DIR__ . '/booking.php';
 
 // Create schedule handler
@@ -21,7 +21,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
 
     // Validate booking errors.
-    $error = scheduleValidate($pdo, $booking_id , $event_started, $event_ended);
+    $error = bookingScheduleValidate($pdo, $booking_id , $event_name, $organization, $description, $venue_name, $event_started, $event_ended);
+
 
     if ($error > 0) {
         // Redirect to the booking page with an error message.

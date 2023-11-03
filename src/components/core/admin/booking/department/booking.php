@@ -244,15 +244,15 @@ function displayBookings(object $pdo): array {
  * @throws Exception If the department booking query fails.
  */
 function getDepartmentBookingById(object $pdo): array {
-    $status = 'pending';
+    // $status = 'pending';
     $department_id = $_SESSION['department_id'];
     
     try {
-        $get_query = 'SELECT * FROM bookings WHERE department_id = :department_id AND status = :status;';
-    
+        $get_query = 'SELECT * FROM bookings WHERE department_id = :department_id;';
+        // $get_query = 'SELECT * FROM bookings WHERE department_id = :department_id AND status = :status;';
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
-        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        // $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $get_success = $get_stmt->execute();
 
         if ($get_success) {

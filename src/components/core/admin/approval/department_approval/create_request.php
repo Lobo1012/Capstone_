@@ -16,6 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = $_POST['description'];
     $event_started = $_POST['event_started'];
     $event_ended = $_POST['event_ended'];
+    $selectedEquipments = $_POST['equipments'];
+    $serializedEquipments = serializeSelectedEquipments($selectedEquipments);
+
     $department_id = (int)$_SESSION['department_id'];
 
     // Validate user input and check for request errors.
@@ -27,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         try {
             // Attempt to create a request if validation passes.
-            $success = createDepartmentRequest($pdo, $department_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended);
+            $success = createDepartmentRequest($pdo, $department_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $serializedEquipments);
 
             if ($success === true) {
                 // Redirect to the login page after successful registration.

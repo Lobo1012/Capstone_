@@ -787,14 +787,58 @@ $(function() {
         getCustomerBookingRow(id);
     });
     
-    // Edit Customer Booking Modal
-    $(document).on('click', '.customerBook-edit', function(e) {
-        e.preventDefault();
-        $('#customerBookEditModal').modal('show');
-        var id = $(this).data('id');
-        getCustomerBookingRow(id);
-    });
+        // Edit Customer Booking Modal
+        $(document).on('click', '.customerBook-edit', function(e) {
+            e.preventDefault();
+            $('#customerBookEditModal').modal('show');
+            var id = $(this).data('id');
+            getCustomerBookingRow(id);
+        });
 
+        // Confirm Customer Booking Modal
+        $(document).on('click', '.booking-pay', function(e) {
+            e.preventDefault();
+            $('#customerBookPaymentModal').modal('show');
+            var id = $(this).data('id');
+            getCustomerBookingRow(id);
+        });
+        
+    
+        // Display Booking Data
+        function getCustomerBookingRow(id) {
+            $.ajax({
+                type: 'POST',
+                url: '../components/core/admin/booking/customer/booking_row.php',
+                data: {
+                    id: id
+                },
+                dataType: 'json',
+                success: function(response) {
+                    $('.id').val(response.booking_id);
+                    $('#requestID').val(response.customerRequest_id);
+                    $('#bookVenueName').val(response.venue_name);
+                    $('#bookEquipments').val(response.equipments);
+                    $('#bookEventName').val(response.event_name);
+                    $('#bookEventType').val(response.event_type);
+                    $('#bookOrg').val(response.organization);
+                    $('#description').val(response.description);
+                    $('#bookEventStart').val(response.event_started);
+                    $('#bookEventEnd').val(response.event_ended);
+                    $('#bookTotal_payment').val(response.totalPaymetFee);
+                    $('#display_event_name').text(response.event_name);
+                    $('#display_event_type').text(response.event_type);
+                    $('#display_organization').text(response.organization);
+                    $('#display_discription').text(response.description);
+                    $('#display_venue_name').text(response.venue_name);
+                    $('#display_equipments').text(response.equipments);
+                    $('#display_event_started').text(response.event_started);
+                    $('#display_event_ended').text(response.event_ended);
+                }
+            });
+        }
+    });
+    
+$(function() {
     // Edit Payments Modal
     $(document).on('click', '.booking-pay', function(e) {
         e.preventDefault();

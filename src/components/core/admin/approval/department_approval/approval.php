@@ -39,7 +39,8 @@ function createDepartmentRequest(
     string $event_type,
     string $venue_name, 
     string $event_started,
-    string $event_ended
+    string $event_ended,
+    string $serializedEquipments
 ): bool {
     $date_time = new DateTime();
     $department_request_time = $date_time->format('Y-m-d H:i:s');
@@ -48,8 +49,11 @@ function createDepartmentRequest(
         $pdo->beginTransaction();
 
         $insert_query = <<<'SQL'
-            INSERT INTO department_requests (department_id, event_name, organization, description, event_type, venue_name, event_started, event_ended)
-            VALUES (:department_id, :event_name, :organization, :description, :event_type, :venue_name, :event_started, :event_ended);
+            INSERT INTO department_requests 
+            (department_id, event_name, organization, description, 
+            event_type, venue_name, event_started, event_ended, equipments)
+            VALUES (:department_id, :event_name, :organization, :description, 
+            :event_type, :venue_name, :event_started, :event_ended, :equipments);
         SQL;
 
         $update_query = <<<'SQL'
@@ -69,6 +73,7 @@ function createDepartmentRequest(
         $insert_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':equipments', $serializedEquipments, PDO::PARAM_STR);
 
         $update_stmt->bindParam(':last_request', $department_request_time, PDO::PARAM_STR);
         $update_stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);

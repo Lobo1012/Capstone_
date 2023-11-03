@@ -50,10 +50,10 @@ var optionsBar = {
     },
     series: [{
         name: "Customers",
-        data: [42, 52, 16, 55, 59, 51, 45, 32, 26, 33, 44, 51],
+        data: customerData,
     }, {
         name: "Department",
-        data: [6, 12, 4, 7, 5, 3, 6, 4, 3, 3, 5, 6],
+        data: departmentData,
     }],
 
     xaxis: {
@@ -94,8 +94,8 @@ var optionsBar = {
 
 }
 
-var chartBar = new ApexCharts(document.querySelector('#books'), optionsBar);
-chartBar.render();
+var BookingschartBar = new ApexCharts(document.querySelector('#books'), optionsBar);
+BookingschartBar.render();
 
 // Profit total per months //
 var optionsBar = {

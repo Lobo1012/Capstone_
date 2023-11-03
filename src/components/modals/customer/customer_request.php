@@ -1,6 +1,6 @@
 <!-- Customer event request form -->
 <div class="modal fade" id="request">
-    <div class="modal-dialog">
+    <div class="modal-dialog ">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title"><b>Request New</b></h4>
@@ -35,23 +35,14 @@
                         <textarea type="text" name="description" class="form-control" id="description" required></textarea>
                     </div>
 
-                    <!-- Event type select -->
-                    <div class="form-group">
-                        <label class="h6" for="event_type">Event Type</label>
-                        <select name="event_type" class="form-select" id="event_type" required>
-                            <option value="">None</option>
-                            <?php displayOptions($pdo) ?>
-                        </select>
-                    </div>
-
                     <div class="row">
                         <!-- select venue -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="request_venue">Select Venue</label>
-                                <select name="venue_name" class="form-select" id="request_venue" required>
+                                <label class="h6" for="event_type">Event Type</label>
+                                <select name="event_type" class="form-select" id="event_type" required>
                                     <option value="">None</option>
-                                    <?php displayVenueOptions($pdo) ?>
+                                    <?php displayOptions($pdo) ?>
                                 </select>
                             </div>
                         </div>
@@ -59,8 +50,11 @@
                         <!-- Venue rate/hour input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="venue_price">Venue Rate/hour.</label>
-                                <input type="text" name="venue_price" class="form-control" id="venue_price" readonly>
+                                <label class="h6" for="request_venue">Select Venue</label>
+                                <select name="venue_name" class="form-select" id="request_venue" required>
+                                    <option value="">None</option>
+                                    <?php displayVenueOptions($pdo) ?>
+                                </select>
                             </div>
                         </div>
                     </div>
@@ -78,6 +72,29 @@
                         <label class="h6" for="event-end">Event Ended</label>
                         <div class="input-group" id="event_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
                             <input id="event_ended" name="event_ended" type="datetime-local" id="event-end" class="form-control" data-td-target="#event_ended" required/>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="h6" for="equipments">Select Equipments</label>
+                            <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments">
+                                <?php displayEquipmentOptions($pdo) ?>
+                            </select>
+                    </div>
+
+                    <div class="row">
+                        <!-- Venue rate/hour input -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="venue_price">Venue Rate/hour.</label>
+                                <input type="text" name="venue_price" class="form-control" id="venue_price" readonly>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="mb-2">
+                                    <label class="h6">Total Equipment Price</label>
+                                    <input type="text" name="equipment_price" class="form-control" id="equip_price" readonly>
+                            </div>
                         </div>
                     </div>
                 </form>

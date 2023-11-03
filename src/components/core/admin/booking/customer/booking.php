@@ -19,18 +19,20 @@ declare(strict_types=1);
 function createBooking(
     object $pdo,
     int $customerRequest_id,
-    int $customer_id
+    int $customer_id,
+    int $totalPaymetFee
 ): bool {
     try {
         // Heredoc syntax
         $insert_query = <<<'SQL'
-            INSERT INTO bookings (customerRequest_id, customer_id)
-            VALUES (:customerRequest_id, :customer_id);
+            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymetFee)
+            VALUES (:customerRequest_id, :customer_id, :totalPaymetFee);
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':customerRequest_id',  $customerRequest_id, PDO::PARAM_INT);
         $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $stmt->bindParam(':totalPaymetFee', $totalPaymetFee, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
             return true;
@@ -83,7 +85,6 @@ function getAllCustomerRequestsByApproveToken(object $pdo, string $approve_token
         throw new Exception('Get all customer requests by approve token query failed. Error: ' . $e->getMessage());
     }
 }
-  
 /**
  * Fetch booking.
  *
@@ -166,6 +167,67 @@ function displayUserBookings(object $pdo): void {
         throw new Exception('Fetch Bookings Data Failed. Error: ' . $e->getMessage());
     }
 }
+
+function createBookingSchedule(
+    object $pdo,
+    int $booking_id,
+    string $event_name,
+    string $organization,
+    string $description,
+    string $event_type,
+    string $venue_name,
+    string $event_started,
+    string $event_ended,
+    string $booked_by,
+    string $role,
+    string $payment_option
+): bool {
+    try {
+        $pdo->beginTransaction();
+
+        $insert_query = <<<'SQL'
+            INSERT INTO schedule (booking_id, event_name, organization, description, 
+            event_type, venue_name, event_started, event_ended, bookedBy, role)
+            VALUES (:booking_id, :event_name, :organization, :description, 
+            :event_type, :venue_name, :event_started, :event_ended, :bookedBy, :role);
+        SQL;
+
+        // Create a prepared statement
+        $stmt = $pdo->prepare($insert_query);
+
+        // Bind the parameters
+        $stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
+        $stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
+        $stmt->bindParam(':description', $description, PDO::PARAM_STR);
+        $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
+        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+        $stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+        $stmt->bindParam(':bookedBy', $booked_by, PDO::PARAM_STR);
+        $stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $stmt->execute();
+        
+        $status = 'scheduled';
+        $payment_status = 'Unpaid';
+
+        // Update the status of the booking to 'scheduled'
+        $update_query = "UPDATE bookings SET status = :status, paymentType = :paymentType, paymentStatus = :paymentStatus  WHERE booking_id = :booking_id";
+        $update_stmt = $pdo->prepare($update_query);
+        $update_stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $update_stmt->bindParam(':paymentType', $payment_option, PDO::PARAM_STR);
+        $update_stmt->bindParam(':paymentStatus', $payment_status, PDO::PARAM_STR);
+        $update_stmt->execute();
+
+        $pdo->commit();
+        return true;
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Create booking schedule query Failed. Error: ' . $e->getMessage());
+    }
+}
+
 
 /**
  * Archive the deleted booking.

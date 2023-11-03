@@ -30,6 +30,7 @@ function serializeSelectedEquipments(array $selected_equipments): string {
  * @return bool Returns true if the customer request is successfully created, otherwise false.
  * @throws Exception If there was an error querying the database.
  */
+
 function createCustomerRequest(
     object $pdo,
     int $customer_id,
@@ -37,10 +38,14 @@ function createCustomerRequest(
     string $organization,
     string $description,
     string $event_type,
-    string $venue_name, 
+    string $venue_name,
     string $event_started,
     string $event_ended,
-    int $venueRentalFee
+    string $event_duration,
+    int $venueRentalFee,
+    string $serializedEquipments,
+    int $equipmentTotalPrice,
+    int $totalPayment
     
 ): bool {
     $date_time = new DateTime();
@@ -51,9 +56,15 @@ function createCustomerRequest(
 
         $insert_query = <<<'SQL'
             INSERT INTO customer_requests 
-            (customer_id, event_name, organization, description, event_type, venue_name, event_started, event_ended, venueTotal_fee)
+            (customer_id, event_name, organization, 
+            description, event_type, venue_name, event_started, 
+            event_ended, event_duration, venueTotal_fee, equipments,
+            totalEquipmentFee, totalPaymetFee  )
             VALUES 
-            (:customer_id, :event_name, :organization, :description, :event_type, :venue_name, :event_started, :event_ended, :venueRentalFee);
+            (:customer_id, :event_name, :organization, 
+            :description, :event_type, :venue_name, :event_started, 
+            :event_ended, :event_duration, :venueRentalFee, :equipments,
+            :totalEquipmentFee, :totalPaymetFee  );
         SQL;
 
         $update_query = <<<'SQL'
@@ -73,7 +84,11 @@ function createCustomerRequest(
         $insert_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':event_duration', $event_duration, PDO::PARAM_STR);
         $insert_stmt->bindParam(':venueRentalFee', $venueRentalFee, PDO::PARAM_INT);
+        $insert_stmt->bindParam(':equipments', $serializedEquipments, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':totalEquipmentFee', $equipmentTotalPrice, PDO::PARAM_INT);
+        $insert_stmt->bindParam(':totalPaymetFee', $totalPayment, PDO::PARAM_INT);
 
         $update_stmt->bindParam(':last_request', $customer_request_time, PDO::PARAM_STR);
         $update_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
@@ -428,4 +443,12 @@ function calculateVenueRentalFee(int $eventStartedTime, int $eventEndedTime, flo
 
     // Return the rounded venue rental fee.
     return $roundedVenueRentalFee;
+}
+
+function calculateVenueRentalDuration(int $eventStartedTime, int $eventEndedTime): int {
+    // Calculate the number of hours between the event start time and end time.
+    $numberOfHours = ($eventEndedTime - $eventStartedTime) / 3600; // 3600 seconds in an hour
+
+    // Return the number of hours.
+    return $numberOfHours;
 }
