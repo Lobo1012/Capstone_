@@ -90,6 +90,19 @@ function customerLogin(object $pdo, string $email, string $password): bool {
 }
 
 /**
+ * Generate a 6-digit OTP.
+ *
+ * This function generates a random 6-digit OTP (One-Time Password)
+ * within the range of 100000 to 999999.
+ *
+ * @return int The generated OTP.
+ */
+function generateOTP(): int {
+    $otp = (int)rand(100000, 999999);
+    return $otp;
+}
+
+/**
  * Logout the customer.
  *
  * This method logs out the user by clearing all session variables,

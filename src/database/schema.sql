@@ -15,7 +15,8 @@ CREATE TABLE customers (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   fees float,
   balance float,
-  last_request DATETIME NULL
+  last_request DATETIME NULL,
+  $otp INT NOT NULL
 );
 
 -- This table stores information about the department users who use the venue reservation system.
