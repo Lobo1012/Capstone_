@@ -1,5 +1,5 @@
 <!-- Register OTP content -->
-<div class="login-box">
+<div class="register-otp">
     <div class="card shadow rounded-lg">
         <div class="card-body p-5 text-center">
             <h4 class="text-gray-900 mt-4">Register</h4>

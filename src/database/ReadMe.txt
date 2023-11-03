@@ -19,4 +19,4 @@ Admin Login
 To log in to the admin account, use the following credentials:
 
 Username: admin
-Password: Admin.2023
+Password: Admin@1234

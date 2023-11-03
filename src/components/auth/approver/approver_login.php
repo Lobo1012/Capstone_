@@ -2,10 +2,10 @@
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center mt-4">
-            <h4 class="text-gray-900 mt-4"><strong>Sign</strong> In</h4>
+            <h3 class="text-gray-900 mt-4"><strong>Sign</strong> In</h3>
         </div>
 
-        <div class="card-body login-card-body rounded-lg">
+        <div class="card-body rounded-lg">
             <form action="../components/core/auth/approver/approver_login.php" id="login-form" method="post" autocomplete="on">
                 <!-- Email input -->
                 <div class="mb-3">
