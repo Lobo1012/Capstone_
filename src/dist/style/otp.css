@@ -1,0 +1,30 @@
+.otp {
+  flex-direction: row;
+  column-gap: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.otp input {
+  height: 45px;
+  width: 42px;
+  border-radius: 6px;
+  outline: none;
+  font-size: 1.125rem;
+  text-align: center;
+  border: 1px solid #ddd;
+}
+
+.otp input:focus {
+  color: #020617;
+  background-color: #fff;
+  border-color: #bfdbfe;
+  outline: 0;
+  box-shadow: 0 0 0 0.20rem  rgba(96, 165, 250, 0.20);
+}
+
+.otp input::-webkit-inner-spin-button,
+.otp input::-webkit-outer-spin-button {
+  display: none;
+}

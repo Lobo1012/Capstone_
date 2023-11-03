@@ -28,7 +28,6 @@
     <link rel="stylesheet" href="../dist/style/loader.min.css">
     <link rel="stylesheet" href="../dist/style/icon.min.css">
     <link rel="stylesheet" href="../dist/style/check.min.css">
-    <link rel="stylesheet" href="../dist/style/profile.min.css">
 
     <!-- Pace Js -->
     <link rel="stylesheet" href="https://unpkg.com/placeholder-loading/dist/css/placeholder-loading.min.css">
@@ -41,4 +40,3 @@
     <link href="https://cdn.datatables.net/v/bs4/jszip-3.10.1/dt-1.13.6/af-2.6.0/b-2.4.1/b-colvis-2.4.1/b-html5-2.4.1/b-print-2.4.1/cr-1.7.0/fc-4.3.0/fh-3.4.0/kt-2.10.0/r-2.5.0/rg-1.4.0/rr-1.4.1/sc-2.2.0/sb-1.5.0/sp-2.2.0/sl-1.7.0/datatables.min.css" rel="stylesheet">
     <link rel="icon" href="../assets/image/4.png" type="image/x-icon">
 </head>
-    <body class="hold-transition sidebar-mini layout-fixed layout-footer-fixed layout-navbar-fixed">

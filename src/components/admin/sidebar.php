@@ -10,7 +10,9 @@
     <nav class="mt-2">
       <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu"
         data-accordion="false">
-        <li class="nav-header"><p class="h6">Monitor</p></li>
+        <li class="nav-header">
+          <p class="h6">Monitor</p>
+        </li>
         <li class="nav-item"><a href="../admin/home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i>
             <p class="ml-2 h6">Dashboard</p>
           </a></li>
@@ -68,13 +70,17 @@
             </li>
           </ul>
 
-        <li class="nav-header"><p class="h6">Schedule</p></li>
+        <li class="nav-header">
+          <p class="h6">Schedule</p>
+        </li>
         <li class="nav-item"><a href="../admin/calendar.php" class="nav-link"><i
               class="nav-icon bi bi-calendar-date-fill"></i>
             <p class="ml-2 h6">Calendar</p>
           </a></li>
 
-        <li class="nav-header"><p class="h6">Customize</p></li>
+        <li class="nav-header">
+          <p class="h6">Customize</p>
+        </li>
         <li class="nav-item"><a href="../admin/eventTypes.php" class="nav-link"><i
               class="nav-icon bi bi-collection-fill"></i>
             <p class="ml-2 h6">Event Types</p>
@@ -97,30 +103,10 @@
             </li>
           </ul>
         </li>
-        <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-stack"></i>
-            <p class="ml-2 h6">Pages<i class="bi bi-chevron-left right"></i></p>
-          </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="../admin/hero.php" class="nav-link">
-                <i class="nav-icon bi bi-house-fill"></i>
-                <p class="ml-2 h6">Hero</p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="../admin/about.php" class="nav-link">
-                <i class="nav-icon bi bi-info-circle-fill"></i>
-                <p class="ml-2 h6">About</p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="../admin/sched.php" class="nav-link">
-                <i class="nav-icon bi bi-calendar-event-fill"></i>
-                <p class="ml-2 h6">Events</p>
-              </a>
-            </li>
-          </ul>
-        </li>
+        <li class="nav-item"><a href="../admin/pages.php" class="nav-link">
+        <i class="nav-icon bi bi-stack"></i>
+            <p class="ml-2 h6">Pages</p>
+          </a></li>
         <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-gear-fill"></i>
             <p class="ml-2 h6">Settings<i class="bi bi-chevron-left right"></i></p>
           </a>

@@ -2,32 +2,22 @@
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center mt-4">
-            <h4 class="text-gray-900 mt-4"><strong>Sign</strong> In</h4>
+            <h3 class="text-gray-900 mt-4"><strong>Sign</strong> In</h3>
         </div>
 
-        <div class="card-body login-card-body rounded-lg">
+        <div class="card-body rounded-lg">
             <form action="../components/core/auth/department/department_login.php" id="login-form" method="post" autocomplete="on">
                 <!-- Email input -->
                 <div class="mb-3">
-                    <label class="h6" for="email">Evsu Email</label>
-                    <input type="text" name="department-email" id="email" class="form-control">
+                    <input type="text" name="department-email" id="email" class="form-control" placeholder="Username">
                 </div>
 
-                <!-- Password input -->
-                <div class="mb-3">
-                    <label class="h6" for="password">Password</label>
-                    <input type="password" name="department-password" id="password" class="form-control">
-                </div>
-
-                <!-- Show password input -->
-                <div class="row">
-                    <div class="col-6 d-flex align-items-center">
-                        <div class="icheck-primary">
-                            <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label class="h6" for="toggle-password">Show password</label>
+                <div class="input-group mb-3">
+                    <input type="password" name="department-password" id="password" class="form-control" placeholder="Password" autocomplete="off">
+                        <div class="input-group-append">
+                            <span class="input-group-text"><i class="bi bi-eye-fill" id="show-password"></i></span>
                         </div>
                     </div>
-                </div>
                 
                 <!-- Login button -->
                 <div class="text-center mt-2 mb-3">
@@ -38,9 +28,9 @@
             <hr>
             
             <!-- Forgot password link -->
-            <p class="text-center small">
+            <h6 class="text-center small">
                 <a href="../admin/forgot_pass.php">Forgot password?</a>
-            </p>
+            </h6>
         </div>
     </div>
 </div>

@@ -1,53 +1,24 @@
-// Function to toggle show and hide password
-togglePassword = () => {
-    const passwordInput = document.querySelector('#password');
+//show password
+const showPassword = document.querySelector("#show-password");
+const passwordField = document.querySelector("#password");
 
-    if (passwordInput.type === 'password') {
-        passwordInput.type = 'text';
+showPassword.addEventListener("click", function (){
+    this.classList.toggle('bi-eye-slash-fill');
+    const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
+    password.setAttribute("type", type);
+})
+
+password.addEventListener("input", function (e) {
+    const enteredPassword = e.target.value;
+
+    // validate password
+    const regex =
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    if (!regex.test(enteredPassword)) {
+        password.setCustomValidity(
+            "Password must be at least 8 characters long and contain at uppercase, lowercase, digit, and special characters."
+        );
     } else {
-        passwordInput.type = 'password';
+        password.setCustomValidity("");
     }
-}
-
-// Function Toggle Old Password
-toggleOldPassword = () => {
-    const newPasswordInput = document.querySelector('#old-password');
-
-    if (newPasswordInput.type === 'password') {
-        newPasswordInput.type = 'text';
-    } else {
-        newPasswordInput.type = 'password';
-    }
-}
-
-// Function Toggle New Password
-toggleNewPassword = () => {
-    const oldPasswordInput = document.querySelector('#new-password');
-
-    if (oldPasswordInput.type === 'password') {
-        oldPasswordInput.type = 'text';
-    } else {
-        oldPasswordInput.type = 'password';
-    }
-}
-
-// Add an input event listener for phone number validation.
-// const input = document.querySelector('#phone');
-// input.addEventListener('input', (e) => {
-//     let value = input.value.replace(/\D/g, '');
-//     if (value.length > 11) {
-//         value = value.slice(0, 11);
-//     }
-//     input.value = value;
-// });
-
-// Add a paste event listener for phone number validation during paste.
-// input.addEventListener('paste', (e) => {
-//     const clipboardData = e.clipboardData || window.clipboardData;
-//     let data = clipboardData.getData('text').replace(/\D/g, '');
-//     if (data.length > 11) {
-//         e.preventDefault();
-//         data = data.slice(0, 11);
-//     }
-//     input.value = data;
-// });
+});
