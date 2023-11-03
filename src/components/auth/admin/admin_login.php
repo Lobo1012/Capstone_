@@ -9,7 +9,7 @@
             <form action="../components/core/auth/admin/admin_login.php" method="post">
                 <!-- Username input -->
                 <div class="mb-3">
-                    <label class="h6" for="email">Email</label>
+                    <label class="h6" for="email">Username</label>
                     <input type="text" class="form-control" name="admin-username" id="username" autocomplete="off">
                 </div>
 

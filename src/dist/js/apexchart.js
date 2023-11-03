@@ -33,6 +33,7 @@ var optionsBar = {
         height: 380,
         width: '100%',
         stacked: true,
+        fontFamily:  'Roboto, sans-serif',
     },
     plotOptions: {
         bar: {
@@ -88,9 +89,12 @@ var optionsBar = {
         text: 'Total Monthly Booked',
         align: 'left',
         style: {
-            fontSize: '18px'
+            fontFamily:  'Roboto, sans-serif',
+            fontWeight:  'bold',
+            fontSize: '20px'
         }
     }
+    
 
 }
 
@@ -104,6 +108,7 @@ var optionsBar = {
         height: 380,
         width: '100%',
         stacked: true,
+        fontFamily:  'Roboto, sans-serif',
     },
     plotOptions: {
         bar: {
@@ -162,7 +167,9 @@ var optionsBar = {
         text: 'Total Monthly Revenue',
         align: 'left',
         style: {
-            fontSize: '18px'
+            fontFamily:  'Roboto, sans-serif',
+            fontWeight:  'bold',
+            fontSize: '20px'
         }
     },
     tooltip: {

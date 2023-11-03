@@ -199,4 +199,4 @@ FOREIGN KEY (`booking_id`) REFERENCES `bookings`(`booking_id`);
 -- Password: Admin.2023
 
 INSERT INTO `admin` (`admin_id`, `username`, `email`, `phone`, `password`, `created_at`) VALUES
-(1, 'admin', 'adminemail@gmail.com', '09596959669', '$2y$12$ibWgcqjQTaeEswb8bbmljOJSwaNIYiu57QxvrHag7y2S50z4vidyK', '2023-09-28 12:22:51');
+(1, 'admin', 'adminemail@gmail.com', '09596959669', '$2y$12$6rXLZAVlHFA73vnWh380DeM5yeUnn7u1aOnqLkzwmg0XkaYHiJmmi', '2023-09-28 12:22:51');
