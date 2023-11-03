@@ -7,9 +7,13 @@
         <div class="card-body">
             <p class="login-box-msg">Please enter your email to search up your account. </p>
             <form action="../customer/otp.php" method="post">
-                <div class="input-group mb-3">
-                    <input type="email" class="form-control" placeholder="Email">
+
+                <!-- Email input -->
+                <div class="mb-3">
+                    <label class="h6" for="email">Email</label>
+                    <input type="text" name="find-email" id="email" class="form-control">
                 </div>
+
                 <div class="row">
                     <div class="col-12">
                         <button type="submit" class="btn btn-primary btn-block">Search</button>
