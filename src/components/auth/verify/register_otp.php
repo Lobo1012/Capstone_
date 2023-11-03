@@ -15,7 +15,7 @@
                     <input type="number" name="otp-6" disabled />
                 </div>
 
-                <button class="btn btn-block btn-primary">Register</button>
+                <button class="btn btn-block btn-primary">Verify</button>
             </form>
 
             <h6 class="resend text-muted mt-4">
