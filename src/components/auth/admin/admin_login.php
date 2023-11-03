@@ -9,15 +9,25 @@
             <form action="../components/core/auth/admin/admin_login.php" method="post">
                 <!-- Username input -->
                 <div class="mb-3">
-                    <input type="text" name="admin-username" id="username" class="form-control" placeholder="Username" autocomplete="off">
+                    <label class="h6" for="email">Email</label>
+                    <input type="text" class="form-control" name="admin-username" id="username" autocomplete="off">
                 </div>
 
-                <div class="input-group mb-3">
-                    <input type="password" name="admin-password" id="password" class="form-control" placeholder="Password" autocomplete="off">
-                        <div class="input-group-append">
-                            <span class="input-group-text"><i class="bi bi-eye-fill" id="show-password"></i></span>
+                <!-- Password input -->
+                <div class="mb-3">
+                    <label class="h6" for="password">Password</label>
+                    <input type="password" class="form-control" name="admin-password" id="password" autocomplete="off">
+                </div>
+
+                <!-- Show password checkbox -->
+                <div class="row">
+                    <div class="col-6 d-flex align-items-center">
+                        <div class="icheck-primary">
+                            <input type="checkbox" id="toggle-password" onclick="togglePassword()">
+                            <label class="h6" for="toggle-password">Show password</label>
                         </div>
                     </div>
+                </div>
 
                 <!-- Login button -->
                 <div class="text-center mt-2 mb-3">

@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 title: row.event_name,
                 start: row.event_started,
                 end: row.event_ended,
+                color: row.color,
             });
         });
     }
@@ -33,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function() {
             right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek',
         },
         selectable: true,
-        events: events,
+        events: events, 
         
         eventClick: function(info) {
             const id = info.event.id;

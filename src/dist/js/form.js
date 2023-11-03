@@ -1,13 +1,33 @@
-//show password
-const showPassword = document.querySelector("#show-password");
-const passwordField = document.querySelector("#password");
 
-showPassword.addEventListener("click", function (){
-    this.classList.toggle('bi-eye-slash-fill');
-    const type = passwordField.getAttribute("type") === "password" ? "text" : "password";
-    password.setAttribute("type", type);
-})
+// Function to toggle show and hide password
+togglePassword = () => {
+    const passwordInput = document.querySelector('#password');
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+    } else {
+        passwordInput.type = 'password';
+    }
+}
+// Function Toggle Old Password
+toggleOldPassword = () => {
+    const newPasswordInput = document.querySelector('#old-password');
+    if (newPasswordInput.type === 'password') {
+        newPasswordInput.type = 'text';
+    } else {
+        newPasswordInput.type = 'password';
+    }
+}
 
+// Function Toggle New Password
+toggleNewPassword = () => {
+    const oldPasswordInput = document.querySelector('#new-password');
+    if (oldPasswordInput.type === 'password') {
+        oldPasswordInput.type = 'text';
+        oldPasswordInput.type = 'password';
+    }
+}
+
+// Validate Characters //
 password.addEventListener("input", function (e) {
     const enteredPassword = e.target.value;
 

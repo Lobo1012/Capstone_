@@ -9,15 +9,24 @@
             <form action="../components/core/auth/customer/customer_login.php" id="login-form" method="post" autocomplete="on">
                 <!-- Email input -->
                 <div class="mb-3">
-                    <input type="email" class="form-control" name="login-email" id="email" placeholder="Email">
+                <label class="h6" for="email">Email</label>
+                    <input type="email" class="form-control" name="login-email" id="email">
                 </div>
 
-                <div class="input-group mb-3">
-                    <input type="password" name="login-password" id="password" class="form-control" placeholder="Password" autocomplete="off">
-                        <div class="input-group-append">
-                            <span class="input-group-text"><i class="bi bi-eye-fill" id="show-password"></i></span>
+                <div class="mb-3">
+                    <label class="h6" for="password">Password</label>
+                    <input type="password" class="form-control" name="login-password" id="password">
+                </div>
+                <!-- Show password checkbox -->
+                <div class="row">
+                    <div class="col-6 d-flex align-items-center">
+                        <div class="icheck-primary">
+                            <input type="checkbox" id="toggle-password" onclick="togglePassword()">
+                            <label class="h6" for="toggle-password">Show password</label>
                         </div>
                     </div>
+                </div>
+
 
                 <!-- Login button -->
                 <div class="text-center mt-2 mb-3 h6">
