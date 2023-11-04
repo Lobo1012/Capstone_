@@ -45,23 +45,20 @@
                                             <td class="small"><?= htmlspecialchars($booking['booking_id']) ?></td>
                                             <?php $request_id = $booking['customerRequest_id'];?>
                                             <?php $status = $booking['status'];?>
+
                                             <?php foreach (getCustomerRequestById( $pdo, $request_id)as $request): ?>
                                                 <td class="small"><?= htmlspecialchars($request['venue_name']) ?></td>
                                                 <td class="small"><?= htmlspecialchars($request['event_duration']) ?> hour's</td>
-                                                <td class="small">₱<?= htmlspecialchars($request['venueTotal_fee']) ?></td>
-                                                <td class="small">₱<?= htmlspecialchars($request['totalEquipmentFee']) ?></td>
+                                                <td class="small">₱<?= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></td>
+                                                <td class="small">₱<?= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></td>
                                             <?php endforeach; ?>
                                             
-                                            <td class="small">₱<?= htmlspecialchars($booking['totalPaymetFee']) ?></td>
-<!--                                             
-                                            <td>  
-                                                <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                <button class="btn btn-success btn-sm booking-pay" data-id="<?= $request_id ?>" title="Proceed Payment""><i class="bi bi-credit-card-fill"></i></button>
-                                            </td> -->
+                                            <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymetFee'], 2, '.', ',')) ?></td>
+
                                             <td>
                                                 <?php if ($status === 'pending'): ?>
                                                     <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <button class="btn btn-success btn-sm booking-pay" data-id="<?= $request_id ?>" title="Proceed Payment""><i class="bi bi-credit-card-fill"></i></button>
+                                                    <button class="btn btn-success btn-sm booking-pay" data-id="<?= $request_id ?>" title="Proceed Payment"><i class="bi bi-credit-card-fill"></i></button>
                                                 <?php elseif ($status === 'scheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
@@ -70,8 +67,6 @@
                                     <?php endforeach; ?>
                                 </tbody>
                             </table>
-                            </table>
-
                         </div>
                     </div>
                 </div>

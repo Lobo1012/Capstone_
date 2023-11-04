@@ -14,7 +14,7 @@
                     <!-- Approve token input -->
                     <div class="form-group">
                         <label class="h6" for="approve_token">Enter Approved Token</label>
-                        <input type="text" name="approve_token" class="form-control" id="approve_token" >
+                        <input type="text" name="approve_token" class="form-control" id="approve_token" required>
                     </div>
                 </form>
             </div>

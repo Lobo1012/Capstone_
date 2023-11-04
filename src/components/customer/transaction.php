@@ -39,11 +39,11 @@
                                 <tbody>
                                         <tr>
                                             <td><p class="small">10/15/23 23:00</p></td>
-                                            <td><p class="small">$Customer name</p></td>
-                                            <td><p class="small">150</p></td>
-                                            <td><p class="small">150</p></td>
-                                            <td><p class="small"><span class="badge badge-success"> Paid</p></td>
-                                            <td><p class="small">300</p></td>
+                                            <td><p class="small">Testing Name</p></td>
+                                            <td><p class="small">₱7,200.00</p></td>
+                                            <td><p class="small">₱420.00</p></td>
+                                            <td><p class="small"><span class="badge badge-success">Paid</p></td>
+                                            <td><p class="small">₱7,620.00</p></td>
                                             <td><button class='btn btn-secondary btn-sm transaction' title="Details"><i class="bi bi-search"></i></button></td>
                                         </tr>
                                 </tbody>
