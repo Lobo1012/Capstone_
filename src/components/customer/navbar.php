@@ -28,9 +28,17 @@
                     </p>
                 </li>
                 <!-- Menu Footer-->
-                <div class="modal-footer justify-content-between">
-                    <button type="button" class="btn btn-default btn-sm customer" data-id="<?= $_SESSION['customer_id'] ?>">Update</button>
-                    <button type="button" class="btn btn-danger btn-sm logout">Logout</button>
+                <div class="modal-footer d-flex justify-content-center">
+                    <div class="btn-group-vertical">
+                        <!-- Update button -->
+                        <button type="button" class="btn btn-default btn-sm my-1 customer" data-id="<?= $_SESSION['customer_id'] ?>">Update</button>
+                        <!-- Change password button -->
+                        <a href="">
+                            <button type="button" class="btn btn-default btn-sm my-1">Change Password</button>
+                        </a>
+                        <!-- Logout button -->
+                        <button type="button" class="btn btn-danger btn-sm my-4 logout">Logout</button>
+                    </div>
                 </div>
             </ul>
         </li>
