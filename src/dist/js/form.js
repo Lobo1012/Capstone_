@@ -27,18 +27,18 @@ toggleNewPassword = () => {
     }
 }
 
-// Validate Characters //
-password.addEventListener("input", function (e) {
-    const enteredPassword = e.target.value;
+// // Validate Characters //
+// password.addEventListener("input", function (e) {
+//     const enteredPassword = e.target.value;
 
-    // validate password
-    const regex =
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-    if (!regex.test(enteredPassword)) {
-        password.setCustomValidity(
-            "Password must be at least 8 characters long and contain at uppercase, lowercase, digit, and special characters."
-        );
-    } else {
-        password.setCustomValidity("");
-    }
-});
+//     // validate password
+//     const regex =
+//         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@!!%*?&.\s])[A-Za-z\d@$!%*?&]{8,}$/;
+//     if (!regex.test(enteredPassword)) {
+//         password.setCustomValidity(
+//             "Password must be at least 8 characters long and contain at uppercase, lowercase, digit, and special characters."
+//         );
+//     } else {
+//         password.setCustomValidity("");
+//     }
+// });
