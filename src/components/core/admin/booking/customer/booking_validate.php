@@ -2,10 +2,16 @@
 
 declare(strict_types=1);
 
+// Create a validation "Enter approved token is required";
+
 
 // Validate approval token
 function approvalTokenValidate(PDO $pdo, string $approve_token): string
 {
+    if (empty($approve_token)) {
+        return 'Enter approved token is required';
+    }
+    
     // Prepare the SQL statement.
     $sql = 'SELECT * FROM customer_requests WHERE approve_token = :approve_token';
 
