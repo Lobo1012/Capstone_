@@ -3,7 +3,7 @@
     <!-- Profile Sidebar -->
     <a href="home.php" class="brand-link">
     <img src="../assets/image/4.png" alt="brand" class="brand-image img-circle elevation-3" style="opacity: .8">
-        <span class="brand-text">Test Brand</span>
+        <span class="brand-text">EVRS</span>
     </a>
     <!-- Sidebar menu links -->
     <div id="target" class="sidebar">

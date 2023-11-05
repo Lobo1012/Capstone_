@@ -3,7 +3,7 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Booking List</h3>
+                <h3>Scheduled Booking List</h3>
             </div>
 
             <div class="col-sm-6">
@@ -38,13 +38,13 @@
                                 <!-- Iterates over the approval requests and displays them in a table -->
                                 <?php foreach(displayBookings($pdo) as $booking): ?>
                                     <tr>
-                                        <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars($booking['schedule_id']) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($booking['event_name']) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($booking['venue_name']) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($booking['bookedBy']) ?></p></td>
                                         <td>    
-                                            <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['booking_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-danger btn-sm booking-delete" data-id="<?= $booking['booking_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                            <button class="btn btn-secondary btn-sm booking-details" data-id="<?= $booking['schedule_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-danger btn-sm booking-delete" data-id="<?= $booking['schedule_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
