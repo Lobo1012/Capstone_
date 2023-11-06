@@ -1,5 +1,6 @@
 <!-- Approve department request -->
-<div class="modal fade" id="approveModal" tabindex="-1" role="dialog" aria-labelledby="ApproveRequest"aria-hidden="true">
+<div class="modal fade" id="approveModal" tabindex="-1" role="dialog" aria-labelledby="ApproveRequest"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -7,15 +8,16 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/approval/department_approval/approve_request.php" id="approve-request-form" method="POST">
+                <form action="../components/core/admin/approval/department_approval/approve_request.php"
+                    id="approve-request-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="hidden" name="approve_id" class="approve_id" id="approve_id" >
-                    <input type="hidden" name="department_id" id="user_id" >
+                    <input type="hidden" name="approve_id" class="approve_id" id="approve_id">
+                    <input type="hidden" name="department_id" id="user_id">
                 </form>
-                    
+
                 <h5 class="bold description">Do you want to approve this request?</h5>
             </div>
-                
+
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
@@ -28,7 +30,8 @@
 
 
 <!-- Reject department request -->
-<div class="modal fade" id="disapproveModal" tabindex="-1" role="dialog" aria-labelledby="DisapproveRequest"aria-hidden="true">
+<div class="modal fade" id="disapproveModal" tabindex="-1" role="dialog" aria-labelledby="DisapproveRequest"
+    aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
@@ -36,14 +39,15 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/approval/department_approval/reject_request.php" id="reject-request-form" method="POST">
+                <form action="../components/core/admin/approval/department_approval/reject_request.php"
+                    id="reject-request-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="reject_id" class="reject_id" id="reject_id">
                 </form>
-                    
+
                 <h5 class="bold description">Do you want to reject this request?</h5>
             </div>
-                
+
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
@@ -65,26 +69,26 @@
 
             <!-- Details -->
             <div class="modal-body">
-                    <dl>
-                        <dt class="col-sm-3">Event Name: </dt>
-                        <dd id="display_eventname" class="col-sm-9 font-weight-normal"></dd>
-                        <dt class="col-sm-3">Organization: </dt>
-                        <dd id="display_organization" class="col-sm-9 font-weight-normal"></dd>
-                        <dt class="col-sm-3">Venue: </dt>
-                        <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
-                        <dt class="col-sm-3">Description: </dt>
-                        <dd id="display_description" class="col-sm-9 font-weight-normal"></dd>
-                        <dt class="col-sm-3">Requested By: </dt>
-                        <dd id="display_requestedby" class="col-sm-9 font-weight-normal"></dd>
-                        <dt class="col-sm-3">Time Requested: </dt>
-                        <dd id="display_trequested" class="col-sm-9 font-weight-normal"></dd>
-                        <dt class="col-sm-3">Event Start: </dt>
-                        <dd id="display_tstarted" class="col-sm-9 font-weight-normal"></dd>
-                        <dt class="col-sm-3">Event End: </dt>
-                        <dd id="display_tended" class="col-sm-9 font-weight-normal"></dd>        
-                    </dl>
+                <dl class="row h6">
+                    <dt class="col-sm-3">Event Name: </dt>
+                    <dd id="display_eventname" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Organization: </dt>
+                    <dd id="display_organization" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Venue: </dt>
+                    <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Description: </dt>
+                    <dd id="display_description" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Requested By: </dt>
+                    <dd id="display_requestedby" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Time Requested: </dt>
+                    <dd id="display_trequested" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Event Start: </dt>
+                    <dd id="display_tstarted" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Event End: </dt>
+                    <dd id="display_tended" class="col-sm-9 font-weight-normal"></dd>
+                </dl>
             </div>
-            
+
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
