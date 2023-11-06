@@ -1,11 +1,9 @@
-<!-- Manage admin account header -->
 <section class="content-header">
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
                 <h3>Admin Accounts</h3>
             </div>
-
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
@@ -17,7 +15,6 @@
     </div>
 </section>
 
-<!-- Manage admin account content -->
 <section class="content">
     <div class="container-fluid">
         <div class="row">
@@ -38,25 +35,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (displayAdmin($pdo) as $admin) : ?>
-                                    <tr>
-                                        <td><p class="small"><?= htmlspecialchars($admin['admin_id']) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($admin['username']) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($admin['email']) ?></p></td>
-
-                                        <?php if ($admin['status'] === 'active'): ?>
-                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($admin['status'])) ?></span></p></td>
-                                        <?php elseif ($admin['status'] === 'inactive'): ?>
-                                            <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($admin['status'])) ?></span></p></td>
-                                        <?php endif; ?>
-                                        
-                                        <td>
-                                            <button class="btn btn-secondary btn-sm" id="admin-details-btn" data-id="<?= $admin['admin_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm" id="admin-edit-btn" data-id="<?= $admin['admin_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm" id="admin-delete-btn" data-id="<?= $admin['admin_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
+                                <?php displayAdminsTable($pdo) ?>
                             </tbody>
                         </table>
                     </div>

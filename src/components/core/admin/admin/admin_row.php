@@ -2,29 +2,13 @@
 
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/admin.php';
 
+// Check if an 'id' is provided via POST request.
 if (isset($_POST['id'])) {
     $id = $_POST['id'];
-
-    try {
-        $query = "SELECT * FROM admin WHERE admin_id = :admin_id;";
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':admin_id', $id, PDO::PARAM_INT);
-        $stmt->execute();
-
-        $row = $stmt->fetch();
-
-        if (!$row) {
-            throw new Exception('Admin not found.');
-        }
-
-        echo json_encode($row);
-    } catch (Exception $e) {
-        echo json_encode([
-            'error' => $e->getMessage()
-        ]);
-    }
-
-    // Close the database connection.
-    $pdo = null;
+    echo getAdminRow($pdo, $id);
 }
+
+// Close the database connection.
+$pdo = null;
