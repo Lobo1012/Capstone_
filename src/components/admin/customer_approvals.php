@@ -41,7 +41,7 @@
                                         <td><p class="small"><?= htmlspecialchars($approval['venue_name']) ?></p></td>
                                         <?php    
                                             $approver_id = $approval['approver_id'];  
-                                             
+                                            
                                             if ($approver_id === null) {
                                                 $approver_name = 'N/A';
                                             } else {

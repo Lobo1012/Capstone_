@@ -39,7 +39,7 @@
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <button class="btn btn-primary btn-sm" form="edit-form">Download Pdf</button>
+                <a href="../components/core/admin/pdf/report_transaction.php" class="btn btn-primary btn-sm" form="edit-form">Download Pdf</a>
             </div>
         </div>
     </div>
