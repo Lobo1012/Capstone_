@@ -2,41 +2,47 @@
 
 declare(strict_types=1);
 
-/**
- * Fetch customers.
- *
- * @param object $pdo The database connection.
- * 
- * @return array Returns the customers if the users fetch is successful, otherwise 0.
- * @throws Exception If there was an error querying the database.
- */
-function displayCustomer(object $pdo): array {
+// Retrieves a list of customer data from the database.
+function gerCustomers(object $pdo): array {
     try {
-        $fetch_query = 'SELECT * FROM customers;';
-
-        $stmt = $pdo->prepare($fetch_query);
-        $stmt->execute();
+        $stmt = $pdo->prepare('SELECT * FROM customers;');
         
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        if ($stmt->execute()) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
     } catch (Exception $e) {
-        throw new Exception('Fetch customer query failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch customer data failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Update customer.
- * 
- * @param object $pdo The database connection.
- * @param int $id The hidden id of the form.
- * @param string $firstname The firstname input.
- * @param string $lastname The lastname input.
- * @param string $email The email input.
- * @param string $phone The phone datetime.
- *
- * @return bool Returns true if the booking creation is successful, otherwise false.
- * @throws Exception If there was an error querying the database.
- */
-function updateCustomer(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone, string $address): bool {
+// Fetch customer row from the database.
+function getCustomerRow(object $pdo, int $customer_id): string {
+    try {
+        $stmt = $pdo->prepare('SELECT * FROM customers WHERE customer_id = :id;');
+        $stmt->bindParam(':id', $customer_id, PDO::PARAM_INT);
+        $stmt->execute();
+        $row = $stmt->fetch();
+
+        if ($row) {
+            return json_encode($row);
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Fetch customer row data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Update customer data from the database.
+function updateCustomer(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone,
+    string $address,
+    int $customer_id
+): bool {
     try {
         $update_query = <<<'SQL'
             UPDATE customers
@@ -50,8 +56,7 @@ function updateCustomer(object $pdo, int $id, string $firstname, string $lastnam
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':address', $address, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-
+        $stmt->bindParam(':id', $customer_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
@@ -59,63 +64,45 @@ function updateCustomer(object $pdo, int $id, string $firstname, string $lastnam
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update customer query failed. Error: ' . $e->getMessage());
+        throw new Exception('Update customer account failed. Error: ' . $e->getMessage());
     }
 }
 
-function archiveDeletedCustomer(
-    object $pdo,
-    string $first_name,
-    string $last_name,
-    string $email,
-    string $phone,
-    string $address,
-    string $password,
-    string $status,
-    float $fees,
-    float $balance,
-    string $last_request,
-    int $user_id
-): bool {
-    $account_type = 'customer';
-
+// Delete customer data from the database.
+function deleteCustomer(object $pdo, int $customer_id): bool {
     try {
-        $pdo->beginTransaction();
-
-        $create_query = <<<'SQL'
-            INSERT INTO archive_accounts (account_type, first_name, last_name, email, phone, address, password, status, fees, balance, last_request)
-            VALUES (:account_type, :first_name, :last_name, :email, :phone, :address, :password, :status, :fees, :balance, :last_request);
-        SQL;
-
-        // Insert the customer information into the archive accounts table.
-        $stmt = $pdo->prepare($create_query);
-        $stmt->bindParam(':account_type', $account_type, PDO::PARAM_STR);
-        $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
-        $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
-        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
-        $stmt->bindParam(':address', $address, PDO::PARAM_STR);
-        $stmt->bindParam(':password', $password, PDO::PARAM_STR);
-        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
-        $stmt->bindParam(':fees', $fees, PDO::PARAM_STR);
-        $stmt->bindParam(':balance', $balance, PDO::PARAM_STR);
-        $stmt->bindParam(':last_request', $last_request, PDO::PARAM_STR);
-        $stmt->execute();
-
-        $delete_query = 'DELETE FROM customers WHERE customer_id = :customer_id;';
-
-        // Delete the customer account from the customers table.
-        $stmt = $pdo->prepare($delete_query);
-        $stmt->bindParam(':customer_id', $user_id, PDO::PARAM_INT);
+        $stmt = $pdo->prepare('DELETE FROM customers WHERE customer_id = :id;');
+        $stmt->bindParam(':id', $customer_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {
-            $pdo->commit();
             return true;
         }
         return false;
     } catch (Exception $e) {
-        $pdo->rollBack();
-        throw new Exception('Archive customer account query failed. Error: ' . $e->getMessage());
+        throw new Exception('Delete customer account failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Displays an HTML table of customer information.
+function displayCustomersTable(object $pdo): void {
+    foreach (gerCustomers($pdo) as $customer) {
+        echo '<tr>';
+            echo '<td><p class="small">' . htmlspecialchars(strval($customer['customer_id'])) . '</p></td>';
+            echo '<td><p class="small">' . htmlspecialchars($customer['first_name']) . ' ' . htmlspecialchars($customer['last_name']) . '</p></td>';
+            echo '<td><p class="small">' . htmlspecialchars($customer['email']) . '</p></td>';
+
+            if ($customer['status'] === 'active') {
+                echo '<td><p class="small"><span class="badge badge-success">' . htmlspecialchars(ucfirst($customer['status'])) . '</span></p></td>';
+            } elseif ($customer['status'] === 'inactive') {
+                echo '<td><p class="small"><span class="badge badge-danger">' . htmlspecialchars(ucfirst($customer['status'])) . '</span></p></td>';
+            }
+            
+            echo '<td>
+                <button class="btn btn-secondary btn-sm customer_details" data-id="' . $customer['customer_id'] . '" title="Details"><i class="bi bi-search"></i></button>
+                <button class="btn btn-primary btn-sm editCustomerbtn" data-id="' . $customer['customer_id'] . '" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                <button class="btn btn-danger btn-sm deleteCustomer_acc" data-id="' . $customer['customer_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
+            </td>';
+        echo '</tr>';
     }
 }

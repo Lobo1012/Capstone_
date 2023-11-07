@@ -2,24 +2,51 @@
 
 declare(strict_types=1);
 
-/**
- * Update department.
- * 
- * @param object $pdo The database connection.
- * @param int $id The hidden id of the form.
- * @param string $firstname The firstname input.
- * @param string $lastname The lastname input.
- * @param string $email The email input.
- * @param string $phone The phone datetime.
- *
- * @return bool Returns true if the booking creation is successful, otherwise false.
- * @throws Exception If there was an error querying the database.
- */
-function updateDepartmentUser(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone, string $dept_name): bool {
+// Retrieves a list of department user data from the database.
+function getDepartmentUsers(object $pdo): array {
+    try {
+        $stmt = $pdo->prepare('SELECT * FROM department_users;');
+
+        if ($stmt->execute()) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch department data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Fetch department user row from the database.
+function getDepartmentUserRow(object $pdo, int $dept_id): string {
+    try {
+        $stmt = $pdo->prepare('SELECT * FROM department_users WHERE department_id = :id;');
+        $stmt->bindParam(':id', $dept_id, PDO::PARAM_INT);
+        $stmt->execute();
+        $row = $stmt->fetch();
+
+        if ($row) {
+            return json_encode($row);
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Fetch department user row data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Update department user data from the database.
+function updateDepartmentUser(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone,
+    string $dept_name,
+    int $dept_id
+): bool {
     try {
         $update_query = <<<'SQL'
             UPDATE department_users
-            SET first_name = :first_name, last_name = :last_name, email = :email, phone = :phone, department_name = :department_name
+            SET first_name = :first_name, last_name = :last_name, email = :email, phone = :phone, department_name = :dept_name
             WHERE department_id = :id;
         SQL;
 
@@ -28,9 +55,8 @@ function updateDepartmentUser(object $pdo, int $id, string $firstname, string $l
         $stmt->bindParam(':last_name', $lastname, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
-        $stmt->bindParam(':department_name', $dept_name, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-
+        $stmt->bindParam(':dept_name', $dept_name, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $dept_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
@@ -38,99 +64,45 @@ function updateDepartmentUser(object $pdo, int $id, string $firstname, string $l
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update department query failed. Error: ' . $e->getMessage());
+        throw new Exception('Update department user account failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Update department.
- * 
- * @param object $pdo The database connection.
- *
- * @return array|null Returns an array, otherwise null.
- * @throws Exception If there was an error querying the database.
- */
-function displayDepartments(object $pdo): array {
+// Delete department user data from the database.
+function deleteDepartmentUser(object $pdo, int $dept_id): bool {
     try {
-        $fetch_query = 'SELECT * FROM department_users;';
-
-        $stmt = $pdo->prepare($fetch_query);
-        $stmt->execute();
-        
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } catch (Exception $e) {
-        throw new Exception('Fetch venue query failed. Error: ' . $e->getMessage());
-    }
-}
-
-/**
- * Archive the deleted department account.
- *
- * @param object $pdo The database connection.
- * @param string $department_id The hidden department_id input.
- * @param string $first_name The hidden first name input.
- * @param string $last_name The hidden last name input.
- * @param string $email The hidden email input.
- * @param string $phone The hidden phone input.
- * @param string $password The hidden password input.
- * @param string $department_name The hidden department name input.
- * @param string $status The hidden status input.
- * 
- * @return bool Return true if department account archive successfully, else return false.
- * @throws Exception If there was an error querying the database.
- */
-function archiveDeletedDepartmentUser(
-    object $pdo,
-    string $first_name, 
-    string $last_name, 
-    string $email, 
-    string $phone, 
-    string $password,
-    string $department_name,
-    string $status,
-    string $last_request,
-    int $department_id
-): bool {
-    $account_type = 'department_user';
-
-    try {
-        $pdo->beginTransaction();
-
-        $account_type = 'department_user';
-        $status = 'inactive';
-        
-        $insert_query = <<<'SQL'
-            INSERT INTO archive_accounts (account_type, first_name, last_name, email, phone, password, department_name, status, last_request)
-            VALUES (:account_type, :first_name, :last_name, :email, :phone, :password, :department_name, :status, :last_request);
-        SQL;
-
-        // Insert the department account into archive_accounts table.
-        $stmt = $pdo->prepare($insert_query);
-        $stmt->bindParam(':account_type', $account_type, PDO::PARAM_STR);
-        $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
-        $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
-        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
-        $stmt->bindParam(':password', $password, PDO::PARAM_STR);
-        $stmt->bindParam(':department_name', $department_name, PDO::PARAM_STR);
-        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
-        $stmt->bindParam(':last_request', $last_request, PDO::PARAM_STR);
-        $stmt->execute();
-
-        $delete_query = 'DELETE FROM department_users WHERE department_id = :department_id;';
-
-        // Delete the department account.
-        $stmt = $pdo->prepare($delete_query);
-        $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $stmt = $pdo->prepare('DELETE FROM department_users WHERE department_id = :dept_id;');
+        $stmt->bindParam(':dept_id', $dept_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {
-            $pdo->commit();
             return true;
         }
         return false;
     } catch (Exception $e) {
-        $pdo->rollBack();
-        throw new Exception('Archive department account query failed. Error: ' . $e->getMessage());
+        throw new Exception('Delete department user account failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Displays an HTML table of department user information.
+function displayDepartmentUsersTable(object $pdo): void {
+    foreach (getDepartmentUsers($pdo) as $department) {
+        echo '<tr>';
+            echo '<td><p class="small">' . htmlspecialchars(strval($department['department_id'])) . '</p></td>';
+            echo '<td><p class="small">' . htmlspecialchars($department['first_name']) . ' ' . htmlspecialchars($department['last_name']) . '</p></td>';
+            echo '<td><p class="small">' . htmlspecialchars($department['email']) . '</p></td>';
+
+            if ($department['status'] === 'active') {
+                echo '<td><p class="small"><span class="badge badge-success">' . htmlspecialchars(ucfirst($department['status'])) . '</span></p></td>';
+            } elseif ($department['status'] === 'inactive') {
+                echo '<td><p class="small"><span class="badge badge-danger">' . htmlspecialchars(ucfirst($department['status'])) . '</span></p></td>';
+            }
+
+            echo '<td>
+                <button class="btn btn-secondary btn-sm department_details" data-id="' . $department['department_id'] . '" title="Details"><i class="bi bi-search"></i></button>
+                <button class="btn btn-primary btn-sm editDepartmentbtn" data-id="' . $department['department_id'] . '" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                <button class="btn btn-danger btn-sm deleteDepartment_acc" data-id="' . $department['department_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
+            </td>';
+        echo '</tr>';
     }
 }

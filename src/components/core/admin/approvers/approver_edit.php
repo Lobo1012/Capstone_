@@ -8,23 +8,23 @@ require_once __DIR__ . '/approver_validate.php';
 
 // Edit Approver account handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id = (int)$_POST['id'];
+    $approver_id = (int)$_POST['id'];
     $firstname = $_POST['fname'];
     $lastname = $_POST['lname'];
     $email = $_POST['email'];
     $phone = $_POST['contact'];
 
-    $error = editapproverValidator($pdo, $firstname, $lastname, $email, $phone, $id);
+    $error = editapproverValidator($pdo, $firstname, $lastname, $email, $phone, $approver_id);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/approver-account.php');
     } else {
-        $success = updateApprover($pdo, $firstname, $lastname, $email, $phone, $id);
+        $success = updateApprover($pdo, $firstname, $lastname, $email, $phone, $approver_id);
         
         if ($success === true) {
-            redirectWithMessage('data_success', 'Approver account ID "' . $id . '" updated successfully!', '../../../../admin/approver-account.php');
+            redirectWithMessage('data_success', 'Approver account ID "' . $approver_id . '" updated successfully!', '../../../../admin/approver-account.php');
         } else {
-            redirectWithMessage('data_error', 'Approver account ID "' . $id . '" update failed.', '../../../../admin/approver-account.php');
+            redirectWithMessage('data_error', 'Approver account ID "' . $approver_id . '" update failed.', '../../../../admin/approver-account.php');
         }
     }
 }

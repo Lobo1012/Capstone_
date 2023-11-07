@@ -5,7 +5,6 @@
             <div class="col-sm-6">
                 <h3>Customer Accounts</h3>
             </div>
-
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
@@ -19,7 +18,6 @@
 
 <!-- Manage customer account content -->
 <section class="content">
-    
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
@@ -36,25 +34,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (displayCustomer($pdo) as $customer) : ?>
-                                    <tr>
-                                        <td><p class="small"><?= htmlspecialchars($customer['customer_id']) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($customer['first_name']) . ' ' . htmlspecialchars($customer['last_name']) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($customer['email']) ?></p></td>
-
-                                        <?php if ($customer['status'] === 'active'): ?>
-                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($customer['status'])) ?></span></p></td>
-                                        <?php elseif ($customer['status'] === 'inactive'): ?>
-                                            <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($customer['status'])) ?></span></p></td>
-                                        <?php endif; ?>
-                                        
-                                        <td>
-                                            <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $customer['customer_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm editCustomerbtn" data-id="<?= $customer['customer_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm deleteCustomer_acc" data-id="<?= $customer['customer_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                        </td>
-                                    </tr>
-                                <?php endforeach ?>
+                                <?php displayCustomersTable($pdo) ?>
                             </tbody>
                         </table>
                     </div>

@@ -6,6 +6,7 @@ declare(strict_types=1);
 function getApprovers(object $pdo): array {
     try {
         $stmt = $pdo->prepare('SELECT * FROM approvers;');
+        
         if ($stmt->execute()) {
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
@@ -16,10 +17,10 @@ function getApprovers(object $pdo): array {
 }
 
 // Fetch approver row from the database.
-function getApproverRow(object $pdo, int $id): string {
+function getApproverRow(object $pdo, int $approver_id): string {
     try {
         $stmt = $pdo->prepare('SELECT * FROM approvers WHERE approver_id = :id;');
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':id', $approver_id, PDO::PARAM_INT);
         $stmt->execute();
         $row = $stmt->fetch();
 
@@ -33,7 +34,7 @@ function getApproverRow(object $pdo, int $id): string {
 }
 
 // Update approver data from the database.
-function updateApprover(object $pdo, string $firstname, string $lastname, string $email, string $phone, int $id): bool {
+function updateApprover(object $pdo, string $firstname, string $lastname, string $email, string $phone, int $approver_id): bool {
     try {
         $update_query = <<<'SQL'
             UPDATE approvers
@@ -46,7 +47,7 @@ function updateApprover(object $pdo, string $firstname, string $lastname, string
         $stmt->bindParam(':last_name', $lastname, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':id', $approver_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {

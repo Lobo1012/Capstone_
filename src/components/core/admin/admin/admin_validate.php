@@ -3,21 +3,21 @@
 declare(strict_types=1);
 
 // Validator for edit admin
-function editAdminValidator(object $pdo, string $username, string $email, string $phone, int $id): string {
-    if ($error = validateAdminInputs($username, $email, $phone)) {
+function editAdminValidator(object $pdo, string $username, string $email, string $phone, int $admin_id): string {
+    if ($error = validateInputs($username, $email, $phone)) {
         return $error;
-    } elseif ($error = validateAdminEmail($pdo, $email, $id)) {
+    } elseif ($error = validateEmail($pdo, $email, $admin_id)) {
         return $error;
-    } elseif ($error = validateAdminPhone($pdo, $phone, $id)) {
+    } elseif ($error = validatePhone($pdo, $phone, $admin_id)) {
         return $error;
-    } elseif ($error = checkIfDataChanged($pdo, $username, $email, $phone, $id)) {
+    } elseif ($error = checkIfDataChanged($pdo, $username, $email, $phone, $admin_id)) {
         return $error;
     }
     return '';
 }
     
 // Validates the admin input fields.
-function validateAdminInputs(string $username, string $email, string $phone): string {
+function validateInputs(string $username, string $email, string $phone): string {
     if (empty($username) || empty($email) || empty($phone)) {
         return 'All fields are required.';
     }
@@ -25,20 +25,18 @@ function validateAdminInputs(string $username, string $email, string $phone): st
 }
 
 // Validates the admin email.
-function validateAdminEmail(object $pdo, string $email, int $id): string {
+function validateEmail(object $pdo, string $email, int $admin_id): string {
     if (strpos($email, 'evsu.edu.ph') === false) {
         return 'Use EVSU email only.';
     } else {
         try {
-            $fetch_query = 'SELECT * FROM admin WHERE email = :email AND admin_id != :id;';
-
-            $stmt = $pdo->prepare($fetch_query);
+            $stmt = $pdo->prepare('SELECT * FROM admin WHERE email = :email AND admin_id != :id;');
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->bindParam(':id', $admin_id, PDO::PARAM_INT);
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Admin ID ' . $id . ' email update failed: already in use.';
+                return 'Admin ID "' . $admin_id . '" email update failed: already in use.';
             }
             return '';
         } catch (Exception $e) {
@@ -48,22 +46,20 @@ function validateAdminEmail(object $pdo, string $email, int $id): string {
 }
 
 // Validates the admin phone number.
-function validateAdminPhone(object $pdo, string $phone, int $id): string {
+function validatePhone(object $pdo, string $phone, int $admin_id): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
         return 'Phone number must be 11 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
         return 'Phone number can only contain digits.';
     } else {
         try {
-            $fetch_query = 'SELECT * FROM admin WHERE phone = :phone AND admin_id != :admin_id;';
-
-            $stmt = $pdo->prepare($fetch_query);
+            $stmt = $pdo->prepare('SELECT * FROM admin WHERE phone = :phone AND admin_id != :admin_id;');
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
-            $stmt->bindParam(':admin_id', $id, PDO::PARAM_INT);
+            $stmt->bindParam(':admin_id', $admin_id, PDO::PARAM_INT);
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Admin ID ' . $id . ' phone update failed: already in use.';
+                return 'Admin ID "' . $admin_id . '" phone number update failed: already in use.';
             }
             return '';
         } catch (Exception $e) {
@@ -73,10 +69,10 @@ function validateAdminPhone(object $pdo, string $phone, int $id): string {
 }
 
 // Checks if the data of an admin with the given ID has been modified.
-function checkIfDataChanged(object $pdo, string $username, string $email, string $phone, int $id): string {
+function checkIfDataChanged(object $pdo, string $username, string $email, string $phone, int $admin_id): string {
     try {
         $current_admin_data = $pdo->prepare('SELECT * FROM admin WHERE admin_id = :id');
-        $current_admin_data->bindParam(':id', $id, PDO::PARAM_INT );
+        $current_admin_data->bindParam(':id', $admin_id, PDO::PARAM_INT );
         $current_admin_data->execute();
         $current_admin = $current_admin_data->fetch();
 
@@ -85,7 +81,7 @@ function checkIfDataChanged(object $pdo, string $username, string $email, string
             $current_admin['email'] === $email &&
             $current_admin['phone'] === $phone
         ) {
-            return 'No changes were made to Admin ID number ' . $id . '.';
+            return 'No changes were made to Admin ID number "' . $admin_id . '".';
         }
         return '';
     } catch (Exception $e) {

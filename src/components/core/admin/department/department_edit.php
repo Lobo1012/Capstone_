@@ -3,38 +3,32 @@
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
-require_once __DIR__ . '/department.php';
 require_once __DIR__ . '/department_validate.php';
+require_once __DIR__ . '/department.php';
 
-// Edit department handler.
+// Edit department account handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id = $_POST['id'];
+    $dept_id = (int)$_POST['id'];
     $firstname = $_POST['fname'];
     $lastname = $_POST['lname'];
-    $dept_name = $_POST['dept_name'];
     $email = $_POST['email'];
     $phone = $_POST['contact'];
+    $dept_name = $_POST['dept_name'];
 
-    // Validate department input and check for edit department errors.
-    $error = editDepartmentValidator($pdo, $id, $firstname, $lastname, $email, $phone);
+    $error = editDepartmentValidator($pdo, $firstname, $lastname, $email, $phone, $dept_name, $dept_id);
 
     if ($error > 0) {
-        // Redirect to the edit department page with an error message.
         redirectWithMessage('data_error', strval($error), '../../../../admin/department-account.php');
     } else {
-        try {
-            // Attempt to edit department if validation passes.
-            $success = updateDepartmentUser($pdo, $id, $firstname, $lastname, $email, $phone, $dept_name);
-            if ($success === true) {
-                // Redirect to the home page after successful edit department.
-                redirectWithMessage('data_success', 'Department account ID "' . $id . '" updated successfully!', '../../../../admin/department-account.php');
-            }
-        } catch(Exception $e) {
-            // throw and error message if edit department fails.
-            throw new Exception('Edit department failed. Error: ' . $e->getMessage());
+        $success = updateDepartmentUser($pdo, $firstname, $lastname, $email, $phone, $dept_name, $dept_id);
+
+        if ($success === true) {
+            redirectWithMessage('data_success', 'Department account ID "' . $dept_id . '" updated successfully!', '../../../../admin/department-account.php');
+        } else {
+            redirectWithMessage('data_error', 'Department account ID "' . $dept_id . '" update failed.', '../../../../admin/department-account.php');
         }
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;

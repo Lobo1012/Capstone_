@@ -5,7 +5,6 @@
             <div class="col-sm-6">
                 <h3>Department Accounts</h3>
             </div>
-
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
@@ -38,25 +37,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (displayDepartments($pdo) as $department) : ?>
-                                    <tr>
-                                        <td><p class="small"><?= htmlspecialchars($department['department_id']) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($department['first_name']) . ' ' . htmlspecialchars($department['last_name']) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($department['email']) ?></p></td>
-
-                                        <?php if ($department['status'] === 'active'): ?>
-                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></p></td>
-                                        <?php elseif ($department['status'] === 'inactive'): ?>
-                                            <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></p></td>
-                                        <?php endif; ?>
-
-                                        <td>
-                                            <button class="btn btn-secondary btn-sm department_details" data-id="<?= $department['department_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm editDepartmentbtn" data-id="<?= $department['department_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm deleteDepartment_acc" data-id="<?= $department['department_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                        </td>
-                                    </tr>
-                                <?php endforeach ?>
+                                <?php displayDepartmentUsersTable($pdo) ?>
                             </tbody>
                         </table>
                     </div>

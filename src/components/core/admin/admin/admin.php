@@ -6,6 +6,7 @@ declare(strict_types=1);
 function getAdmins(object $pdo): array {
     try {
         $stmt = $pdo->prepare('SELECT * FROM admin;');
+        
         if ($stmt->execute()) {
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
@@ -16,10 +17,10 @@ function getAdmins(object $pdo): array {
 }
 
 // Fetch admin row from the database.
-function getAdminRow(object $pdo, int $id): string {
+function getAdminRow(object $pdo, int $admin_id): string {
     try {
         $stmt = $pdo->prepare('SELECT * FROM admin WHERE admin_id = :id;');
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':id', $admin_id, PDO::PARAM_INT);
         $stmt->execute();
         $row = $stmt->fetch();
 
@@ -88,10 +89,10 @@ function displayAdminsTable(object $pdo): void {
             }
             
             echo '<td>
-                    <button class="btn btn-secondary btn-sm" id="admin-details-btn" data-id="' . $admin['admin_id'] . '" title="Details"><i class="bi bi-search"></i></button>
-                    <button class="btn btn-primary btn-sm" id="admin-edit-btn" data-id="' . $admin['admin_id'] .'" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                    <button class="btn btn-danger btn-sm" id="admin-delete-btn" data-id="' . $admin['admin_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                </td>';
+                <button class="btn btn-secondary btn-sm" id="admin-details-btn" data-id="' . $admin['admin_id'] . '" title="Details"><i class="bi bi-search"></i></button>
+                <button class="btn btn-primary btn-sm" id="admin-edit-btn" data-id="' . $admin['admin_id'] .'" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                <button class="btn btn-danger btn-sm" id="admin-delete-btn" data-id="' . $admin['admin_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
+            </td>';
         echo '</tr>';
     }
 }

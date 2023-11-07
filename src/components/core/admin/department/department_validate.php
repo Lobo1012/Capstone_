@@ -2,141 +2,110 @@
 
 declare(strict_types=1);
 
-/**
- * Edit Department validator.
- * 
- * @param object $pdo The database connection.
- * @param int $id The hidden id of the form.
- * @param string $firstname The firstname input.
- * @param string $lastname The lastname input.
- * @param string $email The email input.
- * @param string $phone The phone input.
- * 
- * @return string An error message if there is an empty inputs, else return an empty string.
- */
-function editDepartmentValidator(object $pdo, int $id,  string $firstname, string $lastname, string $email, string $phone): string {
-    if ($input_error = validateDepartmentInputs($firstname, $lastname, $email, $phone)) {
-        return $input_error;
-    } elseif ($email_error = validateDepartmentEmail($pdo, $id, $email)) {
-        return $email_error;
-    } elseif ($phone_error = validatePhone($pdo, $phone, $id)) {
-        return $phone_error;
-    } elseif ($dataChangedError = checkIfDataChanged($pdo, $id, $firstname, $lastname, $email, $phone)) {
-        return $dataChangedError;
+// Validator for edit department
+function editDepartmentValidator(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone,
+    string $dept_name,
+    int $dept_id
+): string {
+    if ($error = validateInputs($firstname, $lastname, $email, $phone, $dept_name)) {
+        return $error;
+    } elseif ($error = validateEmail($pdo, $email, $dept_id)) {
+        return $error;
+    } elseif ($error = validatePhone($pdo, $phone, $dept_id)) {
+        return $error;
+    } elseif ($error = validateDeptName($dept_name)) {
+        return $error;
+    } elseif ($error = checkIfDataChanged($pdo, $firstname, $lastname, $email, $phone, $dept_name, $dept_id)) {
+        return $error;
     }
     return '';
 }
-    
-/**
- * Validate input fields.
- * 
- * @param string $firstname The firstname input.
- * @param string $lastname The lastname input.
- * @param string $email The email input.
- * @param string $phone The phone input.
- * 
- * @return string An error message if there is an empty inputs, else return an empty string.
- */
-function validateDepartmentInputs(string $firstname, string $lastname, string $email, string $phone): string {
-    if (empty($firstname) || empty($lastname) || empty($email) || empty($phone)) {
+
+// Validates the department input fields.
+function validateInputs(string $firstname, string $lastname, string $email, string $phone, string $dept_name): string {
+    if (empty($firstname) || empty($lastname) || empty($email) || empty($phone) || empty($dept_name)) {
         return 'All fields are required.';
     }
     return '';
 }
     
-/**
- * Validate the email if it is already registered in the database.
- *
- * @param object $pdo The database connection.
- * @param string $email The email input.
- * 
- * @return string An error message if the email is already registered, else return an empty string.
- * @throws Exception If there was an error querying the database.
- */
-function validateDepartmentEmail(object $pdo, int $id, string $email): string {
+// Validates the admin email.
+function validateEmail(object $pdo, string $email, int $dept_id): string {
     if (strpos($email, 'evsu.edu.ph') === false) {
         return 'Use EVSU email only.';
     } else {
         try {
-            $fetch_query = 'SELECT * FROM department_users WHERE email = :email AND department_id != :id;';
-
-            $stmt = $pdo->prepare($fetch_query);
+            $stmt = $pdo->prepare('SELECT * FROM department_users WHERE email = :email AND department_id != :id;');
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->bindParam(':id', $dept_id, PDO::PARAM_INT);
             $stmt->execute();
 
-        if ($stmt->rowCount() > 0) {
-            return 'Department email update failed: already exists.';
-        }
+            if ($stmt->rowCount() > 0) {
+                return 'Department User ID "' . $dept_id . '" email update failed: already in use.';
+            }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Email validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Validate department email failed. Error: ' . $e->getMessage());
         }
     }
 }
 
-/**
- * Validate phone number.
- *
- * @param object $pdo The database connection.
- * @param string $phone The phone input.
- * @param int $id The id.
- * 
- * @return string An error message if the email is already registered, else return an empty string.
- * @throws Exception If there was an error querying the database.
- */
-function validatePhone( object $pdo, string $phone, int $id): string {
+// Validates the admin phone number.
+function validatePhone(object $pdo, string $phone, int $dept_id): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
         return 'Phone number must be 11 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
         return 'Phone number can only contain digits.';
     } else {
         try {
-            $fetch_query = 'SELECT * FROM department_users WHERE phone = :phone AND department_id != :id;';
-
-            $stmt = $pdo->prepare($fetch_query);
+            $stmt = $pdo->prepare('SELECT * FROM department_users WHERE phone = :phone AND department_id != :id;');
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
-            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->bindParam(':id', $dept_id, PDO::PARAM_INT);
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Department contact number update failed: already exists.';
+                return 'Department User ID "' . $dept_id . '" phone number update failed: already in use.';
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Phone validation query failed. Error: ' . $e->getMessage());
+            throw new Exception('Validate department phone failed. Error: ' . $e->getMessage());
         }
     }
 }
 
-/**
- * Check if data for a department has changed.
- *
- * @param object $pdo PDO object for database connection
- * @param int $id Department ID
- * @param string $firstname New first name
- * @param string $lastname New last name
- * @param string $email New email
- * @param string $phone New phone number
- *
- * @return string Message indicating changes or no changes
- */
-function checkIfDataChanged(object $pdo, int $id, string $firstname, string $lastname, string $email, string $phone): string {
-    // Get the current Department data.
-    $currentDepartmentData = $pdo->prepare('SELECT * FROM department_users WHERE department_id = ?');
-    $currentDepartmentData->execute([$id]);
-    $currentDepartment = $currentDepartmentData->fetch();
+// Validates the department's department name
+function validateDeptName(string $dept_name): string {
+    if (strlen($dept_name) < 2) {
+        return 'Department name is too short.';
+    } elseif (strlen($dept_name) < 255) {
+        return 'Department name is too long.';
+    }
+    return '';
+}
 
-    // Compare the current Department data to the updated data.
-    if ($currentDepartment['first_name'] === $firstname &&
-        $currentDepartment['last_name'] === $lastname &&
-        $currentDepartment['email'] === $email &&
-        $currentDepartment['phone'] === $phone) {
+// Checks if the data of an department user with the given ID has been modified.
+function checkIfDataChanged(object $pdo, string $firstname, string $lastname, string $email, string $phone, string $dept_name, int $dept_id): string {
+    try {
+        $current_department_data = $pdo->prepare('SELECT * FROM department_users WHERE department_id = :id');
+        $current_department_data->bindParam(':id', $dept_id, PDO::PARAM_INT );
+        $current_department_data->execute();
+        $current_department = $current_department_data->fetch();
 
-        // No changes were made to the data.
-        return 'No changes were made to Department account ID number "' . $id . '".';
-    } else {
-        // Data has changed.
+        if ($current_department['first_name'] === $firstname &&
+            $current_department['last_name'] === $lastname &&
+            $current_department['email'] === $email &&
+            $current_department['phone'] === $phone &&
+            $current_department['phone'] === $dept_name
+        ) {
+            return 'No changes were made to Department account ID number "' . $dept_id . '".';
+        }
         return '';
+    } catch (Exception $e) {
+        throw new Exception('Check department user data failed. Error: ' . $e->getMessage());
     }
 }
