@@ -71,16 +71,39 @@ function updateCustomer(
 // Delete customer data from the database.
 function deleteCustomer(object $pdo, int $customer_id): bool {
     try {
-        $stmt = $pdo->prepare('DELETE FROM customers WHERE customer_id = :id;');
+        // Remove the Foreign Key Constraint Temporarily
+        $remove_query = <<<'SQL'
+            ALTER TABLE `customer_requests`
+            DROP FOREIGN KEY FK_CustomerRequests;
+        SQL;
+
+        $stmt = $pdo->prepare($remove_query);
+        $stmt->execute();
+
+        // Delete the Customer Row
+        $delete_query = <<<'SQL'
+            DELETE FROM customers
+            WHERE customer_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($delete_query);
         $stmt->bindParam(':id', $customer_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {
+            // Recreate the Foreign Key Constraint
+            $recreate_query = <<<'SQL'
+                ALTER TABLE `customer_requests`
+                ADD CONSTRAINT FK_CustomerRequests
+                FOREIGN KEY (`customer_id`) REFERENCES `customers`(`customer_id`);
+            SQL;
+            
+            $stmt = $pdo->prepare($recreate_query);
+            $stmt->execute();
             return true;
         }
         return false;
     } catch (Exception $e) {
-        $pdo->rollBack();
         throw new Exception('Delete customer account failed. Error: ' . $e->getMessage());
     }
 }
