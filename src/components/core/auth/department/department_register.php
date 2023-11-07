@@ -15,29 +15,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $dept_name = $_POST['register-dept_name'];
     $password = $_POST['register-password'];
 
-    // Validate department input and check for registration errors.
-    $error = departmentRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $password);
+    $error = departmentRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $password, $dept_name);
 
     if ($error > 0) {
-        // Redirect to the registration page with an error message.
-
         redirectWithMessage('data_error', strval($error), '../../../../admin/department-account.php');
     } else {
-        try {
-            // Attempt to register the department if validation passes.
-            $success = departmentRegister($pdo, $first_name, $last_name, $email, $phone, $dept_name, $password);
+        $success = departmentRegister($pdo, $first_name, $last_name, $email, $phone, $password, $dept_name);
 
-            if ($success === true) {
-                // Redirect to the login page after successful registration.
-
-                redirectWithMessage('data_success', 'Department account "' . $first_name . ' '. $last_name . '" created successfully!', '../../../../admin/department-account.php');
-                }
-            } catch(Exception $e) {
-            // throw and error message if registration fails.
-            throw new Exception('Department register failed. Error: ' . $e->getMessage());
+        if ($success === true) {
+            redirectWithMessage('data_success', 'Department account created successfully!', '../../../../admin/department-account.php');
+        } else {
+            redirectWithMessage('data_error', 'Department account create failed.', '../../../../admin/department-account.php');
         }
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;

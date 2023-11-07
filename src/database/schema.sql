@@ -85,6 +85,7 @@ CREATE TABLE customer_requests (
   approve_token VARCHAR(50) NULL,
   approver_id INT
 );
+
 -- This table stores information about the venue reservation requests made by departments.
 CREATE TABLE department_requests (
   request_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,

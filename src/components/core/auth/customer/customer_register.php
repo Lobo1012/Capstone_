@@ -17,30 +17,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     $otp = generateOTP();
     $user = $first_name . ' ' . $last_name;
-
-
-    // Validate customer input and check for registration errors.
     $error = customerRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $address, $password);
 
     if ($error > 0) {
-        // Redirect to the registration page with an error message.
         redirectWithMessage('register-error', strval($error), '../../../../customer/register.php');
     } else {
-        try {
-            // Attempt to register the customer if validation passes.
-            $success = customerRegister($pdo, $first_name, $last_name, $email, $phone, $address, $password, $otp);
+        $success = customerRegister($pdo, $first_name, $last_name, $email, $phone, $address, $password, $otp);
 
-            if ($success === true) {
-                include_once '../../mail/register-otp.php';
-                // Redirect to the login page after successful registration.
-                redirectWithMessage('register-success', 'OTP has been Sent to your Email!', '../../../../customer/register-otp.php');
-            }
-        } catch(Exception $e) {
-            // throw and error message if registration fails.
-            throw new Exception('Invalid OTP. Error: ' . $e->getMessage());
+        if ($success === true) {
+            include_once '../../mail/register-otp.php';
+            redirectWithMessage('register-success', 'OTP has been Sent to your Email!', '../../../../customer/register-otp.php');
+        } else {
+            redirectWithMessage('register-error', 'Register failed.', '../../../../customer/register.php');
         }
     }
 
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;

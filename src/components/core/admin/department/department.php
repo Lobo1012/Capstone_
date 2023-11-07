@@ -71,11 +71,35 @@ function updateDepartmentUser(
 // Delete department user data from the database.
 function deleteDepartmentUser(object $pdo, int $dept_id): bool {
     try {
-        $stmt = $pdo->prepare('DELETE FROM department_users WHERE department_id = :dept_id;');
-        $stmt->bindParam(':dept_id', $dept_id, PDO::PARAM_INT);
+        // Remove the Foreign Key Constraint Temporarily
+        $remove_query = <<<'SQL'
+            ALTER TABLE `department_requests`
+            DROP FOREIGN KEY FK_DepartmentRequests;
+        SQL;
+
+        $stmt = $pdo->prepare($remove_query);
+        $stmt->execute();
+
+        // Delete the Customer Row
+        $delete_query = <<<'SQL'
+            DELETE FROM department_users
+            WHERE department_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($delete_query);
+        $stmt->bindParam(':id', $dept_id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {
+            // Recreate the Foreign Key Constraint
+            $recreate_query = <<<'SQL'
+                ALTER TABLE `department_requests`
+                ADD CONSTRAINT FK_DepartmentRequests
+                FOREIGN KEY (`department_id`) REFERENCES `department_users`(`department_id`);
+            SQL;
+            
+            $stmt = $pdo->prepare($recreate_query);
+            $stmt->execute();
             return true;
         }
         return false;

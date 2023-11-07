@@ -6,6 +6,8 @@ declare(strict_types=1);
 function editapproverValidator(object $pdo, string $firstname, string $lastname, string $email, string $phone, int $approver_id): string {
     if ($error = validateInputs($firstname, $lastname, $email, $phone)) {
         return $error;
+    } elseif ($error = validateFullname($firstname, $lastname)) {
+        return $error;
     } elseif ($error = validateEmail($pdo, $email, $approver_id)) {
         return $error;
     } elseif ($error = validatePhone($pdo, $phone, $approver_id)) {
@@ -20,6 +22,24 @@ function editapproverValidator(object $pdo, string $firstname, string $lastname,
 function validateInputs(string $firstname, string $lastname, string $email, string $phone): string {
     if (empty($firstname) || empty($lastname) || empty($email) || empty($phone)) {
         return 'All fields are required.';
+    }
+    return '';
+}
+
+// Validates the approver full name input fields.
+function validateFullname(string $firstname,string $lastname): string {
+    if (strlen($firstname) < 2) {
+        return 'First name is too short.';
+    } elseif (strlen($firstname) > 50) {
+        return 'First name is too long.';
+    } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $firstname)) {
+        return 'Please enter a valid first name.';
+    } elseif (strlen($lastname) < 2) {
+        return 'Last name is too short.';
+    } elseif (strlen($lastname) > 50) {
+        return 'Last name is too long.';
+    } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $lastname)) {
+        return 'Please enter a valid last name.';
     }
     return '';
 }

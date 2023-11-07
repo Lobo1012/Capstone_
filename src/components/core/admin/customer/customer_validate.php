@@ -14,6 +14,8 @@ function editCustomerValidator(
 ): string {
     if ($error = validateInputs($firstname, $lastname, $email, $phone, $address)) {
         return $error;
+    } elseif ($error = validateFullname($firstname, $lastname)) {
+        return $error;
     } elseif ($error = validateEmail($pdo, $email, $customer_id)) {
         return $error;
     } elseif ($error = validatePhone($pdo, $phone, $customer_id)) {
@@ -30,6 +32,24 @@ function editCustomerValidator(
 function validateInputs(string $firstname, string $lastname, string $email, string $phone, string $address): string {
     if (empty($firstname) || empty($lastname) || empty($email) || empty($phone) || empty($address)) {
         return 'All fields are required.';
+    }
+    return '';
+}
+
+// Validates the customer full name input fields.
+function validateFullname(string $firstname,string $lastname): string {
+    if (strlen($firstname) < 2) {
+        return 'First name is too short.';
+    } elseif (strlen($firstname) > 50) {
+        return 'First name is too long.';
+    } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $firstname)) {
+        return 'Please enter a valid first name.';
+    } elseif (strlen($lastname) < 2) {
+        return 'Last name is too short.';
+    } elseif (strlen($lastname) > 50) {
+        return 'Last name is too long.';
+    } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $lastname)) {
+        return 'Please enter a valid last name.';
     }
     return '';
 }
@@ -75,8 +95,12 @@ function validatePhone(object $pdo, string $phone, int $customer_id): string {
 }
 
 // Validates the customer address.
-function validateAddress(string $address): string {
-    if (!preg_match('/^[a-zA-Z0-9\s\,\-]+$/', $address)) {
+function validateRegisterAddress(string $address): string {
+    if (strlen($address) < 2) {
+        return 'Address is too short.';
+    } elseif (strlen($address) > 100) {
+        return 'Address is too long.';
+    } elseif (!preg_match('/^[a-zA-Z0-9\s\,\-]+$/', $address)) {
         return 'Address is invalid.';
     }
     return '';

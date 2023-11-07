@@ -11,27 +11,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['department-email'];
     $password = $_POST['department-password'];
 
-    // Validate department input and check for login errors.
     $error = departmentLoginValidator($pdo, $email, $password);
 
     if ($error > 0) {
-        // Redirect to the login page with an error message.
         redirectWithMessage('login-error', strval($error), '../../../../department/index.php');
     } else {
-        try {
-            // Attempt to login the department if validation passes.
-            $success = departmentLogin($pdo, $email, $password);
+        $success = departmentLogin($pdo, $email, $password);
 
-            if ($success === true) {
-                // Redirect to the home page after successful login.
-                redirectWithMessage('login-success', 'Login success!', '../../../../department/home.php');
-            }
-        } catch(Exception $e) {
-            // throw and error message if login fails.
-            throw new Exception('Department login failed. Error: ' . $e->getMessage());
+        if ($success === true) {
+            redirectWithMessage('login-success', 'Login success!', '../../../../department/home.php');
+        } else {
+            redirectWithMessage('login-error', 'Login failed.', '../../../../department/index.php');
         }
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;

@@ -6,6 +6,8 @@ declare(strict_types=1);
 function editAdminValidator(object $pdo, string $username, string $email, string $phone, int $admin_id): string {
     if ($error = validateInputs($username, $email, $phone)) {
         return $error;
+    } elseif ($error = validateUsername($pdo, $username, $admin_id)) {
+        return $error;
     } elseif ($error = validateEmail($pdo, $email, $admin_id)) {
         return $error;
     } elseif ($error = validatePhone($pdo, $phone, $admin_id)) {
@@ -22,6 +24,30 @@ function validateInputs(string $username, string $email, string $phone): string 
         return 'All fields are required.';
     }
     return '';
+}
+
+// Validates the username input fields.
+function validateUsername(object $pdo, string $username, int $admin_id): string {
+    if (strlen($username) < 4) {
+        return 'Username is too short.';
+    } elseif (strlen($username) > 100) {
+        return 'Username is too long.';
+    } else {
+        try {
+            $stmt = $pdo->prepare('SELECT COUNT(*) FROM admin WHERE username = :username AND admin_id != :id;');
+            $stmt->bindParam(':username', $username, PDO::PARAM_STR);
+            $stmt->bindParam(':id', $admin_id, PDO::PARAM_INT);
+            $stmt->execute();
+            $count = $stmt->fetchColumn();
+
+            if ($count > 0) {
+                return 'Admin ID "' . $admin_id . '" username update failed: already in use.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Validate admin username failed. Error: ' . $e->getMessage());
+        }
+    }
 }
 
 // Validates the admin email.

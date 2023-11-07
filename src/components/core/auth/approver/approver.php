@@ -2,19 +2,7 @@
 
 declare(strict_types=1);
 
-/**
- * Register the approver.
- *
- * @param object $pdo The database connection.
- * @param string $first_name The first name input.
- * @param string $last_name The last name input.
- * @param string $email The email input.
- * @param string $phone The phone input.
- * @param string $password The password input.
- * 
- * @return bool Return true if register successful, else return false.
- * @throws Exception If there was an error querying the database.
- */
+// Approver register.
 function approverRegister(
     object $pdo, 
     string $first_name,
@@ -26,12 +14,12 @@ function approverRegister(
     try {
         $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         
-        $signup_query = <<<'SQL'
+        $insert_query = <<<'SQL'
             INSERT INTO approvers (first_name, last_name, email, phone, password)
             VALUES (:first_name, :last_name, :email, :phone, :password);
         SQL;
 
-        $stmt = $pdo->prepare($signup_query);
+        $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
         $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
@@ -43,25 +31,14 @@ function approverRegister(
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Register query failed. Error: ' . $e->getMessage());
+        throw new Exception('Validate approver register failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Login in the approver.
- *
- * @param object $pdo The database connection.
- * @param string $email The email input.
- * @param string $password The password input.
- * 
- * @return bool Return true if login successful, else return false.
- * @throws Exception If there was an error querying the database.
- */
+// Approver login.
 function approverLogin(object $pdo, string $email, string $password): bool {
-    try {
-        $fetch_query = 'SELECT * FROM approvers WHERE email = :email;';
-        
-        $stmt = $pdo->prepare($fetch_query);
+    try {        
+        $stmt = $pdo->prepare('SELECT * FROM approvers WHERE email = :email;');
         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
         $approver = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -74,16 +51,11 @@ function approverLogin(object $pdo, string $email, string $password): bool {
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Sign in query failed. Error: ' . $e->getMessage());
+        throw new Exception('Validate approver login failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Logout the approver.
- *
- * This method logs out the approver by clearing all session variables,
- * destroying the session cookie and session itself.
- */
+// Approver logout.
 function approverLogout(): void {
     // Clear all session variables
     $_SESSION = [];
@@ -94,7 +66,7 @@ function approverLogout(): void {
         setcookie(
             session_name(),
             '',
-            time() - 3600, // Set the expiration time to a moment in the past
+            time() - 3600,
             $params["path"],
             $params["domain"],
             $params["secure"],

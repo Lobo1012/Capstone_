@@ -14,6 +14,8 @@ function editDepartmentValidator(
 ): string {
     if ($error = validateInputs($firstname, $lastname, $email, $phone, $dept_name)) {
         return $error;
+    } elseif ($error = validateFullname($firstname, $lastname)) {
+        return $error;
     } elseif ($error = validateEmail($pdo, $email, $dept_id)) {
         return $error;
     } elseif ($error = validatePhone($pdo, $phone, $dept_id)) {
@@ -30,6 +32,24 @@ function editDepartmentValidator(
 function validateInputs(string $firstname, string $lastname, string $email, string $phone, string $dept_name): string {
     if (empty($firstname) || empty($lastname) || empty($email) || empty($phone) || empty($dept_name)) {
         return 'All fields are required.';
+    }
+    return '';
+}
+
+// Validates the department user full name input fields.
+function validateFullname(string $firstname,string $lastname): string {
+    if (strlen($firstname) < 2) {
+        return 'First name is too short.';
+    } elseif (strlen($firstname) > 50) {
+        return 'First name is too long.';
+    } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $firstname)) {
+        return 'Please enter a valid first name.';
+    } elseif (strlen($lastname) < 2) {
+        return 'Last name is too short.';
+    } elseif (strlen($lastname) > 50) {
+        return 'Last name is too long.';
+    } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $lastname)) {
+        return 'Please enter a valid last name.';
     }
     return '';
 }
@@ -82,7 +102,7 @@ function validatePhone(object $pdo, string $phone, int $dept_id): string {
 function validateDeptName(string $dept_name): string {
     if (strlen($dept_name) < 2) {
         return 'Department name is too short.';
-    } elseif (strlen($dept_name) < 255) {
+    } elseif (strlen($dept_name) > 100) {
         return 'Department name is too long.';
     }
     return '';

@@ -11,27 +11,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['login-email'];
     $password = $_POST['login-password'];
 
-    // Validate approver input and check for login errors.
     $error = approvalLoginValidator($pdo, $email, $password);
 
     if ($error > 0) {
-        // Redirect to the login page with an error message.
         redirectWithMessage('login-error', strval($error), '../../../../approver/index.php');
     } else {
-        try {
-            // Attempt to login the approver if validation passes.
-            $success = approverLogin($pdo, $email, $password);
+        $success = approverLogin($pdo, $email, $password);
 
-            if ($success === true) {
-                // Redirect to the home page after successful login.
-                redirectWithMessage('login-success', 'Login success!', '../../../../approver/home.php');
-            }
-        } catch(Exception $e) {
-            // throw and error message if login fails.
-            throw new Exception('Approver login failed. Error: ' . $e->getMessage());
+        if ($success === true) {
+            redirectWithMessage('login-success', 'Login success!', '../../../../approver/home.php');
+        } else {
+            redirectWithMessage('login-error', 'Login failed.', '../../../../approver/index.php');
         }
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;
