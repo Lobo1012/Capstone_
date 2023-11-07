@@ -80,6 +80,7 @@ function deleteCustomer(object $pdo, int $customer_id): bool {
         }
         return false;
     } catch (Exception $e) {
+        $pdo->rollBack();
         throw new Exception('Delete customer account failed. Error: ' . $e->getMessage());
     }
 }
