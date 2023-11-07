@@ -9,11 +9,6 @@
             <div class="modal-body">
                 <form action="../components/core/admin/admin/admin_delete.php" id="delete-form" method="POST">
                     <input type="hidden" name="delete-id" class="id">
-                    <input type="hidden" name="username" value="<?= htmlspecialchars($admin['username']) ?>">
-                    <input type="hidden" name="email" value="<?= htmlspecialchars($admin['email']) ?>">
-                    <input type="hidden" name="phone" value="<?= htmlspecialchars($admin['phone']) ?>">
-                    <input type="hidden" name="password" value="<?= htmlspecialchars($admin['password']) ?>">
-                    <input type="hidden" name="status" value="<?= htmlspecialchars($admin['status'] = 'inactive') ?>">
                 </form>
                 
                 <h5 class="bold description">Are you sure you want to delete <span id="username-delete"></span>?</h5>

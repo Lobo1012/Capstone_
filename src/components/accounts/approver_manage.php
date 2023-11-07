@@ -1,11 +1,10 @@
-<!-- Manage approver account -->
+<!-- Manage approver account header -->
 <section class="content-header">
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
                 <h3>Approver Accounts</h3>
             </div>
-
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
@@ -38,25 +37,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (displayApprover($pdo) as $approver) : ?>
-                                    <tr>
-                                        <td><p class="small"><?= htmlspecialchars($approver['approver_id']) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($approver['first_name']) . ' ' . htmlspecialchars($approver['last_name']) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($approver['email']) ?></p></td>
-
-                                        <?php if ($approver['status'] === 'active'): ?>
-                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($approver['status'])) ?></span></p></td>
-                                        <?php elseif ($approver['status'] === 'inactive'): ?>
-                                            <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approver['status'])) ?></span></p></td>
-                                        <?php endif; ?>
-                                        
-                                        <td>
-                                            <button class="btn btn-secondary btn-sm approver_details" data-id="<?= $approver['approver_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm editApproverbtn" data-id="<?= $approver['approver_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm deleteApprover_acc" data-id="<?= $approver['approver_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
+                                <?php displayApproversTable($pdo) ?>
                             </tbody>
                         </table>
                     </div>

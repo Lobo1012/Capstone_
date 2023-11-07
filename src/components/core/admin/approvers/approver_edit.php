@@ -6,35 +6,28 @@ require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/approver.php';
 require_once __DIR__ . '/approver_validate.php';
 
-// Edit approver handler.
+// Edit Approver account handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id = $_POST['id'];
+    $id = (int)$_POST['id'];
     $firstname = $_POST['fname'];
     $lastname = $_POST['lname'];
     $email = $_POST['email'];
     $phone = $_POST['contact'];
 
-    // Validate approver input and check for edit approver errors.
-    $error = editapproverValidator($pdo, $id, $firstname, $lastname, $email, $phone);
+    $error = editapproverValidator($pdo, $firstname, $lastname, $email, $phone, $id);
 
     if ($error > 0) {
-        // Redirect to the edit approver page with an error message.
         redirectWithMessage('data_error', strval($error), '../../../../admin/approver-account.php');
     } else {
-        try {
-            // Attempt to edit approver if validation passes.
-            $success = updateapprover($pdo, $id, $firstname, $lastname, $email, $phone);
-            
-            if ($success === true) {
-                // Redirect to the home page after successful edit approver.
-                redirectWithMessage('data_success', 'Approver account ID "' . $id . '" updated successfully!', '../../../../admin/approver-account.php');
-            }
-        } catch(Exception $e) {
-            // throw and error message if edit approver fails.
-            throw new Exception('Edit approver failed. Error: ' . $e->getMessage());
+        $success = updateApprover($pdo, $firstname, $lastname, $email, $phone, $id);
+        
+        if ($success === true) {
+            redirectWithMessage('data_success', 'Approver account ID "' . $id . '" updated successfully!', '../../../../admin/approver-account.php');
+        } else {
+            redirectWithMessage('data_error', 'Approver account ID "' . $id . '" update failed.', '../../../../admin/approver-account.php');
         }
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;

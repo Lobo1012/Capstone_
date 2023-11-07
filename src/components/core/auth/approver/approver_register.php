@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the login page after successful registration.
-                redirectWithMessage('data_success', 'Register success!', '../../../../admin/approver-account.php');
+                redirectWithMessage('data_success', 'Approver account created successfully!', '../../../../admin/approver-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if registration fails.

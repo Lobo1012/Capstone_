@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($success === true) {
                 // Redirect to the admin acounts page after successful registration.
-                redirectWithMessage('data_success', 'Register success!', '../../../../admin/admin-account.php');
+                redirectWithMessage('data_success', 'Admin account created successfully!', '../../../../admin/admin-account.php');
             }
         } catch(Exception $e) {
             // throw and error message if registration fails.

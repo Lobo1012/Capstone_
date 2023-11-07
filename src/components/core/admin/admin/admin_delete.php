@@ -6,14 +6,9 @@ require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/admin_validate.php';
 require_once __DIR__ . '/admin.php';
 
-// Admin delete handler.
+// Delete admin account handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $admin_id = (int)$_POST['delete-id'];
-    $username = $_POST['username'];
-    $email = $_POST['email'];
-    $phone = $_POST['phone'];
-    $password = $_POST['password'];
-    $status = $_POST['status'];
 
     $error = isMasterAdmin($pdo, $admin_id);
 

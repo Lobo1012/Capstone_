@@ -9,12 +9,6 @@
             <div class="modal-body">
                 <form action="../components/core/admin/approvers/approver_delete.php" id="delete-form" method="POST">
                     <input type="hidden" name="delete_id" class="id">
-                    <input type="hidden" name="first-name" value="<?= $approver['first_name'] ?>">
-                    <input type="hidden" name="last-name" value="<?= $approver['last_name'] ?>">
-                    <input type="hidden" name="email" value="<?= $approver['email'] ?>">
-                    <input type="hidden" name="phone" value="<?= $approver['phone'] ?>">
-                    <input type="hidden" name="password" value="<?= $approver['password'] ?>">
-                    <input type="hidden" name="status" value="<?= $approver['status'] = 'inactive' ?>">
                 </form>
                     
                 <h5 class="bold description">Are you sure you want to delete <span id="display_fname_"></span> <span id="display_lname_"></span>?</h5>

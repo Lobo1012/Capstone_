@@ -1,3 +1,4 @@
+<!-- Manage admin account header -->
 <section class="content-header">
     <div class="container-fluid">
         <div class="row mb-2">
@@ -15,6 +16,7 @@
     </div>
 </section>
 
+<!-- Manage admin account content -->
 <section class="content">
     <div class="container-fluid">
         <div class="row">

@@ -8,19 +8,10 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/department/department_delete.php" id="delete-form" method="POST">
-                    <!-- Hidden inputs -->
                     <input type="hidden" name="delete-id" class="id">
-                    <input type="hidden" name="first-name" value="<?= $department['first_name'] ?>">
-                    <input type="hidden" name="last-name" value="<?= $department['last_name'] ?>">
-                    <input type="hidden" name="email" value="<?= $department['email'] ?>">
-                    <input type="hidden" name="phone" value="<?= $department['phone'] ?>">
-                    <input type="hidden" name="password" value="<?= $department['password'] ?>">
-                    <input type="hidden" name="department-name" value="<?= $department['department_name'] ?>">
-                    <input type="hidden" name="status" value="<?= $department['status'] = 'inactive' ?>">
-                    <input type="hidden" name="last-request" value="<?= $department['last_request'] ?>">
-                    
-                    <h5 class="bold description">Are you sure you want to delete <span id="display_fname_"></span> <span id="display_lname_"></span>?</h5>
                 </form>
+                    
+                <h5 class="bold description">Are you sure you want to delete <span id="display_fname_"></span> <span id="display_lname_"></span>?</h5>
             </div>
                 
             <div class="modal-footer">

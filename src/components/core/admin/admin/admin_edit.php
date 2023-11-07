@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/admin_validate.php';
 require_once __DIR__ . '/admin.php';
 
-// Admin account edit handler.
+// Edit admin account handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $admin_id = (int)$_POST['id'];
     $username = $_POST['username'];

@@ -1,14 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 // Retrieves a list of admin data from the database.
 function getAdmins(object $pdo): array {
     try {
-        $fetch_query = 'SELECT * FROM admin;';
-        $stmt = $pdo->prepare($fetch_query);
-        $stmt->execute();
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $stmt = $pdo->prepare('SELECT * FROM admin;');
+        if ($stmt->execute()) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
     } catch (Exception $e) {
-        throw new Exception('Get admin data failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch admin data failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -50,7 +53,7 @@ function updateAdmin(object $pdo, string $username, string $email, string $phone
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update admin data failed. Error: ' . $e->getMessage());
+        throw new Exception('Update admin account failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -74,7 +77,7 @@ function deleteAdmin(object $pdo, int $admin_id): bool {
 function displayAdminsTable(object $pdo): void {
     foreach (getAdmins($pdo) as $admin) {
         echo '<tr>';
-            echo '<td><p class="small">' . htmlspecialchars($admin['admin_id']) . '</p></td>';
+            echo '<td><p class="small">' . htmlspecialchars(strval($admin['admin_id'])) . '</p></td>';
             echo '<td><p class="small">' . htmlspecialchars($admin['username']) . '</p></td>';
             echo '<td><p class="small">' . htmlspecialchars($admin['email']) . '</p></td>';
 
