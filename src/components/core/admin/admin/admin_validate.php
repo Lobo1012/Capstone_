@@ -6,6 +6,8 @@ declare(strict_types=1);
 function editAdminValidator(object $pdo, string $username, string $email, string $phone, int $admin_id): string {
     if ($error = validateInputs($username, $email, $phone)) {
         return $error;
+    } elseif ($error = validateUsername($username)) {
+        return $error;
     } elseif ($error = validateEmail($pdo, $email, $admin_id)) {
         return $error;
     } elseif ($error = validatePhone($pdo, $phone, $admin_id)) {
@@ -20,6 +22,16 @@ function editAdminValidator(object $pdo, string $username, string $email, string
 function validateInputs(string $username, string $email, string $phone): string {
     if (empty($username) || empty($email) || empty($phone)) {
         return 'All fields are required.';
+    }
+    return '';
+}
+
+// Validate the username input fields.
+function validateUsername(string $username): string {
+    if (strlen($username) < 4) {
+        return 'Username is too short.';
+    } elseif (strlen($username) > 100) {
+        return 'Username is too long.';
     }
     return '';
 }
