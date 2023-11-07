@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="author" content="Corton, Lobo, Saludaga">
-  <meta name="description" content="EVSU Venue Reservation System">
+  <meta name="description" content="EVSU Event Venue Reservation">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EVSU Venue Reservation System</title>
+  <title>EVSU Event Venue Reservation</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.css" rel="stylesheet" />
   <link rel="icon" type="image/png" href="./src/assets/image/evsu-2.png" />
 </head>
