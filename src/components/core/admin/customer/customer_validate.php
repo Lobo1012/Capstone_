@@ -95,8 +95,12 @@ function validatePhone(object $pdo, string $phone, int $customer_id): string {
 }
 
 // Validates the customer address.
-function validateAddress(string $address): string {
-    if (!preg_match('/^[a-zA-Z0-9\s\,\-]+$/', $address)) {
+function validateRegisterAddress(string $address): string {
+    if (strlen($address) < 2) {
+        return 'Address is too short.';
+    } elseif (strlen($address) > 100) {
+        return 'Address is too long.';
+    } elseif (!preg_match('/^[a-zA-Z0-9\s\,\-]+$/', $address)) {
         return 'Address is invalid.';
     }
     return '';

@@ -11,27 +11,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['login-email'];
     $password = $_POST['login-password'];
 
-    // Validate customer input and check for login errors.
     $error = customerLoginValidator($pdo, $email, $password);
 
     if ($error > 0) {
-        // Redirect to the login page with an error message.
         redirectWithMessage('login-error', strval($error), '../../../../customer/index.php');
     } else {
-        try {
-            // Attempt to login the customer if validation passes.
-            $success = customerLogin($pdo, $email, $password);
+        $success = customerLogin($pdo, $email, $password);
 
-            if ($success === true) {
-                // Redirect to the home page after successful login.
-                redirectWithMessage('login-success', 'Login success!', '../../../../customer/index.php');
-            }
-        } catch(Exception $e) {
-            // throw and error message if login fails.
-            throw new Exception('Customer login failed. Error: ' . $e->getMessage());
+        if ($success === true) {
+            redirectWithMessage('login-success', 'Login success!', '../../../../customer/home.php');
+        } else {
+            redirectWithMessage('login-error', 'Login failed.', '../../../../customer/index.php');
         }
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+ // Close the database connection.
+ $pdo = null;

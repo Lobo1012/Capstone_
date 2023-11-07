@@ -102,7 +102,7 @@ function validatePhone(object $pdo, string $phone, int $dept_id): string {
 function validateDeptName(string $dept_name): string {
     if (strlen($dept_name) < 2) {
         return 'Department name is too short.';
-    } elseif (strlen($dept_name) < 255) {
+    } elseif (strlen($dept_name) > 100) {
         return 'Department name is too long.';
     }
     return '';

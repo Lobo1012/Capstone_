@@ -13,27 +13,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone = $_POST['register-phone'];
     $password = $_POST['register-password'];
 
-    // Validate admin inputs and check for registration errors.
     $error = adminRegisterValidator($pdo, $username, $email, $phone, $password);
 
     if ($error > 0) {
-        // Redirect to the admin account page with an error message.
         redirectWithMessage('data_error', strval($error), '../../../../admin/admin-account.php');
     } else {
-        try {
-            // Attempt to register the approver if validation passes.
-            $success = adminRegister($pdo, $username, $email, $phone, $password);
+        $success = adminRegister($pdo, $username, $email, $phone, $password);
 
-            if ($success === true) {
-                // Redirect to the admin acounts page after successful registration.
-                redirectWithMessage('data_success', 'Admin account created successfully!', '../../../../admin/admin-account.php');
-            }
-        } catch(Exception $e) {
-            // throw and error message if registration fails.
-            throw new Exception('Admin register failed. Error: ' . $e->getMessage());
+        if ($success === true) {
+            // Redirect to the admin acounts page after successful registration.
+            redirectWithMessage('data_success', 'Admin account created successfully!', '../../../../admin/admin-account.php');
+        } else {
+            redirectWithMessage('data_error', 'Admin account create failed.', '../../../../admin/admin-account.php');
         }
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;

@@ -2,18 +2,7 @@
 
 declare(strict_types=1);
 
-/**
- * Register the admin.
- *
- * @param object $pdo The database connection.
- * @param string $username The username input.
- * @param string $email The email input.
- * @param string $phone The phone input.
- * @param string $password The password input.
- * 
- * @return bool Return true if register successful, else return false.
- * @throws Exception If there was an error querying the database.
- */
+// Admin register.
 function adminRegister(
     object $pdo, 
     string $username,
@@ -24,12 +13,12 @@ function adminRegister(
     try {
         $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         
-        $signup_query = <<<'SQL'
+        $insert_query = <<<'SQL'
             INSERT INTO admin (username, email, phone, password)
             VALUES (:username, :email, :phone, :password);
         SQL;
 
-        $stmt = $pdo->prepare($signup_query);
+        $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':username', $username, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
@@ -40,20 +29,11 @@ function adminRegister(
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Register query failed. Error: ' . $e->getMessage());
+        throw new Exception('Validate admin register failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Login the admin .
- *
- * @param object $pdo The database connection.
- * @param string $username The username input.
- * @param string $password The password input.
- * 
- * @return bool Return true if login successful, else return false.
- * @throws Exception If there was an error querying the database.
- */
+// Admin login.
 function adminLogin(object $pdo, string $username, string $password): bool {
     try {
         $stmt = $pdo->prepare('SELECT * FROM admin WHERE username = :username;');
@@ -70,16 +50,11 @@ function adminLogin(object $pdo, string $username, string $password): bool {
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Admin sign in query failed. Error: ' . $e->getMessage());
+        throw new Exception('Validate admin login failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Logout the admin.
- *
- * This method logs out the admin by clearing all session variables,
- * destroying the session cookie and session itself.
- */
+// Admin logout.
 function adminLogout(): void {
     // Clear all session variables
     $_SESSION = [];
@@ -90,7 +65,7 @@ function adminLogout(): void {
         setcookie(
             session_name(),
             '',
-            time() - 3600, // Set the expiration time to a moment in the past
+            time() - 3600,
             $params["path"],
             $params["domain"],
             $params["secure"],

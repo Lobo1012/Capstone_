@@ -2,51 +2,33 @@
 
 declare(strict_types=1);
 
-/**
- * Validate all department register inputs.
- *
- * @param object $pdo The database connection.
- * @param string $first_name The first name input.
- * @param string $last_name The last name input.
- * @param string $email The email input.
- * @param string $phone The phone input.
- * @param string $password The password input.
- * 
- * @return string An error messages for each input.
- */
+// Department register validator.
 function departmentRegisterValidator(
     object $pdo,
     string $first_name,
     string $last_name,
     string $email, 
     string $phone, 
-    string $password
+    string $password,
+    string $dept_name
 ): string {
-    if ($inputs_error = validateregisterInputs($first_name, $last_name, $email, $phone, $password)) {
-        return $inputs_error;
-    } elseif ($fullname_error = validateregisterFullname($first_name, $last_name)) {
-        return $fullname_error;
-    } elseif ($email_error = validateregisterEmail($pdo, $email)) {
-        return $email_error;
-    } elseif ($phone_error = validateregisterPhone($pdo, $phone)) {
-        return $phone_error;
-    } elseif ($password_error = validateregisterPassword($password)) {
-        return $password_error;
+    if ($error = validateRegisterInputs($first_name, $last_name, $email, $phone, $password)) {
+        return $error;
+    } elseif ($error = validateRegisterFullname($first_name, $last_name)) {
+        return $error;
+    } elseif ($error = validateRegisterEmail($pdo, $email)) {
+        return $error;
+    } elseif ($error = validateRegisterPhone($pdo, $phone)) {
+        return $error;
+    } elseif ($error = validateRegisterPassword($password)) {
+        return $error;
+    } elseif ($error= validateRegisterDeptName($dept_name)) {
+        return $error;
     }
     return '';
 }
 
-/**
- * Validate input fields.
- * 
- * @param string $first_name The first name input.
- * @param string $last_name The last name input.
- * @param string $email The email input.
- * @param string $phone The phone input.
- * @param string $password The password input.
- *
- * @return string An error message if there is an empty inputs, else return an empty string.
- */
+// Validate register inputs.
 function validateRegisterInputs(
     string $first_name,
     string $last_name,
@@ -66,14 +48,7 @@ function validateRegisterInputs(
     return '';
 }
 
-/**
- * Validate the full name input.
- * 
- * @param string $first_name The first name input.
- * @param string $last_name The last name input.
- *
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate register full name.
 function validateRegisterFullname(string $first_name,string $last_name): string {
     if (strlen($first_name) < 2) {
         return 'First name is too short.';
@@ -91,14 +66,7 @@ function validateRegisterFullname(string $first_name,string $last_name): string 
     return '';
 }
 
-/**
- * Validate the email address input.
- * 
- * @param object $pdo The database connection.
- * @param string $email The email input.
- *
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate register email.
 function validateRegisterEmail(object $pdo, string $email): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return 'Please enter a valid email.';
@@ -106,30 +74,21 @@ function validateRegisterEmail(object $pdo, string $email): string {
         return 'Use EVSU email only.';
     } else {
         try {
-            $fetch_query = 'SELECT * FROM department_users WHERE email = :email;';
-
-            $stmt = $pdo->prepare($fetch_query);
+            $stmt = $pdo->prepare('SELECT * FROM department_users WHERE email = :email;');
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Email is already exist.';
+                return 'Email is already exists.';
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Email validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Validate department email failed. Error: ' . $e->getMessage());
         }
     }
 }
 
-/**
- * Validate the phone input.
- *
- * @param object $pdo The database connection.
- * @param string $phone The phone input.
- * 
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate register phone.
 function validateRegisterPhone(object $pdo, string $phone): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
         return 'Phone number must be 11 digits.';
@@ -137,29 +96,21 @@ function validateRegisterPhone(object $pdo, string $phone): string {
         return 'Phone number can only contain digits.';
     } else {
         try {
-            $fetch_query = 'SELECT * FROM department_users WHERE phone = :phone;';
-
-            $stmt = $pdo->prepare($fetch_query);
+            $stmt = $pdo->prepare('SELECT * FROM department_users WHERE phone = :phone;');
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Phone is already exist.';
+                return 'Phone is already exists.';
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Phone validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Validate department phone failed. Error: ' . $e->getMessage());
         }
     }
 }
 
-/**
- * Validate the password input.
- * 
- * @param string $password The password input.
- *
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate register password.
 function validateRegisterPassword(string $password): string {
     if (strlen($password) < 8) {
         return 'Password must be at least 8 characters long.';
@@ -177,34 +128,29 @@ function validateRegisterPassword(string $password): string {
     return '';
 }
 
-/**
- * Validate all department login inputs.
- *
- * @param object $pdo The database connection.
- * @param string $email The email input.
- * @param string $password The password input.
- * 
- * @return array An array of error messages for each input.
- */
-function departmentLoginValidator(object $pdo, string $email, string $password): string {
-    if ($input_error = validateloginInputs($email, $password)) {
-        return $input_error;
-    } elseif ($email_error = validateloginEmail($pdo, $email)) {
-        return $email_error;
-    } elseif ($password_error = validateloginPassword($pdo, $email, $password)) {
-        return $password_error;
+// Validate register department name.
+function validateRegisterDeptName(string $dept_name): string {
+    if (strlen($dept_name) < 2) {
+        return 'Department name is too short.';
+    } elseif (strlen($dept_name) > 100) {
+        return 'Department name is too long.';
     }
     return '';
 }
 
-/**
- * Validate input fields.
- * 
- * @param string $email The email input.
- * @param string $password The password input.
- *
- * @return string An error message if there is an empty inputs, else return an empty string.
- */
+// Department Login Validator.
+function departmentLoginValidator(object $pdo, string $email, string $password): string {
+    if ($error = validateLoginInputs($email, $password)) {
+        return $error;
+    } elseif ($error = validateLoginEmail($pdo, $email)) {
+        return $error;
+    } elseif ($error = validateLoginPassword($pdo, $email, $password)) {
+        return $error;
+    }
+    return '';
+}
+
+// Validate login inputs.
 function validateLoginInputs(string $email, string $password): string {
     if (empty($email) || empty($password)) {
         return 'All fields are required.';
@@ -212,23 +158,13 @@ function validateLoginInputs(string $email, string $password): string {
     return '';
 }
 
-/**
- * Validate the email address if it is not registered in the database.
- *
- * @param object $pdo The database connection.
- * @param string $email The email input.
- * 
- * @return string An error message if the email is not registered, else return an empty string.
- * @throws Exception If there was an error querying the database.
- */
+// Validate login email.
 function validateLoginEmail(object $pdo, string $email): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return 'Please enter a valid email.';
     } else {
         try {
-            $fetch_query = 'SELECT * FROM department_users WHERE email = :email;';
-
-            $stmt = $pdo->prepare($fetch_query);
+            $stmt = $pdo->prepare('SELECT * FROM department_users WHERE email = :email;');
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
             $stmt->execute();
 
@@ -237,26 +173,15 @@ function validateLoginEmail(object $pdo, string $email): string {
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Email validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Validate department email failed. Error: ' . $e->getMessage());
         }
     }
 }
 
-/**
- * Check if the provided password matches the hashed password in the database.
- *
- * @param object $pdo The database connection.
- * @param string $email The email input.
- * @param string $password The password input.
- * 
- * @return string An error message if the password doesn't match, else return an empty string.
- * @throws Exception If there was an error querying the database.
- */
+// Validate login password.
 function validateLoginPassword(object $pdo, string $email, string $password): string {
     try {
-        $fetch_query = 'SELECT password FROM department_users WHERE email = :email;';
-
-        $stmt = $pdo->prepare($fetch_query);
+        $stmt = $pdo->prepare('SELECT password FROM department_users WHERE email = :email;');
         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
         $hashed_password = (string)$stmt->fetchColumn();
@@ -266,6 +191,6 @@ function validateLoginPassword(object $pdo, string $email, string $password): st
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Password validate query failed. Error: ' . $e->getMessage());
+        throw new Exception('Validate department password failed. Error: ' . $e->getMessage());
     }
 }
