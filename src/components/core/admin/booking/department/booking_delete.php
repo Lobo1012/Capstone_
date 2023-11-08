@@ -18,30 +18,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $booked_by = $_POST['bookedBy'];
     $role = $_POST['role'];
 
-    try {
-        // Attempt to archive the approver account.
-        $success = archiveDeletedBooking(
-            $pdo,
-            $booking_id,
-            $event_name,
-            $event_type,
-            $organization,
-            $description,
-            $venue_name,
-            $event_started,
-            $event_ended,
-            $booked_by,
-            $role
-        );
+    $success = archiveDeletedBooking(
+        $pdo,
+        $booking_id,
+        $event_name,
+        $event_type,
+        $organization,
+        $description,
+        $venue_name,
+        $event_started,
+        $event_ended,
+        $booked_by,
+        $role
+    );
 
-        if ($success === true) {
-            redirectWithMessage('data_success', 'Booking ID "' . $booking_id . '" deleted successfully!', '../../../../admin/booking-list.php');
-        }
-    } catch(Exception $e) {
-        // Throw an error message if booking archive fails.
-        throw new Exception('Booking archive failed. Error: ' . $e->getMessage());
+    if ($success === true) {
+        redirectWithMessage('data_success', 'Booking ID "' . $booking_id . '" deleted successfully!', '../../../../admin/booking-list.php');
+    } else {
+        redirectWithMessage('data_error', 'Booking ID "' . $booking_id . '" delete failed.', '../../../../admin/booking-list.php');
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;

@@ -1,4 +1,5 @@
 <?php
+
 // Initialize arrays for all months with zero counts
 $months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 $customerData = array_fill_keys($months, 0);
@@ -36,4 +37,4 @@ try {
     const departmentData = <?php echo json_encode(array_values($departmentData)); ?>;
 </script>
 
-<!-- Rest of your JavaScript code for ApexCharts -->
+<!-- Rest of the JavaScript code for ApexCharts -->

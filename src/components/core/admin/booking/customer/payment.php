@@ -23,11 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($payment_option === 'GCash') {
         redirectWithMessage('data_success', 'GCash Payment.', '../../../../../customer/booking.php');
     }
-    // Validate booking errors.
-    $error = bookingScheduleValidate($pdo, $booking_id , $event_name, $organization, $description, $venue_name, $event_started, $event_ended);
+
+    $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $event_started, $event_ended);
 
     if ($error > 0) {
-        // Redirect to the booking page with an error message.
         redirectWithMessage('data_error', strval($error), '../../../../../customer/booking.php');
     } else {
         $success = createBookingSchedule($pdo, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $booked_by, $role, $payment_option );
@@ -38,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../customer/booking.php');
         }
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;

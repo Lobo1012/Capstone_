@@ -2,25 +2,30 @@
 
 declare(strict_types=1);
 
-
 // Validate approval token
-function approvalTokenValidate(PDO $pdo, string $approve_token): string
-{
-    // Prepare the SQL statement.
-    $sql = 'SELECT * FROM department_requests WHERE approve_token = :approve_token';
+function approvalTokenValidate(object $pdo, string $approve_token): string {
+    try {
+        $get_query = 'SELECT * FROM department_requests WHERE approve_token = :token;';
 
-    // Bind the approval token to the SQL statement.
-    $pdoStatement = $pdo->prepare($sql);
-    $pdoStatement->bindParam(':approve_token', $approve_token);
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':token', $approve_token);
+        $stmt->execute();
 
-    // Execute the SQL statement.
-    $pdoStatement->execute();
-
-    // Check if the approval token is valid.
-    if ($pdoStatement->rowCount() === 0) {
-        // The approval token is not valid.
-        return 'Approve token is not valid.';
+        if ($stmt->rowCount() === 0) {
+            return 'Approve token is not valid.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate departmetn approval token failed. Error: ' . $e->getMessage());
     }
-    // The approval token is valid.
+}
+
+// Equipment validate.
+function equipmentValidate($serializedEquipments): string {
+    $equipments = $serializedEquipments;
+
+    if (empty($equipments)) {
+        return 'Equipment is empty.';
+    }
     return '';
 }

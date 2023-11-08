@@ -2,31 +2,20 @@
 
 declare(strict_types=1);
 
-// Create a validation "Enter approved token is required";
-
-
 // Validate approval token
-function approvalTokenValidate(PDO $pdo, string $approve_token): string
-{
+function approvalTokenValidate(object $pdo, string $approve_token): string {
     if (empty($approve_token)) {
-        return 'Enter approved token is required';
+        return 'Approved token is required.';
     }
     
-    // Prepare the SQL statement.
-    $sql = 'SELECT * FROM customer_requests WHERE approve_token = :approve_token';
+    $get_query = 'SELECT * FROM customer_requests WHERE approve_token = :approve_token';
 
-    // Bind the approval token to the SQL statement.
-    $pdoStatement = $pdo->prepare($sql);
-    $pdoStatement->bindParam(':approve_token', $approve_token);
+    $stmt = $pdo->prepare($get_query);
+    $stmt->bindParam(':approve_token', $approve_token);
+    $stmt->execute();
 
-    // Execute the SQL statement.
-    $pdoStatement->execute();
-
-    // Check if the approval token is valid.
-    if ($pdoStatement->rowCount() === 0) {
-        // The approval token is not valid.
-        return 'Approve token is not valid.';
+    if ($stmt->rowCount() === 0) {
+        return 'Approved token is not valid.';
     }
-    // The approval token is valid.
     return '';
 }
