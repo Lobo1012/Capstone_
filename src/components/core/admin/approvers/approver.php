@@ -5,7 +5,9 @@ declare(strict_types=1);
 // Retrieves a list of approver data from the database.
 function getApprovers(object $pdo): array {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM approvers;');
+        $get_query = 'SELECT * FROM approvers;';
+
+        $stmt = $pdo->prepare($get_query);
         
         if ($stmt->execute()) {
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -19,7 +21,9 @@ function getApprovers(object $pdo): array {
 // Fetch approver row from the database.
 function getApproverRow(object $pdo, int $approver_id): string {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM approvers WHERE approver_id = :id;');
+        $get_query = 'SELECT * FROM approvers WHERE approver_id = :id;';
+
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $approver_id, PDO::PARAM_INT);
         $stmt->execute();
         $row = $stmt->fetch();
@@ -62,7 +66,9 @@ function updateApprover(object $pdo, string $firstname, string $lastname, string
 // Delete approver data from the database.
 function deleteApprover(object $pdo, int $approver_id): bool {
     try {
-        $stmt = $pdo->prepare('DELETE FROM approvers WHERE approver_id = :id;');
+        $delete_query = 'DELETE FROM approvers WHERE approver_id = :id;';
+        
+        $stmt = $pdo->prepare($delete_query);
         $stmt->bindParam(':id', $approver_id, PDO::PARAM_INT);
         $stmt->execute();
 

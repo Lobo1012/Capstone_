@@ -5,7 +5,9 @@ declare(strict_types=1);
 // Retrieves a list of customer data from the database.
 function gerCustomers(object $pdo): array {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM customers;');
+        $get_query = 'SELECT * FROM customers;';
+
+        $stmt = $pdo->prepare($get_query);
         
         if ($stmt->execute()) {
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -19,7 +21,9 @@ function gerCustomers(object $pdo): array {
 // Fetch customer row from the database.
 function getCustomerRow(object $pdo, int $customer_id): string {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM customers WHERE customer_id = :id;');
+        $get_query = 'SELECT * FROM customers WHERE customer_id = :id;';
+        
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $customer_id, PDO::PARAM_INT);
         $stmt->execute();
         $row = $stmt->fetch();

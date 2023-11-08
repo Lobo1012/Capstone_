@@ -50,7 +50,9 @@ function validateEmail(object $pdo, string $email, int $approver_id): string {
         return 'Use EVSU email only.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT * FROM approvers WHERE email = :email AND approver_id != :id;');
+            $get_query = 'SELECT * FROM approvers WHERE email = :email AND approver_id != :id;';
+
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
             $stmt->bindParam(':id', $approver_id, PDO::PARAM_INT);
             $stmt->execute();
@@ -73,7 +75,9 @@ function validatePhone(object $pdo, string $phone, int $approver_id): string {
         return 'Phone number can only contain digits.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT * FROM approvers WHERE phone = :phone AND approver_id != :id;');
+            $get_query = 'SELECT * FROM approvers WHERE phone = :phone AND approver_id != :id;';
+
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
             $stmt->bindParam(':id', $approver_id, PDO::PARAM_INT);
             $stmt->execute();
@@ -91,7 +95,8 @@ function validatePhone(object $pdo, string $phone, int $approver_id): string {
 // Checks if the data of an approver with the given ID has been modified.
 function checkIfDataChanged(object $pdo, string $firstname, string $lastname, string $email, string $phone, int $approver_id): string {
     try {
-        $current_approver_data = $pdo->prepare('SELECT * FROM approvers WHERE approver_id = :id');
+        $get_query = 'SELECT * FROM approvers WHERE approver_id = :id';
+        $current_approver_data = $pdo->prepare($get_query);
         $current_approver_data->bindParam(':id', $approver_id, PDO::PARAM_INT );
         $current_approver_data->execute();
         $current_approver = $current_approver_data->fetch();

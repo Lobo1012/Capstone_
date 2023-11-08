@@ -34,13 +34,12 @@ function validateUsername(object $pdo, string $username, int $admin_id): string 
         return 'Username is too long.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT COUNT(*) FROM admin WHERE username = :username AND admin_id != :id;');
+            $stmt = $pdo->prepare('SELECT * FROM admin WHERE username = :username AND admin_id != :id;');
             $stmt->bindParam(':username', $username, PDO::PARAM_STR);
             $stmt->bindParam(':id', $admin_id, PDO::PARAM_INT);
             $stmt->execute();
-            $count = $stmt->fetchColumn();
 
-            if ($count > 0) {
+            if ($stmt->rowCount() > 0) {
                 return 'Admin ID "' . $admin_id . '" username update failed: already in use.';
             }
             return '';
@@ -56,7 +55,9 @@ function validateEmail(object $pdo, string $email, int $admin_id): string {
         return 'Use EVSU email only.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT * FROM admin WHERE email = :email AND admin_id != :id;');
+            $get_query = 'SELECT * FROM admin WHERE email = :email AND admin_id != :id;';
+
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
             $stmt->bindParam(':id', $admin_id, PDO::PARAM_INT);
             $stmt->execute();
@@ -79,7 +80,9 @@ function validatePhone(object $pdo, string $phone, int $admin_id): string {
         return 'Phone number can only contain digits.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT * FROM admin WHERE phone = :phone AND admin_id != :admin_id;');
+            $get_query = 'SELECT * FROM admin WHERE phone = :phone AND admin_id != :admin_id;';
+
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
             $stmt->bindParam(':admin_id', $admin_id, PDO::PARAM_INT);
             $stmt->execute();
@@ -97,7 +100,8 @@ function validatePhone(object $pdo, string $phone, int $admin_id): string {
 // Checks if the data of an admin with the given ID has been modified.
 function checkIfDataChanged(object $pdo, string $username, string $email, string $phone, int $admin_id): string {
     try {
-        $current_admin_data = $pdo->prepare('SELECT * FROM admin WHERE admin_id = :id');
+        $get_query = 'SELECT * FROM admin WHERE admin_id = :id';
+        $current_admin_data = $pdo->prepare($get_query);
         $current_admin_data->bindParam(':id', $admin_id, PDO::PARAM_INT );
         $current_admin_data->execute();
         $current_admin = $current_admin_data->fetch();
@@ -118,7 +122,8 @@ function checkIfDataChanged(object $pdo, string $username, string $email, string
 // Checks if the specified admin account is the master admin.
 function isMasterAdmin(object $pdo, int $admin_id): bool {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM admin;');
+        $get_query = 'SELECT * FROM admin;';
+        $stmt = $pdo->prepare($get_query);
         $stmt->execute();
         $admin = $stmt->fetch();
 

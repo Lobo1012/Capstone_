@@ -5,7 +5,9 @@ declare(strict_types=1);
 // Retrieves a list of department user data from the database.
 function getDepartmentUsers(object $pdo): array {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM department_users;');
+        $get_query = 'SELECT * FROM department_users;';
+
+        $stmt = $pdo->prepare($get_query);
 
         if ($stmt->execute()) {
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -19,7 +21,9 @@ function getDepartmentUsers(object $pdo): array {
 // Fetch department user row from the database.
 function getDepartmentUserRow(object $pdo, int $dept_id): string {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM department_users WHERE department_id = :id;');
+        $get_query = 'SELECT * FROM department_users WHERE department_id = :id;';
+        
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $dept_id, PDO::PARAM_INT);
         $stmt->execute();
         $row = $stmt->fetch();

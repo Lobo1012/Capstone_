@@ -5,7 +5,9 @@ declare(strict_types=1);
 // Retrieves a list of admin data from the database.
 function getAdmins(object $pdo): array {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM admin;');
+        $get_query = 'SELECT * FROM admin;';
+
+        $stmt = $pdo->prepare($get_query);
         
         if ($stmt->execute()) {
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -19,7 +21,9 @@ function getAdmins(object $pdo): array {
 // Fetch admin row from the database.
 function getAdminRow(object $pdo, int $admin_id): string {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM admin WHERE admin_id = :id;');
+        $get_query = 'SELECT * FROM admin WHERE admin_id = :id;';
+
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $admin_id, PDO::PARAM_INT);
         $stmt->execute();
         $row = $stmt->fetch();
@@ -60,8 +64,10 @@ function updateAdmin(object $pdo, string $username, string $email, string $phone
 
 // Delete admin data from the database.
 function deleteAdmin(object $pdo, int $admin_id): bool {    
-    try {        
-        $stmt = $pdo->prepare('DELETE FROM admin WHERE admin_id = :id;');
+    try {
+        $delete_query = 'DELETE FROM admin WHERE admin_id = :id;';
+        
+        $stmt = $pdo->prepare($delete_query);
         $stmt->bindParam(':id', $admin_id, PDO::PARAM_INT);
         $stmt->execute();
 
