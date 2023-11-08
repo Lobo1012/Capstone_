@@ -40,15 +40,28 @@ $bodyContent .= "<meta charset='utf-8'>";
 $bodyContent .= "</head>";
 $bodyContent .= "<body>";
 $bodyContent .= "<br>";
-$bodyContent .= "Your account has been successfully registered!";
+$bodyContent .= "<p>Dear user,</p>";
+$bodyContent .= "Enter this OTP Code to verify your account!!";
 $bodyContent .= "<p>Your OTP is: <b>$otp</b></p>";
 $bodyContent .= "<b>Do not share this OTP with anyone.</b>";
+$bodyContent .= "<br>";
+$bodyContent .= "Or,";
+$bodyContent .= "<br>";
+$bodyContent .= "<p>Click on the following link to verify your account.</p>";
+$bodyContent .= "<p>-------------------------------------------------------------</p>";
+$bodyContent .= '<p><a href="http://localhost/github/capstone_/src/components/core/auth/customer/verify_vialink.php?otp='.$otp.'&email='.$email.'&action=verify" target="_blank">http://localhost/github/capstone_/src/components/core/auth/customer/verify_vialink.php?otp='.$otp.'&email='.$email.'&action=verify</a></p>';
+$bodyContent.='<p>Please be sure to copy the entire link into your browser.</p>';
+$bodyContent.='<p>You cannot Login unless you are verified!.</p>';
+$bodyContent .='<p>Thanks,</p>';
+$bodyContent .='<p>EVRS Team</p>';
 $bodyContent .= "</body>";
 $bodyContent .= "</html>";
 
-$mail->Subject = 'EVSU-OCC OTP';
+$mail->Subject = "Password Recovery - Everdevthesis.tech";
 $mail->Body    = $bodyContent;
 $mail->AltBody = "This is the plain text version of the email content";
+
+
 
 if (!$mail->send()) {
 	header('location: ../index.php');
