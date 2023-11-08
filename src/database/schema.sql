@@ -77,7 +77,7 @@ CREATE TABLE customer_requests (
   venueTotal_fee DECIMAL(10,2),
   equipments VARCHAR(255) NOT NULL DEFAULT 'N/A',
   totalEquipmentFee DECIMAL(10,2) NULL,
-  totalPaymetFee DECIMAL(10,2) NULL,
+  totalPaymentFee DECIMAL(10,2) NULL,
   status ENUM('pending', 'approved', 'rejected', 'cancelled','scheduled') NOT NULL DEFAULT 'pending',
   time_requested TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   time_approved TIMESTAMP NULL,
@@ -190,6 +190,14 @@ FOREIGN KEY (`department_id`) REFERENCES `department_users`(`department_id`);
 ALTER TABLE `department_requests`
 ADD CONSTRAINT FK_DeptApprovers
 FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
+
+ALTER TABLE `bookings`
+ADD CONSTRAINT FK_CustomerBookingsRequestID
+FOREIGN KEY (`customerRequest_id`) REFERENCES `customer_requests`(`request_id`);
+
+ALTER TABLE `bookings`
+ADD CONSTRAINT FK_DepartmentBookingsRequestID
+FOREIGN KEY (`deptRequest_id`) REFERENCES `department_requests`(`request_id`);
 
 ALTER TABLE `schedule`
 ADD CONSTRAINT FK_BookingID
