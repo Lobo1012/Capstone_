@@ -113,7 +113,7 @@ CREATE TABLE bookings (
   deptRequest_id INT  NULL,
   customer_id INT  NULL,
   department_id INT  NULL,
-  totalPaymetFee DECIMAL(10,2),
+  totalPaymentFee DECIMAL(10,2),
   paymentType ENUM('Cash', 'GCash', 'N/A') NOT NULL DEFAULT 'N/A',
   paymentStatus ENUM('Paid', 'Partially Paid', 'Unpaid', 'N/A') NOT NULL DEFAULT 'N/A',
   status ENUM('pending', 'approved', 'rejected', 'cancelled','scheduled') NOT NULL DEFAULT 'pending',

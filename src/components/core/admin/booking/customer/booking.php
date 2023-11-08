@@ -20,19 +20,19 @@ function createBooking(
     object $pdo,
     int $customerRequest_id,
     int $customer_id,
-    int $totalPaymetFee
+    int $totalPaymentFee
 ): bool {
     try {
         // Heredoc syntax
         $insert_query = <<<'SQL'
-            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymetFee)
-            VALUES (:customerRequest_id, :customer_id, :totalPaymetFee);
+            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymentFee)
+            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee);
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':customerRequest_id',  $customerRequest_id, PDO::PARAM_INT);
         $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
-        $stmt->bindParam(':totalPaymetFee', $totalPaymetFee, PDO::PARAM_INT);
+        $stmt->bindParam(':totalPaymetFee', $totalPaymentFee, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
             return true;

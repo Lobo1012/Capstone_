@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/equipments.php';
 
 if (isset($_POST['id'])) {
     $id = $_POST['id'];

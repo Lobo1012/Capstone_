@@ -309,7 +309,7 @@ function getDepartmentEmail(object $pdo, int $department_id): string {
 function getDepartmentApprovalRow(object $pdo, int $id): string {
     try {
         $get_query = <<<'SQL'
-            SELECT department_requests.*, department_users.first_name, department_users.last_name
+            SELECT department_requests.*, department_users.department_id, department_users.first_name, department_users.last_name
             FROM department_requests
             INNER JOIN department_users
             ON department_requests.department_id = department_users.department_id

@@ -13,22 +13,20 @@ function approvalValidate(
     string $event_started, 
     string $event_ended
 ): string {
-    if ($error = validateApprovalFields($event_name, $organization, $description, $venue_name, $event_started, $event_ended)) {
-        return $error;
-    } elseif ($error = validateApprovalEvent($event_name)) {
-        return $error;
-    } elseif ($error = validateApprovalOrganization($organization)) {
-        return $error;
-    } elseif ($error = validateApprovalDescription($description)) {
-        return $error;
-    } elseif ($error = validateApprovalTime($pdo ,$event_started, $event_ended, $venue_name)) {
-        return $error;
-    } elseif ($error = validateTimeInDeptRequests($pdo, $event_started, $event_ended, $venue_name)) {
-        return $error;
-    } elseif ($error = validateTimeInCustomerRequests($pdo, $event_started, $event_ended, $venue_name)) {
-        return $error;
-    }elseif ($error = hasDepartmentMadeRequestInPast24Hours($pdo, $department_id)) {
-        return $error;
+    if ($inputs_error = validateApprovalFields( $event_name, $organization, $description, $venue_name, $event_started, $event_ended)) {
+        return $inputs_error;
+    } elseif ($event_error = validateApprovalEvent($event_name)) {
+        return $event_error;
+    } elseif ($oragnization_error = validateApprovalOrganization($organization)) {
+        return $oragnization_error;
+    } elseif ($description_error = validateApprovalDescription($description)) {
+        return $description_error;
+    } elseif ($date_time_error = validateApprovalTime($pdo ,$event_started, $event_ended)) {
+        return $date_time_error;
+    }elseif ($schedule_error = validateSchedule($pdo ,$event_started, $event_ended, $venue_name)) {
+        return $schedule_error;
+    }elseif ($request_error = hasDepartmentMadeRequestInPast24Hours($pdo, $department_id)) {
+        return $request_error;
     }
     return '';
 }
@@ -84,90 +82,39 @@ function validateApprovalDescription(string $description): string {
     return '';
 }
 
-// Validate the start and end datetimes.
-function validateApprovalTime(object $pdo, string $event_started, string $event_ended, string $venue_name): string {
+function validateApprovalTime($pdo, $event_started, $event_ended): string {
+    // Check if the event start date and time is in the future.
     $current_datetime = date('Y-m-d H:i:s');
-
-    try {
         if ($event_started <= $current_datetime) {
             return 'The start date and time must be in the future.';
         } elseif ($event_ended <= $event_started) {
             return 'The end date and time must be after the start date and time.';
         }
-
-        $get_query = <<<'SQL'
-            SELECT event_started, event_ended, venue_name
-            FROM schedule
-            WHERE (event_started <= :event_ended AND event_ended >= :event_started AND venue_name = :venue_name) OR(event_started >= :event_started 
-            AND event_ended <= :event_ended AND venue_name = :venue_name);
-        SQL;
-
-        $stmt = $pdo->prepare($get_query);
-        $stmt->bindParam(':event_started', $event_started);
-        $stmt->bindParam(':event_ended', $event_ended);
-        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $stmt->execute();
-        $results = $stmt->fetchAll();
-
-        if (!empty($results)) {
-            return 'Requested time conflicts. Please choose another slot.';
-        }
-        return '';
-    } catch (Exception $e) {
-        throw new Exception('Validate department approval time failed. Error: ' . $e->getMessage());
-    }
+    return '';
 }
 
-// Validate department event started request.
-function validateTimeInDeptRequests(object $pdo, string $event_started, string $event_ended, string $venue_name): string {
-    try {
-        $get_query = <<<'SQL'
-            SELECT event_started, event_ended, venue_name
-            FROM department_requests
-            WHERE(event_started <= :event_ended AND event_ended >= :event_started AND venue_name = :venue_name) OR (event_started >= :event_started 
-            AND event_ended <= :event_ended AND venue_name = :venue_name);
-        SQL;    
+function validateSchedule($pdo, $event_started, $event_ended, $venue_name): string {
+    
+    // Check for conflicts with existing events.
+    $get_query = <<<'SQL'
+        SELECT event_started, event_ended, venue_name
+        FROM schedule
+        WHERE (event_started <= :event_ended AND event_ended >= :event_started AND venue_name = :venue_name) OR(event_started >= :event_started 
+        AND event_ended <= :event_ended AND venue_name = :venue_name);
+    SQL;
 
-        $stmt = $pdo->prepare($get_query);
-        $stmt->bindParam(':event_started', $event_started);
-        $stmt->bindParam(':event_ended', $event_ended);
-        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $stmt->execute();
-        $results = $stmt->fetchAll();
+    $stmt = $pdo->prepare($get_query);
+    $stmt->bindParam(':event_started', $event_started);
+    $stmt->bindParam(':event_ended', $event_ended);
+    $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+    $stmt->execute();
+    $results = $stmt->fetchAll();
 
-        if (!empty($results)) {
-            return 'The selected time conflicts with other commitments. Please choose another time slot.';
-        }
-        return '';
-    } catch (Exception $e) {
-        throw new Exception('Validate department event started request failed. Error: ' . $e->getMessage());
+    if (!empty($results)) {
+        return "The event time you requested conflicts with an upcoming event.";
     }
-}
 
-// Validate department event started request.
-function validateTimeInCustomerRequests(object $pdo, string $event_started, string $event_ended, string $venue_name): string {
-    try {
-        $get_query = <<<'SQL'
-            SELECT event_started, event_ended
-            FROM customer_requests
-            WHERE (event_started <= :event_ended AND event_ended >= :event_started AND venue_name = :venue_name) OR (event_started >= :event_started 
-            AND event_ended <= :event_ended AND venue_name = :venue_name);
-        SQL;
-
-        $stmt = $pdo->prepare($get_query);
-        $stmt->bindParam(':event_started', $event_started);
-        $stmt->bindParam(':event_ended', $event_ended);
-        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $stmt->execute();
-        $results = $stmt->fetchAll();
-
-        if (!empty($results)) {
-            return 'The chosen time conflicts with other arrangements. Please select a different time slot.';
-        }
-        return '';
-    } catch (Exception $e) {
-        throw new Exception('Validate customer event started request failed. Error: ' . $e->getMessage());
-    }
+    return '';
 }
 
 // Checks if a department has made a request in the past 24 hours.

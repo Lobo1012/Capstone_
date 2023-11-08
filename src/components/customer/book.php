@@ -53,7 +53,7 @@
                                                 <td class="small">₱<?= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></td>
                                             <?php endforeach; ?>
                                             
-                                            <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymetFee'], 2, '.', ',')) ?></td>
+                                            <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymenttFee'], 2, '.', ',')) ?></td>
 
                                             <td>
                                                 <?php if ($status === 'pending'): ?>
