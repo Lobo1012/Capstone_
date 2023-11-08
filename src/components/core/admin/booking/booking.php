@@ -240,3 +240,22 @@ function archiveDeletedBooking(
         throw new Exception('Archive booking query failed. Error: ' . $e->getMessage());
     }
 }
+
+// Fetch bookings row from the database.
+function getBookingsRow(object $pdo, int $id): string {
+    try {
+        $get_query = 'SELECT * FROM schedule WHERE schedule_id = :id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $row = $stmt->fetch();
+
+        if ($row) {
+            return json_encode($row);
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Archive booking query failed. Error: ' . $e->getMessage());
+    }
+}

@@ -1,7 +1,9 @@
 <?php
 
 try {
-    $bookings = $pdo->prepare('SELECT * FROM schedule;');
+    $get_query = 'SELECT * FROM schedule;';
+    
+    $bookings = $pdo->prepare($get_query);
     $bookings->execute();
     $sched_res = [];
 

@@ -324,6 +324,7 @@ function getDepartmentApprovalRow(object $pdo, int $id): string {
         if ($row) {
             return json_encode($row);
         }
+        return '';
     } catch (Exception $e) {
         throw new Exception('Fetch department request row data failed. Error: ' . $e->getMessage());
     }
