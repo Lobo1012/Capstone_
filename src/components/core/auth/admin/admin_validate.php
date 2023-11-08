@@ -45,7 +45,9 @@ function validateRegisterUsername(object $pdo, string $username): string {
         return 'Username is too long.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT COUNT(*) FROM admin WHERE username = :username;');
+            $get_query = 'SELECT COUNT(*) FROM admin WHERE username = :username;';
+            
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':username', $username, PDO::PARAM_STR);
             $stmt->execute();
             $count = $stmt->fetchColumn();
@@ -69,9 +71,9 @@ function validateRegisterEmail(object $pdo, string $email): string {
         return 'Use EVSU email only.';
     } else {
         try {
-            $fetch_query = 'SELECT COUNT(*) FROM admin WHERE email = :email;';
+            $get_query = 'SELECT COUNT(*) FROM admin WHERE email = :email;';
 
-            $stmt = $pdo->prepare($fetch_query);
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
             $stmt->execute();
             $count = $stmt->fetchColumn();
@@ -94,9 +96,9 @@ function validateRegisterPhone(object $pdo, string $phone): string {
         return 'Phone number can only contain digits.';
     } else {
         try {
-            $fetch_query = 'SELECT COUNT(*) FROM admin WHERE phone = :phone;';
+            $get_query = 'SELECT COUNT(*) FROM admin WHERE phone = :phone;';
 
-            $stmt = $pdo->prepare($fetch_query);
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
             $stmt->execute();
             $count = $stmt->fetchColumn();
@@ -152,7 +154,9 @@ function validateLoginInputs(string $username, string $password): string {
 // Validate login username
 function validateLoginUsername(object $pdo, string $username): string {
     try {
-        $stmt = $pdo->prepare('SELECT COUNT(*) FROM admin WHERE username = :username;');
+        $get_query = 'SELECT COUNT(*) FROM admin WHERE username = :username;';
+
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':username', $username, PDO::PARAM_STR);
         $stmt->execute();
         $count = $stmt->fetchColumn();
@@ -169,8 +173,9 @@ function validateLoginUsername(object $pdo, string $username): string {
 // Validate login password
 function validateLoginPassword(object $pdo, string $username, string $password): string {
     try {
-        $query = 'SELECT password FROM admin WHERE username = :username;';
-        $stmt = $pdo->prepare($query);
+        $get_query = 'SELECT password FROM admin WHERE username = :username;';
+
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindValue(':username', $username, PDO::PARAM_STR);
         $stmt->execute();
         $hashed_password = (string)$stmt->fetchColumn();

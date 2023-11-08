@@ -42,7 +42,9 @@ function customerRegister(
 // Customer login.
 function customerLogin(object $pdo, string $email, string $password): bool {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM customers WHERE email = :email;');
+        $get_query = 'SELECT * FROM customers WHERE email = :email;';
+        
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
         $customer = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -90,7 +92,9 @@ function customerLogout(): void {
 // Customer Verify.
 function customerVerify(object $pdo, int $customer_id): bool {
     try {
-        $stmt = $pdo->prepare('UPDATE customers SET is_verified = 1  WHERE customer_id = :customer_id;');
+        $update_query = 'UPDATE customers SET is_verified = 1  WHERE customer_id = :customer_id;';
+
+        $stmt = $pdo->prepare($update_query);
         $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
@@ -105,7 +109,9 @@ function customerVerify(object $pdo, int $customer_id): bool {
 // Customer delete OTP.
 function deleteOTP($pdo, int $customer_id) {
     try {
-        $stmt = $pdo->prepare('UPDATE customers SET otp = NULL WHERE customer_id = :customer_id');
+        $update_query = 'UPDATE customers SET otp = NULL WHERE customer_id = :customer_id';
+
+        $stmt = $pdo->prepare($update_query);
         $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
@@ -120,7 +126,9 @@ function deleteOTP($pdo, int $customer_id) {
 // Customers OTP.
 function getAllCustomerIDByOTP(object $pdo, string $entered_otp): int {
     try {
-        $getStmt = $pdo->prepare('SELECT customer_id FROM customers WHERE otp = :entered_otp');
+        $get_query = 'SELECT customer_id FROM customers WHERE otp = :entered_otp';
+
+        $getStmt = $pdo->prepare($get_query);
         $getStmt->bindParam(':entered_otp', $entered_otp);
     
         if ($getStmt->execute()) {

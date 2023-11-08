@@ -36,7 +36,9 @@ function adminRegister(
 // Admin login.
 function adminLogin(object $pdo, string $username, string $password): bool {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM admin WHERE username = :username;');
+        $get_query = 'SELECT * FROM admin WHERE username = :username;';
+
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindValue(':username', $username, PDO::PARAM_STR);
         $stmt->execute();
         $admin = $stmt->fetch(PDO::FETCH_ASSOC);

@@ -40,7 +40,9 @@ function departmentRegister(
 // Department login.
 function departmentLogin(object $pdo, string $email, string $password): bool {
     try {        
-        $stmt = $pdo->prepare('SELECT * FROM department_users WHERE email = :email;');
+        $get_query = 'SELECT * FROM department_users WHERE email = :email;';
+        
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
         $department = $stmt->fetch(PDO::FETCH_ASSOC);

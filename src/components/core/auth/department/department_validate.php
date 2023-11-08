@@ -74,7 +74,9 @@ function validateRegisterEmail(object $pdo, string $email): string {
         return 'Use EVSU email only.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT * FROM department_users WHERE email = :email;');
+            $get_query = 'SELECT * FROM department_users WHERE email = :email;';
+
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
             $stmt->execute();
 
@@ -96,7 +98,9 @@ function validateRegisterPhone(object $pdo, string $phone): string {
         return 'Phone number can only contain digits.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT * FROM department_users WHERE phone = :phone;');
+            $get_query = 'SELECT * FROM department_users WHERE phone = :phone;';
+
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
             $stmt->execute();
 
@@ -164,7 +168,9 @@ function validateLoginEmail(object $pdo, string $email): string {
         return 'Please enter a valid email.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT * FROM department_users WHERE email = :email;');
+            $get_query = 'SELECT * FROM department_users WHERE email = :email;';
+
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
             $stmt->execute();
 
@@ -181,7 +187,9 @@ function validateLoginEmail(object $pdo, string $email): string {
 // Validate login password.
 function validateLoginPassword(object $pdo, string $email, string $password): string {
     try {
-        $stmt = $pdo->prepare('SELECT password FROM department_users WHERE email = :email;');
+        $get_query = 'SELECT password FROM department_users WHERE email = :email;';
+        
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
         $hashed_password = (string)$stmt->fetchColumn();

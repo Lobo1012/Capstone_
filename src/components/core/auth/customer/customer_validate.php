@@ -74,9 +74,9 @@ function validateRegisterEmail(object $pdo, string $email): string {
         return 'Please enter a valid email.';
     } else {
         try {
-            $fetch_query = 'SELECT * FROM customers WHERE email = :email;';
+            $get_query = 'SELECT * FROM customers WHERE email = :email;';
 
-            $stmt = $pdo->prepare($fetch_query);
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
             $stmt->execute();
 
@@ -98,7 +98,9 @@ function validateRegisterPhone(object $pdo, string $phone): string {
         return 'Phone number can only contain digits.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT * FROM customers WHERE phone = :phone;');
+            $get_query = 'SELECT * FROM customers WHERE phone = :phone;';
+
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
             $stmt->execute();
 
@@ -170,7 +172,9 @@ function validateLoginEmail(object $pdo, string $email): string {
         return 'Please enter a valid email.';
     } else {
         try {
-            $stmt = $pdo->prepare('SELECT * FROM customers WHERE email = :email;');
+            $get_query = 'SELECT * FROM customers WHERE email = :email;';
+
+            $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
             $stmt->execute();
 
@@ -187,7 +191,9 @@ function validateLoginEmail(object $pdo, string $email): string {
 // Validate login password.
 function validateLoginPassword(object $pdo, string $email, string $password): string {
     try {
-        $stmt = $pdo->prepare('SELECT password FROM customers WHERE email = :email;');
+        $get_query = 'SELECT password FROM customers WHERE email = :email;';
+
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->execute();
         $hashed_password = (string)$stmt->fetchColumn();
@@ -204,8 +210,9 @@ function validateLoginPassword(object $pdo, string $email, string $password): st
 // Validate verified customer.
 function customerIsVerified(object $pdo, string $email): string {
     try {
-        $sql = 'SELECT is_verified FROM customers WHERE email = :email';
-        $query = $pdo->prepare($sql);
+        $get_query = 'SELECT is_verified FROM customers WHERE email = :email';
+
+        $query = $pdo->prepare($get_query);
         $query->bindParam(':email', $email, PDO::PARAM_STR);
         $query->execute();
         $isVerified = $query->fetchColumn();
@@ -221,12 +228,18 @@ function customerIsVerified(object $pdo, string $email): string {
 
 // Customer OTP validator.
 function customerOTPValidator(PDO $pdo, int $entered_otp): string{
-    $stmt = $pdo->prepare('SELECT * FROM customers WHERE otp = :otp;');
-    $stmt->bindParam(':otp', $entered_otp);
-    $stmt->execute();
+    try {
+        $get_query = 'SELECT * FROM customers WHERE otp = :otp;';
+    
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':otp', $entered_otp);
+        $stmt->execute();
 
-    if ($stmt->rowCount() === 0) {
-        return 'OTP is not valid.';
+        if ($stmt->rowCount() === 0) {
+            return 'OTP is not valid.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate customer OTP failed. Error: ' . $e->getMessage());
     }
-    return '';
 }
