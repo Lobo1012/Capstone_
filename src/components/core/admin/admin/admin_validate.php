@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 // Validator for edit admin
 function editAdminValidator(object $pdo, string $username, string $email, string $phone, int $admin_id): string {
-    if ($error = validateInputs($username, $email, $phone)) {
-        return $error;
-    } elseif ($error = validateUsername($pdo, $username, $admin_id)) {
+    if ($error = validateUsername($pdo, $username, $admin_id)) {
         return $error;
     } elseif ($error = validateEmail($pdo, $email, $admin_id)) {
         return $error;
@@ -14,14 +12,6 @@ function editAdminValidator(object $pdo, string $username, string $email, string
         return $error;
     } elseif ($error = checkIfDataChanged($pdo, $username, $email, $phone, $admin_id)) {
         return $error;
-    }
-    return '';
-}
-    
-// Validates the admin input fields.
-function validateInputs(string $username, string $email, string $phone): string {
-    if (empty($username) || empty($email) || empty($phone)) {
-        return 'All fields are required.';
     }
     return '';
 }

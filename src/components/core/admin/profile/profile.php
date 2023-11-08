@@ -325,3 +325,71 @@ function approverProfileUpdate(
         throw new Exception('Update approver profile query failed. Error: ' . $e->getMessage());
     }
 }
+
+// Admin fetch data.
+function fetchAdminData(object $pdo): array {
+    try {
+        $get_query = 'SELECT * FROM admin;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch admin data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Customer fetch data.
+function fetchCustomerData(object $pdo): array {
+    try {
+        $get_query = 'SELECT * FROM customers;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch customer data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Department fetch data.
+function fetchDepartmentData(object $pdo): array {
+    try {
+        $get_query = 'SELECT * FROM department_users;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch department data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Approver fetch data.
+function fetchApproverData(object $pdo): array {
+    try {
+        $get_query = 'SELECT * FROM approvers;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch approver data failed. Error: ' . $e->getMessage());
+    }
+}

@@ -13,30 +13,36 @@
         <!-- Profile Dropdown Menu -->
         <li class="nav-item dropdown user-menu">
             <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-                <img src="../assets/image/evsu-2.png" class="user-image rounded-circle shadow" alt="User Image" title="Profile"/>
+                <?php if ($customer_photo !== 'N/A'): ?>
+                    <img src="../../src/uploads/customer/<?= htmlspecialchars(strval($customer_id)) . '/' . htmlspecialchars($customer_photo) ?>" class="user-image rounded-circle shadow" alt="Customer profile" title="Profile">
+                <?php else: ?>
+                    <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Customer profile" title="Profile">
+                <?php endif; ?>
+
                 <span class="d-none d-md-inline ml-1 h6">
-                    <b?><?= htmlspecialchars($_SESSION['customer_name']) ?></b>
+                    <?= htmlspecialchars($customer_firstname) . ' ' . htmlspecialchars($customer_lastname) ?>
                 </span>
             </a>
+            
             <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                <!-- User image -->
                 <li class="user-header bg-light">
-                    <img src="../assets/image/2.jpg" class="rounded-circle" alt="User Image" />
+                    <?php if ($customer_photo !== 'N/A'): ?>
+                        <img src="../../src/uploads/customer/<?= htmlspecialchars(strval($customer_id)) . '/' . htmlspecialchars($customer_photo) ?>" class="user-image rounded-circle shadow" alt="Customer profile" title="Profile">
+                    <?php else: ?>
+                        <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Customer profile" title="Profile">
+                    <?php endif; ?>
+
                     <p class="h6">
-                        <?= htmlspecialchars($_SESSION['customer_name']) ?>
-                        <small>Member since Nov. 2023</small>
+                        <?= htmlspecialchars($customer_firstname) . ' ' . htmlspecialchars($customer_lastname) ?>
+                        <small>Member since <?= htmlspecialchars(date('F Y', strtotime($customer_created))) ?></small>
                     </p>
                 </li>
+
                 <!-- Menu Footer-->
                 <div class="modal-footer d-flex justify-content-center">
                     <div class="btn-group-vertical">
-                        <!-- Update button -->
                         <button type="button" class="btn btn-default btn-sm my-1 customer" data-id="<?= $_SESSION['customer_id'] ?>">Update</button>
-                        <!-- Change password button -->
-                        <a href="">
-                            <button type="button" class="btn btn-default btn-sm my-1">Change Password</button>
-                        </a>
-                        <!-- Logout button -->
+                        <a href=""><button type="button" class="btn btn-default btn-sm my-1">Change Password</button></a>
                         <button type="button" class="btn btn-danger btn-sm my-4 logout">Logout</button>
                     </div>
                 </div>

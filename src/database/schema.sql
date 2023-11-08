@@ -45,7 +45,7 @@ CREATE TABLE approvers (
   password VARCHAR(255) NOT NULL, 
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'approver', 
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
-  created_at TIMESTAMP
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- This table stores information about the department users who use the venue reservation system.

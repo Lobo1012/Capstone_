@@ -13,30 +13,36 @@
         <!-- Profile Dropdown Menu -->
         <li class="nav-item dropdown user-menu">
             <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-                <img src="../assets/image/evsu-2.png" class="user-image rounded-circle shadow" alt="User Image" title="Profile"/>
+                <?php if ($department_photo !== 'N/A'): ?>
+                    <img src="../../src/uploads/department/<?= htmlspecialchars(strval($department_id)) . '/' . htmlspecialchars($department_photo) ?>" class="user-image rounded-circle shadow" alt="Department profile" title="Profile">
+                <?php else: ?>
+                    <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Department profile" title="Profile">
+                <?php endif; ?>
+
                 <span class="d-none d-md-inline ml-1 h6">
-                    <b?><?= htmlspecialchars($_SESSION['department_name']) ?></b>
+                    <?= htmlspecialchars($department_firstname) . ' ' . htmlspecialchars($department_lastname) ?>
                 </span>
             </a>
+
             <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                <!-- User image -->
                 <li class="user-header bg-light">
-                    <img src="../assets/image/2.jpg" class="rounded-circle" alt="User Image" />
+                    <?php if ($department_photo !== 'N/A'): ?>
+                        <img src="../../src/uploads/department/<?= htmlspecialchars(strval($department_id)) . '/' . htmlspecialchars($department_photo) ?>" class="user-image rounded-circle shadow" alt="Department profile" title="Profile">
+                    <?php else: ?>
+                        <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Department profile" title="Profile">
+                    <?php endif; ?>
+
                     <p small="h6">
-                        <?= htmlspecialchars($_SESSION['department_name']) ?>
-                        <small>Member since Nov. 2023</small>
+                        <?= htmlspecialchars($department_firstname) . ' ' . htmlspecialchars($department_lastname) ?>
+                        <small>Member since <?= htmlspecialchars(date('F Y', strtotime($department_created))) ?></small>
                     </p>
                 </li>
+
                 <!-- Menu Footer-->
                 <div class="modal-footer d-flex justify-content-center">
                     <div class="btn-group-vertical">
-                        <!-- Update button -->
                         <button type="button" class="btn btn-default btn-sm my-1 department" data-id="<?= $_SESSION['department_id'] ?>">Update</button>
-                        <!-- Change password button -->
-                        <a href="">
-                            <button type="button" class="btn btn-default btn-sm my-1">Change Password</button>
-                        </a>
-                        <!-- Logout button -->
+                        <a href=""><button type="button" class="btn btn-default btn-sm my-1">Change Password</button></a>
                         <button type="button" class="btn btn-danger btn-sm my-4 logout">Logout</button>
                     </div>
                 </div>

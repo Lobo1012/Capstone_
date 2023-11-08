@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 // Validator for edit approver
 function editapproverValidator(object $pdo, string $firstname, string $lastname, string $email, string $phone, int $approver_id): string {
-    if ($error = validateInputs($firstname, $lastname, $email, $phone)) {
-        return $error;
-    } elseif ($error = validateFullname($firstname, $lastname)) {
+    if ($error = validateFullname($firstname, $lastname)) {
         return $error;
     } elseif ($error = validateEmail($pdo, $email, $approver_id)) {
         return $error;
@@ -14,14 +12,6 @@ function editapproverValidator(object $pdo, string $firstname, string $lastname,
         return $error;
     } elseif ($error = checkIfDataChanged($pdo, $firstname, $lastname, $email, $phone, $approver_id)) {
         return $error;
-    }
-    return '';
-}
-    
-// Validates the approver input fields.
-function validateInputs(string $firstname, string $lastname, string $email, string $phone): string {
-    if (empty($firstname) || empty($lastname) || empty($email) || empty($phone)) {
-        return 'All fields are required.';
     }
     return '';
 }

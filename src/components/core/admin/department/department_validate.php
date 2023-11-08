@@ -12,9 +12,7 @@ function editDepartmentValidator(
     string $dept_name,
     int $dept_id
 ): string {
-    if ($error = validateInputs($firstname, $lastname, $email, $phone, $dept_name)) {
-        return $error;
-    } elseif ($error = validateFullname($firstname, $lastname)) {
+    if ($error = validateFullname($firstname, $lastname)) {
         return $error;
     } elseif ($error = validateEmail($pdo, $email, $dept_id)) {
         return $error;
@@ -24,14 +22,6 @@ function editDepartmentValidator(
         return $error;
     } elseif ($error = checkIfDataChanged($pdo, $firstname, $lastname, $email, $phone, $dept_name, $dept_id)) {
         return $error;
-    }
-    return '';
-}
-
-// Validates the department input fields.
-function validateInputs(string $firstname, string $lastname, string $email, string $phone, string $dept_name): string {
-    if (empty($firstname) || empty($lastname) || empty($email) || empty($phone) || empty($dept_name)) {
-        return 'All fields are required.';
     }
     return '';
 }

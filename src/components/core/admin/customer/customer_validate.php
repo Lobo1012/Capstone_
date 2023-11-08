@@ -12,9 +12,7 @@ function editCustomerValidator(
     string $address,
     int $customer_id
 ): string {
-    if ($error = validateInputs($firstname, $lastname, $email, $phone, $address)) {
-        return $error;
-    } elseif ($error = validateFullname($firstname, $lastname)) {
+    if ($error = validateFullname($firstname, $lastname)) {
         return $error;
     } elseif ($error = validateEmail($pdo, $email, $customer_id)) {
         return $error;
@@ -24,14 +22,6 @@ function editCustomerValidator(
         return $error;
     } elseif ($error = checkIfDataChanged($pdo, $firstname, $lastname, $email, $phone, $address, $customer_id)) {
         return $error;
-    }
-    return '';
-}
-    
-// Validates the customer input fields.
-function validateInputs(string $firstname, string $lastname, string $email, string $phone, string $address): string {
-    if (empty($firstname) || empty($lastname) || empty($email) || empty($phone) || empty($address)) {
-        return 'All fields are required.';
     }
     return '';
 }
