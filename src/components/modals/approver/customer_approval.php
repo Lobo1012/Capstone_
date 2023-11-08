@@ -1,5 +1,5 @@
 <!-- Approve customer request -->
-<div class="modal fade" id="approveModal" tabindex="-1" role="dialog" aria-labelledby="ApproveRequest"
+<div class="modal fade" id="CustomerApproveModal" tabindex="-1" role="dialog" aria-labelledby="ApproveRequest"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -11,8 +11,8 @@
                 <form action="../components/core/admin/approval/customer_approval/approve_request.php"
                     id="approve-request-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="hidden" name="approve_id" class="approve_id" id="approve_id">
-                    <input type="hidden" name="customer_id" id="user_id">
+                    <input type="text" name="approve_id" class="id" >
+                    <input type="text" name="customer_id" id="user_id">
                 </form>
 
                 <h5 class="bold description">Do you want to approve this request?</h5>
@@ -30,7 +30,7 @@
 
 
 <!-- Reject customer request -->
-<div class="modal fade" id="disapproveModal" tabindex="-1" role="dialog" aria-labelledby="DisapproveRequest"
+<div class="modal fade" id="CustomerDisapproveModal" tabindex="-1" role="dialog" aria-labelledby="DisapproveRequest"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -42,7 +42,7 @@
                 <form action="../components/core/admin/approval/customer_approval/reject_request.php"
                     id="reject-request-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="hidden" name="reject_id" class="reject_id" id="reject_id">
+                    <input type="text" name="reject_id" class="id" >
                 </form>
 
                 <h5 class="bold description">Do you want to reject this request?</h5>

@@ -24,6 +24,6 @@
     <link rel="stylesheet" href="https://unpkg.com/placeholder-loading/dist/css/placeholder-loading.min.css">
     <!-- Overlay Scrollbar -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.13.3/css/OverlayScrollbars.min.css">
-    <link rel="icon" href="../assets/image/4.png" type="image/x-icon">
+    <link rel="icon" href="../assets/image/evsu-2.png" type="image/x-icon">
 </head>
     <body class="hold-transition login-page">

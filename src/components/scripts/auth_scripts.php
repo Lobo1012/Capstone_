@@ -23,4 +23,4 @@
 <script src="../dist/js/app.min.js"></script>
 <script src="../dist/js/index.min.js"></script>
 <script src="../dist/js/modal.js"></script>
-<script src="../dist/js/form.js"></script>
+<script src="../dist/js/form.min.js"></script>

@@ -530,36 +530,25 @@ $(function() {
     }
 });
 
-// Approve and Disapprove Button Function
+// Customer Approval Function
 $(function() {
-    // Approve Confirmation Modal
-    $(document).on('click', '.approveBtn', function(e) {
+
+     // Customer Approve Modal
+    $(document).on('click', '.CustomerApproveBtn', function(e) {
         e.preventDefault();
-        $('#approveModal').modal('show');
-        $tr = $(this).closest('tr');
-        var data = $tr.children("td").map(function () {
-            return $(this).text();
-        }).get();
-        console.log(data);
-        $('#approve_id').val(data[0]);
-        $('#user_id').val(data[1]);
+        $('#CustomerApproveModal').modal('show');
+        var id = $(this).data('id');
+        getCustomerApprovalRow(id);
     });
 
     // Disapprove Confirmation Modal
-    $(document).on('click', '.disapproveBtn', function(e) {
+    $(document).on('click', '.CustomerDisapproveBtn', function(e) {
         e.preventDefault();
-        $('#disapproveModal').modal('show');
-        $tr = $(this).closest('tr');
-        var data = $tr.children("td").map(function () {
-            return $(this).text();
-        }).get();
-        console.log(data);
-        $('#reject_id').val(data[0]);
+        $('#CustomerDisapproveModal').modal('show');
+        var id = $(this).data('id');
+        getCustomerApprovalRow(id);
     });
-});
 
-// Customer Approval Function
-$(function() {
     // Display Customer Approval Modal
     $(document).on('click', '.customer_details', function(e) {
         e.preventDefault();
@@ -579,6 +568,7 @@ $(function() {
             dataType: 'json',
             success: function(response) {
                 $('.id').val(response.request_id);
+                $('#user_id').val(response.customer_id);
                 $('#display_organization').text(response.organization);
                 $('#display_eventname').text(response.event_name);
                 $('#display_venue').text(response.venue_name);
@@ -599,6 +589,22 @@ $(function() {
 
 // Department Approval Function
 $(function() {
+
+      // Department Approve Modal
+      $(document).on('click', '.DepartmentApproveBtn', function(e) {
+        e.preventDefault();
+        $('#DepartmentApproveModal').modal('show');
+        var id = $(this).data('id');
+        getDepartmentApprovalRow(id);
+    });
+
+    // Disapprove Confirmation Modal
+    $(document).on('click', '.DepartmentDisapproveBtn', function(e) {
+        e.preventDefault();
+        $('#DepartmentDisapproveModal').modal('show');
+        var id = $(this).data('id');
+        getDepartmentApprovalRow(id);
+    });
     // Display Department Approval Modal
     $(document).on('click', '.department_details', function(e) {
         e.preventDefault();
