@@ -46,5 +46,5 @@
 <script src="../dist/js/schedule.js"></script>
 <script src="../dist/js/modal.js"></script>
 <script src="../dist/js/select.min.js"></script>
-<script src="../dist/js/form.js"></script>
+<script src="../dist/js/form.min.js"></script>
 <script src="../dist/js/apexchart.js"></script>
