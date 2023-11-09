@@ -2,18 +2,7 @@
 
 declare(strict_types=1);
 
-/**
- * Validates the admin profile information.
- *
- * @param PDO $pdo The PDO connection object.
- * @param string $username The admin's username.
- * @param string $email The admin's email address.
- * @param string $phone The admin's phone number.
- * @param array $photo An array containing the admin's photo.
- * @param int $id The admin's ID.
- *
- * @return string An error message if validation fails, or an empty string if validation passes.
- */
+// Validates the admin profile information.
 function adminProfileValidator(
     object $pdo,
     string $username,
@@ -34,20 +23,7 @@ function adminProfileValidator(
     return '';
 }
 
-/**
- * Validates the customer profile information.
- *
- * @param PDO $pdo The PDO connection object.
- * @param string $firstname The customer's first name.
- * @param string $lastname The customer's last name.
- * @param string $email The customer's email address.
- * @param string $phone The customer's phone number.
- * @param string $address The customer's address.
- * @param array $photo An array containing the customer's photo.
- * @param int $id The customer's ID.
- *
- * @return string An error message if validation fails, or an empty string if validation passes.
- */
+// Validates the customer profile information.
 function customerProfileValidator(
     object $pdo,
     string $firstname,
@@ -72,20 +48,7 @@ function customerProfileValidator(
     return '';
 }
 
-/**
- * Validates the department profile information.
- *
- * @param PDO $pdo The PDO connection object.
- * @param string $firstname The department's first name.
- * @param string $lastname The department's last name.
- * @param string $email The department's email address.
- * @param string $phone The department's phone number.
- * @param string $department The department's name.
- * @param array $photo An array containing the department's photo.
- * @param int $id The department's ID.
- *
- * @return string An error message if validation fails, or an empty string if validation passes.
- */
+// Validates the department profile information.
 function departmentProfileValidator(
     object $pdo,
     string $firstname,
@@ -110,19 +73,7 @@ function departmentProfileValidator(
     return '';
 }
 
-/**
- * Validates the approver profile information.
- *
- * @param PDO $pdo The PDO connection object.
- * @param string $firstname The approver's first name.
- * @param string $lastname The approver's last name.
- * @param string $email The approver's email address.
- * @param string $phone The approver's phone number.
- * @param array $photo An array containing the approver's photo.
- * @param int $id The approver's ID.
- *
- * @return string An error message if validation fails, or an empty string if validation passes.
- */
+// Validates the approver profile information.
 function approverProfileValidator(
     object $pdo,
     string $firstname,
@@ -144,12 +95,7 @@ function approverProfileValidator(
     return '';
 }
 
-/**
- * Validates a username.
- *
- * @param string $username The username.
- * @return string An error message if the username is invalid, or an empty string if the username is valid.
- */
+// Validates a username.
 function validateUsername(string $username): string {
     if (strlen($username) < 2) {
         return 'Username is too short.';
@@ -159,14 +105,7 @@ function validateUsername(string $username): string {
     return '';
 }
 
-/**
- * Validate the full name input.
- * 
- * @param string $firstname The first name input.
- * @param string $lastname The last name input.
- *
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate the full name input.
 function validateFullName(string $firstname,string $lastname): string {
     if (strlen($firstname) < 2) {
         return 'First name is too short.';
@@ -184,13 +123,7 @@ function validateFullName(string $firstname,string $lastname): string {
     return '';
 }
 
-/**
- * Validate the Admin email address input.
- * 
- * @param string $email The email input.
- *
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate the Admin email address input.
 function validateAdminEmail(object $pdo, string $email, int $id): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return 'Please enter a valid email.';
@@ -210,18 +143,12 @@ function validateAdminEmail(object $pdo, string $email, int $id): string {
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Admin email validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Admin email validate failed. Error: ' . $e->getMessage());
         }
     }
 }
 
-/**
- * Validate the Customer email address input.
- * 
- * @param string $email The email input.
- *
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate the Customer email address input.
 function validateCustomerEmail(object $pdo, string $email, int $id): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return 'Please enter a valid email.';
@@ -239,18 +166,12 @@ function validateCustomerEmail(object $pdo, string $email, int $id): string {
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Customer email validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Customer email validate failed. Error: ' . $e->getMessage());
         }
     }
 }
 
-/**
- * Validate the Department email address input.
- * 
- * @param string $email The email input.
- *
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate the Department email address input.
 function validateDepartmentEmail(object $pdo, string $email, int $id): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return 'Please enter a valid email.';
@@ -270,18 +191,12 @@ function validateDepartmentEmail(object $pdo, string $email, int $id): string {
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Department email validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Department email validate failed. Error: ' . $e->getMessage());
         }
     }
 }
 
-/**
- * Validate the Approver email address input.
- * 
- * @param string $email The email input.
- *
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate the Approver email address input.
 function validateApproverEmail(object $pdo, string $email, int $id): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         return 'Please enter a valid email.';
@@ -301,18 +216,12 @@ function validateApproverEmail(object $pdo, string $email, int $id): string {
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Approver email validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Approver email validate failed. Error: ' . $e->getMessage());
         }
     }
 }
 
-/**
- * Validate the Admin phone input.
- *
- * @param string $phone The phone input.
- * 
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate the Admin phone input.
 function validateAdminPhone(object $pdo, string $phone, int $id): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
         return 'Phone number must be 11 digits.';
@@ -332,19 +241,13 @@ function validateAdminPhone(object $pdo, string $phone, int $id): string {
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Admin phone validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Admin phone validate failed. Error: ' . $e->getMessage());
         }
     }
     return '';
 }
 
-/**
- * Validate the Customer phone input.
- *
- * @param string $phone The phone input.
- * 
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate the Customer phone input.
 function validateCustomerPhone(object $pdo, string $phone, int $id): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
         return 'Phone number must be 11 digits.';
@@ -364,19 +267,13 @@ function validateCustomerPhone(object $pdo, string $phone, int $id): string {
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Customer phone validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Customer phone validate failed. Error: ' . $e->getMessage());
         }
     }
     return '';
 }
 
-/**
- * Validate the Department phone input.
- *
- * @param string $phone The phone input.
- * 
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate the Department phone input.
 function validateDepartmentPhone(object $pdo, string $phone, int $id): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
         return 'Phone number must be 11 digits.';
@@ -396,19 +293,13 @@ function validateDepartmentPhone(object $pdo, string $phone, int $id): string {
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Department phone validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Department phone validate failed. Error: ' . $e->getMessage());
         }
     }
     return '';
 }
 
-/**
- * Validate the Approver phone input.
- *
- * @param string $phone The phone input.
- * 
- * @return string An error message if the input is invalid, else return empty string.
- */
+// Validate the Approver phone input.
 function validateApproverPhone(object $pdo, string $phone, int $id): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
         return 'Phone number must be 11 digits.';
@@ -428,19 +319,13 @@ function validateApproverPhone(object $pdo, string $phone, int $id): string {
             }
             return '';
         } catch (Exception $e) {
-            throw new Exception('Approver phone validate query failed. Error: ' . $e->getMessage());
+            throw new Exception('Approver phone validate failed. Error: ' . $e->getMessage());
         }
     }
     return '';
 }
 
-/**
- * Validate the address input.
- *
- * @param string $address The address input.
- * 
- * @return string An error message if the adresss is invalid, else return empty string.
- */
+// Validate the address input.
 function validateAddress(string $address): string {
     if (!preg_match('/^[a-zA-Z0-9\s\,\-]+$/', $address)) {
         return 'Address is invalid.';
@@ -448,13 +333,7 @@ function validateAddress(string $address): string {
     return '';
 }
 
-/**
- * Validate the address input.
- *
- * @param string $address The address input.
- * 
- * @return string An error message if the adresss is invalid, else return empty string.
- */
+// Validate the address input.
 function validateDepartmentName(string $department): string {    
     if (strlen($department) < 2) {
         return 'Department is too short.';
@@ -464,12 +343,7 @@ function validateDepartmentName(string $department): string {
     return '';
 }
 
-/**
- * Validates a photo.
- *
- * @param array $photo The photo data.
- * @return string An error message if the photo is invalid, or an empty string if the photo is valid.
- */
+// Validates a photo.
 function validatePhoto(array $photo): string {
     $allowedTypes = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF', 'JPG'];
     $maxSize = 1 * 1024 * 1024; // 1MB

@@ -2,17 +2,7 @@
 
 declare(strict_types=1);
 
-/**
- * Updates the admin profile in the database and uploads the profile photo, if provided.
- *
- * @param object $pdo A PDO object.
- * @param string $username The admin's username.
- * @param string $email The admin's email address.
- * @param string $phone The admin's phone number.
- * @param array $photo The profile photo, if provided.
- * @param int $id The admin's ID.
- * @return bool True if the update was successful, false otherwise.
- */
+// Updates the admin profile in the database and uploads the profile photo, if provided.
 function adminProfileUpdate(
     object $pdo,
     string $username,
@@ -73,26 +63,11 @@ function adminProfileUpdate(
         return true; // Successful update
     } catch (Exception $e) {
         $pdo->rollBack();
-        throw new Exception('Update admin profile query failed. Error: ' . $e->getMessage());
+        throw new Exception('Update admin profile failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Update a customer's profile information in the database.
- *
- * @param PDO $pdo The PDO database connection.
- * @param string $firstname The customer's first name.
- * @param string $lastname The customer's last name.
- * @param string $email The customer's email address.
- * @param string $phone The customer's phone number.
- * @param string $address The customer's address.
- * @param array $photo An optional array containing uploaded photo information.
- * @param int $id The customer's unique identifier.
- *
- * @return bool Returns true if the update is successful, false otherwise.
- *
- * @throws Exception If an error occurs during the update process.
- */
+// Update a customer's profile information in the database.
 function customerProfileUpdate(
     object $pdo,
     string $firstname,
@@ -157,26 +132,11 @@ function customerProfileUpdate(
         return true; // Successful update
     } catch (Exception $e) {
         $pdo->rollBack();
-        throw new Exception('Update customer profile query failed. Error: ' . $e->getMessage());
+        throw new Exception('Update customer profile failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Update a department's profile information in the database.
- *
- * @param PDO $pdo The PDO database connection.
- * @param string $firstname The customer's first name.
- * @param string $lastname The customer's last name.
- * @param string $email The customer's email address.
- * @param string $phone The customer's phone number.
- * @param string $department The department's department name.
- * @param array $photo An optional array containing uploaded photo information.
- * @param int $id The department's unique identifier.
- *
- * @return bool Returns true if the update is successful, false otherwise.
- *
- * @throws Exception If an error occurs during the update process.
- */
+// Update a department's profile information in the database.
 function departmentProfileUpdate(
     object $pdo,
     string $firstname,
@@ -241,25 +201,11 @@ function departmentProfileUpdate(
         return true; // Successful update
     } catch (Exception $e) {
         $pdo->rollBack();
-        throw new Exception('Update department profile query failed. Error: ' . $e->getMessage());
+        throw new Exception('Update department profile failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Update a approver's profile information in the database.
- *
- * @param PDO $pdo The PDO database connection.
- * @param string $firstname The customer's first name.
- * @param string $lastname The customer's last name.
- * @param string $email The customer's email address.
- * @param string $phone The customer's phone number.
- * @param array $photo An optional array containing uploaded photo information.
- * @param int $id The approver's unique identifier.
- *
- * @return bool Returns true if the update is successful, false otherwise.
- *
- * @throws Exception If an error occurs during the update process.
- */
+// Update a approver's profile information in the database.
 function approverProfileUpdate(
     object $pdo,
     string $firstname,
@@ -322,7 +268,7 @@ function approverProfileUpdate(
         return true; // Successful update
     } catch (Exception $e) {
         $pdo->rollBack();
-        throw new Exception('Update approver profile query failed. Error: ' . $e->getMessage());
+        throw new Exception('Update approver profile failed. Error: ' . $e->getMessage());
     }
 }
 
