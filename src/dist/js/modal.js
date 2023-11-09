@@ -699,24 +699,24 @@ $(function() {
     function getCustomerTransactionRow(id) {
         $.ajax({
             type: 'POST',
-            url: '..//',
+            url: '../components/core/admin/booking/customer/transaction_row.php',
             data: {
                 id: id
             },
             dataType: 'json',
             success: function(response) {
-                $('.id').val(response.request_id);
-                $('#display_referenceID').text(response.r);
-                $('#display_transactionDate').text(response.t);
-                $('#display_customerName').text(response.c);
-                $('#display_venuePrice').text(response.v);
-                $('#display_equipments').text(response.e);
-                $('#display_venue').text(response.v);
-                $('#display_equipments').text(response.e);
-                $('#display_venueTotal').text(response.v);
-                $('#display_equipmentTotal').text(response.e);
-                $('#display_status').text(response.s);
-                $('#display_totalAmount').text(response.t);
+                $('.id').val(response.booking_id);
+                $('#display_referenceID').text(response.booking_id);
+                $('#display_transactionDate').text(response.transaction_date);
+                $('#display_customerID').text(response.customer_id);
+                $('#display_eventName').text(response.event_name);
+                $('#display_venue').text(response.venue_name);
+                $('#display_venueDuration').text(response.event_duration);
+                $('#display_equipments').text(response.equipments);
+                $('#display_venueTotal').text('₱' + response.venueTotal_fee);
+                $('#display_equipmentTotal').text('₱' + response.totalEquipmentFee);
+                $('#display_status').text(response.paymentStatus);
+                $('#display_totalAmount').text('₱' + response.totalPaymentFee);
             }
         });
     }
@@ -830,7 +830,7 @@ $(function() {
                     $('#description').val(response.description);
                     $('#bookEventStart').val(response.event_started);
                     $('#bookEventEnd').val(response.event_ended);
-                    $('#bookTotal_payment').val(response.totalPaymetFee);
+                    $('#bookTotal_payment').val(response.totalPaymentFee);
                     $('#display_event_name').text(response.event_name);
                     $('#display_event_type').text(response.event_type);
                     $('#display_organization').text(response.organization);
@@ -881,7 +881,7 @@ $(function() {
                 $('#description').val(response.description);
                 $('#event_started').val(response.event_started);
                 $('#event_ended').val(response.event_ended);
-                $('#total_payment').val(response.totalPaymetFee);
+                $('#total_payment').val(response.totalPaymentFee);
                 $('#display_event_name').text(response.event_name);
                 $('#display_event_type').text(response.event_type);
                 $('#display_organization').text(response.organization);

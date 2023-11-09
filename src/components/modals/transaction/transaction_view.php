@@ -13,16 +13,13 @@
                     <dd id="display_referenceID" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Transaction Date: </dt>
                     <dd id="display_transactionDate" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Name: </dt>
-                    <dd id="display_customerName" class="col-sm-9 font-weight-normal"></dd>
-                    <!-- Original Venue hr Price -->
-                    <dt class="col-sm-3">Venue Price (Hr/s): </dt>
-                    <dd id="display_venuePrice" class="col-sm-9 font-weight-normal"></dd>
-                    <!-- Original Equipment Price -->
-                    <dt class="col-sm-3">Equipment Price: </dt>
-                    <dd id="display_equipmentPrice" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Event Name: </dt>
+                    <dd id="display_eventName" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue: </dt>
                     <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
+                    <!--Event Duration -->
+                    <dt class="col-sm-3">Event Duration (Hr/s): </dt>
+                    <dd id="display_venueDuration" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Equipments: </dt>
                     <dd id="display_equipments" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue Total: </dt>

@@ -28,7 +28,6 @@
                                 <thead>
                                     <tr>
                                         <th><h6>Transaction Date</h6></th>
-                                        <th><h6>Name</h6></th>
                                         <th><h6>Venue Total</h6></th>
                                         <th><h6>Equipment Total</h6></th>
                                         <th><h6>Status</h6></th>
@@ -37,15 +36,32 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    <?php foreach (getCustomerTransactionById($pdo) as $booking): ?>
                                         <tr>
-                                            <td><p class="small">10/15/23 23:00</p></td>
-                                            <td><p class="small">Testing Name</p></td>
-                                            <td><p class="small">₱7,200.00</p></td>
-                                            <td><p class="small">₱420.00</p></td>
-                                            <td><p class="small"><span class="badge badge-success">Paid</p></td>
-                                            <td><p class="small">₱7,620.00</p></td>
-                                            <td><button class='btn btn-secondary btn-sm transaction' title="Details"><i class="bi bi-search"></i></button></td>
+                                            <td class="small"><?= htmlspecialchars($booking['transaction_date']) ?></td>
+                                            <?php $booking_id = $booking['booking_id'];?>
+                                            <?php $request_id = $booking['customerRequest_id'];?>
+                                            <?php $status = $booking['status'];?>
+
+                                            <?php foreach (getCustomerRequestById( $pdo, $request_id)as $request): ?>
+                                                <td class="small">₱<?= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></td>
+                                                <td class="small">₱<?= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></td>
+                                            <?php endforeach; ?>
+                                            
+                                            <?php if ($booking['paymentStatus'] === 'Partially Paid'): ?>
+                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($booking['paymentStatus'])) ?></span></p></td>
+                                            <?php elseif ($booking['paymentStatus'] === 'Paid'): ?>
+                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($booking['paymentStatus'])) ?></span></p></td>
+                                            <?php elseif ($booking['paymentStatus'] === 'Unpaid'): ?>
+                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($booking['paymentStatus'])) ?></span></p></td>
+                                            <?php endif; ?>
+                                            
+                                            <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
+                                            <td>
+                                                <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                            </td>
                                         </tr>
+                                    <?php endforeach; ?>
                                 </tbody>
                             </table>
                         </div>

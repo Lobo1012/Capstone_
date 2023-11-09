@@ -99,6 +99,26 @@ function getCustomerBookingById(object $pdo): array {
     }
 }
 
+// Fetch customer bookings with id.
+function getCustomerTransactionById(object $pdo): array {
+    $customer_id = $_SESSION['customer_id'];
+    
+    try {
+        $get_query = "SELECT * FROM bookings WHERE customer_id = :customer_id AND paymentType != 'N/A';";
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Fetch customer requests by id.
 function getCustomerRequestById(object $pdo, string $request_id): array {
     try {
@@ -271,6 +291,30 @@ function archiveDeletedBooking(
 
 // Fetch customer's booking row.
 function getCustomerBookingRow(object $pdo, int $id): string {
+    try {
+        $get_query = <<<'SQL'
+            SELECT bookings.*, customer_requests.*
+            FROM bookings
+            INNER JOIN customer_requests
+            ON bookings.customerRequest_id = customer_requests.request_id
+            WHERE customerRequest_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $row = $stmt->fetch();
+
+        if ($row) {
+            return json_encode($row);
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking row failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getCustomerTransactionRow(object $pdo, int $id): string {
     try {
         $get_query = <<<'SQL'
             SELECT bookings.*, customer_requests.*

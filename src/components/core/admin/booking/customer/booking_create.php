@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($customerRequest as $customerRequest) {
                 $customerRequest_id = (int)$customerRequest['request_id'];
                 $customer_id = (int)$customerRequest['customer_id'];
-                $totalPaymentFee = (int)$customerRequest['totalPaymetFee'];
+                $totalPaymentFee = (int)$customerRequest['totalPaymentFee'];
 
                 $success = createBooking($pdo, $customerRequest_id, $customer_id, $totalPaymentFee);
             
