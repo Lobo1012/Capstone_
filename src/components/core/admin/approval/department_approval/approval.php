@@ -319,7 +319,7 @@ function getDepartmentApprovalRow(object $pdo, int $id): string {
         $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':request_id', $id, PDO::PARAM_INT);
         $stmt->execute();
-        $row = $stmt->fetch();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
             return json_encode($row);

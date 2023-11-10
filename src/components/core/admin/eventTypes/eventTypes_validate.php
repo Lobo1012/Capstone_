@@ -70,7 +70,7 @@ function validateNoChanges(object $pdo, string $event_type, int $id): string {
         $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT );
         $stmt->execute();
-        $event_type_ = $stmt->fetch();
+        $event_type_ = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($event_type_['eventType_name'] === $event_type) {
             return 'No changes made to event type ID ' . $id . '.';
