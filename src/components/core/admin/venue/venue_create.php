@@ -9,7 +9,7 @@ require_once __DIR__ . '/venue.php';
 // Create venue handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $venue = $_POST['venue_name'];
-    $price = (float)$_POST['price'];
+    $price = (int)$_POST['price'];
 
     $error = venueCreateValidator($pdo, $venue, $price);
 

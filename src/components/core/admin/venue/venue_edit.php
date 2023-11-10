@@ -10,7 +10,7 @@ require_once __DIR__ . '/venue.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)$_POST['venue_id'];
     $venue = $_POST['venue_name'];
-    $price = (float)$_POST['price'];
+    $price = (int)$_POST['price'];
     
     $error = venueEditValidator($pdo, $venue, $price, $id);
 

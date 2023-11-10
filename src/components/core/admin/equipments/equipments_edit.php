@@ -8,19 +8,24 @@ require_once __DIR__ . '/equipments.php';
 
 // Edit equipment handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id = $_POST['equipment-id'];
+    $id = (int)$_POST['equipment-id'];
     $equipment = $_POST['equipment'];
-    $price = $_POST['price'];
-    $image = $_FILES['image'];
+    $price = (int)$_POST['price'];
 
-    if ($error = validatePrice($price)) {
-        redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
-    }
-        
-    if ($success =  updateEquipment($pdo, $equipment, $price, $id)) {
-        redirectWithMessage('data_success', 'Equipment ID "' . $id . '" updated successfully!', '../../../../admin/equipments.php');
-    }
+    $error = equipmentEditValidator($pdo, $equipment, $price, $id);
 
-    // Close the database connection.
-    $pdo = null;
+    if ($error > 0) {
+        redirectWithMessage('data_error', strval($error), '../../../../admin/equipments.php');
+    } else {
+        $success = updateEquipment($pdo, $equipment, $price, $id);
+            
+        if ($success === true) {
+            redirectWithMessage('data_success', 'Equipment ID ' . $id . ' updated successfully!', '../../../../admin/equipments.php');
+        } else {
+            redirectWithMessage('data_error', 'Equipment ID ' . $id . ' update failed.', '../../../../admin/equipments.php');
+        }
+    }
 }
+
+// Close the database connection.
+$pdo = null;

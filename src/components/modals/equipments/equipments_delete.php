@@ -5,14 +5,12 @@
             <div class="modal-header">
                 <h4 class="modal-title" id="deleteEquipmenttype"><b>Delete Equipment</b></h4>
             </div>
-
+            
             <div class="modal-body">
                 <form action="../components/core/admin/equipments/equipments_delete.php" id="delete-form" method="POST">
-                    <!-- Hidden Id -->
                     <input type="hidden" name="delete-id" class="id">
                 </form>
-
-                <h5 class="bold description">Are you sure you want to delete <span id="display_equipment_name"></span>?</h5>
+                <h5 class="bold description">Are you sure you want to delete this equipment?</h5>
             </div>
             
             <div class="modal-footer">

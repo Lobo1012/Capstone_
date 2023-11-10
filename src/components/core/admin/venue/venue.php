@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Create venue name.
+// Create venue.
 function createVenue(object $pdo, string $venue, int $price): bool {
     try {
         $insert_query = 'INSERT INTO venues (venue_name, price) VALUES (:venue_name, :price);';
@@ -20,7 +20,7 @@ function createVenue(object $pdo, string $venue, int $price): bool {
     }
 }
 
-// Update venue name.
+// Update venue.
 function updateVenueName(object $pdo, string $venue, int $price, int $id): bool {
     try {
         $update_query = <<<'SQL'
@@ -43,7 +43,7 @@ function updateVenueName(object $pdo, string $venue, int $price, int $id): bool 
     }
 }
 
-// Fetch venue names.
+// Fetch venues.
 function displayVenueNames(object $pdo): array {
     try {
         $get_query = 'SELECT * FROM venues;';
@@ -59,7 +59,7 @@ function displayVenueNames(object $pdo): array {
     }
 }
 
-// Delete venue name.
+// Delete venue.
 function deleteVenueName(object $pdo, int $id): bool {
     try {
         $get_query = 'DELETE FROM venues WHERE venue_id = :id;';

@@ -9,24 +9,22 @@ require_once __DIR__ . '/equipments.php';
 // Add equipment handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $equipment = $_POST['equipment'];
-    $price = (float)$_POST['price'];
+    $price = (int)$_POST['price'];
 
-    if ($error = validateInputFields($equipment, $price)) {
-        redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
-    }
+    $error = equipmentCreateValidator($pdo, $equipment, $price);
 
-    if ($error = validateCreateEquipmentName($pdo, $equipment)) {
-        redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
+    if ($error > 0) {
+        redirectWithMessage('data_error', strval($error), '../../../../admin/equipments.php');
+    } else {
+        $success = createEquipment($pdo, $equipment, $price);
+            
+        if ($success === true) {
+            redirectWithMessage('data_success', 'New equipment created successfully!', '../../../../admin/equipments.php');
+        } else {
+            redirectWithMessage('data_error', 'Create equipment failed.', '../../../../admin/equipments.php');
+        }
     }
-
-    if ($error = validatePrice($price)) {
-        redirectWithMessage('data_error', $error, '../../../../admin/equipments.php');
-    }
-        
-    if (createEquipment($pdo, $equipment, $price, $image)) {
-        redirectWithMessage('data_success', 'New equipment "' . $equipment . '" created successfully!', '../../../../admin/equipments.php');
-    }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;
