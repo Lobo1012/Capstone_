@@ -15,11 +15,8 @@
         </li>
         <li class="nav-item"><a href="../admin/home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i>
             <p class="ml-2 h6">Dashboard</p>
-          </a></li>
-        <li class="nav-item"><a href="../admin/booking-list.php" class="nav-link"><i
-              class="nav-icon bi bi-book-fill"></i>
-            <p class="ml-2 h6">Booking List</p>
-          </a></li>
+          </a>
+        </li>
         <!--Approval List-->
         <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-clipboard2-check-fill"></i>
             <p class="ml-2 h6">Approval List<i class="bi bi-chevron-left right"></i></p>
@@ -27,20 +24,20 @@
           <ul class="nav nav-treeview">
             <li class="nav-item">
               <a href="../admin/customer-approval.php" class="nav-link">
-                <i class="nav-icon bi bi-person-lines-fill"></i>
+                <i class="nav-icon bi bi-people-fill"></i>
                 <p class="ml-2 h6">Customer </p>
               </a>
             </li>
             <li class="nav-item">
               <a href="../admin/department-approval.php" class="nav-link">
-                <i class="nav-icon bi bi-person-lines-fill"></i>
+                <i class="nav-icon bi bi-person-fill"></i>
                 <p class="ml-2 h6">Department </p>
               </a>
             </li>
-
           </ul>
+          
           <!-- Manage Accounts -->
-        <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-people-fill"></i>
+        <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-person-fill-gear"></i>
             <p class="ml-2 h6">Manage Accounts<i class="bi bi-chevron-left right"></i></p>
           </a>
           <ul class="nav nav-treeview">
@@ -58,18 +55,50 @@
             </li>
             <li class="nav-item">
               <a href="../admin/department-account.php" class="nav-link">
-                <i class="nav-icon bi bi-person-lines-fill"></i>
+              <i class="nav-icon bi bi-person-fill"></i>
                 <p class="ml-2 h6">Department</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="../admin/customer-account.php" class="nav-link">
-                <i class="nav-icon bi bi-person-lines-fill"></i>
+                <i class="nav-icon bi bi-people-fill"></i>
                 <p class="ml-2 h6">Customers</p>
               </a>
             </li>
           </ul>
 
+        <!-- Bookings -->
+        <li class="nav-header">
+          <p class="h6">Bookings</p>
+        </li>  
+        <li class="nav-item"><a href="../admin/department_book.php" class="nav-link">
+          <i class="nav-icon bi bi-person-fill"></i>
+            <p class="ml-2 h6">Department Head</p>
+          </a></li>
+        <!--Customer List-->
+        <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-people-fill"></i>
+            <p class="ml-2 h6">Customers<i class="bi bi-chevron-left right"></i></p>
+          </a>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a href="../admin/customer_paid.php" class="nav-link">
+                <i class="nav-icon bi bi-patch-check-fill"></i>
+                <p class="ml-2 h6">Paid </p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/customer_unpaid.php" class="nav-link">
+              <i class="nav-icon bi bi-patch-exclamation-fill"></i>
+                <p class="ml-2 h6">Unpaid </p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/customer_pending.php" class="nav-link">
+              <i class="nav-icon bi bi-hourglass-split"></i>
+                <p class="ml-2 h6">Pending</p>
+              </a>
+            </li>
+          </ul>
         <li class="nav-header">
           <p class="h6">Schedule</p>
         </li>
@@ -84,7 +113,13 @@
         <li class="nav-item"><a href="../admin/eventTypes.php" class="nav-link"><i
               class="nav-icon bi bi-collection-fill"></i>
             <p class="ml-2 h6">Event Types</p>
-          </a></li>
+          </a>
+        </li>
+        <li class="nav-item"><a href="../admin/department.php" class="nav-link">
+          <i class="nav-icon bi bi-diagram-3-fill"></i>
+            <p class="ml-2 h6">Department</p>
+          </a>
+        </li>
         <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-building-fill"></i>
             <p class="ml-2 h6">Venue Settings<i class="bi bi-chevron-left right"></i></p>
           </a>
@@ -106,7 +141,13 @@
         <li class="nav-item"><a href="../admin/pages.php" class="nav-link">
         <i class="nav-icon bi bi-stack"></i>
             <p class="ml-2 h6">Pages</p>
-          </a></li>
+          </a>
+        </li>
+        <li class="nav-item"><a href="../admin/pages.php" class="nav-link">
+        <i class="nav-icon bi bi-file-earmark-text-fill"></i>
+            <p class="ml-2 h6">Reports</p>
+          </a>
+        </li>
         <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-gear-fill"></i>
             <p class="ml-2 h6">Settings<i class="bi bi-chevron-left right"></i></p>
           </a>
@@ -115,6 +156,12 @@
               <a href="pages/UI/icons.html" class="nav-link">
                 <i class="nav-icon bi bi-archive-fill"></i>
                 <p class="ml-2 h6">Archives</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/backup.php" class="nav-link">
+                <i class="nav-icon bi bi-arrow-repeat"></i>
+                <p class="ml-2 h6">Backup</p>
               </a>
             </li>
           </ul>

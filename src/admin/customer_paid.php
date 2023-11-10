@@ -1,6 +1,6 @@
 <?php
 
-$title = 'Booking List';
+$title = 'Paid List';
 
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/functions/session.php";
@@ -13,10 +13,9 @@ require_once __DIR__ . "/../components/admin/header.php";
 require_once __DIR__ . "/../components/admin/wrapper_open.php";
 require_once __DIR__ . "/../components/admin/navbar.php";
 require_once __DIR__ . "/../components/admin/sidebar.php";
-require_once __DIR__ . "/../components/admin/booking-list.php";
+require_once __DIR__ . "/../components/admin/customer_paid.php";
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
-require_once __DIR__ . "/../components/modals/booking/booking_display.php";
-require_once __DIR__ . "/../components/modals/booking/booking_delete.php";
+require_once __DIR__ . "/../components/modals/customer/customer_payment.php";
 require_once __DIR__ . "/../components/modals/profile/admin_profile.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";

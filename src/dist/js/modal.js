@@ -591,7 +591,7 @@ $(function() {
 $(function() {
 
       // Department Approve Modal
-      $(document).on('click', '.DepartmentApproveBtn', function(e) {
+        $(document).on('click', '.DepartmentApproveBtn', function(e) {
         e.preventDefault();
         $('#DepartmentApproveModal').modal('show');
         var id = $(this).data('id');
@@ -890,6 +890,139 @@ $(function() {
                 $('#display_equipments').text(response.equipments);
                 $('#display_event_started').text(response.event_started);
                 $('#display_event_ended').text(response.event_ended);
+            }
+        });
+    }
+});
+
+// Modal Pending //
+$(function() {
+
+    // Sched now paid //
+    $(document).on('click', '.acceptUnpaidbtn', function(e) {
+        e.preventDefault();
+        $('#paid').modal('show');
+        var id = $(this).data('id');
+        getRow(id);
+    });
+
+    // Cancel Sched Unpaid //
+    $(document).on('click', '.cancelUnpaidbtn', function(e) {
+        e.preventDefault();
+        $('#unpaid').modal('show');
+        var id = $(this).data('id');
+        getRow(id);
+    });
+    
+    // Display Data //
+    $(document).on('click', '.displayPending', function(e) {
+        e.preventDefault();
+        $('#detailsPendingbtn').modal('show');
+        var id = $(this).data('id');
+        getRow(id);
+    });
+
+    // Get Payment Data //
+    function getRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+            }
+        });
+    }
+});
+
+
+// Modal Paid //
+$(function() {
+    
+    // Display Data //
+    $(document).on('click', '.displaySchedule', function(e) {
+        e.preventDefault();
+        $('#viewUnpaidbtn').modal('show');
+        var id = $(this).data('id');
+        getRow(id);
+    });
+
+    // Get Payment Data //
+    function getRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+            }
+        });
+    }
+});
+
+// Modal Paid //
+$(function() {
+    
+    // Display Data //
+    $(document).on('click', '.displayUnschedule', function(e) {
+        e.preventDefault();
+        $('#viewPaidbtn').modal('show');
+        var id = $(this).data('id');
+        getRow(id);
+    });
+
+    // Get Payment Data //
+    function getRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
+            }
+        });
+    }
+});
+
+// Event Type Function
+$(function() {
+    // Add Event Type Modal
+    $(document).on('click', '#addDepartmentBtn', function () {
+        $('#addDepartmentmodal').modal('show');
+    });
+
+    // Edit Event_Type //
+    $(document).on('click', '.editDepartmentbtn', function(e) {
+        e.preventDefault();
+        $('#editDepartmentmodal').modal('show');
+        var id = $(this).data('id');
+        getDepartmentRow(id);
+    });
+
+    // Delete Event Type Modal
+    $(document).on('click', '.deleteDepartmentbtn', function(e) {
+        e.preventDefault();
+        $('#deleteDepartmentmodal').modal('show');
+        var id = $(this).data('id');
+        getDepartmentRow(id);
+    });
+
+    // Get Event Type Data
+    function getDepartmentRow(id) {
+        $.ajax({
+            type: 'POST',
+            url: '',
+            data: {
+                id: id
+            },
+            dataType: 'json',
+            success: function(response) {
             }
         });
     }
