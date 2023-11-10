@@ -2,7 +2,7 @@
 <div class="register-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center">
-            <h4 class="text-gray-900 mt-4"><strong>Create</strong> Account</h4>
+            <h4 class="text-gray-900 mt-4"><strong>Request</strong> Department Account</h4>
         </div>
 
         <div class="card-body login-card-body rounded-lg">
@@ -50,24 +50,25 @@
                 </div>
 
                 <!-- Password input -->
-                <div class="mb-2">
+                <!-- <div class="mb-2">
                     <label class="h6" for="password">Password</label>
                     <input type="password" class="form-control" name="register-password" id="password">
-                </div>
+                </div> -->
 
                 <!-- Show password checkbox -->
-                <div class="row">
+                <!-- <div class="row">
                     <div class="col-6 d-flex align-items-center">
                         <div class="icheck-primary">
                             <input type="checkbox" id="toggle-password" onclick="togglePassword()">
                             <label class="h6" for="toggle-password">Show password</label>
                         </div>
                     </div>
-                </div>
+                </div> -->
+                <br>
 
                 <!-- Register button -->
                 <div class="text-center mt-2 mb-3">
-                    <button class="btn btn-block btn-primary">Register</button>
+                    <button class="btn btn-block btn-primary">Request</button>
                 </div>
             </form>
 

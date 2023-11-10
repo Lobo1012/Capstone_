@@ -40,6 +40,7 @@
             <h6 class="text-center small">
                 <a href="../admin/forgot_pass.php">Forgot password?</a>
             </h6>
+            <h6 class="text-center small">Don't have an account? <a href="../department/request_account.php">Request Department Account!</a></h6>
         </div>
     </div>
 </div>

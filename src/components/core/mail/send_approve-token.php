@@ -37,16 +37,25 @@ $bodyContent = "<!DOCTYPE html>";
 $bodyContent .= "<html>";
 $bodyContent .= "<head>";
 $bodyContent .= "<meta charset='utf-8'>";
+$bodyContent .= "<style>";
+$bodyContent .= "body { background-color: black; color: white; }";
+$bodyContent .= "</style>";
 $bodyContent .= "</head>";
 $bodyContent .= "<body>";
+$bodyContent .= "<br>";
+$bodyContent .= "<p>Dear $user,</p>";
 $bodyContent .= "<br>";
 $bodyContent .= "Your request has been approved!";
 $bodyContent .= "<p>Here is your approval token: <b>$approval_token</b></p>";
 $bodyContent .= "<h4>Do not share this token with anyone.</h4>";
+$bodyContent .= "<br>";
+$bodyContent .= "<p>Regards,</p>";
+$bodyContent .= "<p>EVRS TEAM</p>";
 $bodyContent .= "</body>";
 $bodyContent .= "</html>";
 
-$mail->Subject = 'EVSU-OCC OTP';
+
+$mail->Subject = "Approval Token - Everdevthesis.tech";
 $mail->Body    = $bodyContent;
 $mail->AltBody = "This is the plain text version of the email content";
 

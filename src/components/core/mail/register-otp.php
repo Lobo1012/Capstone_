@@ -57,7 +57,7 @@ $bodyContent .='<p>EVRS Team</p>';
 $bodyContent .= "</body>";
 $bodyContent .= "</html>";
 
-$mail->Subject = "Password Recovery - Everdevthesis.tech";
+$mail->Subject = "Account Verification - Everdevthesis.tech";
 $mail->Body    = $bodyContent;
 $mail->AltBody = "This is the plain text version of the email content";
 
