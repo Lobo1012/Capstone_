@@ -26,7 +26,7 @@ function getApproverRow(object $pdo, int $approver_id): string {
         $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $approver_id, PDO::PARAM_INT);
         $stmt->execute();
-        $row = $stmt->fetch();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
             return json_encode($row);

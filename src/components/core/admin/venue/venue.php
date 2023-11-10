@@ -2,18 +2,12 @@
 
 declare(strict_types=1);
 
-/**
- * Create a venue name.
- * 
- * @param object $pdo The database connection.
- * @param string $venue The venue name input.
- *
- * @return bool Returns true if the venue name creation is successful, otherwise false.
- * @throws Exception If there was an error querying the database.
- */
+// Create venue name.
 function createVenue(object $pdo, string $venue, string $price): bool {
     try {
-        $stmt = $pdo->prepare('INSERT INTO venues (venue_name, price) VALUES (:venue_name, :price);');
+        $insert_query = 'INSERT INTO venues (venue_name, price) VALUES (:venue_name, :price);';
+
+        $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_STR);
         
@@ -22,72 +16,56 @@ function createVenue(object $pdo, string $venue, string $price): bool {
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Create venue query failed. Error: ' . $e->getMessage());
+        throw new Exception('Create venue failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Fetch venue names.
- *
- * @param object $pdo The database connection.
- * 
- * @return array Returns the venue names if the venue fetch is successful, otherwise 0.
- * @throws Exception If there was an error querying the database.
- */
-function displayVenueNames(object $pdo): array {
+// Update venue name.
+function updateVenueName(object $pdo, string $venue_name, string $price, int $id): bool {
     try {
-        $query = 'SELECT * FROM venues;';
-        $stmt = $pdo->prepare($query);
-        $stmt->execute();
+        $update_query = <<<'SQL'
+            UPDATE venues 
+            SET venue_name = :name, price = :price 
+            WHERE venue_id = :id;
+        SQL;
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } catch (Exception $e) {
-        throw new Exception('Fetch venue query failed. Error: ' . $e->getMessage());
-    }
-}
-
-
-/**
- * Update a venue name.
- * 
- * @param object $pdo The database connection.
- * @param int $id The venue ID.
- * @param string $venue_name The venue name input.
- *
- * @return bool Returns true if the venue name update is successful, otherwise false.
- * @throws Exception If there was an error querying the database.
- */
-function updateVenue(object $pdo, int $id, string $venue_name, string $price): bool {
-    try {
-        $stmt = $pdo->prepare('UPDATE venues SET venue_name = :venue_name, price = :price WHERE venue_id = :venue_id;');
-        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt = $pdo->prepare($update_query);
+        $stmt->bindParam(':name', $venue_name, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_STR);
-        $stmt->bindParam(':venue_id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
             return true;
         }
-
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update venue query failed. Error: ' . $e->getMessage());
+        throw new Exception('Update venue name failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Delete the venue name.
- *
- * @param object $pdo The database connection.
- * @param int $id The venue ID.
- * 
- * @return string Returns true if the venue is deleted successfully, otherwise false.
- * @throws Exception If there was an error querying the database.
- */
-function deleteVenueName(object $pdo, string $id): bool {
+// Fetch venue names.
+function displayVenueNames(object $pdo): array {
     try {
-        $query = 'DELETE FROM venues WHERE venue_id = :venue_id;';
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':venue_id', $id, PDO::PARAM_INT);
+        $get_query = 'SELECT * FROM venues;';
+
+        $stmt = $pdo->prepare($get_query);
+
+        if ($stmt->execute()) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch venue data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Delete venue name.
+function deleteVenueName(object $pdo, int $id): bool {
+    try {
+        $get_query = 'DELETE FROM venues WHERE venue_id = :id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
@@ -95,17 +73,70 @@ function deleteVenueName(object $pdo, string $id): bool {
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Delete venue query failed. Error: ' . $e->getMessage());
+        throw new Exception('Delete venue name failed. Error: ' . $e->getMessage());
     }
 }
 
+// Fetch venue price row from the database.
+function getVenuePriceRow(object $pdo, string $venue_name): string {
+    try {
+        $get_query = 'SELECT price FROM venues WHERE venue_name = :venue_name;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt->execute();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($row) {
+            return $row['price'];
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Fetch venue price data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Fetch venue row from the database.
+function getVenueRow(object $pdo, int $id): string {
+    try {
+        $get_query = 'SELECT * FROM venues WHERE venue_id = :id';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($row) {
+            return json_encode($row);
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Fetch venue row data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Display a venue option.
 function displayVenueOptions(object $pdo): void {
-    $venues = displayVenueNames($pdo);
-
-    foreach ($venues as $venue) {
-        echo '<option value="' . htmlspecialchars(ucfirst($venue['venue_name'])) . '" 
-            data-price="' . htmlspecialchars($venue['price']) . '">
-            ' . htmlspecialchars(ucfirst($venue['venue_name'])) . '</option>';
+    foreach (displayVenueNames($pdo) as $venue) {
+        echo '<option value="' . 
+            htmlspecialchars(ucfirst($venue['venue_name'])) . '" data-price="' . 
+            htmlspecialchars($venue['price']) . '">' . 
+            htmlspecialchars(ucfirst($venue['venue_name'])) . 
+        '</option>';
     }
 }
 
+// Displays an HTML table of venue information.
+function displayVenuesTable(object $pdo): void {
+    foreach (displayVenueNames($pdo) as $venue) {
+        echo '<tr>';
+            echo '<td><p class="small">' . htmlspecialchars(strval($venue['venue_id'])) . '</p></td>';
+            echo '<td><p class="small">' . htmlspecialchars($venue['venue_name']) . '</p></td>';
+            echo '<td><p class="small">₱' . htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) . '</p></td>';
+            echo '<td>
+                <button class="btn btn-primary btn-sm editVenuebtn" data-id="' . $venue['venue_id'] . '" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                <button class="btn btn-danger btn-sm deleteVenuebtn" data-id="' . $venue['venue_id'] .'" title="Delete"><i class="bi bi-trash-fill"></i></button>
+            </td>';
+        echo '</tr>';
+    }
+}
