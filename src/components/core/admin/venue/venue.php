@@ -3,13 +3,13 @@
 declare(strict_types=1);
 
 // Create venue name.
-function createVenue(object $pdo, string $venue, string $price): bool {
+function createVenue(object $pdo, string $venue, int $price): bool {
     try {
         $insert_query = 'INSERT INTO venues (venue_name, price) VALUES (:venue_name, :price);';
 
         $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
-        $stmt->bindParam(':price', $price, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $price, PDO::PARAM_INT);
         
         if ($stmt->execute()) {
             return true;
@@ -21,7 +21,7 @@ function createVenue(object $pdo, string $venue, string $price): bool {
 }
 
 // Update venue name.
-function updateVenueName(object $pdo, string $venue_name, string $price, int $id): bool {
+function updateVenueName(object $pdo, string $venue, int $price, int $id): bool {
     try {
         $update_query = <<<'SQL'
             UPDATE venues 
@@ -30,8 +30,8 @@ function updateVenueName(object $pdo, string $venue_name, string $price, int $id
         SQL;
 
         $stmt = $pdo->prepare($update_query);
-        $stmt->bindParam(':name', $venue_name, PDO::PARAM_STR);
-        $stmt->bindParam(':price', $price, PDO::PARAM_STR);
+        $stmt->bindParam(':name', $venue, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $price, PDO::PARAM_INT);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {

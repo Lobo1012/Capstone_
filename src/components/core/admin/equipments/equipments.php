@@ -2,16 +2,7 @@
 
 declare(strict_types=1);
 
-/**
- * Create a new equipment record in the database.
- *
- * @param object $pdo The database connection.
- * @param string $equipment The name of the equipment.
- * @param float $price The price of the equipment.
- *
- * @return bool True if the equipment was successfully created, false otherwise.
- * @throws Exception If there was an error during the database operation.
- */
+// Create equipment.
 function createEquipment(object $pdo, string $equipment, float $price): bool {
     try {
         $insert_equipment_query = <<<'SQL'

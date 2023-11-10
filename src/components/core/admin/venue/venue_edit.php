@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/manage_venue.php');    
     } else {
-        $success = updateVenueName($pdo, $venue_name, $price, $id);
+        $success =  updateVenueName($pdo, $venue, $price, $id);
 
         if ($success === true) {
             redirectWithMessage('data_success', 'Venue ID ' . $id . ' updated successfully!', '../../../../admin/manage_venue.php');
