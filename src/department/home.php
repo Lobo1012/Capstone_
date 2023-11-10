@@ -5,6 +5,8 @@ $title = 'Home';
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/department/department_not_logged_in.php";
 require_once __DIR__ . "/../database/conn.php";
+require_once __DIR__ . "/../components/core/admin/page/page.php";
+require_once __DIR__ . "/../components/core/admin/page/page_fetch_data.php";
 require_once __DIR__ . "/../components/core/admin/profile/profile.php";
 require_once __DIR__ . "/../components/core/admin/profile/department_fetch_data.php";
 require_once __DIR__ . "/../components/department/header.php";

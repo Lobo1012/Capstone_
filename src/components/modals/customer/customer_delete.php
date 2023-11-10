@@ -4,7 +4,6 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="DeleteCustomer"><b>Delete Customer Account</b></h4>
-                
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true">&times;</span>
                 </button>
@@ -14,8 +13,7 @@
                 <form action="../components/core/admin/customer/customer_delete.php" id="delete-form" method="POST">
                     <input type="hidden" name="delete-id" class="id">
                 </form>
-                    
-                <h5 class="bold description">Are you sure you want to delete <span id="display_fname_"></span> <span id="display_lname_"></span>?</h5>
+                <h5 class="bold description">Are you sure you want to delete this account?</h5>
             </div>
                 
             <div class="modal-footer">

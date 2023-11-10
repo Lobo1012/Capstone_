@@ -2,101 +2,81 @@
 
 declare(strict_types=1);
 
-/**
- * Validate all equipment inputs.
- * 
- * @param object $pdo The database connection.
- * @param string $equipment The equipment name input.
- *
- * @return string An error messages for the methods, otherwise empty string.
- */
-function eventTypeValidate(object $pdo,string $id, string $eventType): string {
-    if ($inputs_error = validateeventTypeEmptyFields($eventType)) {
-        return $inputs_error;
-    } elseif ($eventType_error = checkeventTypeDuplicate($pdo, $id, $eventType)) {
-        return $eventType_error;
+// Create event type validator.
+function eventTypeCreateValidator(object $pdo, string $event_type): string {
+    if ($error = validateInputField($event_type)) {
+        return $error;
+    } elseif ($error = validateEventType($event_type)) {
+        return $error;
+    } elseif ($error = validateDuplicate($pdo, $event_type)) {
+        return $error;
     }
     return '';
 }
 
-/**
- * Validates the input fields for creating a new event type.
- *
- * @param object $pdo A PDO instance.
- * @param string $eventType_name The name of the event type.
- * @return string An error message if validation fails, or an empty string if validation passes.
- */
-function eventTypeCreateValidate(object $pdo, string $eventType_name): string {
-    // Validate the equipment name.
-    if ($inputs_error = validateeventTypeEmptyFields($eventType_name)) {
-        return $inputs_error;
-    }
-
-    // Check if the equipment name is already in use.
-    elseif ($eventType_error = checkCreateeventTypeDuplicate($pdo, $eventType_name)) {
-        return $eventType_error;
-    }
-
-    return '';
-}
-
-/**
- * Validate input fields.
- * 
- * @param string $equipment_name The equipment name input.
- *
- * @return string An error message if there is an empty inputs, otherwise empty string.
- */
-function validateeventTypeEmptyFields(string $eventType): string {
-    if (empty($eventType)) {
-        return 'Event Type field is required.';
+// Edit event type validator.
+function eventTypeEditValidator(object $pdo, string $event_type, int $id): string {
+    if ($error = validateNoChanges($pdo, $event_type, $id)) {
+        return $error;
+    } elseif ($error = validateEventType($event_type)) {
+        return $error;
+    } elseif ($error = validateDuplicate($pdo, $event_type)) {
+        return $error;
     }
     return '';
 }
 
-/**
- * Validate the equipment name if it is not already exist in the database.
- *
- * @param object $pdo The database connection.
- * @param string $equipment_name The equipment name input.
- * 
- * @return string An error message if the equipment name is already exist, otherwise empty string.
- * @throws Exception If there was an error querying the database.
- */
-function checkEventTypeDuplicate(object $pdo, string $id, string $eventType): string {   
+// Validate event type empty input field.
+function validateInputField(string $event_type): string {
+    if (empty($event_type)) {
+        return 'Event type is required.';
+    }
+    return '';
+}
+
+// Validate event type length.
+function validateEventType(string $event_type): string {
+    if (strlen($event_type) < 2) {
+        return 'Event type is too short.';
+    } elseif (strlen($event_type) > 50) {
+        return 'Event type is too long.';
+    }
+    return '';
+}
+
+// Validate event type duplicate.
+function validateDuplicate(object $pdo, string $event_type): string {   
     try {
-        $stmt = $pdo->prepare('SELECT * FROM eventTypes WHERE eventType_name = :eventType_name;');
-        $stmt->bindParam(':eventType_name', $eventType, PDO::PARAM_STR);
+        $get_query = 'SELECT * FROM eventTypes WHERE eventType_name = :event_type;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
-            return 'Event Type ID "' . $id . '" update failed: already exists.';
+            return 'Event type ' . $event_type . ' already exists.';
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Check event type query failed. Error: ' . $e->getMessage());
+        throw new Exception('Check event type duplicate failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Checks if an event type already exists with the given name.
- *
- * @param object $pdo A PDO instance.
- * @param string $eventType The name of the event type to check.
- * @return string An error message if the event type already exists, or an empty string if the event type does not exist.
- * @throws Exception If the query fails.
- */
-function checkCreateeventTypeDuplicate(object $pdo, string $eventType): string {   
+// Validate page input changes.
+function validateNoChanges(object $pdo, string $event_type, int $id): string {
     try {
-        $stmt = $pdo->prepare('SELECT * FROM eventTypes WHERE eventType_name = :eventType_name;');
-        $stmt->bindParam(':eventType_name', $eventType, PDO::PARAM_STR);
+        $get_query = 'SELECT * FROM eventTypes WHERE eventType_id = :id;';
+        
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT );
         $stmt->execute();
+        $event_type_ = $stmt->fetch();
 
-        if ($stmt->rowCount() > 0) {
-            return 'Event type "' . $eventType . '" create failed: already exists.';
+        if ($event_type_['eventType_name'] === $event_type) {
+            return 'No changes made to event type ID ' . $id . '.';
         }
         return '';
     } catch (Exception $e) {
-        throw new Exception('Check event type name query failed. Error: ' . $e->getMessage());
+        throw new Exception('Validate event type data changes failed. Error: ' . $e->getMessage());
     }
 }

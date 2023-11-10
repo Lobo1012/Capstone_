@@ -6,31 +6,24 @@ require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/eventTypes_validate.php';
 require_once __DIR__ . '/eventTypes.php';
 
-// Register equipment form handler
+// Create event type handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $eventType = $_POST['eventType'];
+    $event_type = $_POST['eventType'];
 
-    // Validate equipment input and check for venue creation errors.
-    $error = eventTypeCreateValidate($pdo, $eventType);
+    $error = eventTypeCreateValidator($pdo, $event_type);
 
     if ($error > 0) {
-        // Redirect to the equipment creation page with an error message.
         redirectWithMessage('data_error', strval($error), '../../../../admin/eventTypes.php');
     } else {
-        try {
-            // Attempt to add the equipment if validation passes.
-            $success = createEventTypeName($pdo, $eventType);
+        $success = createEventType($pdo, $event_type);
             
-            if ($success === true) {
-                // Redirect to the manage equipment page after successful equipment creation.
-                redirectWithMessage('data_success', 'New Event Type "' . $eventType . '" created successfully!', '../../../../admin/eventTypes.php');
-            }
-        } catch(Exception $e) {
-            // throw and error message if equipment creation fails.
-            throw new Exception('Create equipment failed. Error: ' . $e->getMessage());
+        if ($success === true) {
+            redirectWithMessage('data_success', 'New event type created successfully!', '../../../../admin/eventTypes.php');
+        } else {
+            redirectWithMessage('data_error', 'Create event type failed.', '../../../../admin/eventTypes.php');
         }
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;

@@ -10,10 +10,9 @@
                 <form action="../components/core/admin/admin/admin_delete.php" id="delete-form" method="POST">
                     <input type="hidden" name="delete-id" class="id">
                 </form>
-                
-                <h5 class="bold description">Are you sure you want to delete <span id="username-delete"></span>?</h5>
+                <h5 class="bold description">Are you sure you want to delete this account?</h5>
             </div>
-                
+
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>

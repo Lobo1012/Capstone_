@@ -26,7 +26,7 @@
                     <!-- Phone number input -->
                     <div class="form-group">
                         <label class="h6" for="phone-edit">Contact Number</label>
-                        <input type="text" name="phone" id="phone-edit" maxlength="11" class="form-control" placeholder="Enter Phone Number">
+                        <input type="text" name="phone" id="phone-edit" class="form-control" placeholder="Enter Phone Number">
                     </div>
                 </form>
             </div>

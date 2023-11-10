@@ -8,13 +8,13 @@ require_once __DIR__ . '/profile.php';
 
 // Customer profile update handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = (int)$_POST['id'];
     $firstname = $_POST['firstname'];
     $lastname = $_POST['lastname'];
     $email = $_POST['email'];
     $phone = $_POST['phone'];
     $address = $_POST['address'];
     $photo = $_FILES['photo'];
-    $id = $_POST['id'];
 
     // Customer update inputs
     $error = customerProfileValidator($pdo, $firstname, $lastname, $email, $phone, $address, $photo, $id);
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = customerProfileUpdate($pdo, $firstname, $lastname, $email, $phone,  $address, $photo, $id);
     
         if ($success === true) {
-            redirectWithMessage('data_success', 'Profile update successfully!', '../../../../customer/home.php');
+            redirectWithMessage('data_success', 'Profile updated successfully!', '../../../../customer/home.php');
         } else {
             redirectWithMessage('data_error', 'Profile update failed.', '../../../../customer/home.php');
         }

@@ -5,23 +5,18 @@ require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/eventTypes.php';
 
-// Delete equipment name handler.
+// Delete event type handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Get the user id from the form.
-    $eventType_id = $_POST['delete_id'];
+    $id = $_POST['delete_id'];
 
-    try {
-        // Delete the equipment name.
-        $success = deleteEventTypeName($pdo, $eventType_id);
+    $success = deleteEventType($pdo, $id);
 
-        if ($success === true) {
-            redirectWithMessage('data_success', ' Event Type ID "' . $eventType_id . '" deleted successfully!', '../../../../admin/eventTypes.php');
-        }
-    } catch(Exception $e) {
-        // throw and error message if equipment deletion fails.
-        throw new Exception('Delete equipment failed. Error: ' . $e->getMessage());
+    if ($success === true) {
+        redirectWithMessage('data_success', 'Event type ID ' . $id . ' deleted successfully!', '../../../../admin/eventTypes.php');
+    } else {
+        redirectWithMessage('data_error', 'Event type ID ' . $id . ' delete failed.', '../../../../admin/eventTypes.php');
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;

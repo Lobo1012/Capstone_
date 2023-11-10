@@ -2,88 +2,68 @@
 
 declare(strict_types=1);
 
-/**
- * Create a equipment name.
- * 
- * @param object $pdo The database connection.
- * @param string $name The equipment name input.
- *
- * @return bool Returns true if the equipment name creation is successful, otherwise false.
- * @throws Exception If there was an error querying the database.
- */
-function createEventTypeName(object $pdo, string $eventType_name): bool {
+// Create event type.
+function createEventType(object $pdo, string $event_type): bool {
     try {
-        $stmt = $pdo->prepare('INSERT INTO eventTypes (eventType_name) VALUES (:eventType_name);');
-        $stmt->bindParam(':eventType_name', $eventType_name, PDO::PARAM_STR);
+        $insert_query = 'INSERT INTO eventTypes (eventType_name) VALUES (:event_type);';
+
+        $stmt = $pdo->prepare($insert_query);
+        $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
         
         if ($stmt->execute()) {
             return true;
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Create equipment query failed. Error: ' . $e->getMessage());
+        throw new Exception('Create event type failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Fetch equipment names.
- *
- * @param object $pdo The database connection.
- * 
- * @return array Returns the equipment names if the equipment fetch is successful, otherwise 0.
- * @throws Exception If there was an error querying the database.
- */
-function displayEventTypeNames(object $pdo): array {
+// Update event type.
+function updateEventType(object $pdo, string $event_type, int $id): bool {
     try {
-        $query = 'SELECT * FROM eventTypes;';
-        $stmt = $pdo->prepare($query);
-        $stmt->execute();
+        $update_query = <<<'SQL'
+            UPDATE eventTypes 
+            SET eventType_name = :event_type 
+            WHERE eventType_id = :id;
+        SQL;
 
-        return $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } catch (Exception $e) {
-        throw new Exception('Fetch equipment query failed. Error: ' . $e->getMessage());
-    }
-}
-
-/**
- * Update a equipment name.
- * 
- * @param object $pdo The database connection.
- * @param int $id The equipment ID.
- * @param string $equipment_name The equipment name input.
- *
- * @return bool Returns true if the equipment name update is successful, otherwise false.
- * @throws Exception If there was an error querying the database.
- */
-function updateEventType(object $pdo, int $id, string $eventType_name): bool {
-    try {
-        $stmt = $pdo->prepare('UPDATE eventTypes SET eventType_name = :eventType_name WHERE eventType_id = :eventType_id;');
-        $stmt->bindParam(':eventType_name', $eventType_name, PDO::PARAM_STR);
-        $stmt->bindParam(':eventType_id', $id, PDO::PARAM_INT);
+        $stmt = $pdo->prepare($update_query);
+        $stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
         if ($stmt->execute()) {
             return true;
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Update equipment query failed. Error: ' . $e->getMessage());
+        throw new Exception('Update event type failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Delete the equipment name.
- *
- * @param object $pdo The database connection.
- * @param int $id The equipment ID.
- * 
- * @return string Returns true if the equipment is deleted successfully, otherwise false.
- * @throws Exception If there was an error querying the database.
- */
-function deleteEventTypeName(object $pdo, string $eventType_id): bool {
+// Fetch event types.
+function displayEventTypes(object $pdo): array {
     try {
-        $query = 'DELETE FROM eventTypes WHERE eventType_id = :eventType_id;';
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':eventType_id', $eventType_id, PDO::PARAM_INT);
+        $get_query = 'SELECT * FROM eventTypes;';
+
+        $stmt = $pdo->prepare($get_query);
+
+        if ($stmt->execute()) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch event types data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Delete event type.
+function deleteEventType(object $pdo, int $id): bool {
+    try {
+        $delete_query = 'DELETE FROM eventTypes WHERE eventType_id = :id;';
+
+        $stmt = $pdo->prepare($delete_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
@@ -91,19 +71,27 @@ function deleteEventTypeName(object $pdo, string $eventType_id): bool {
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Delete equipment query failed. Error: ' . $e->getMessage());
+        throw new Exception('Delete event type failed. Error: ' . $e->getMessage());
     }
 }
 
-/**
- * Delete the equipment name.
- *
- * @param object $pdo The database connection.
- * 
- * @return void.
- */
-function displayOptions(object $pdo): void {
-    foreach (displayEventTypeNames($pdo) as $eventType) {
-        echo '<option value=\'' . htmlspecialchars(ucfirst($eventType['eventType_name'])) . '\'>' . htmlspecialchars(ucfirst($eventType['eventType_name'])) . '</option>';
+// Display event type as option.
+function displayEventTypeOptions(object $pdo): void {
+    foreach (displayEventTypes($pdo) as $event_type) {
+        echo '<option value="' . htmlspecialchars(ucfirst($event_type['eventType_name'])) . '">' . htmlspecialchars(ucfirst($event_type['eventType_name'])) . '</option>';
     } 
+}
+
+// Displays an HTML table of event type information.
+function displayEventTypesTable(object $pdo): void {
+    foreach (displayEventTypes($pdo) as $event_type) {
+        echo '<tr>';
+            echo '<td><p class="small">' . htmlspecialchars(strval($event_type['eventType_id'])) . '</p></td>';
+            echo '<td><p class="small">' . htmlspecialchars($event_type['eventType_name']) . '</p></td>';
+            echo '<td>
+                <button class="btn btn-primary btn-sm editEvent_typebtn" data-id="' . $event_type['eventType_id'] . '" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                <button class="btn btn-danger btn-sm deleteEvent_typebtn" data-id="' . $event_type['eventType_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
+            </td>';
+        echo '</tr>';
+    }
 }

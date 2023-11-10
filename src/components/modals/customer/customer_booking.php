@@ -50,7 +50,7 @@
                                 <label class="h6" for="event_type">Event Type</label>
                                 <select name="event_type" class="form-select" id="event_type">
                                     <option value="">None</option>
-                                    <?php displayOptions($pdo) ?>
+                                    <?php displayEventTypeOptions($pdo) ?>
                                 </select>
                             </div>
                         </div>

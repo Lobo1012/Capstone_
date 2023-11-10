@@ -32,7 +32,7 @@
                     <!-- Phone Number -->
                     <div class="form-group">
                         <label class="h6" for="_phone_">Contact Number</label>
-                        <input type="text" name="contact" id="_phone_" class="form-control" placeholder="Enter Phone Number" maxlength="11">
+                        <input type="text" name="contact" id="_phone_" class="form-control" placeholder="Enter Phone Number">
                     </div>
                 </form>
             </div>

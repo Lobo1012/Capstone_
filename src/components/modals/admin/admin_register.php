@@ -8,13 +8,13 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/auth/admin/admin_register.php" id="register-form" method="post">
+                <form action="../components/core/auth/admin/admin_register.php" id="register-form" method="post" autocomplete="off">
                     <div class="row">
                         <!-- Username Input-->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="username">Username</label>
-                                <input type="text" class="form-control" name="register-username" id="username">
+                                <input type="text" class="form-control" name="register-username" id="username" required>
                             </div>
                         </div>
 
@@ -22,7 +22,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="email">Email</label>
-                                <input type="email" class="form-control" name="register-email" id="email">
+                                <input type="email" class="form-control" name="register-email" id="email" required>
                             </div>
                         </div>
                     </div>
@@ -30,13 +30,13 @@
                     <!-- Contact Number Input -->
                     <div class="mb-2">
                         <label class="h6" for="phone">Contact Number</label>
-                        <input type="number" class="form-control" name="register-phone" id="phone" maxlength="11">
+                        <input type="number" class="form-control" name="register-phone" id="phone" required>
                     </div>
 
                     <!-- Password Input -->
                     <div class="mb-2">
                         <label class="h6" for="password">Password</label>
-                        <input type="password" class="form-control" name="register-password" id="password">
+                        <input type="password" class="form-control" name="register-password" id="password" required>
                     </div>
                     <!-- Show Password Checkbox-->
                     <div class="row">

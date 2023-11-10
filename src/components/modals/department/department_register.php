@@ -8,14 +8,13 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/auth/department/department_register.php" id="register-form"
-                    method="post" autocomplete="on">
+                <form action="../components/core/auth/department/department_register.php" id="register-form" method="post" autocomplete="off">
                     <div class="row">
                         <!-- First name input -->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="firstname">Firstname</label>
-                                <input type="text" class="form-control" name="register-first-name" id="firstname">
+                                <input type="text" class="form-control" name="register-first-name" id="firstname" required>
                             </div>
                         </div>
 
@@ -23,7 +22,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="lastname">Lastname</label>
-                                <input type="text" class="form-control" name="register-last-name" id="lastname">
+                                <input type="text" class="form-control" name="register-last-name" id="lastname" required>
                             </div>
                         </div>
                     </div>
@@ -33,7 +32,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="phone">Contact Number</label>
-                                <input type="number" class="form-control" name="register-phone" id="phone" maxlength="11">
+                                <input type="number" class="form-control" name="register-phone" id="phone" required>
                             </div>
                         </div>
 
@@ -41,7 +40,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="email">Email</label>
-                                <input type="email" class="form-control" name="register-email" id="email">
+                                <input type="email" class="form-control" name="register-email" id="email" required>
                             </div>
                         </div>
                     </div>
@@ -49,14 +48,15 @@
                     <!-- Department Name input -->
                     <div class="mb-2">
                         <label class="h6" for="dept_name">Department Name</label>
-                        <input type="text" class="form-control" name="register-dept_name" id="dept_name">
+                        <input type="text" class="form-control" name="register-dept_name" id="dept_name" required>
                     </div>
 
                     <!-- Password input-->
                     <div class="mb-2">
                         <label class="h6" for="password">Password</label>
-                        <input type="password" class="form-control" name="register-password" id="password">
+                        <input type="password" class="form-control" name="register-password" id="password" required>
                     </div>
+                    
                     <!-- Show password input -->
                     <div class="row">
                         <div class="col-6 d-flex align-items-center">
