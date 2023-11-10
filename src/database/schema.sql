@@ -29,10 +29,22 @@ CREATE TABLE department_users (
   password VARCHAR(255) NOT NULL,
   department_name VARCHAR(255) NOT NULL,
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'department-head', 
-  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', 
+  status ENUM('active', 'inactive', 'pending', 'rejected') NOT NULL DEFAULT 'active', 
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   last_request DATETIME NULL
 );
+
+CREATE TABLE deptRequest_account (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  first_name VARCHAR(60) NOT NULL, 
+  last_name VARCHAR(60) NOT NULL, 
+  email VARCHAR(100) UNIQUE NOT NULL, 
+  phone VARCHAR(30) UNIQUE NOT NULL,
+  department_name VARCHAR(255) NOT NULL,
+  status ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 
 -- This table stores information about the department users who use the venue reservation system.
 CREATE TABLE approvers ( 
@@ -116,8 +128,9 @@ CREATE TABLE bookings (
   totalPaymentFee DECIMAL(10,2),
   paymentType ENUM('Cash', 'GCash', 'N/A') NOT NULL DEFAULT 'N/A',
   paymentStatus ENUM('Paid', 'Partially Paid', 'Unpaid', 'N/A') NOT NULL DEFAULT 'N/A',
-  status ENUM('pending', 'approved', 'rejected', 'cancelled','scheduled') NOT NULL DEFAULT 'pending',
-  transaction_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  status ENUM('pending','unscheduled','scheduled') NOT NULL DEFAULT 'pending',
+  payment_date TIMESTAMP NULL,
+  transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- This table stores information about the confirmed venue reservations.
@@ -133,7 +146,8 @@ CREATE TABLE schedule (
   event_ended DATETIME NOT NULL,
   bookedBy VARCHAR(100) NOT NULL,
   role ENUM('department-head', 'outsider-renter') NOT NULL,
-  transaction_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  status ENUM('unscheduled','scheduled') NOT NULL DEFAULT 'scheduled',
+  date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- This table stores information about the venues that are available for reservation.

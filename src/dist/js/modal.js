@@ -940,51 +940,45 @@ $(function() {
 
 // Modal Paid //
 $(function() {
-    
-    // Display Data //
-    $(document).on('click', '.displaySchedule', function(e) {
+
+    // Display Paid Data //
+    $(document).on('click', '.viewPaidbtn', function(e) {
         e.preventDefault();
-        $('#viewUnpaidbtn').modal('show');
+        $('#displaySchedule').modal('show');
         var id = $(this).data('id');
         getRow(id);
     });
+    
+    // Display Unpaid Data //
+    $(document).on('click', '.viewUnpaidbtn', function(e) {
+        e.preventDefault();
+        $('#displayUnschedule').modal('show');
+        var id = $(this).data('id');
+        getPaymentRow(id);
+    });
 
     // Get Payment Data //
-    function getRow(id) {
+    function getPaymentRow(id) {
         $.ajax({
             type: 'POST',
-            url: '',
+            url: '../components/core/admin/booking/customer/transaction_row.php',
             data: {
                 id: id
             },
             dataType: 'json',
             success: function(response) {
-            }
-        });
-    }
-});
-
-// Modal Paid //
-$(function() {
-    
-    // Display Data //
-    $(document).on('click', '.displayUnschedule', function(e) {
-        e.preventDefault();
-        $('#viewPaidbtn').modal('show');
-        var id = $(this).data('id');
-        getRow(id);
-    });
-
-    // Get Payment Data //
-    function getRow(id) {
-        $.ajax({
-            type: 'POST',
-            url: '',
-            data: {
-                id: id
-            },
-            dataType: 'json',
-            success: function(response) {
+                $('.id').val(response.booking_id);
+                $('#display_referenceID').text(response.booking_id);
+                $('#display_transactionDate').text(response.transaction_date);
+                $('#display_customerID').text(response.customer_id);
+                $('#display_eventName').text(response.event_name);
+                $('#display_venue').text(response.venue_name);
+                $('#display_venueDuration').text(response.event_duration);
+                $('#display_equipments').text(response.equipments);
+                $('#display_venueTotal').text('₱' + response.venueTotal_fee);
+                $('#display_equipmentTotal').text('₱' + response.totalEquipmentFee);
+                $('#display_status').text(response.paymentStatus);
+                $('#display_totalAmount').text('₱' + response.totalPaymentFee);
             }
         });
     }
