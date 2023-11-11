@@ -27,13 +27,13 @@
                 <ul class="nav nav-treeview">
                     <li class="nav-item">
                         <a href="customer_requests.php" class="nav-link">
-                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <i class="nav-icon bi bi-people-fill"></i>
                         <p class="ml-2 h6">Customers</p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="department_requests.php" class="nav-link">
-                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <i class="nav-icon bi bi-person-fill"></i>
                         <p class="ml-2 h6">Department</p>
                         </a>
                     </li>
@@ -43,13 +43,13 @@
                 <ul class="nav nav-treeview">
                     <li class="nav-item">
                         <a href="customer_approved_requests.php" class="nav-link">
-                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <i class="nav-icon bi bi-people-fill"></i>
                         <p class="ml-2 h6">Customers</p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="department_approved_requests.php" class="nav-link">
-                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <i class="nav-icon bi bi-person-fill"></i>
                         <p class="ml-2 h6">Department</p>
                         </a>
                     </li>
@@ -59,13 +59,13 @@
                 <ul class="nav nav-treeview">
                     <li class="nav-item">
                         <a href="customer_rejected_requests.php" class="nav-link">
-                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <i class="nav-icon bi bi-people-fill"></i>
                         <p class="ml-2 h6">Customers</p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="department_rejected_requests.php" class="nav-link">
-                        <i class="nav-icon bi bi-person-lines-fill"></i>
+                        <i class="nav-icon bi bi-person-fill"></i>
                         <p class="ml-2 h6">Department</p>
                         </a>
                     </li>

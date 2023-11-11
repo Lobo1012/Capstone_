@@ -147,10 +147,12 @@ function getAllDepartmentRequestsByApproveToken(object $pdo, string $approve_tok
 
 // Fetch booking.
 function displayBookings(object $pdo): array {
+    $role = "department-head";
     try {
-        $get_query = 'SELECT * FROM bookings;';
+        $get_query = 'SELECT * FROM schedule WHERE role = :role;';
 
         $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':role', $role, PDO::PARAM_STR);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     } catch (Exception $e) {
@@ -197,7 +199,7 @@ function getDepartmentRequestById(object $pdo, string $request_id): array {
 }
 
 // Display bookings.
-function displayUserBookings(object $pdo): void {
+function displayDepartmentBookings(object $pdo): void {
     try {
         // Iterates over the approval requests and displays them in a table.
         foreach(displayBookings($pdo) as $booking) {

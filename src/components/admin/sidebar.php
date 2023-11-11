@@ -53,6 +53,12 @@
               </a>
             </li>
             <li class="nav-item">
+              <a href="../admin/account-requests.php" class="nav-link">
+                <i class="nav-icon bi bi-person-exclamation"></i>
+                <p class="ml-2 h6">Account Requests</p>
+              </a>
+            </li>
+            <li class="nav-item">
               <a href="../admin/approver-account.php" class="nav-link">
                 <i class="nav-icon bi bi-person-check-fill"></i>
                 <p class="ml-2 h6">Approvers</p>

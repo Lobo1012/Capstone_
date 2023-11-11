@@ -3,7 +3,7 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Scheduled Booking List</h3>
+                <h3>Department Booking List</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -34,7 +34,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php displayBookingsTable($pdo); ?>
+                                <?php displayDepartmentBookings($pdo); ?>
                             </tbody>
                         </table>
                     </div>
