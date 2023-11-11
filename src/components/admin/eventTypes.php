@@ -1,3 +1,4 @@
+<!-- Event type header -->
 <section class="content-header">
     <div class="container-fluid">
         <div class="row mb-2">
@@ -15,7 +16,7 @@
     </div>
 </section>
 
-<!-- Main content -->
+<!-- Event type content -->
 <section class="content">
     <div class="container-fluid">
         <div class="row">
