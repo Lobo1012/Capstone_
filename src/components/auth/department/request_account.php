@@ -12,7 +12,7 @@
                     <div class="col">
                         <div class="mb-2">
                             <label class="h6" for="firstname">First Name</label>
-                            <input type="text" class="form-control" name="register-first-name" id="firstname">
+                            <input type="text" class="form-control" name="request-first-name" id="firstname">
                         </div>
                     </div>
                     
@@ -20,7 +20,7 @@
                     <div class="col">
                         <div class="mb-2">
                             <label class="h6" for="lastname">Last Name</label>
-                            <input type="text" class="form-control" name="register-last-name" id="lastname">
+                            <input type="text" class="form-control" name="request-last-name" id="lastname">
                         </div>
                     </div>
                 </div>
@@ -30,7 +30,7 @@
                         <!-- Contact input-->
                         <div class="mb-2">
                             <label class="h6" for="phone">Contact Number</label>
-                            <input type="number" class="form-control" name="register-phone" id="phone">
+                            <input type="number" class="form-control" name="request-phone" id="phone">
                         </div>
                     </div>
 
@@ -38,7 +38,7 @@
                         <!-- Email input -->
                         <div class="mb-2">
                             <label class="h6" for="email">Email</label>
-                            <input type="email" class="form-control" name="register-email" id="email">
+                            <input type="email" class="form-control" name="request-email" id="email">
                         </div>
                     </div>
                 </div>
@@ -46,7 +46,7 @@
                 <!-- Department name input -->
                 <div class="mb-2">
                     <label class="h6" for="dept_name">Department Name</label>
-                    <input type="text" class="form-control" name="register-dept_name" id="dept_name">
+                    <input type="text" class="form-control" name="request-dept_name" id="dept_name">
                 </div>
 
                 <!-- Password input -->
