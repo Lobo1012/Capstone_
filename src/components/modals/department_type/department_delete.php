@@ -1,11 +1,8 @@
 <!-- Delete Event type-->
-<<<<<<< Updated upstream
 <div class="modal fade" id="deleteDepartmentmodal" tabindex="-1" role="dialog" aria-labelledby="DeleteeventType" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
-=======
 <div class="modal fade" id="deleteDepartmentmodal" tabindex="-1" role="dialog" aria-labelledby="deleteDepartment" aria-hidden="true">
     <div class="modal-dialog" role="document">
->>>>>>> Stashed changes
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="deleteDepartment"><b>Delete Department</b></h4>
