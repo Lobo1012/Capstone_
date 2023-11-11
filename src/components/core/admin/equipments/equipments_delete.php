@@ -7,7 +7,7 @@ require_once __DIR__ . '/equipments.php';
 
 // Delete equipment handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id = $_POST['delete-id'];
+    $id = (int)$_POST['delete-id'];
 
     try {
         // Delete the equipment name.

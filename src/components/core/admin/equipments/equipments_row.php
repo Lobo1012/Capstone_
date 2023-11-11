@@ -4,28 +4,12 @@ require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/equipments.php';
 
+// Check if a venue id is provided via POST request.
 if (isset($_POST['id'])) {
-    $id = $_POST['id'];
+    $id = (int)$_POST['id'];
 
-    try {
-        $query = 'SELECT * FROM equipments WHERE equipment_id = :equipment_id;';
-        $stmt = $pdo->prepare($query);
-        $stmt->bindParam(':equipment_id', $id, PDO::PARAM_INT);
-        $stmt->execute();
-
-        $row = $stmt->fetch();
-
-        if (!$row) {
-            throw new Exception('Equipment not found.');
-        }
-
-        echo json_encode($row);
-    } catch (Exception $e) {
-        echo json_encode([
-            'error' => $e->getMessage()
-        ]);
-    }
-
-    // Close the database connection.
-    $pdo = null;
+    echo getEquipmentRow($pdo, $id);
 }
+
+// Close the database connection.
+$pdo = null;

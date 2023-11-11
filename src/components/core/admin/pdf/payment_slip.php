@@ -1,0 +1,102 @@
+<?php
+require_once __DIR__ . '/../../functions/session.php';
+require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../../../database/conn.php';
+
+require_once('../../../../../vendor/tcpdf/tcpdf.php');
+
+if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["request_id"])){
+
+    // $pdo = connect();
+
+    $booking_id = $_GET['booking_id'];
+    $customer_id = $_GET['customer_id'];
+    $request_id = $_GET['request_id'];
+
+    $sql = "SELECT bookings.*, customers.first_name, customers.last_name, customers.email, customers.phone, customers.address, customer_requests.*
+            FROM bookings
+            INNER JOIN customers ON bookings.customer_id = customers.customer_id
+            INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id
+            WHERE bookings.booking_id = :booking_id and bookings.customer_id = :customer_id and bookings.customerRequest_id= :request_id";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':booking_id', $booking_id);
+    $stmt->bindParam(':customer_id', $customer_id);
+    $stmt->bindParam(':request_id', $request_id);
+    $stmt->execute();
+
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if (!$row) {
+        redirect('../../../../../src/customer/booking.php');
+    }
+
+    $pdf = new TCPDF('P', PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
+
+    $pdf->SetCreator(PDF_CREATOR);
+    $pdf->SetTitle('Payment Slip');
+
+    $pdf->AddPage();
+
+    $pdf->SetFont('helvetica', '', 11);
+
+    // $pdf->Image('../../../../assets/image/evsu-2.png', 15, 5, 30, '', 'PNG', '', '', false, 300, '', false);
+    $currentDate = date("Y-m-d H:i:s"); // Get the current date and time
+    $pdf->Cell(0, 10, 'Date: ' . $currentDate, 0, 1, 'R'); // Display the current date
+
+
+    $pdf->Cell(0, 10, 'Venue Reservation Payment Slip', 0, 1, 'C');
+
+    $pdf->Cell(35, 10, 'Customer Name:', 1, 0);
+    $pdf->Cell(60, 10, $row['first_name'] . ' ' . $row['last_name'], 1, 0);
+
+    $pdf->Cell(40, 10, 'Email:', 1, 0);
+    $pdf->Cell(55, 10, $row['email'], 1, 1);
+
+    $pdf->Cell(35, 10, 'Phone Number:', 1, 0);
+    $pdf->Cell(60, 10, $row['phone'], 1, 0);
+
+    $pdf->Cell(40, 10, 'Address:', 1, 0);
+    $pdf->Cell(55, 10, $row['address'], 1, 1);
+
+    $pdf->Cell(0, 10, 'Booking ID:' . ' ' . $row['booking_id'], 1, 1, 'C');
+
+    $pdf->Cell(35, 10, 'Event Name:', 1, 0);
+    $pdf->Cell(60, 10, $row['event_name'], 1, 0);
+
+    $pdf->Cell(40, 10, 'Event Duration:', 1, 0);
+    $pdf->Cell(55, 10, $row['event_duration'] . ' ' . "Hr/s", 1, 1);
+
+    $pdf->Cell(35, 10, 'Venue Name:', 1, 0);
+    $pdf->Cell(60, 10, $row['venue_name'], 1, 0);
+
+    $pdf->Cell(40, 10, 'Transaction Date:', 1, 0);
+    $pdf->Cell(55, 10, $row['transaction_date'], 1, 1);
+    
+    $pdf->Cell(35, 10, 'Payment Status:', 1, 0);
+    $pdf->Cell(60, 10, $row['paymentStatus'], 1, 0);
+
+    $pdf->Cell(40, 10, 'Payment Type:', 1, 0);
+    $pdf->Cell(55, 10, $row['paymentType'], 1, 1);
+
+    
+    $pdf->Cell(35, 10, 'Equipments:', 1, 0);
+    $pdf->Cell(155, 10, $row['equipments'], 1, 1);
+
+    $pdf->Cell(35, 10, '', 0, 0);
+    $pdf->Cell(155, 10, '', 0, 1);
+
+    $pdf->Cell(50, 10, 'Total Venue Fee:', 0, 0);
+    $pdf->Cell(100, 10, 'PHP' . ' ' .  number_format($row['venueTotal_fee'], 2), 0, 1);
+
+    $pdf->Cell(50, 10, 'Total Equipment Fee:', 0, 0);
+    $pdf->Cell(100, 10, 'PHP' . ' ' .  number_format($row['totalEquipmentFee'], 2), 0, 1);
+
+    $pdf->Cell(50, 10, 'Total Payment:', 0, 0);
+    $pdf->Cell(50, 10, 'PHP' . ' ' .  number_format($row['totalPaymentFee'], 2), 1, 0);
+
+    $pdf->Output('payment_slip_' . $row['booking_id'] . '.pdf', 'I');
+    exit;  // Ensure no further output after download
+
+}
+?>

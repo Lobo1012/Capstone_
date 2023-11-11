@@ -32,13 +32,13 @@
                     <!-- Phone number input -->
                     <div class="form-group">
                         <label for="phone">Contact Number</label>
-                        <input type="text" name="contact" id="phone" maxlength="11" class="form-control" placeholder="Enter Phone Number">
+                        <input type="text" name="contact" id="phone" class="form-control" placeholder="Enter Phone Number">
                     </div>
 
                     <!-- Address input -->
                     <div class="form-group">
                         <label class="h6" for="address">Address</label>
-                        <input type="text" name="address" id="address" maxlength="11" class="form-control" placeholder="Enter Address">
+                        <input type="text" name="address" id="address" class="form-control" placeholder="Enter Address">
                     </div>
                 </form>
             </div>

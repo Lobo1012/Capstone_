@@ -42,7 +42,7 @@
                                 <label class="h6" for="event_type">Event Type</label>
                                 <select name="event_type" class="form-select" id="event_type" required>
                                     <option value="">None</option>
-                                    <?php displayOptions($pdo) ?>
+                                    <?= displayEventTypeOptions($pdo) ?>
                                 </select>
                             </div>
                         </div>
@@ -53,7 +53,7 @@
                                 <label class="h6" for="request_venue">Select Venue</label>
                                 <select name="venue_name" class="form-select" id="request_venue" required>
                                     <option value="">None</option>
-                                    <?php displayVenueOptions($pdo) ?>
+                                    <?= displayVenueOptions($pdo) ?>
                                 </select>
                             </div>
                         </div>
@@ -78,7 +78,7 @@
                     <div class="form-group">
                         <label class="h6" for="equipments">Select Equipments</label>
                             <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments">
-                                <?php displayEquipmentOptions($pdo) ?>
+                                <?= displayEquipmentOptions($pdo) ?>
                             </select>
                     </div>
 

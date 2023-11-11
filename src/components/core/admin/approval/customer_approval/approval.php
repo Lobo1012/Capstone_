@@ -326,7 +326,7 @@ function getVenuePriceByName(object $pdo, string $venue_name): string {
     $stmt = $pdo->prepare($get_query);
     $stmt->bindParam(':venue_name', $venue_name);
     $stmt->execute();
-    $venue_row = $stmt->fetch();
+    $venue_row = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($venue_row) {
         return $venue_row['price'];
@@ -374,7 +374,7 @@ function getCustomerApprovalRow(object $pdo, int $id): string {
         $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
-        $row = $stmt->fetch();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
             return json_encode($row);

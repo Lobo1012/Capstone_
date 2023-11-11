@@ -29,10 +29,22 @@ CREATE TABLE department_users (
   password VARCHAR(255) NOT NULL,
   department_name VARCHAR(255) NOT NULL,
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'department-head', 
-  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active', 
+  status ENUM('active', 'inactive', 'pending', 'rejected') NOT NULL DEFAULT 'active', 
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   last_request DATETIME NULL
 );
+
+CREATE TABLE deptRequest_account (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  first_name VARCHAR(60) NOT NULL, 
+  last_name VARCHAR(60) NOT NULL, 
+  email VARCHAR(100) UNIQUE NOT NULL, 
+  phone VARCHAR(30) UNIQUE NOT NULL,
+  department_name VARCHAR(255) NOT NULL,
+  status ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 
 -- This table stores information about the department users who use the venue reservation system.
 CREATE TABLE approvers ( 
@@ -116,8 +128,9 @@ CREATE TABLE bookings (
   totalPaymentFee DECIMAL(10,2),
   paymentType ENUM('Cash', 'GCash', 'N/A') NOT NULL DEFAULT 'N/A',
   paymentStatus ENUM('Paid', 'Partially Paid', 'Unpaid', 'N/A') NOT NULL DEFAULT 'N/A',
-  status ENUM('pending', 'approved', 'rejected', 'cancelled','scheduled') NOT NULL DEFAULT 'pending',
-  transaction_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  status ENUM('pending','unscheduled','scheduled') NOT NULL DEFAULT 'pending',
+  payment_date TIMESTAMP NULL,
+  transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- This table stores information about the confirmed venue reservations.
@@ -133,7 +146,8 @@ CREATE TABLE schedule (
   event_ended DATETIME NOT NULL,
   bookedBy VARCHAR(100) NOT NULL,
   role ENUM('department-head', 'outsider-renter') NOT NULL,
-  transaction_date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  status ENUM('unscheduled','scheduled') NOT NULL DEFAULT 'scheduled',
+  date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 -- This table stores information about the venues that are available for reservation.
@@ -141,6 +155,7 @@ CREATE TABLE venues (
   venue_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   venue_name VARCHAR(100) UNIQUE NOT NULL,
   price DECIMAL(10,2),
+  photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -173,6 +188,18 @@ CREATE TABLE archive_bookings (
   role ENUM('department-head', 'outsider-renter') NOT NULL,
   archived_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+-- System page info
+CREATE TABLE page (
+  page_id int AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  brand VARCHAR(50) NOT NULL,
+  title VARCHAR(50) NOT NULL,
+  hero VARCHAR(100) NOT NULL,
+  about VARCHAR(255) NOT NULL,
+  photo VARCHAR(255) NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
 -- Table Foreign Keys
 
 ALTER TABLE `customer_requests`
@@ -203,9 +230,14 @@ ALTER TABLE `schedule`
 ADD CONSTRAINT FK_BookingID
 FOREIGN KEY (`booking_id`) REFERENCES `bookings`(`booking_id`);
 
--- Admin Account --
+-- [ Admin Account ] --
 -- Username: admin
 -- Password: Admin@1234
 
-INSERT INTO `admin` (`admin_id`, `username`, `email`, `phone`, `password`, `created_at`) VALUES
-(1, 'admin', 'adminemail@gmail.com', '09596959669', '$2y$12$6rXLZAVlHFA73vnWh380DeM5yeUnn7u1aOnqLkzwmg0XkaYHiJmmi', '2023-09-28 12:22:51');
+-- Insert admin default account
+INSERT INTO `admin` (`admin_id`, `username`, `email`, `phone`, `password`, `created_at`) 
+VALUES (1, 'admin', 'adminemail@evsu.edu.ph', '09596959669', '$2y$12$6rXLZAVlHFA73vnWh380DeM5yeUnn7u1aOnqLkzwmg0XkaYHiJmmi', '2023-09-28 12:22:51');
+
+-- Insert page default data.
+INSERT INTO `page` (`page_id`, `brand`, `title`, `hero`, `about`, `photo`, `updated_at`)
+VALUES (1, 'EVRS', 'Book a Venue and Schedule efficiently', 'We are making landing page to make user friendly with good UX, This is test landing page only.', 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reiciendis ex doloribus placeat libero excepturi ad quas delectus suscipit iure quasi.', 'N/A', '2023-09-28 12:22:51');

@@ -118,7 +118,7 @@ function checkIfDataChanged(object $pdo, string $firstname, string $lastname, st
             $current_department['phone'] === $phone &&
             $current_department['phone'] === $dept_name
         ) {
-            return 'No changes were made to Department account ID number "' . $dept_id . '".';
+            return 'No changes made to department ID ' . $dept_id . '.';
         }
         return '';
     } catch (Exception $e) {

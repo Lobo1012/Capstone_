@@ -8,11 +8,11 @@ require_once __DIR__ . '/profile.php';
 
 // Admin profile update handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = (int)$_POST['id'];
     $username = $_POST['username'];
     $email = $_POST['email'];
     $phone = $_POST['phone'];
     $photo = $_FILES['photo'];
-    $id = $_POST['id'];
 
     // Validate update inputs
     $error = adminProfileValidator($pdo, $username, $email, $phone, $photo, $id);
@@ -24,9 +24,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = adminProfileUpdate($pdo, $username, $email, $phone, $photo, $id);
     
         if ($success === true) {
-            redirectWithMessage('data_success', 'Admin profile ID "' . $id . '" update successfully!', '../../../../admin/home.php');
+            redirectWithMessage('data_success', 'Admin updated successfully!', '../../../../admin/home.php');
         } else {
-            redirectWithMessage('data_error', 'Admin profile ID "' . $id . '"  update failed.', '../../../../admin/home.php');
+            redirectWithMessage('data_error', 'Admin update failed.', '../../../../admin/home.php');
         }
     }
 }

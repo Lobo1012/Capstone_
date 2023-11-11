@@ -2,7 +2,7 @@
 <div class="register-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center">
-            <h3 class="text-gray-900 mt-4"><strong>Create</strong> Account</h3>
+            <h3 class="text-gray-900 mt-4">Create Account</h3>
         </div>
 
         <div class="card-body rounded-lg">
@@ -12,7 +12,7 @@
                     <div class="col">
                         <div class="mb-2">
                             <label class="h6" for="firstname">First Name</label>
-                            <input type="text" class="form-control" name="register-first-name" id="firstname">
+                            <input type="text" class="form-control" name="register-first-name" id="firstname" required>
                         </div>
                     </div>
 
@@ -20,7 +20,7 @@
                     <div class="col">
                         <div class="mb-2">
                             <label class="h6" for="lastname">Last Name</label>
-                            <input type="text" class="form-control" name="register-last-name" id="lastname">
+                            <input type="text" class="form-control" name="register-last-name" id="lastname" required>
                         </div>
                     </div>
                 </div>
@@ -28,25 +28,27 @@
                 <!-- Email input -->
                 <div class="mb-2">
                     <label class="h6" for="email">Email</label>
-                    <input type="email" class="form-control" name="register-email" id="email">
+                    <input type="email" class="form-control" name="register-email" id="email" required>
                 </div>
 
                 <!-- Phone input -->
                 <div class="mb-2">
                     <label class="h6" for="phone">Contact Number</label>
-                    <input type="number" class="form-control" name="register-phone" id="phone" maxlength="11">
+                    <input type="number" class="form-control" name="register-phone" id="phone" required>
                 </div>
 
                 <!-- Address input -->
                 <div class="mb-2">
                     <label class="h6" for="address">Address</label>
-                    <input type="text" class="form-control" name="register-address" id="address">
+                    <input type="text" class="form-control" name="register-address" id="address" required>
                 </div>
 
+                <!-- Password input -->
                 <div class="mb-2">
                     <label class="h6" for="password">Password</label>
-                    <input type="password" class="form-control" name="register-password" id="password">
+                    <input type="password" class="form-control" name="register-password" id="password" required>
                 </div>
+
                 <!-- Show password checkbox-->
                 <div class="row">
                     <div class="col-6 d-flex align-items-center">
@@ -66,7 +68,7 @@
             <hr>
 
             <!-- Login link -->
-            <h6 class="text-center small">Already have an account?<a href="../customer/index.php"> Login!</a></h6>
+            <h6 class="text-center small">Already have an account?<a href="../customer/index.php"> Login.</a></h6>
         </div>
     </div>
 </div>

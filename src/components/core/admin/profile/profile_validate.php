@@ -11,7 +11,9 @@ function adminProfileValidator(
     array $photo,
     int $id
 ): string {
-    if ($error = validateUsername($username)) {
+    if ($error = validateAdminNoChanges($pdo, $username, $email, $phone, $photo, $id)) {
+        return $error;
+    } elseif ($error = validateUsername($username)) {
         return $error;
     } elseif ($error = validateAdminEmail($pdo, $email, $id)) {
         return $error;
@@ -34,7 +36,9 @@ function customerProfileValidator(
     array $photo,
     int $id
 ): string {
-    if ($error = validateFullName($firstname, $lastname)) {
+    if ($error = validateCustomerNoChanges($pdo, $firstname, $lastname, $email, $phone, $address, $photo, $id)) {
+        return $error;
+    } elseif ($error = validateFullName($firstname, $lastname)) {
         return $error;
     } elseif ($error = validateCustomerEmail($pdo, $email, $id)) {
         return $error;
@@ -59,7 +63,9 @@ function departmentProfileValidator(
     array $photo,
     int $id
 ): string {
-    if ($error = validateFullName($firstname, $lastname)) {
+    if ($error = validateDepartmentNoChanges($pdo, $firstname, $lastname, $email, $phone, $department, $photo, $id)) {
+        return $error;
+    } elseif ($error = validateFullName($firstname, $lastname)) {
         return $error;
     } elseif ($error = validateDepartmentEmail($pdo, $email, $id)) {
         return $error;
@@ -83,7 +89,9 @@ function approverProfileValidator(
     array $photo,
     int $id
 ): string {
-    if ($error = validateFullName($firstname, $lastname)) {
+    if ($error = validateApproverNoChanges($pdo, $firstname, $lastname, $email, $phone, $photo, $id)) {
+        return $error;
+    } elseif ($error = validateFullName($firstname, $lastname)) {
         return $error;
     } elseif ($error = validateApproverEmail($pdo, $email, $id)) {
         return $error;
@@ -358,4 +366,138 @@ function validatePhoto(array $photo): string {
         return 'Image is too large. Maximum 1MB.';
     }
     return '';
+}
+
+// Validate admin profile input changes.
+function validateAdminNoChanges(
+    object $pdo,
+    string $username,
+    string $email,
+    string $phone,
+    array $photo,
+    int $id
+): string {
+    try {
+        $get_query = 'SELECT * FROM admin WHERE admin_id = :id;';
+        
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT );
+        $stmt->execute();
+        $admin = $stmt->fetch();
+
+        if (
+            $admin['username'] === $username &&
+            $admin['email'] === $email &&
+            $admin['phone'] === $phone &&
+            empty($photo['name'])
+        ) {
+            return 'No changes were made.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate admin data changes failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Validate customer profile input changes.
+function validateCustomerNoChanges(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone,
+    string $address,
+    array $photo,
+    int $id
+): string {
+    try {
+        $get_query = 'SELECT * FROM customers WHERE customer_id = :id;';
+        
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT );
+        $stmt->execute();
+        $customer = $stmt->fetch();
+
+        if (
+            $customer['first_name'] === $firstname &&
+            $customer['last_name'] === $lastname &&
+            $customer['email'] === $email &&
+            $customer['phone'] === $phone &&
+            $customer['address'] === $address &&
+            empty($photo['name'])
+        ) {
+            return 'No changes were made.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate customer data changes failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Validate department profile input changes.
+function validateDepartmentNoChanges(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone,
+    string $department,
+    array $photo,
+    int $id
+): string {
+    try {
+        $get_query = 'SELECT * FROM department_users WHERE department_id = :id;';
+        
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT );
+        $stmt->execute();
+        $dept_user = $stmt->fetch();
+
+        if (
+            $dept_user['first_name'] === $firstname &&
+            $dept_user['last_name'] === $lastname &&
+            $dept_user['email'] === $email &&
+            $dept_user['phone'] === $phone &&
+            $dept_user['department_name'] === $department &&
+            empty($photo['name'])
+        ) {
+            return 'No changes were made.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate department data changes failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Validate approver profile input changes.
+function validateApproverNoChanges(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone,
+    array $photo,
+    int $id
+): string {
+    try {
+        $get_query = 'SELECT * FROM approvers WHERE approver_id = :id;';
+        
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT );
+        $stmt->execute();
+        $approver = $stmt->fetch();
+
+        if (
+            $approver['first_name'] === $firstname &&
+            $approver['last_name'] === $lastname &&
+            $approver['email'] === $email &&
+            $approver['phone'] === $phone &&
+            empty($photo['name'])
+        ) {
+            return 'No changes were made.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate approver data changes failed. Error: ' . $e->getMessage());
+    }
 }

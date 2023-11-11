@@ -8,11 +8,9 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/venue/venue_delete.php" id="venue_delete" method="POST">
-                    <!-- Hidden Id -->
                     <input type="hidden" name="delete-id" class="id">
                 </form>
-
-                <h5 class="bold description">Are you sure you want to delete <span id="venue_name_"></span>?</h5>
+                <h5 class="bold description">Are you sure you want to delete this venue?</h5>
             </div>
             
             <div class="modal-footer">

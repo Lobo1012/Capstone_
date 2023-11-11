@@ -40,7 +40,7 @@
         <!-- Menu Footer-->
         <div class="modal-footer d-flex justify-content-center">
           <div class="btn-group-vertical">
-              <button type="button" class="btn btn-default btn-sm my-1 admin" data-id="<?= $_SESSION['admin_id'] ?>">Update</button>
+              <button type="button" class="btn btn-default btn-sm my-1 admin" data-id="<?= $_SESSION['admin_id'] ?>">Edit</button>
               <a href=""><button type="button" class="btn btn-default btn-sm my-1">Change Password</button></a>
               <button type="button" class="btn btn-danger btn-sm my-4 logout">Logout</button>
           </div>

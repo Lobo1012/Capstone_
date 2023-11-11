@@ -26,27 +26,17 @@
                         <button type="button" class="btn btn-primary btn-sm" id="addEquipmentBtn"><i class="bi bi-plus-lg"></i> Add Equipment</button>
                     </div>
                     <div class="card-body">
-                        <table class="table">
+                        <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th><h6>ID</h6></th>
+                                    <th><h6>Id</h6></th>
                                     <th><h6>Equipment</h6></th>
                                     <th><h6>Price</h6></th>
                                     <th><h6>Actions</h6></th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (displayEquipmentNames($pdo) as $equipment): ?>
-                                    <tr>
-                                        <td><p class="small"><?= htmlspecialchars($equipment['equipment_id']) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($equipment['name']) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($equipment['price']) ?></p></td>
-                                        <td>
-                                            <button class="btn btn-primary btn-sm editEquipmentbtn" data-id="<?= $equipment['equipment_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm deleteEquipmentbtn" data-id="<?= $equipment['equipment_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
+                                <?= displayEquipmentsTable($pdo) ?>
                             </tbody>
                         </table>
                     </div>

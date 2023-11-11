@@ -101,7 +101,7 @@ function checkIfDataChanged(object $pdo, string $username, string $email, string
             $current_admin['email'] === $email &&
             $current_admin['phone'] === $phone
         ) {
-            return 'No changes were made to Admin ID number "' . $admin_id . '".';
+            return 'No changes made to admin ID ' . $admin_id . '.';
         }
         return '';
     } catch (Exception $e) {

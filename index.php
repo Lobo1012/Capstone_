@@ -1,3 +1,8 @@
+<?php
+  require_once __DIR__ . "/src/components/core/admin/page/page.php";
+  require_once __DIR__ . "/src/components/core/admin/page/page_fetch_data.php";
+?>
+
 <!doctype html>
 <html lang="en" class="dark">
 
@@ -19,9 +24,15 @@
   <header class="w-full bg-white dark:bg-gray-900">
     <nav class="lg:px-6 py-2.5">
       <div class="px-4 flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
-        <a href="#home" class="flex items-center">
-          <img src="src/assets/image/evsu-2.png" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
-          <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">EVRS</span>
+        <a href="/" class="flex items-center">
+          <!-- Logo display -->
+          <?php if ($page_photo !== 'N/A'): ?>
+            <img src="./src/uploads/page/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
+          <?php else: ?>
+            <img src="./src/assets/image/4.png" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
+          <?php endif; ?>
+          <!-- Brand name display -->
+          <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white"><?= htmlspecialchars($page_brand) ?></span>
         </a>
         <div class="flex items-center lg:order-2">
           <!-- Dark and Light toggle -->
@@ -42,12 +53,14 @@
             </svg>
             <span class="sr-only">Toggle dark mode</span>
           </button>
-          <button type="button" class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 shadow-lg shadow-blue-500/50 dark:shadow-lg dark:shadow-blue-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 ml-1">
-            Sign in
-          <svg class="w-3.5 h-3.5 ml-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
-          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
-          </svg>
-          </button>
+          <a href="./src/customer/index.php">
+            <button type="button" class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 shadow-lg shadow-blue-500/50 dark:shadow-lg dark:shadow-blue-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 ml-1">
+              Sign in
+              <svg class="w-3.5 h-3.5 ml-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+              </svg>
+            </button>
+          </a>
 
           <button data-collapse-toggle="mobile-menu-2" type="button"
             class="inline-flex items-center p-2 ml-1 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none dark:text-gray-400 dark:hover:bg-gray-700"
@@ -73,16 +86,19 @@
                 aria-current="page">Home</a>
             </li>
             <li>
-              <a href="src/department/index.php"
-                class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">About</a>
+              <a href="src/department/index.php" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">
+                About
+              </a>
             </li>
             <li>
-              <a href="#"
-                class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Features</a>
+              <a href="#" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">
+                Features
+              </a>
             </li>
             <li>
-              <a href="#"
-                class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">Events</a>
+              <a href="#" class="block py-2 pr-4 pl-3 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-primary-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">
+                Events
+              </a>
             </li>
           </ul>
         </div>
@@ -102,9 +118,13 @@
           </svg>
         </a>
         <h1 class="mb-4 text-4xl font-bold tracking-tight text-gray-900 lg:font-extrabold lg:text-6xl lg:leading-none dark:text-white lg:text-center xl:px-36 lg:mb-7">
-          Book a Venue and Schedule efficiently</h1>
-        <p class="mb-10 text-lg font-normal text-gray-500 dark:text-gray-400 lg:text-center lg:text-xl xl:px-60">We are
-          making landing page to make user friendly with good UX, This is test landing page only</p>
+          <!-- Title display -->
+          <?= htmlspecialchars($page_title) ?>
+        </h1>
+        <p class="mb-10 text-lg font-normal text-gray-500 dark:text-gray-400 lg:text-center lg:text-xl xl:px-60">
+          <!-- Hero display -->
+          <?= htmlspecialchars($page_hero) ?>
+        </p>
         <div class="flex flex-col mb-8 md:flex-row lg:justify-center">
           <a href="src/customer/index.php" class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 shadow-lg shadow-blue-500/50 dark:shadow-lg dark:shadow-blue-800/80 font-medium rounded-lg text-base px-6 py-2.5 text-center md:mr-5 mb-3 md:mb-0 inline-flex items-center justify-center">Book Now 
             <svg class="w-3.5 h-3.5 ml-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
@@ -122,17 +142,10 @@
       <div class="gap-16 items-center py-8 px-4 mx-auto max-w-screen-xl lg:grid lg:grid-cols-2 lg:py-16 lg:px-6">
         <div class="font-normal text-gray-500 sm:text-lg dark:text-gray-400">
           <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">About Us</h2>
-          <p class="mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer tempor risus efficitur
-            tincidunt fermentum. Sed et ante sit amet urna ultrices semper eu vel turpis. Fusce dictum nec felis non
-            venenatis. Praesent euismod malesuada est, sit amet finibus diam pharetra porta. Sed hendrerit lacus
-            malesuada
-            augue fringilla convallis. Vestibulum rhoncus nibh sem, vitae ornare mauris tincidunt eget.</p>
-          <p>Phasellus tincidunt tempus consequat. Sed egestas id erat at vulputate. Donec condimentum turpis tortor,
-            dignissim condimentum erat malesuada eget. Fusce fringilla, leo vitae hendrerit sodales, massa arcu
-            tincidunt
-            leo, eget blandit quam purus quis lacus. Maecenas viverra purus ut ex semper semper. Pellentesque rutrum
-            nibh
-            a diam vulputate, eu volutpat lacus ultrices</p>
+          <p class="mb-4">
+            <!-- About display -->
+            <?= htmlspecialchars($page_about) ?>
+          </p>
         </div>
         <div class="grid grid-cols-2 gap-4 mt-8">
           <img class="w-full rounded-lg shadow-xl dark:shadow-gray-800" src="src/assets/image/Sana.jpg" alt="Chae">
@@ -230,10 +243,11 @@
               <a href="#" class="mr-4 hover:underline md:mr-6">Contact</a>
           </li>
       </ul>
-      <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">© 2023 <a href="#" class="hover:underline">Evsu</a>. All Rights Reserved.</span>
+      <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">
+        Copyright <?= date('Y') ?> <a href="#" class="hover:underline">EVSU Venue Reservation</a>. All rights reserved.
+      </span>
   </div>
 </footer>
-
 
   <!-- Flowbite -->
   <script src="src/dist/js/toggle_theme.js"></script>

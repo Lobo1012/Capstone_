@@ -116,7 +116,7 @@ function checkIfDataChanged(object $pdo, string $firstname, string $lastname, st
             $current_customer['phone'] === $phone &&
             $current_customer['address'] === $address
         ) {
-            return 'No changes were made to Custmer ID number "' . $customer_id . '".';
+            return 'No changes made to customer ID ' . $customer_id . '.';
         } else {
             return '';
         }

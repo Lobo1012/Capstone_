@@ -9,6 +9,8 @@ require_once __DIR__ . "/../components/core/admin/approval/department_approval/a
 require_once __DIR__ . "/../components/core/admin/venue/venue.php";
 require_once __DIR__ . "/../components/core/admin/eventTypes/eventTypes.php";
 require_once __DIR__ . "/../components/core/admin/equipments/equipments.php";
+require_once __DIR__ . "/../components/core/admin/page/page.php";
+require_once __DIR__ . "/../components/core/admin/page/page_fetch_data.php";
 require_once __DIR__ . "/../components/core/admin/profile/profile.php";
 require_once __DIR__ . "/../components/core/admin/profile/department_fetch_data.php";
 require_once __DIR__ . "/../components/department/header.php";

@@ -8,12 +8,12 @@ require_once __DIR__ . '/profile.php';
 
 // Approver profile update handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = (int)$_POST['id'];
     $firstname = $_POST['firstname'];
     $lastname = $_POST['lastname'];
     $email = $_POST['email'];
     $phone = $_POST['phone'];
     $photo = $_FILES['photo'];
-    $id = $_POST['id'];
 
     // Validate update inputs
     $error = approverProfileValidator($pdo, $firstname, $lastname, $email, $phone, $photo, $id);
@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = approverProfileUpdate($pdo, $firstname, $lastname, $email, $phone, $photo, $id);
     
         if ($success === true) {
-            redirectWithMessage('data_success', 'Profile update successfully!', '../../../../approver/home.php');
+            redirectWithMessage('data_success', 'Profile updated successfully!', '../../../../approver/home.php');
         } else {
             redirectWithMessage('data_error', 'Profile update failed.', '../../../../approver/home.php');
         }

@@ -8,17 +8,15 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/eventTypes/eventTypes_delete.php" id="eventType_delete" method="POST">
-                    <!-- Hidden Id -->
                     <input type="hidden" name="delete_id" class="id">
                 </form>
-
-                <h5 class="bold description">Do you want to delete this Event type?</h5>
+                <h5 class="bold description">Are you sure you want to delete this event type?</h5>
             </div>
             
             <div class="modal-footer">
-                <!-- Close button -->
+                <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
-                <!-- Delete button -->
+                <!-- Yes button -->
                 <button name="deleteeventType" class="btn btn-danger btn-sm" form="eventType_delete">Delete</button>
             </div>
         </div>

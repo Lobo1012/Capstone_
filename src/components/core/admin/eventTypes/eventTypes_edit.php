@@ -6,34 +6,25 @@ require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/eventTypes_validate.php';
 require_once __DIR__ . '/eventTypes.php';
 
-
+// Edit event type handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = $_POST['eventType_id'];
-    $eventType = $_POST['eventType'];
+    $event_type = $_POST['eventType'];
     
-    // Validate equipment input and check for editequipment errors.
-    $error = eventTypeValidate($pdo, $id, $eventType);
+    $error = eventTypeEditValidator($pdo, $event_type, $id);
 
     if ($error > 0) {
-        // Redirect to the equipment page with an error message.
-        redirectWithMessage('data_error', strval($error), '../../../../admin/eventTypes.php');
-                
+        redirectWithMessage('data_error', strval($error), '../../../../admin/eventTypes.php');    
     } else {
-        try {
-            // Attempt to update the equipment name if validation passes.
-            $success = updateEventType($pdo, $id, $eventType);
+        $success = updateEventType($pdo, $event_type, $id);
 
-            if ($success === true) {
-                // Redirect to the manage equipment page after successful edit the equipment.
-                redirectWithMessage('data_success', ' Event Type ID "' . $id . '" updated successfully!', '../../../../admin/eventTypes.php');
-                
-            }
-        } catch(Exception $e) {
-            // throw and error message if editEquipment fails.
-            throw new Exception('Update equipment failed. Error: ' . $e->getMessage());
+        if ($success === true) {
+            redirectWithMessage('data_success', 'Event type ID ' . $id . ' updated successfully!', '../../../../admin/eventTypes.php');
+        } else {
+            redirectWithMessage('data_error', 'Event type ID ' . $id . ' update failed!', '../../../../admin/eventTypes.php');
         }
     }
-
-    // Close the database connection.
-    $pdo = null;
 }
+
+// Close the database connection.
+$pdo = null;
