@@ -37,7 +37,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php displayAdminsTable($pdo) ?>
+                                <?= displayAdminsTable($pdo) ?>
                             </tbody>
                         </table>
                     </div>

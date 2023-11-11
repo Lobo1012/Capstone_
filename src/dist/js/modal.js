@@ -63,6 +63,7 @@ $(function() {
                 $('#phone-profile').val(response.phone);
                 $('#photo-profile').val(response.photo);
                 $('#id-profile-detail').text(response.admin_id);
+                $('#id-account-display').text(response.admin_id);
             }
         });
     }

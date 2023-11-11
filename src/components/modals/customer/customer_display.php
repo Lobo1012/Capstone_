@@ -7,7 +7,7 @@
             </div>
 
             <div class="modal-body text-center">
-                <img class="img-fluid mt-3 rounded-sm" src="../assets/image/profile.jpg" width="150px" height="150px">
+                <img src="../assets/image/4.png" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Customer">
             </div>
 
             <!-- Details -->
