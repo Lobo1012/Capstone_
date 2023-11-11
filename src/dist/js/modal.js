@@ -896,10 +896,9 @@ $(function() {
     }
 });
 
-// Modal Pending //
+// Modal Pending
 $(function() {
-
-    // Sched now paid //
+    // Sched now paid
     $(document).on('click', '.acceptUnpaidbtn', function(e) {
         e.preventDefault();
         $('#paid').modal('show');
@@ -907,7 +906,7 @@ $(function() {
         getRow(id);
     });
 
-    // Cancel Sched Unpaid //
+    // Cancel Sched Unpaid
     $(document).on('click', '.cancelUnpaidbtn', function(e) {
         e.preventDefault();
         $('#unpaid').modal('show');
@@ -915,7 +914,7 @@ $(function() {
         getRow(id);
     });
     
-    // Display Data //
+    // Display Data
     $(document).on('click', '.displayPending', function(e) {
         e.preventDefault();
         $('#detailsPendingbtn').modal('show');
@@ -923,7 +922,7 @@ $(function() {
         getRow(id);
     });
 
-    // Get Payment Data //
+    // Get Payment Data
     function getRow(id) {
         $.ajax({
             type: 'POST',
@@ -939,10 +938,9 @@ $(function() {
 });
 
 
-// Modal Paid //
+// Modal Paid
 $(function() {
-
-    // Display Paid Data //
+    // Display Paid Data
     $(document).on('click', '.viewPaidbtn', function(e) {
         e.preventDefault();
         $('#displaySchedule').modal('show');
@@ -950,7 +948,7 @@ $(function() {
         getRow(id);
     });
     
-    // Display Unpaid Data //
+    // Display Unpaid Data
     $(document).on('click', '.viewUnpaidbtn', function(e) {
         e.preventDefault();
         $('#displayUnschedule').modal('show');
@@ -958,7 +956,7 @@ $(function() {
         getPaymentRow(id);
     });
 
-    // Get Payment Data //
+    // Get Payment Data
     function getPaymentRow(id) {
         $.ajax({
             type: 'POST',
@@ -985,14 +983,14 @@ $(function() {
     }
 });
 
-// Event Type Function
+// Department Type Function
 $(function() {
-    // Add Event Type Modal
+    // Add Department Type Modal
     $(document).on('click', '#addDepartmentBtn', function () {
         $('#addDepartmentmodal').modal('show');
     });
 
-    // Edit Event_Type //
+    // Edit Department Type Modal
     $(document).on('click', '.editDepartmentbtn', function(e) {
         e.preventDefault();
         $('#editDepartmentmodal').modal('show');
@@ -1000,7 +998,7 @@ $(function() {
         getDepartmentRow(id);
     });
 
-    // Delete Event Type Modal
+    // Delete Department Type Modal
     $(document).on('click', '.deleteDepartmentbtn', function(e) {
         e.preventDefault();
         $('#deleteDepartmentmodal').modal('show');
@@ -1008,16 +1006,18 @@ $(function() {
         getDepartmentRow(id);
     });
 
-    // Get Event Type Data
+    // Get Department Type Data
     function getDepartmentRow(id) {
         $.ajax({
             type: 'POST',
-            url: '',
+            url: '../components/core/admin/department_type/department_row.php',
             data: {
                 id: id
             },
             dataType: 'json',
             success: function(response) {
+                $('.id').val(response.dept_id);
+                $('#dept-name').val(response.dept_name);
             }
         });
     }

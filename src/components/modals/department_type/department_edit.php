@@ -1,20 +1,25 @@
 <!--Edit Event type -->
+<<<<<<< Updated upstream
 <div class="modal fade" id="editDepartmentmodal" tabindex="-1" role="dialog" aria-labelledby="editeventType" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
+=======
+<div class="modal fade" id="editDepartmentmodal" tabindex="-1" role="dialog" aria-labelledby="editDepartmentType" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+>>>>>>> Stashed changes
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="editEvent_type"><b>Edit Department</b></h4>
+                <h4 class="modal-title" id="editDepartmentType"><b>Edit Department</b></h4>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/eventTypes/eventTypes_edit.php" id="edit-form" method="POST">
+                <form action="../components/core/admin/department_type/department_edit.php" id="edit-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="hidden" name="eventType_id" class="id">
+                    <input type="hidden" name="dept-id" class="id">
 
-                    <!-- Event type input -->
+                    <!-- Department type input -->
                     <div class="form-group">
-                        <label class="h6" for="event_type">Department</label>
-                        <input type="text" name="eventType" id="event_type" class="form-control">
+                        <label class="h6" for="dept-name">Department</label>
+                        <input type="text" name="department" id="dept-name" class="form-control">
                     </div>
                 </form>
             </div>

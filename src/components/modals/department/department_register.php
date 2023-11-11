@@ -51,6 +51,15 @@
                         <input type="text" class="form-control" name="register-dept_name" id="dept_name" required>
                     </div>
 
+                    <!-- EVSU department Select -->
+                    <!-- <div class="mb-2">
+                        <label class="h6" for="dept_name">Department</label>
+                        <select name="register-dept_name" class="form-select" id="dept_name">
+                            <option value="">None</option>
+                            <?= null //displayDeptNameOptions($pdo) ?>
+                        </select>
+                    </div> -->
+
                     <!-- Password input-->
                     <div class="mb-2">
                         <label class="h6" for="password">Password</label>

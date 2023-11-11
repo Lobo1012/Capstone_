@@ -1,4 +1,4 @@
-<!-- Add Event type -->
+<!-- Add department type -->
 <div class="modal fade" id="addDepartmentmodal" tabindex="-1" role="dialog" aria-labelledby="AddeventType"aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
@@ -7,11 +7,11 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/eventTypes/eventTypes_create.php" id="eventType_create" method="POST">
-                    <!-- Event type input -->
+                <form action="../components/core/admin/department_type/department_create.php" id="dept_create" method="POST">
+                    <!-- Department type input -->
                     <div class="form-group">
-                        <label class="h6" for="eventType">Department</label>
-                        <input type="text" name="eventType" id="eventType" class="form-control">
+                        <label class="h6" for="department">Department</label>
+                        <input type="text" name="department" id="department" class="form-control" required>
                     </div>
                 </form>               
             </div>
@@ -20,7 +20,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Create button -->
-                <button name="addeventType" class="btn btn-primary btn-sm" form="eventType_create">Create</button>
+                <button name="addeventType" class="btn btn-primary btn-sm" form="dept_create">Create</button>
             </div>
         </div>
     </div>
