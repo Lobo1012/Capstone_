@@ -33,6 +33,7 @@
                                     <th><h6>Id</h6></th>
                                     <th><h6>Venue Name</h6></th>
                                     <th><h6>Price Per Hour</h6></th>
+                                    <th><h6>Photo</h6></th>
                                     <th><h6>Actions</h6></th>
                                 </tr>
                             </thead>

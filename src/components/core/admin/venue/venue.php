@@ -3,43 +3,102 @@
 declare(strict_types=1);
 
 // Create venue.
-function createVenue(object $pdo, string $venue, int $price): bool {
+function createVenue(object $pdo, string $venue, int $price, array $photo): bool {
     try {
-        $insert_query = 'INSERT INTO venues (venue_name, price) VALUES (:venue_name, :price);';
+        $pdo->beginTransaction();
+        
+        // Create new venue.
+        $insert_venue_query = 'INSERT INTO venues (venue_name, price) VALUES (:venue_name, :price);';
 
-        $stmt = $pdo->prepare($insert_query);
+        $stmt = $pdo->prepare($insert_venue_query);
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_INT);
-        
-        if ($stmt->execute()) {
-            return true;
+        $stmt->execute();
+
+        // Get the last inserted ID
+        $last_inserted_id = $pdo->lastInsertId();
+
+        // Check if the photo was uploaded successfully
+        if (!empty($photo['tmp_name']) && is_uploaded_file($photo['tmp_name'])) {
+            $upload_folder = '../../../../uploads/venue';
+            $venue_folder = $upload_folder . '/' . $last_inserted_id;
+
+            if (!file_exists($venue_folder)) {
+                mkdir($venue_folder, 0755, true);
+            }
+
+            $file_extension = pathinfo($photo['name'], PATHINFO_EXTENSION);
+            $unique_name = uniqid() . '.' . $file_extension;
+            $image_path = $venue_folder . '/' . $unique_name;
+
+            if (move_uploaded_file($photo['tmp_name'], $image_path)) {
+                // Update the venue's photo file name in the database
+                $insert_photo_query = 'UPDATE venues SET photo = :photo WHERE venue_id = :id;';
+
+                $stmt = $pdo->prepare($insert_photo_query);
+                $stmt->bindValue(':id', $last_inserted_id, PDO::PARAM_INT);
+                $stmt->bindValue(':photo', $unique_name, PDO::PARAM_STR);
+                $stmt->execute();
+            } else {
+                $pdo->rollBack();
+                return false; // Photo upload failed
+            }
         }
-        return false;
+        
+        $pdo->commit();
+        return true;
     } catch (Exception $e) {
+        $pdo->rollBack();
         throw new Exception('Create venue failed. Error: ' . $e->getMessage());
     }
 }
 
 // Update venue.
-function updateVenueName(object $pdo, string $venue, int $price, int $id): bool {
+function updateVenue(object $pdo, int $id, string $venue, int $price, array $photo): bool {
     try {
-        $update_query = <<<'SQL'
-            UPDATE venues 
-            SET venue_name = :name, price = :price 
-            WHERE venue_id = :id;
-        SQL;
+        $pdo->beginTransaction();
+        
+        // Update venue information.
+        $update_venue_query = 'UPDATE venues SET venue_name = :venue_name, price = :price WHERE venue_id = :id;';
 
-        $stmt = $pdo->prepare($update_query);
-        $stmt->bindParam(':name', $venue, PDO::PARAM_STR);
-        $stmt->bindParam(':price', $price, PDO::PARAM_INT);
+        $stmt = $pdo->prepare($update_venue_query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
+        $stmt->bindParam(':price', $price, PDO::PARAM_INT);
+        $stmt->execute();
 
-        if ($stmt->execute()) {
-            return true;
+        // Check if the photo was uploaded successfully
+        if (!empty($photo['tmp_name']) && is_uploaded_file($photo['tmp_name'])) {
+            $upload_folder = '../../../../uploads/venue';
+            $venue_folder = $upload_folder . '/' . $id;
+
+            if (!file_exists($venue_folder)) {
+                mkdir($venue_folder, 0755, true);
+            }
+
+            $file_extension = pathinfo($photo['name'], PATHINFO_EXTENSION);
+            $unique_name = uniqid() . '.' . $file_extension;
+            $image_path = $venue_folder . '/' . $unique_name;
+
+            if (move_uploaded_file($photo['tmp_name'], $image_path)) {
+                // Update the venue's photo file name in the database
+                $update_photo_query = 'UPDATE venues SET photo = :photo WHERE venue_id = :id;';
+
+                $stmt = $pdo->prepare($update_photo_query);
+                $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+                $stmt->bindValue(':photo', $unique_name, PDO::PARAM_STR);
+                $stmt->execute();
+            } else {
+                $pdo->rollBack();
+                return false; // Photo upload failed
+            }
         }
-        return false;
+        
+        $pdo->commit();
+        return true;
     } catch (Exception $e) {
-        throw new Exception('Update venue name failed. Error: ' . $e->getMessage());
+        $pdo->rollBack();
+        throw new Exception('Update venue failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -133,6 +192,13 @@ function displayVenuesTable(object $pdo): void {
             echo '<td><p class="small">' . htmlspecialchars(strval($venue['venue_id'])) . '</p></td>';
             echo '<td><p class="small">' . htmlspecialchars($venue['venue_name']) . '</p></td>';
             echo '<td><p class="small">₱' . htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) . '</p></td>';
+
+            if ($venue['photo'] !== 'N/A') {
+                echo '<td><img src="../../src/uploads/venue/' . htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo']) . '" class="user-image rounded shadow" style="cursor:pointer" height="30" width="30" alt="Venue" title="Click to view"></td>';
+            } else {
+                echo '<td><img src="../assets/image/evsu-2.png" class="user-image rounded shadow" style="cursor:pointer" height="30" width="30" alt="Venue" title="Click to view"></td>';
+            }
+
             echo '<td>
                 <button class="btn btn-primary btn-sm editVenuebtn" data-id="' . $venue['venue_id'] . '" title="Edit"><i class="bi bi-pen-fill"></i></button>
                 <button class="btn btn-danger btn-sm deleteVenuebtn" data-id="' . $venue['venue_id'] .'" title="Delete"><i class="bi bi-trash-fill"></i></button>

@@ -11,13 +11,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)$_POST['venue_id'];
     $venue = $_POST['venue_name'];
     $price = (int)$_POST['price'];
+    $photo = $_FILES['photo'];
     
-    $error = venueEditValidator($pdo, $venue, $price, $id);
+    $error = venueEditValidator($pdo, $venue, $price, $photo, $id);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/manage_venue.php');    
     } else {
-        $success =  updateVenueName($pdo, $venue, $price, $id);
+        $success =  updateVenue($pdo, $id, $venue, $price, $photo);
 
         if ($success === true) {
             redirectWithMessage('data_success', 'Venue ID ' . $id . ' updated successfully!', '../../../../admin/manage_venue.php');

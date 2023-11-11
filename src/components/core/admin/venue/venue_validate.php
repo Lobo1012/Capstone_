@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 // Create venue validator.
-function venueCreateValidator(object $pdo, string $venue, int $price): string {
-    if ($error = validateInputFields($venue, $price)) {
+function venueCreateValidator(object $pdo, string $venue, int $price, $photo): string {
+    if ($error = validateInputFields($venue, $price, $photo)) {
         return $error;
     } elseif ($error = validateVenueName($venue)) {
         return $error;
@@ -12,13 +12,15 @@ function venueCreateValidator(object $pdo, string $venue, int $price): string {
         return $error;
     } elseif ($error = validateCreateDuplicate($pdo, $venue)) {
         return $error;
+    } elseif ($error = validatePhoto($photo)) {
+        return $error;
     }
     return '';
 }
 
 // Edit venue validator.
-function venueEditValidator(object $pdo, string $venue, int $price, int $id): string {
-    if ($error = validateNoChanges($pdo, $venue, $price, $id)) {
+function venueEditValidator(object $pdo, string $venue, int $price, array $photo, int $id): string {
+    if ($error = validateNoChanges($pdo, $venue, $price, $photo, $id)) {
         return $error;
     } elseif ($error = validateVenueName($venue)) {
         return $error;
@@ -31,8 +33,8 @@ function venueEditValidator(object $pdo, string $venue, int $price, int $id): st
 }
 
 // Validate input fields.
-function validateInputFields(string $venue, int $price): string {
-    if (empty($venue) || $price === 0) {
+function validateInputFields(string $venue, int $price, array $photo): string {
+    if (empty($venue) || $price === 0 || empty($photo['name'])) {
         return 'All fields are required.';
     }
     return '';
@@ -97,8 +99,25 @@ function validateEditDuplicate(object $pdo, string $venue, int $id): string {
     }
 }
 
+// Validates a photo.
+function validatePhoto(array $photo): string {
+    $allowed_types = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF', 'JPG'];
+    $max_size = 5 * 1024 * 1024; // 5MB
+
+    $image_type = strtolower(pathinfo($photo['name'], PATHINFO_EXTENSION));
+
+    if (empty($photo['tmp_name'])) {
+        return '';
+    } elseif (!in_array($image_type, $allowed_types)) {
+        return 'Invalid image type. Allowed: jpg, jpeg, png, gif.';
+    } elseif ($photo['size'] > $max_size) {
+        return 'Image is too large. Maximum 1MB.';
+    }
+    return '';
+}
+
 // Validate venue input changes.
-function validateNoChanges(object $pdo, string $venue, int $price, int $id): string {
+function validateNoChanges(object $pdo, string $venue, int $price, array $photo, int $id): string {
     try {
         $get_query = 'SELECT * FROM venues WHERE venue_id = :id;';
         
@@ -107,7 +126,11 @@ function validateNoChanges(object $pdo, string $venue, int $price, int $id): str
         $stmt->execute();
         $venue_ = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        if ($venue_['venue_name'] === $venue && (int)$venue_['price'] === $price) {
+        if (
+            $venue_['venue_name'] === $venue && 
+            (int)$venue_['price'] === $price &&
+            empty($photo['name'])
+        ) {
             return 'No changes made to venue ID ' . $id . '.';
         }
         return '';

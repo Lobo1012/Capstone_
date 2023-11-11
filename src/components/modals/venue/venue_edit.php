@@ -7,7 +7,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/venue/venue_edit.php" id="edit-form" method="POST">
+                <form action="../components/core/admin/venue/venue_edit.php" id="edit-form" method="POST" enctype="multipart/form-data">
                     <!-- Hiddent Id -->
                     <input type="hidden" name="venue_id" class="id">
                     
@@ -21,6 +21,15 @@
                     <div class="form-group">
                         <label class="h6" for="venuePrice">Price Per Hour</label>
                         <input type="number" name="price" id="venuePrice" class="form-control">
+                    </div>
+
+                    <!-- Venue photo file -->
+                    <div class="form-group">
+                        <label class="h6" for="venue-photo">Venue Photo</label>
+                        <div class="custom-file">
+                            <input type="file" name="photo" class="custom-file-input" id="venue-photo">
+                            <label class="custom-file-label" for="Photo">Select a venue</label>
+                        </div>
                     </div>
                 </form>
             </div>

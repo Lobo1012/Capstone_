@@ -7,17 +7,17 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/equipments/equipments_create.php" id="equipment_create" method="POST" enctype="multipart/form-data">
+                <form action="../components/core/admin/equipments/equipments_create.php" id="equipment_create" method="POST">
                     <!-- Equipment name input -->
                     <div class="form-group">
                         <label for="equipment" for="equipment">Equipment</label>
-                        <input type="text" name="equipment" id="equipment" class="form-control">
+                        <input type="text" name="equipment" class="form-control" id="equipment" required>
                     </div>
 
                     <!-- Equipment price input -->
                     <div class="form-group">
                         <label for="price" for="price">Price</label>
-                        <input type="number" name="price" id="price" class="form-control">
+                        <input type="number" name="price" class="form-control" id="price" required>
                     </div>
                 </form>
             </div>
