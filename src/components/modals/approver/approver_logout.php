@@ -1,6 +1,6 @@
 <!-- Approver Logout -->
 <div class="modal fade" id="logout">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <!-- Logout Title -->
             <div class="modal-header">

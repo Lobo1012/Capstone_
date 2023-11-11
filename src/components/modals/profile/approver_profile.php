@@ -1,6 +1,6 @@
 <!-- Approver form profile modal -->
 <div class="modal fade" id="approver">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title"><b>My Profile</b></h4>

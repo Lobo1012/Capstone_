@@ -1,6 +1,6 @@
 <!-- Customer account Display -->
 <div class="modal fade" id="displayCustomer">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title">Customer Account Details</h4>

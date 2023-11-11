@@ -1,6 +1,6 @@
 <!-- Customer Paid -->
 <div class="modal fade" id="paid">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <!-- Confirm title -->
             <div class="modal-header">
@@ -25,7 +25,7 @@
 
 <!-- Customer Unpaid -->
 <div class="modal fade" id="unpaid">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <!-- Confirm title -->
             <div class="modal-header">
@@ -49,7 +49,7 @@
 
 <!-- View Data -->
 <div class="modal fade" id="displayPending">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title"><b>Schedule Details</b></h4>

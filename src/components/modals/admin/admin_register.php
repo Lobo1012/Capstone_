@@ -1,7 +1,7 @@
 <!-- Admin account register -->
 <div class="modal fade" id="admin-register-modal" tabindex="-1" role="dialog" aria-labelledby="admin-register"
     aria-hidden="true">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="admin-register"><b>Add Admin Account</b></h4>

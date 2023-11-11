@@ -1,6 +1,6 @@
 <!-- View Data -->
 <div class="modal fade" id="displaySchedule">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title"><b>Schedule Details</b></h4>
@@ -43,7 +43,7 @@
 
 <!-- View Data -->
 <div class="modal fade" id="displayUnschedule">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title"><b>Schedule Details</b></h4>

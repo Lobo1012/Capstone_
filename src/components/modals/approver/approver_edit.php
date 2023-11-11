@@ -1,6 +1,6 @@
 <!-- Approver account edit -->
 <div class="modal fade" id="editApprover" tabindex="-1" role="dialog" aria-labelledby="EditApprover" aria-hidden="true">
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="EditApprover"><b>Edit Approver Account</b></h4>

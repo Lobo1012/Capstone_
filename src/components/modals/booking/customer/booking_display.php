@@ -1,6 +1,6 @@
 <!-- Bookings display -->
 <div class="modal fade" id="displayCustomerBookingModal">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="displayBooking"><b>Booking Details</b></h4>

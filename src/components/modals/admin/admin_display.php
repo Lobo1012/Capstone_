@@ -1,6 +1,6 @@
 <!-- Admin account Display -->
 <div class="modal fade" id="admin-details-modal">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title"><b>Admin Account Details</b></h4>

@@ -1,6 +1,6 @@
 <!-- Approver approval list Display -->
 <div class="modal fade" id="displayCustomerApproval">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title"><b> Customer Request Details</b></h4>

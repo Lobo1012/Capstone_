@@ -1,6 +1,6 @@
 <!-- Department event request form -->
 <div class="modal fade" id="request">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title"><b>Request New</b></h4>
