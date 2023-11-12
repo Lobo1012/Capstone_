@@ -21,6 +21,7 @@ require_once __DIR__ . "/../components/modals/approver/approver_edit.php";
 require_once __DIR__ . "/../components/modals/approver/approver_delete.php";
 require_once __DIR__ . "/../components/modals/approver/approver_display.php";
 require_once __DIR__ . "/../components/modals/profile/admin_profile.php";
+require_once __DIR__ . "/../components/modals/change_password/admin_change_pass.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
 require_once __DIR__ . "/../components/scripts/admin_scripts.php";

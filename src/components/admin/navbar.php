@@ -4,8 +4,9 @@
   <ul class="navbar-nav">
     <li class="nav-item" title="Menu">
       <a class="nav-link" data-widget="pushmenu" href="#" role="button">
-        <h5><i class="bi bi-list"></i></h5><a>
-      </ul>
+      <h5><i class="bi bi-list"></i></h5><a>
+    </li>   
+  </ul>
 
   <!-- Right navbar links -->
   <ul class="navbar-nav ml-auto">
@@ -23,15 +24,15 @@
         </span>
       </a>
       <div class="dropdown-menu">
-        <a class="dropdown-item mt-1 admin">
-            <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
-          </a>
-          <a class="dropdown-item mt-1">
-            <i class="drop-icon bi bi-key-fill mr-2"></i>Password
-          </a>
-          <a class="dropdown-item mt-1 mb-1 logout">
-            <i class="drop-icon bi bi-power mr-2"></i>Logout
-          </a>
+        <a class="dropdown-item mt-1 admin" data-id="<?= $_SESSION['admin_id'] ?>">
+          <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
+        </a>
+        <a class="dropdown-item mt-1 adminChangePass" data-id="<?= $_SESSION['admin_id'] ?>">
+          <i class="drop-icon bi bi-key-fill mr-2"></i>Password
+        </a>
+        <a class="dropdown-item mt-1 mb-1 logout">
+          <i class="drop-icon bi bi-power mr-2"></i>Logout
+        </a>
       </div>
     </li>
   </ul>

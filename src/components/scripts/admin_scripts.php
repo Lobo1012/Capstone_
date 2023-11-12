@@ -37,6 +37,9 @@
 <!-- ApexChart Js -->
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
+<!-- Show password eye icon -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
 <!-- Load Custom Minified JS -->
 <script src="../dist/js/app.min.js"></script>
 <script src="../dist/js/index.min.js"></script>
@@ -48,3 +51,4 @@
 <script src="../dist/js/select.min.js"></script>
 <script src="../dist/js/form.min.js"></script>
 <script src="../dist/js/apexchart.js"></script>
+<script src="../dist/js/show_pass.js"></script>

@@ -38,6 +38,14 @@ $(function() {
         getAdminRow(id);
     });
 
+    // Change Password Admin Modal
+    $(document).on('click', '.adminChangePass', function(e) {
+        e.preventDefault();
+        $('#adminChangePass').modal('show');
+        var id = $(this).data('id');
+        getAdminRow(id);
+    });
+
     // Get Admin Data
     function getAdminRow(id) {
         $.ajax({
