@@ -6,11 +6,11 @@
         </div>
 
         <div class="card-body rounded-lg">
-            <form action="../components/core/auth/admin/admin_login.php" method="post">
+            <form action="../components/core/auth/admin/admin_login.php" method="post" autocomplete="off">
                 <!-- Username input -->
                 <div class="mb-3">
                     <label class="h6" for="email">Username</label>
-                    <input type="text" class="form-control" name="admin-username" id="username" autocomplete="off">
+                    <input type="text" class="form-control" name="admin-username" id="username">
                     <div class="invalid-feedback">
                         Please choose a username.
                     </div>
@@ -19,7 +19,7 @@
                 <!-- Password input -->
                 <div class="mb-3">
                     <label class="h6" for="password">Password</label>
-                    <input type="password" class="form-control" name="admin-password" id="password" autocomplete="off">
+                    <input type="password" class="form-control" name="admin-password" id="password">
                     <div class="invalid-feedback">
                         Please choose a username.
                     </div>

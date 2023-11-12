@@ -1,11 +1,11 @@
+<!-- Navbar -->
 <nav class="main-header navbar navbar-expand navbar-white navbar-light border-0">
     <!-- Left navbar links -->
     <ul class="navbar-nav">
-        <li class="nav-item">
-            <span class="nav-link" data-widget="pushmenu" role="button" title="Menu">
-                <h5><i class="bi bi-list"></i></h5>
-            </span>
-        </li>
+        <li class="nav-item" title="Menu">
+            <a class="nav-link" data-widget="pushmenu" href="#" role="button">
+            <h5><i class="bi bi-list"></i></h5><a>
+        </li>   
     </ul>
 
     <!-- Right navbar links -->
@@ -27,10 +27,10 @@
             </a>
 
             <div class="dropdown-menu">
-                <a class="dropdown-item mt-1 customer">
+                <a class="dropdown-item mt-1 customer" data-id="<?= $_SESSION['customer_id'] ?>">
                     <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
                 </a>
-                <a class="dropdown-item mt-1">
+                <a class="dropdown-item mt-1 customerChangePass" data-id="<?= $_SESSION['customer_id'] ?>">
                     <i class="drop-icon bi bi-key-fill mr-2"></i>Password
                 </a>
                 <a class="dropdown-item mt-1 mb-1 logout">

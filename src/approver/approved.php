@@ -17,6 +17,7 @@ require_once __DIR__ . "/../components/approver/sidebar.php";
 require_once __DIR__ . "/../components/approver/approved-requests.php";
 require_once __DIR__ . "/../components/modals/approver/approver_logout.php";
 require_once __DIR__ . "/../components/modals/profile/approver_profile.php";
+require_once __DIR__ . "/../components/modals/change_password/approver_change_pass.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/approver/wrapper_close.php";
 require_once __DIR__ . "/../components/scripts/approver_scripts.php";

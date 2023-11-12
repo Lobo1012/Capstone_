@@ -25,10 +25,10 @@
             </a>
             
             <div class="dropdown-menu">
-                <a class="dropdown-item mt-1 approver">
+                <a class="dropdown-item mt-1 approver" data-id="<?= $_SESSION['approver_id'] ?>">
                     <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
                 </a>
-                <a class="dropdown-item mt-1">
+                <a class="dropdown-item mt-1 approverChangePass" data-id="<?= $_SESSION['approver_id'] ?>">
                     <i class="drop-icon bi bi-key-fill mr-2"></i>Password
                 </a>
                 <a class="dropdown-item mt-1 mb-1 logout">

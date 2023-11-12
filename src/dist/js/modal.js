@@ -38,6 +38,14 @@ $(function() {
         getAdminRow(id);
     });
 
+    // Change Password Admin Modal
+    $(document).on('click', '.adminChangePass', function(e) {
+        e.preventDefault();
+        $('#adminChangePass').modal('show');
+        var id = $(this).data('id');
+        getAdminRow(id);
+    });
+
     // Get Admin Data
     function getAdminRow(id) {
         $.ajax({
@@ -105,6 +113,14 @@ $(function() {
     $(document).on('click', '.customer', function(e) {
         e.preventDefault();
         $('#customer').modal('show');
+        var id = $(this).data('id');
+        getCustomerRow(id);
+    });
+
+    // Change Password Customer Modal
+    $(document).on('click', '.customerChangePass', function(e) {
+        e.preventDefault();
+        $('#customerChangePass').modal('show');
         var id = $(this).data('id');
         getCustomerRow(id);
     });
@@ -188,6 +204,14 @@ $(function() {
         getDepartmentRow(id);
     });
 
+    // Change Password Department Modal
+    $(document).on('click', '.departmentChangePass', function(e) {
+        e.preventDefault();
+        $('#departmentChangePass').modal('show');
+        var id = $(this).data('id');
+        getDepartmentRow(id);
+    });
+
     // Get Department Data
     function getDepartmentRow(id) {
         $.ajax({
@@ -266,6 +290,14 @@ $(function() {
     $(document).on('click', '.approver', function(e) {
         e.preventDefault();
         $('#approver').modal('show');
+        var id = $(this).data('id');
+        getApproverRow(id);
+    });
+    
+    // Change Password Approver Modal
+    $(document).on('click', '.approverChangePass', function(e) {
+        e.preventDefault();
+        $('#approverChangePass').modal('show');
         var id = $(this).data('id');
         getApproverRow(id);
     });

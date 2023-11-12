@@ -27,14 +27,14 @@
             </a>
 
             <div class="dropdown-menu">
-                <a class="dropdown-item mt-1 department">
+                <a class="dropdown-item mt-1 department" data-id="<?= $_SESSION['department_id'] ?>">
                     <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
                 </a>
-                <a class="dropdown-item mt-1">
+                <a class="dropdown-item mt-1 departmentChangePass" data-id="<?= $_SESSION['department_id'] ?>">
                     <i class="drop-icon bi bi-key-fill mr-2"></i>Password
                 </a>
                 <a class="dropdown-item mt-1 mb-1 logout">
-                    <i class="drop-icon bi bi-power mr-2"></i><p class="ml-2 h6">Logout</p>
+                    <i class="drop-icon bi bi-power mr-2"></i>Logout
                 </a>
             </div>
         </li>
