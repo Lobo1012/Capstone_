@@ -1,6 +1,6 @@
 <!-- Delete Equipments-->
 <div class="modal fade" id="deleteEquipment_modal" tabindex="-1" role="dialog" aria-labelledby="Deleteequipment" aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="deleteEquipmenttype"><b>Delete Equipment</b></h4>

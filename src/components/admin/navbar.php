@@ -5,7 +5,7 @@
     <li class="nav-item" title="Menu">
       <a class="nav-link" data-widget="pushmenu" href="#" role="button">
         <h5><i class="bi bi-list"></i></h5><a>
-  </ul>
+      </ul>
 
   <!-- Right navbar links -->
   <ul class="navbar-nav ml-auto">
@@ -22,30 +22,17 @@
           <?= htmlspecialchars($admin_username) ?>
         </span>
       </a>
-
-      <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-        <li class="user-header bg-light">
-          <?php if ($admin_photo !== 'N/A'): ?>
-            <img src="../../src/uploads/admin/<?= htmlspecialchars(strval($admin_id)) . '/' . htmlspecialchars($admin_photo) ?>" class="user-image rounded-circle shadow" alt="Admin profile" title="Profile">
-          <?php else: ?>
-            <img src="../assets/image/evsu-2.png" class="user-image rounded-circle shadow" alt="Admin profile" title="Profile">
-          <?php endif; ?>
-          
-          <p class="h6">
-            <?= htmlspecialchars($admin_username) ?>
-            <small>Member since <?= htmlspecialchars(date('F Y', strtotime($admin_created))) ?></small>
-          </p>
-        </li>
-
-        <!-- Menu Footer-->
-        <div class="modal-footer d-flex justify-content-center">
-          <div class="btn-group-vertical">
-              <button type="button" class="btn btn-default btn-sm my-1 admin" data-id="<?= $_SESSION['admin_id'] ?>">Edit</button>
-              <a href=""><button type="button" class="btn btn-default btn-sm my-1">Change Password</button></a>
-              <button type="button" class="btn btn-danger btn-sm my-4 logout">Logout</button>
-          </div>
-        </div>
-      </ul>
+      <div class="dropdown-menu">
+        <a class="dropdown-item mt-1 admin">
+            <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
+          </a>
+          <a class="dropdown-item mt-1">
+            <i class="drop-icon bi bi-key-fill mr-2"></i>Password
+          </a>
+          <a class="dropdown-item mt-1 mb-1 logout">
+            <i class="drop-icon bi bi-power mr-2"></i>Logout
+          </a>
+      </div>
     </li>
   </ul>
 </nav>

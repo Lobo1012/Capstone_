@@ -1,6 +1,6 @@
 <!-- Customer logout -->
 <div class="modal fade" id="logout">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog">
         <div class="modal-content">
             <!-- logout title -->
             <div class="modal-header">

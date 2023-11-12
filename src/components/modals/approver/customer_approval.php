@@ -1,7 +1,7 @@
 <!-- Approve customer request -->
 <div class="modal fade" id="CustomerApproveModal" tabindex="-1" role="dialog" aria-labelledby="ApproveRequest"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="ApproveRequest"><b>Approve Request</b></h4>
@@ -32,7 +32,7 @@
 <!-- Reject customer request -->
 <div class="modal fade" id="CustomerDisapproveModal" tabindex="-1" role="dialog" aria-labelledby="DisapproveRequest"
     aria-hidden="true">
-    <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="DisapproveRequest">Disapprove Request</h4>

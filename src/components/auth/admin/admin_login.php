@@ -11,12 +11,18 @@
                 <div class="mb-3">
                     <label class="h6" for="email">Username</label>
                     <input type="text" class="form-control" name="admin-username" id="username" autocomplete="off">
+                    <div class="invalid-feedback">
+                        Please choose a username.
+                    </div>
                 </div>
 
                 <!-- Password input -->
                 <div class="mb-3">
                     <label class="h6" for="password">Password</label>
                     <input type="password" class="form-control" name="admin-password" id="password" autocomplete="off">
+                    <div class="invalid-feedback">
+                        Please choose a username.
+                    </div>
                 </div>
 
                 <!-- Show password checkbox -->

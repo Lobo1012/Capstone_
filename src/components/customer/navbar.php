@@ -14,39 +14,29 @@
         <li class="nav-item dropdown user-menu">
             <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
                 <?php if ($customer_photo !== 'N/A'): ?>
-                    <img src="../../src/uploads/customer/<?= htmlspecialchars(strval($customer_id)) . '/' . htmlspecialchars($customer_photo) ?>" class="user-image rounded-circle shadow" alt="Customer profile" title="Profile">
+                    <img src="../../src/uploads/customer/<?= htmlspecialchars(strval($customer_id)) . '/' . htmlspecialchars($customer_photo) ?>"
+                        class="user-image rounded-circle shadow" alt="Customer profile" title="Profile">
                 <?php else: ?>
-                    <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Customer profile" title="Profile">
+                    <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Customer profile"
+                        title="Profile">
                 <?php endif; ?>
 
                 <span class="d-none d-md-inline ml-1 h6">
                     <?= htmlspecialchars($customer_firstname) . ' ' . htmlspecialchars($customer_lastname) ?>
                 </span>
             </a>
-            
-            <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                <li class="user-header bg-light">
-                    <?php if ($customer_photo !== 'N/A'): ?>
-                        <img src="../../src/uploads/customer/<?= htmlspecialchars(strval($customer_id)) . '/' . htmlspecialchars($customer_photo) ?>" class="user-image rounded-circle shadow" alt="Customer profile" title="Profile">
-                    <?php else: ?>
-                        <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Customer profile" title="Profile">
-                    <?php endif; ?>
 
-                    <p class="h6">
-                        <?= htmlspecialchars($customer_firstname) . ' ' . htmlspecialchars($customer_lastname) ?>
-                        <small>Member since <?= htmlspecialchars(date('F Y', strtotime($customer_created))) ?></small>
-                    </p>
-                </li>
-
-                <!-- Menu Footer-->
-                <div class="modal-footer d-flex justify-content-center">
-                    <div class="btn-group-vertical">
-                        <button type="button" class="btn btn-default btn-sm my-1 customer" data-id="<?= $_SESSION['customer_id'] ?>">Edit</button>
-                        <a href=""><button type="button" class="btn btn-default btn-sm my-1">Change Password</button></a>
-                        <button type="button" class="btn btn-danger btn-sm my-4 logout">Logout</button>
-                    </div>
-                </div>
-            </ul>
+            <div class="dropdown-menu">
+                <a class="dropdown-item mt-1 customer">
+                    <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
+                </a>
+                <a class="dropdown-item mt-1">
+                    <i class="drop-icon bi bi-key-fill mr-2"></i>Password
+                </a>
+                <a class="dropdown-item mt-1 mb-1 logout">
+                    <i class="drop-icon bi bi-power mr-2"></i>Logout
+                </a>
+            </div>
         </li>
     </ul>
 </nav>
