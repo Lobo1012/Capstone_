@@ -954,12 +954,14 @@ $(function() {
                 $('#display_transactionDate').text(response.transaction_date);
                 $('#display_customerID').text(response.customer_id);
                 $('#display_eventName').text(response.event_name);
+                $('#display_customerName').text(response.first_name + ' ' + response.last_name);
                 $('#display_venue').text(response.venue_name);
                 $('#display_venueDuration').text(response.event_duration);
                 $('#display_equipments').text(response.equipments);
                 $('#display_venueTotal').text('₱' + response.venueTotal_fee);
                 $('#display_equipmentTotal').text('₱' + response.totalEquipmentFee);
-                $('#display_status').text(response.paymentStatus);
+                $('#display_booking_status').text(response.status);
+                $('#display_payment_status').text(response.paymentStatus);
                 $('#display_totalAmount').text('₱' + response.totalPaymentFee);
             }
         });

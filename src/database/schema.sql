@@ -129,7 +129,7 @@ CREATE TABLE bookings (
   department_id INT  NULL,
   totalPaymentFee DECIMAL(10,2),
   paymentType ENUM('Cash', 'GCash', 'N/A') NOT NULL DEFAULT 'N/A',
-  paymentStatus ENUM('Paid', 'Partially Paid', 'Unpaid', 'N/A') NOT NULL DEFAULT 'N/A',
+  paymentStatus ENUM('Paid', 'Partially Paid', 'Unpaid', 'N/A', 'pending') NOT NULL DEFAULT 'N/A',
   status ENUM('pending','unscheduled','scheduled') NOT NULL DEFAULT 'pending',
   payment_date TIMESTAMP NULL,
   role ENUM('department-head', 'outsider-renter') NOT NULL,

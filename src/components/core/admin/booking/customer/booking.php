@@ -5,18 +5,20 @@ declare(strict_types=1);
 // Create customer approval request.
 function createBooking(object $pdo, int $customerRequest_id, int $customer_id, int $totalPaymentFee): bool {
     $new_status = 'pending';
+    $new_paymentStatus = 'pending';
     $role = 'outsider-renter';
 
     try {
         $insert_query = <<<'SQL'
-            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymentFee, paymentStatus, role )
-            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee, :payment_status, :role );
+            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymentFee, paymentStatus, status, role )
+            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee, :payment_status, :status :role );
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':customerRequest_id',  $customerRequest_id, PDO::PARAM_INT);
         $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
-        $stmt->bindParam(':payment_status', $new_status, PDO::PARAM_STR);
+        $stmt->bindParam(':payment_status', $new_paymentStatus, PDO::PARAM_STR);
+        $stmt->bindParam(':status', $new_status, PDO::PARAM_STR);
         $stmt->bindParam(':totalPaymentFee', $totalPaymentFee, PDO::PARAM_INT);
         $stmt->bindParam(':role', $role, PDO::PARAM_STR);
 
@@ -350,10 +352,13 @@ function getCustomerBookingRow(object $pdo, int $id): string {
 function getCustomerTransactionRow(object $pdo, int $id): string {
     try {
         $get_query = <<<'SQL'
-            SELECT bookings.*, customer_requests.*
+            SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name, customer_requests.venueTotal_fee,
+            customer_requests.organization, customer_requests.description, customer_requests.event_type, customer_requests.event_duration,
+            customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended, customer_requests.totalEquipmentFee,
+            customer_requests.equipments, customer_requests.time_requested, customer_requests.approver_id    
             FROM bookings
-            INNER JOIN customer_requests
-            ON bookings.customerRequest_id = customer_requests.request_id
+            INNER JOIN customers ON bookings.customer_id = customers.customer_id
+            INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id 
             WHERE customerRequest_id = :id;
         SQL;
 

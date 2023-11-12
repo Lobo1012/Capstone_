@@ -13,6 +13,8 @@
                     <dd id="display_referenceID" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Transaction Date: </dt>
                     <dd id="display_transactionDate" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Customer Name: </dt>
+                    <dd id="display_customerName" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Event Name: </dt>
                     <dd id="display_eventName" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue: </dt>
@@ -26,8 +28,10 @@
                     <dd id="display_venueTotal" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Equipments Total: </dt>
                     <dd id="display_equipmentTotal" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Status: </dt>
-                    <dd id="display_status" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Booking Status: </dt>
+                    <dd id="display_booking_status" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Payment Status: </dt>
+                    <dd id="display_payment_status" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Total Amount: </dt>
                     <dd id="display_totalAmount" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
