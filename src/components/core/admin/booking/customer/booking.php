@@ -5,11 +5,12 @@ declare(strict_types=1);
 // Create customer approval request.
 function createBooking(object $pdo, int $customerRequest_id, int $customer_id, int $totalPaymentFee): bool {
     $new_status = 'pending';
+    $role = 'outsider-renter';
 
     try {
         $insert_query = <<<'SQL'
-            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymentFee, paymentStatus )
-            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee, :payment_status );
+            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymentFee, paymentStatus, role )
+            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee, :payment_status, :role );
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
@@ -17,6 +18,7 @@ function createBooking(object $pdo, int $customerRequest_id, int $customer_id, i
         $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
         $stmt->bindParam(':payment_status', $new_status, PDO::PARAM_STR);
         $stmt->bindParam(':totalPaymentFee', $totalPaymentFee, PDO::PARAM_INT);
+        $stmt->bindParam(':role', $role, PDO::PARAM_STR);
 
         if ($stmt->execute()) {
             return true;
@@ -103,40 +105,20 @@ function getCustomerBookingById(object $pdo): array {
 }
 
 // Fetch customer paid bookings.
-function getCustomerPaidBookings(object $pdo): array {
-    $paymentStatus = 'Paid';
+function getCustomerBookings(object $pdo): array {
+    $role = 'outsider-renter';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.*
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
+        customer_requests.organization, customer_requests.description, customer_requests.event_type,
+        customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended,
+        customer_requests.equipments,  customer_requests.time_requested,  customer_requests.approver_id    
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
-        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE paymentStatus = :paymentStatus;';
+        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role;';
     
         $get_stmt = $pdo->prepare($get_query);
-        $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
-        $get_success = $get_stmt->execute();
-
-        if ($get_success) {
-            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
-        }
-        return [];
-    } catch (Exception $e) {
-        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
-    }
-}
-
-// Fetch customer paid bookings.
-function getCustomerUnpaidBookings(object $pdo): array {
-    $paymentStatus = 'Unpaid';
-    
-    try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.*
-        FROM bookings
-        INNER JOIN customers ON bookings.customer_id = customers.customer_id
-        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.paymentStatus = :paymentStatus;';
-    
-        $get_stmt = $pdo->prepare($get_query);
-        $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
         $get_success = $get_stmt->execute();
 
         if ($get_success) {

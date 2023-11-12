@@ -6,12 +6,12 @@
 
         <div class="card-body">
             <p class="login-box-msg">Please enter your email to search up your account. </p>
-            <form action="../customer/otp.php" method="post">
+            <form action="../components/core/auth/customer/customer_find.php" method="post">
 
                 <!-- Email input -->
                 <div class="mb-3">
                     <label class="h6" for="email">Email</label>
-                    <input type="text" name="find-email" id="email" class="form-control">
+                    <input type="text" name="find-email" id="email" class="form-control" required>
                 </div>
 
                 <div class="row">

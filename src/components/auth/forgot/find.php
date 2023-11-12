@@ -6,7 +6,7 @@
 
         <div class="card-body">
             <p class="login-box-msg">Please enter your email to search up your account. </p>
-            <form action="../customer/forgot-pass-otp.php" method="post">
+            <form action="../components/core/auth/customer/customer_find.php" method="post">
 
                 <!-- Email input -->
                 <div class="mb-3">

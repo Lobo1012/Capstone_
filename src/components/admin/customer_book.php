@@ -1,0 +1,87 @@
+<!-- Bookings header -->
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h3>Customer Booking List</h3>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
+                    <li class="breadcrumb-item active"><p class="small">Booking List</p></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Bookings content -->
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card card-outline card-dark shadow">
+                    <div class="card-body">
+                    <table id="example" class="table">
+                            <thead>
+                                <tr>
+                                    <th><h6>ID</h6></th>
+                                    <th><h6>Event Name</h6></th>
+                                    <th><h6>Total Amount</h6></th>
+                                    <th><h6>Booked By</h6></th>
+                                    <th><h6>Book Status</h6></th>
+                                    <th><h6>Payment Status</h6></th>
+                                    <th><h6>Action</h6></th>
+                                </tr>
+                            </thead>
+                                <tbody>
+                                    <?php foreach (getCustomerBookings($pdo) as $booking): ?>
+                                        <tr>
+                                            <td class="small"><?= htmlspecialchars($booking['booking_id']) ?></td>
+                                            <?php $booking_id = $booking['booking_id'];?>
+                                            <?php $request_id = $booking['customerRequest_id'];?>
+                                            <?php $status = $booking['status'];?>
+
+                                            <td class="small"><?=$booking['event_name']?></td>
+
+                                            <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
+                                            <td class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></td>
+
+                                            <?php if ($status === 'pending'): ?>
+                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
+                                            <?php elseif ($status === 'scheduled'): ?>
+                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
+                                            <?php elseif ($status === 'unscheduled'): ?>
+                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
+                                            <?php endif; ?>
+                                            
+                                            <?php if ($booking['paymentStatus'] === 'Partially Paid'): ?>
+                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($booking['paymentStatus'])) ?></span></p></td>
+                                            <?php elseif ($booking['paymentStatus'] === 'Paid'): ?>
+                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($booking['paymentStatus'])) ?></span></p></td>
+                                            <?php elseif ($booking['paymentStatus'] === 'Unpaid'): ?>
+                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($booking['paymentStatus'])) ?></span></p></td>
+                                            <?php endif; ?>
+
+                                            <td>
+                                                <?php if ($status === 'pending'): ?>
+                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <?php elseif ($status === 'unscheduled'): ?>
+                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-success btn-sm mark-as-paid" data-id="<?= $request_id  ?> "><i class="bi bi-receipt"></i> Paid</button>
+                                                <?php elseif ($status === 'scheduled'): ?>
+                                                        <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                        <button class="btn btn-danger btn-sm mark-as-paid" data-id="<?= $request_id  ?> "><i class="bi bi-receipt-cutoff"></i> Unpaid</button>
+                                                <?php endif; ?>
+                                            </td>
+                                        </tr>s
+                                    <?php endforeach; ?>
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

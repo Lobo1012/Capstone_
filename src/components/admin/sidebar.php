@@ -85,31 +85,13 @@
         <li class="nav-item"><a href="../admin/department_book.php" class="nav-link">
           <i class="nav-icon bi bi-person-fill"></i>
             <p class="ml-2 h6">Department Head</p>
-          </a></li>
-        <!--Customer List-->
-        <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-people-fill"></i>
-            <p class="ml-2 h6">Customers<i class="bi bi-chevron-left right"></i></p>
           </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="../admin/customer_paid.php" class="nav-link">
-                <i class="nav-icon bi bi-patch-check-fill"></i>
-                <p class="ml-2 h6">Paid </p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="../admin/customer_unpaid.php" class="nav-link">
-              <i class="nav-icon bi bi-patch-exclamation-fill"></i>
-                <p class="ml-2 h6">Unpaid </p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="../admin/customer_pending.php" class="nav-link">
-              <i class="nav-icon bi bi-hourglass-split"></i>
-                <p class="ml-2 h6">Pending</p>
-              </a>
-            </li>
-          </ul>
+        </li>
+        <li class="nav-item"><a href="../admin/customer_book.php" class="nav-link">
+          <i class="nav-icon bi bi-people-fill"></i>
+            <p class="ml-2 h6">Customers</p>
+          </a>
+        </li>
         <li class="nav-header">
           <p class="h6">Schedule</p>
         </li>

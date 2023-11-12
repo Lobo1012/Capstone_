@@ -209,32 +209,47 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id, 
 }
     
 // Dissapprove customer request.
-function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id): bool {
-    $new_status = 'rejected';
-    $time_rejected = date('Y-m-d H:i:s');
-
+function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id, int $customer_id): bool {
     try {
+        $pdo->beginTransaction();
+
+        $last_request = NULL;
+        $new_status = 'rejected';
+        $time_rejected = date('Y-m-d H:i:s');
+
         $update_query = <<<'SQL'
             UPDATE customer_requests
             SET status = :new_status, time_rejected = :time_rejected, approver_id = :approver_id
             WHERE request_id = :reject_id;
         SQL;
-    
+
         $stmt = $pdo->prepare($update_query);
         $stmt->bindParam(':reject_id', $reject_id, PDO::PARAM_INT);
         $stmt->bindParam(':new_status', $new_status, PDO::PARAM_STR);
         $stmt->bindParam(':time_rejected', $time_rejected, PDO::PARAM_STR);
         $stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
-        $success = $stmt->execute();
-    
-        if ($success) {
-            return true;
-        }
-        return false;
+        $stmt->execute();
+
+        $update_last_request = <<<'SQL'
+            UPDATE customers
+            SET last_request = :last_request
+            WHERE customer_id = :customer_id;
+        SQL;
+
+        $update_stmt = $pdo->prepare($update_last_request);
+        $update_stmt->bindParam(':last_request', $customer_request_time, PDO::PARAM_STR);
+        $update_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $update_stmt->execute();
+
+        $pdo->commit();
+
+        return true;
     } catch (Exception $e) {
+        $pdo->rollBack();
         throw new Exception('Rejecting customer request failed. Error: ' . $e->getMessage());
     }
 }
+
 
 // Get customer request by Id.
 function getCustomerRequestById(object $pdo): array {

@@ -570,6 +570,7 @@ $(function() {
             success: function(response) {
                 $('.id').val(response.request_id);
                 $('#user_id').val(response.customer_id);
+                $('#custReject_id').val(response.customer_id);
                 $('#display_organization').text(response.organization);
                 $('#display_eventname').text(response.event_name);
                 $('#display_venue').text(response.venue_name);
@@ -896,62 +897,12 @@ $(function() {
     }
 });
 
-// Modal Pending
-$(function() {
-    // Sched now paid
-    $(document).on('click', '.acceptUnpaidbtn', function(e) {
-        e.preventDefault();
-        $('#paid').modal('show');
-        var id = $(this).data('id');
-        getRow(id);
-    });
-
-    // Cancel Sched Unpaid
-    $(document).on('click', '.cancelUnpaidbtn', function(e) {
-        e.preventDefault();
-        $('#unpaid').modal('show');
-        var id = $(this).data('id');
-        getRow(id);
-    });
-    
-    // Display Data
-    $(document).on('click', '.displayPending', function(e) {
-        e.preventDefault();
-        $('#detailsPendingbtn').modal('show');
-        var id = $(this).data('id');
-        getRow(id);
-    });
-
-    // Get Payment Data
-    function getRow(id) {
-        $.ajax({
-            type: 'POST',
-            url: '',
-            data: {
-                id: id
-            },
-            dataType: 'json',
-            success: function(response) {
-            }
-        });
-    }
-});
-
-
 // Modal Paid
 $(function() {
     // Display Paid Data
-    $(document).on('click', '.viewPaidbtn', function(e) {
+    $(document).on('click', '.showBookingDetails', function(e) {
         e.preventDefault();
-        $('#displaySchedule').modal('show');
-        var id = $(this).data('id');
-        getRow(id);
-    });
-    
-    // Display Unpaid Data
-    $(document).on('click', '.viewUnpaidbtn', function(e) {
-        e.preventDefault();
-        $('#displayUnschedule').modal('show');
+        $('#displayCustomerBookingSchedule').modal('show');
         var id = $(this).data('id');
         getPaymentRow(id);
     });

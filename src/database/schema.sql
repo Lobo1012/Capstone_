@@ -34,17 +34,19 @@ CREATE TABLE department_users (
   last_request DATETIME NULL
 );
 
-CREATE TABLE deptRequest_account (
-  id INT AUTO_INCREMENT PRIMARY KEY,
-  first_name VARCHAR(60) NOT NULL, 
-  last_name VARCHAR(60) NOT NULL, 
-  email VARCHAR(100) UNIQUE NOT NULL, 
-  phone VARCHAR(30) UNIQUE NOT NULL,
-  department_name VARCHAR(255) NOT NULL,
-  status ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+CREATE TABLE IF NOT EXISTS `password_reset_temp` (
+  email varchar(250) NOT NULL,
+  otp varchar(250) NOT NULL,
+  expDate datetime NOT NULL
 );
 
+-- EVSU departments table
+CREATE TABLE departments (
+  dept_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  dept_name VARCHAR(100) UNIQUE NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
 
 -- This table stores information about the department users who use the venue reservation system.
 CREATE TABLE approvers ( 
@@ -56,7 +58,7 @@ CREATE TABLE approvers (
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   password VARCHAR(255) NOT NULL, 
   role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'approver', 
-  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+  status ENUM('active', 'inactive', 'pending', 'rejected') NOT NULL DEFAULT 'active', 
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -130,6 +132,7 @@ CREATE TABLE bookings (
   paymentStatus ENUM('Paid', 'Partially Paid', 'Unpaid', 'N/A') NOT NULL DEFAULT 'N/A',
   status ENUM('pending','unscheduled','scheduled') NOT NULL DEFAULT 'pending',
   payment_date TIMESTAMP NULL,
+  role ENUM('department-head', 'outsider-renter') NOT NULL,
   transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -191,20 +194,12 @@ CREATE TABLE archive_bookings (
 
 -- System page info
 CREATE TABLE page (
-  page_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  page_id int AUTO_INCREMENT PRIMARY KEY NOT NULL,
   brand VARCHAR(50) NOT NULL,
   title VARCHAR(50) NOT NULL,
   hero VARCHAR(100) NOT NULL,
   about VARCHAR(255) NOT NULL,
   photo VARCHAR(255) NOT NULL,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
--- EVSU departments table
-CREATE TABLE departments (
-  dept_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  dept_name VARCHAR(100) UNIQUE NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 

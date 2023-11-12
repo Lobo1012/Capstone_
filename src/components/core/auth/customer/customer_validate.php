@@ -243,3 +243,31 @@ function customerOTPValidator(PDO $pdo, int $entered_otp): string{
         throw new Exception('Validate customer OTP failed. Error: ' . $e->getMessage());
     }
 }
+
+// Customer Email validator.
+function customerEmailValidator(object $pdo, string $email): string {
+    if ($error = validateLoginEmail($pdo, $email)) {
+        return $error;
+    } elseif ($error = check_password_reset_temp($pdo, $email)) {
+        return $error;
+    }
+    return '';
+}
+
+// Validate login email.
+function check_password_reset_temp(object $pdo, string $email): string {
+        try {
+            $get_query = 'SELECT * FROM customers WHERE email = :email;';
+
+            $stmt = $pdo->prepare($get_query);
+            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->execute();
+
+            if ($stmt->rowCount() === 1) {
+                return 'An email has already been sent to you on how to reset your password. Please Check your email.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Validate check_password_reset_temp failed. Error: ' . $e->getMessage());
+        }
+}
