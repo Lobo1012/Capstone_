@@ -117,6 +117,14 @@ $(function() {
         getCustomerRow(id);
     });
 
+    // Change Password Customer Modal
+    $(document).on('click', '.customerChangePass', function(e) {
+        e.preventDefault();
+        $('#customerChangePass').modal('show');
+        var id = $(this).data('id');
+        getCustomerRow(id);
+    });
+
     // Get Customer Data
     function getCustomerRow(id) {
         $.ajax({
@@ -192,6 +200,14 @@ $(function() {
     $(document).on('click', '.department', function(e) {
         e.preventDefault();
         $('#department').modal('show');
+        var id = $(this).data('id');
+        getDepartmentRow(id);
+    });
+
+    // Change Password Department Modal
+    $(document).on('click', '.departmentChangePass', function(e) {
+        e.preventDefault();
+        $('#departmentChangePass').modal('show');
         var id = $(this).data('id');
         getDepartmentRow(id);
     });
@@ -274,6 +290,14 @@ $(function() {
     $(document).on('click', '.approver', function(e) {
         e.preventDefault();
         $('#approver').modal('show');
+        var id = $(this).data('id');
+        getApproverRow(id);
+    });
+    
+    // Change Password Approver Modal
+    $(document).on('click', '.approverChangePass', function(e) {
+        e.preventDefault();
+        $('#approverChangePass').modal('show');
         var id = $(this).data('id');
         getApproverRow(id);
     });

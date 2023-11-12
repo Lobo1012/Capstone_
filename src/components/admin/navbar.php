@@ -23,6 +23,7 @@
           <?= htmlspecialchars($admin_username) ?>
         </span>
       </a>
+      
       <div class="dropdown-menu">
         <a class="dropdown-item mt-1 admin" data-id="<?= $_SESSION['admin_id'] ?>">
           <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
