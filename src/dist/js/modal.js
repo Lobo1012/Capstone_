@@ -188,6 +188,22 @@ $(function() {
         getDepartmentRow(id);
     });
 
+    // Approve Department Modal
+    $(document).on('click', '.departmentApproveBtn', function(e) {
+        e.preventDefault();
+        $('#departmentApprovedModal').modal('show');
+        var id = $(this).data('id');
+        getDepartmentRow(id);
+    });
+
+    // Dissaprove Department Modal
+    $(document).on('click', '.departmentDisapproveBtn', function(e) {
+        e.preventDefault();
+        $('#departmentDisapprovedModal').modal('show');
+        var id = $(this).data('id');
+        getDepartmentRow(id);
+    });
+
     // Delete Department Modal
     $(document).on('click', '.deleteDepartment_acc', function(e) {
         e.preventDefault();

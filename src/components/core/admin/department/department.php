@@ -18,6 +18,38 @@ function getDepartmentUsers(object $pdo): array {
     }
 }
 
+// Fetch department account that is active and inactive.
+function getDepartmentActiveInactive(object $pdo): array {
+    try {
+        $get_query = "SELECT * FROM department_users WHERE status = 'active' OR status = 'inactive';";
+
+        $stmt = $pdo->prepare($get_query);
+
+        if ($stmt->execute()) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch department data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Fetch department account that is pending and rejected.
+function getDepartmentPendingRejected(object $pdo): array {
+    try {
+        $get_query = "SELECT * FROM department_users WHERE status = 'pending' OR status = 'rejected';";
+
+        $stmt = $pdo->prepare($get_query);
+
+        if ($stmt->execute()) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch department data failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Fetch department user row from the database.
 function getDepartmentUserRow(object $pdo, int $dept_id): string {
     try {
@@ -114,7 +146,7 @@ function deleteDepartmentUser(object $pdo, int $dept_id): bool {
 
 // Displays an HTML table of department user information.
 function displayDepartmentUsersTable(object $pdo): void {
-    foreach (getDepartmentUsers($pdo) as $department) {
+    foreach (getDepartmentActiveInactive($pdo) as $department) {
         echo '<tr>';
             echo '<td><p class="small">' . htmlspecialchars(strval($department['department_id'])) . '</p></td>';
             echo '<td><p class="small">' . htmlspecialchars($department['first_name']) . ' ' . htmlspecialchars($department['last_name']) . '</p></td>';
@@ -129,6 +161,30 @@ function displayDepartmentUsersTable(object $pdo): void {
             echo '<td>
                 <button class="btn btn-secondary btn-sm department_details" data-id="' . $department['department_id'] . '" title="Details"><i class="bi bi-search"></i></button>
                 <button class="btn btn-primary btn-sm editDepartmentbtn" data-id="' . $department['department_id'] . '" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                <button class="btn btn-danger btn-sm deleteDepartment_acc" data-id="' . $department['department_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
+            </td>';
+        echo '</tr>';
+    }
+}
+
+// Displays an HTML table of department user information.
+function displayDepartmentRequestAccountsTable(object $pdo): void {
+    foreach (getDepartmentPendingRejected($pdo) as $department) {
+        echo '<tr>';
+            echo '<td><p class="small">' . htmlspecialchars(strval($department['department_id'])) . '</p></td>';
+            echo '<td><p class="small">' . htmlspecialchars($department['first_name']) . ' ' . htmlspecialchars($department['last_name']) . '</p></td>';
+            echo '<td><p class="small">' . htmlspecialchars($department['email']) . '</p></td>';
+
+            if ($department['status'] === 'pending') {
+                echo '<td><p class="small"><span class="badge badge-warning">' . htmlspecialchars(ucfirst($department['status'])) . '</span></p></td>';
+            } elseif ($department['status'] === 'rejected') {
+                echo '<td><p class="small"><span class="badge badge-danger">' . htmlspecialchars(ucfirst($department['status'])) . '</span></p></td>';
+            }
+
+            echo '<td>
+                <button class="btn btn-secondary btn-sm department_details" data-id="' . $department['department_id'] . '" title="Details"><i class="bi bi-search"></i></button>
+                <button  class="btn btn-primary btn-sm approve departmentApproveBtn" data-id="' . $department['department_id'] . '" title="Approve"><i class="bi bi-hand-thumbs-up-fill"></i></button>
+                <button  class="btn btn-danger btn-sm approve departmentDisapproveBtn" data-id="' . $department['department_id'] . '" title="Disapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
                 <button class="btn btn-danger btn-sm deleteDepartment_acc" data-id="' . $department['department_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
             </td>';
         echo '</tr>';

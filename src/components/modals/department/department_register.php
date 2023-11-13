@@ -45,20 +45,14 @@
                         </div>
                     </div>
 
-                    <!-- Department Name input -->
+                    <!-- Select Department -->
                     <div class="mb-2">
-                        <label class="h6" for="dept_name">Department Name</label>
-                        <input type="text" class="form-control" name="register-dept_name" id="dept_name" required>
-                    </div>
-
-                    <!-- EVSU department Select -->
-                    <!-- <div class="mb-2">
-                        <label class="h6" for="dept_name">Department</label>
-                        <select name="register-dept_name" class="form-select" id="dept_name">
+                        <label class="h6" for="department">Department</label>
+                        <select name="register-dept_name" class="form-select" id="department" required>
                             <option value="">None</option>
-                            <?= null //displayDeptNameOptions($pdo) ?>
+                            <?= displayDepartmentTypeOptions($pdo) ?>
                         </select>
-                    </div> -->
+                    </div>
 
                     <!-- Password input-->
                     <div class="mb-2">

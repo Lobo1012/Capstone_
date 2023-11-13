@@ -43,7 +43,7 @@
                     </div>
                 </div>
 
-                <!-- Department name input -->
+                <!-- Select Department -->
                 <div class="row">
                     <div class="mb-2">
                         <label class="h6" for="department">Department</label>
