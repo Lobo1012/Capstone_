@@ -9,7 +9,7 @@
             <form action="../components/core/auth/customer/customer_find.php" method="post">
 
                 <!-- Email input -->
-                <div class="mb-3">
+                <div class="mb-2">
                     <label class="h6" for="email">Email</label>
                     <input type="text" name="find-email" id="email" class="form-control">
                 </div>
@@ -23,7 +23,7 @@
             </form>
 
             <hr>
-            <p class="mt-3 mb-2 text-center small">
+            <p class="mt-2 mb-2 text-center small">
                 <a href="../customer/index.php">Login</a>
             </p>
         </div>

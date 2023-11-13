@@ -8,15 +8,15 @@
             <form action="../components/core/auth/customer/customer_reset.php" method="post">
 
                 <!-- Email input -->
-                <div class="mb-3">
+                <div class="mb-2">
                     <label class="h6" for="email">Enter New Password:</label>
                     <input type="password" name="pass1"  class="form-control" required />
                 </div>
 
                 <!-- Email input -->
-                <div class="mb-3">
+                <div class="mb-2">
                     <label class="h6" for="email">Re-Enter New Password:</label>
-                    <input type="password" name="pass2"  class="form-control" required />
+                    <input type="password" name="pass2" class="form-control" required />
                 </div>
 
                 <div class="row">

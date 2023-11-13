@@ -8,21 +8,15 @@
         <div class="card-body rounded-lg">
             <form action="../components/core/auth/admin/admin_login.php" method="post" autocomplete="off">
                 <!-- Username input -->
-                <div class="mb-3">
+                <div class="mb-2">
                     <label class="h6" for="email">Username</label>
                     <input type="text" class="form-control" name="admin-username" id="username">
-                    <div class="invalid-feedback">
-                        Please choose a username.
-                    </div>
                 </div>
 
                 <!-- Password input -->
-                <div class="mb-3">
+                <div class="mb-2">
                     <label class="h6" for="password">Password</label>
                     <input type="password" class="form-control" name="admin-password" id="password">
-                    <div class="invalid-feedback">
-                        Please choose a username.
-                    </div>
                 </div>
 
                 <!-- Show password checkbox -->
@@ -36,7 +30,7 @@
                 </div>
 
                 <!-- Login button -->
-                <div class="text-center mt-2 mb-3">
+                <div class="text-center mt-2 mb-2">
                     <button class="btn btn-block btn-primary">Login</button>
                 </div>
             </form>

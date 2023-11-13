@@ -10,6 +10,9 @@
 <!-- Load OverlayScrollbars -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.13.3/js/jquery.overlayScrollbars.min.js"></script>
 
+<!-- select2 -->
+<script src="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/js/select2.min.js" integrity="sha256-AFAYEOkzB6iIKnTYZOdUf9FFje6lOTYdwRJKwTN5mks=" crossorigin="anonymous"></script>
+
 <!-- Load Pace JS -->
 <script src="https://cdn.jsdelivr.net/npm/pace-js@latest/pace.min.js"></script>
 
@@ -22,5 +25,6 @@
 <!-- Load Custom Minified JS -->
 <script src="../dist/js/app.min.js"></script>
 <script src="../dist/js/index.min.js"></script>
+<script src="../dist/js/select.min.js"></script>
 <script src="../dist/js/modal.js"></script>
 <script src="../dist/js/form.js"></script>

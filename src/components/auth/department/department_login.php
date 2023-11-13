@@ -8,13 +8,13 @@
         <div class="card-body rounded-lg">
             <form action="../components/core/auth/department/department_login.php" id="login-form" method="post" autocomplete="on">
                 <!-- Email input -->
-                <div class="mb-3">
+                <div class="mb-2">
                     <label class="h6" for="email">Email</label>
                     <input type="text" name="department-email" id="email" class="form-control">
                 </div>
 
                 <!-- Password input -->
-                <div class="mb-3">
+                <div class="mb-2">
                     <label class="h6" for="password">Password</label>
                     <input type="password" name="department-password" id="password" class="form-control">
                 </div>
@@ -29,7 +29,7 @@
                 </div>
                 
                 <!-- Login button -->
-                <div class="text-center mt-2 mb-3">
+                <div class="text-center mt-2 mb-2">
                     <button class="btn btn-block btn-primary">Login</button>
                 </div>
             </form>

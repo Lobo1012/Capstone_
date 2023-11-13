@@ -76,7 +76,7 @@
                             <div class="form-group row">
                                 <label for="about" class="col-sm-2 col-form-label">About:</label>
                                 <div class="col-sm-10">
-                                    <textarea name="about" class="form-control" id="about"><?= htmlspecialchars($page_about) ?></textarea>
+                                    <textarea id="about" name="about" class="form-control" ><?= htmlspecialchars($page_about) ?></textarea>
                                 </div>
                             </div>
                             <div class="form-group row">
