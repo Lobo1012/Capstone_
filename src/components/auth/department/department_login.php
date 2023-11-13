@@ -2,7 +2,7 @@
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center mt-4">
-            <h3 class="text-gray-900 mt-4"><strong>Sign</strong> In</h3>
+            <h3 class="text-gray-900 mt-4">Sign In</h3>
         </div>
 
         <div class="card-body rounded-lg">
@@ -40,7 +40,7 @@
             <h6 class="text-center small">
                 <a href="../admin/forgot_pass.php">Forgot password?</a>
             </h6>
-            <h6 class="text-center small">Don't have an account? <a href="../department/request_account.php">Request Department Account!</a></h6>
+            <h6 class="text-center small">Don't have an account? <a href="../department/request_account.php">Request department account.</a></h6>
         </div>
     </div>
 </div>

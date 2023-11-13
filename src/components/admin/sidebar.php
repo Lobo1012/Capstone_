@@ -146,12 +146,6 @@
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a href="pages/UI/icons.html" class="nav-link">
-                <i class="nav-icon bi bi-archive-fill"></i>
-                <p class="ml-2 h6">Archives</p>
-              </a>
-            </li>
-            <li class="nav-item">
               <a href="../admin/backup.php" class="nav-link">
                 <i class="nav-icon bi bi-arrow-repeat"></i>
                 <p class="ml-2 h6">Backup</p>

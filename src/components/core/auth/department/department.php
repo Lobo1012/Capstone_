@@ -3,6 +3,41 @@
 declare(strict_types=1);
 
 // Department register.
+function departmentRequestAccount(
+    object $pdo, 
+    string $first_name,
+    string $last_name,
+    string $email, 
+    string $phone, 
+    string $password,
+    string $dept_name
+): bool {
+    try {
+        $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
+        
+        $signup_query = <<<'SQL'
+            INSERT INTO department_users (first_name, last_name, email, phone, password, department_name)
+            VALUES (:first_name, :last_name, :email, :phone, :password, :department_name);
+        SQL;
+
+        $stmt = $pdo->prepare($signup_query);
+        $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
+        $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+        $stmt->bindParam(':password', $hash, PDO::PARAM_STR);
+        $stmt->bindParam(':department_name', $dept_name, PDO::PARAM_STR);
+
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Validate department request account failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Department register.
 function departmentRegister(
     object $pdo, 
     string $first_name,
