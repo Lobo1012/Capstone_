@@ -93,8 +93,23 @@ var optionsBar = {
             fontWeight:  'bold',
             fontSize: '20px'
         }
+    },
+    tooltip: {
+        y: {
+        formatter: function (val) {
+            // Check if the decimal part is zero
+            if (val % 1 === 0) {
+              // Convert the value to an integer
+                const formattedValue = parseInt(val);
+                return formattedValue;
+            } else {
+              // Return the original value
+                return val;
+            }
+        }
+        }
     }
-    
+
 
 }
 
@@ -127,11 +142,8 @@ var optionsBar = {
         },
     },
     series: [{
-        name: "Profit",
-        data: [9879, 8273, 29034, 17456, 18945, 24789, 20567, 17567, 22456, 28765, 12643, 14875],
-    }, {
         name: "Revenue",
-        data: [11293, 9273, 39034, 23456, 28945, 34789, 23567, 24567, 26456, 33765, 15643, 18875],
+        data: revenueData,
     },],
     
 
@@ -175,7 +187,14 @@ var optionsBar = {
     tooltip: {
         y: {
             formatter: function (val) {
-                return "$ " + val + " thousands"
+            // Check if the value is greater than or equal to 1,000
+            if (val >= 1000) {
+              // Format the value with commas
+                return "₱" + val.toLocaleString("en-PH");
+            } else {
+              // Format the value without commas
+                return "₱" + val.toFixed(2);
+            }
             }
         }
     }

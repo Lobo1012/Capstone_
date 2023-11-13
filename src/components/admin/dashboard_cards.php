@@ -25,52 +25,52 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-primary shadow">
                     <div class="inner">
-                        <h3>3</h3>
+                        <h3><?=getTotalEvents($pdo)?></h3>
                         <p class="small">Events</p>
                     </div>
                     <div class="icon">
                         <i class="bi bi-calendar-event-fill"></i>
                     </div>
-                    <a href="#" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../admin/calendar.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- Schedules -->
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-success shadow">
                     <div class="inner">
-                        <h3>53</h3>
-                        <p class="small">Schedules</p>
+                        <h3><?=getTotalApproved($pdo)?></h3>
+                        <p class="small">Approved Requests</p>
                     </div>
                     <div class="icon">
-                        <i class="bi bi-clock-fill"></i>
+                        <i class="bi bi-clipboard2-check-fill"></i>
                     </div>
-                    <a href="../admin/calendar.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../admin/customer-approval.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- User accounts -->
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-warning shadow">
                     <div class="inner">
-                        <h3>44</h3>
-                        <p class="small">User Accounts</p>
+                        <h3><?=getTotalPending($pdo)?></h3>
+                        <p class="small">Pending Requests</p>
                     </div>
-                    <div class="icon">
-                        <i class="bi bi-people-fill"></i>
+                    <div class="icon">  
+                        <i class="bi bi-clock-fill"></i>
                     </div>
-                    <a href="../admin/customer-account.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../admin/customer-approval.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- Approved -->
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-danger shadow">
                     <div class="inner">
-                        <h3>5</h3>
-                        <p class="small">Approved</p>
+                        <h3><?=getTotalUsers($pdo)?></h3>
+                        <p class="small">User Accounts</p>
                     </div>
                     <div class="icon">
-                        <i class="bi bi-clipboard2-check-fill"></i>
+                        <i class="bi bi-people-fill"></i>
                     </div>
-                    <a href="#" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../admin/customer-account.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
 

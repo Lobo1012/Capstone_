@@ -4,6 +4,7 @@
 $months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 $customerData = array_fill_keys($months, 0);
 $departmentData = array_fill_keys($months, 0);
+$revenueData = array_fill_keys($months, 0);
 
 try {
     // Fetch data for customers
@@ -25,16 +26,27 @@ try {
     foreach ($departmentDataFetched as $row) {
         $departmentData[$row['month']] = (int)$row['department_count'];
     }
+
+    // Fetch revenue data
+    $revenueQuery = 'SELECT SUM(totalPaymentFee) AS total_revenue, DATE_FORMAT(transaction_date, "%b") AS month FROM bookings WHERE paymentStatus = "Paid" GROUP BY DATE_FORMAT(transaction_date, "%b")';
+    $revenueStmt = $pdo->query($revenueQuery);
+    $revenueDataFetched = $revenueStmt->fetchAll(PDO::FETCH_ASSOC);
+
+    // Update the revenueData based on fetched data
+    foreach ($revenueDataFetched as $row) {
+        $revenueData[$row['month']] = (float)$row['total_revenue'];
+    }
 } catch (Exception $e) {
     throw new Exception('Data retrieval failed. Error: ' . $e->getMessage());
 } finally {
     $pdo = null;
 }
 ?>
-
 <script>
-    const customerData = <?php echo json_encode(array_values($customerData)); ?>;
-    const departmentData = <?php echo json_encode(array_values($departmentData)); ?>;
+    // Encode data for JavaScript
+    const customerData = <?php echo  json_encode(array_values($customerData))?>;
+    const departmentData = <?php echo  json_encode(array_values($departmentData))?>;
+    const revenueData = <?php echo  json_encode(array_values($revenueData))?>;
 </script>
 
 <!-- Rest of the JavaScript code for ApexCharts -->
