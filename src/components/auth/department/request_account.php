@@ -71,7 +71,7 @@
             <hr>
             
             <!-- Link to login -->
-            <p class="text-center small">Have an account? <a href="../department/index.php">Login.</a></p>
+            <p class="text-center small">Already have an account? <a href="../department/index.php">Login.</a></p>
         </div>
     </div>
 </div>

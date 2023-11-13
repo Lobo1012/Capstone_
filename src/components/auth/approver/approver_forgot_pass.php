@@ -15,7 +15,7 @@
             </form>
 
             <!-- Link to request new password -->
-            <div class="text-center mt-2 mb-3">
+            <div class="text-center mt-2 mb-2">
                 <a href="#" class="btn btn-block btn-primary">Request new password</a>
             </div>
 

@@ -77,7 +77,7 @@
                     </div>
 
                     <!-- Register button -->
-                    <div class="text-center mt-2 mb-3">
+                    <div class="text-center mt-2 mb-2">
                         <button class="btn btn-block btn-primary">Register</button>
                     </div>
                 </form>

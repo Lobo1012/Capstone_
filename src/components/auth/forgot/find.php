@@ -14,11 +14,9 @@
                     <input type="text" name="find-email" id="email" class="form-control">
                 </div>
 
-                <div class="row">
-                    <div class="col-12">
-                        <button type="submit" class="btn btn-primary btn-block">Search</button>
-                    </div>
-                    <!-- /.col -->
+                <!-- Search -->
+                <div class="text-center mt-2 mb-2">
+                    <button type="submit" class="btn btn-primary btn-block">Search</button>
                 </div>
             </form>
 
