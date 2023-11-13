@@ -11,7 +11,7 @@ function createBooking(object $pdo, int $customerRequest_id, int $customer_id, i
     try {
         $insert_query = <<<'SQL'
             INSERT INTO bookings (customerRequest_id, customer_id, totalPaymentFee, paymentStatus, status, role )
-            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee, :payment_status, :status :role );
+            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee, :payment_status, :status, :role );
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
