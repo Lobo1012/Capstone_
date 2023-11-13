@@ -18,14 +18,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $error = departmentRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $password, $dept_name);
 
     if ($error > 0) {
-        redirectWithMessage('data_error', strval($error), '../../../../department/request_account.php');
+        redirectWithMessage('login-error', strval($error), '../../../../department/request_account.php');
     } else {
         $success = departmentRequestAccount($pdo, $first_name, $last_name, $email, $phone, $password, $dept_name);
 
         if ($success === true) {
-            redirectWithMessage('data_success', 'Department account request submitted!', '../../../../department/request_account.php');
+            redirectWithMessage('login-success', 'Your account request has been submitted. We will review and notify you once your account is approved.', '../../../../department/index.php');
         } else {
-            redirectWithMessage('data_error', 'Department account request failed.', '../../../../department/request_account.php');
+            redirectWithMessage('login-error', 'Department account request failed.', '../../../../department/request_account.php');
         }
     }
 }
