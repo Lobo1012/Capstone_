@@ -2,7 +2,7 @@
 <div class="register-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center">
-            <h4 class="text-gray-900 mt-4">Request Department Account</h4>
+            <h4 class="text-gray-900 mt-4">Request Account</h4>
         </div>
 
         <div class="card-body login-card-body rounded-lg">

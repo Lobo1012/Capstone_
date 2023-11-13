@@ -23,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = departmentRequestAccount($pdo, $first_name, $last_name, $email, $phone, $password, $dept_name);
 
         if ($success === true) {
-            redirectWithMessage('data_success', 'Department account requested successfully!', '../../../../department/request_account.php');
+            redirectWithMessage('data_success', 'Department account request submitted!', '../../../../department/request_account.php');
         } else {
             redirectWithMessage('data_error', 'Department account request failed.', '../../../../department/request_account.php');
         }

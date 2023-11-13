@@ -13,11 +13,13 @@ function departmentRequestAccount(
     string $dept_name
 ): bool {
     try {
+        $status = 'pending';
+
         $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         
         $signup_query = <<<'SQL'
-            INSERT INTO department_users (first_name, last_name, email, phone, password, department_name)
-            VALUES (:first_name, :last_name, :email, :phone, :password, :department_name);
+            INSERT INTO department_users (first_name, last_name, email, phone, password, department_name, status)
+            VALUES (:first_name, :last_name, :email, :phone, :password, :department_name, :status);
         SQL;
 
         $stmt = $pdo->prepare($signup_query);
@@ -27,6 +29,7 @@ function departmentRequestAccount(
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':password', $hash, PDO::PARAM_STR);
         $stmt->bindParam(':department_name', $dept_name, PDO::PARAM_STR);
+        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
 
         if ($stmt->execute()) {
             return true;
