@@ -62,8 +62,8 @@
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt"></i> Paid</button>
                                                 <?php elseif ($status === 'scheduled'): ?>
-                                                        <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                        <button class="btn btn-danger btn-sm showUnpaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt-cutoff"></i> Unpaid</button>
+                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-danger btn-sm showUnpaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt-cutoff"></i> Unpaid</button>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>

@@ -99,7 +99,7 @@
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
                 <!-- Yes Button -->
-                <button class="btn btn-primary btn-sm" form="Unpaid-booking-form">Paid</button>
+                <button class="btn btn-primary btn-sm" form="Unpaid-booking-form">Unpaid</button>
             </div>
         </div>
     </div>

@@ -38,10 +38,9 @@
                     </div>
 
                 <!-- Select Department -->
-                <div class="row">
-                    <div class="mb-2">
-                        <label class="h6" for="department">Department</label>
-                        <select name="request-department" class="form-select" id="department" required>
+                <div class="mb-2">
+                    <label class="h6" for="department">Department</label>
+                        <select name="request-department" class="form-select select2" style="width: 100%;" id="department" required>
                             <option value="">None</option>
                             <?= displayDepartmentTypeOptions($pdo) ?>
                         </select>
