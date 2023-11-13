@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="../dist/style/index.min.css">
     <link rel="stylesheet" href="../dist/style/loader.min.css">
     <link rel="stylesheet" href="../dist/style/check.min.css">
-    <link rel="stylesheet" href="../dist/style/otp.css">
+    <link rel="stylesheet" href="../dist/style/otp.min.css">
 
     <!-- Pace Js -->
     <link rel="stylesheet" href="https://unpkg.com/placeholder-loading/dist/css/placeholder-loading.min.css">
