@@ -42,7 +42,7 @@
                     <input type="hidden" name="reject-id" class="id" >
                 </form>
 
-                <h5 class="bold description">Do you want to reject this Account?</h5>
+                <h5 class="bold description">Do you want to reject this account?</h5>
             </div>
 
             <div class="modal-footer">
