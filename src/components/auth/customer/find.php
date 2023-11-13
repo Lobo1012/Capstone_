@@ -4,28 +4,27 @@
             <h3 class="text-gray-900 mt-4">Find your account</h3>
         </div>
 
-        <div class="card-body">
+        <div class="card-body rounded-lg">
             <p class="login-box-msg">Please enter your email to search up your account. </p>
             <form action="../components/core/auth/customer/customer_find.php" method="post">
 
                 <!-- Email input -->
-                <div class="mb-3">
+                <div class="mb-2">
                     <label class="h6" for="email">Email</label>
                     <input type="text" name="find-email" id="email" class="form-control" required>
                 </div>
 
-                <div class="row">
-                    <div class="col-12">
-                        <button type="submit" class="btn btn-primary btn-block">Search</button>
-                    </div>
-                    <!-- /.col -->
-                </div>
+                <!-- Search -->
+                <div class="text-center mt-2 mb-2">
+                    <button type="submit" class="btn btn-primary btn-block">Search</button>
+                </div>   
             </form>
 
             <hr>
-            <p class="mt-3 mb-2 text-center small">
+            <!-- forgot password link -->
+            <h6 class="text-center small">
                 <a href="../customer/index.php">Login</a>
-            </p>
+            </h6>
         </div>
     </div>
 </div>

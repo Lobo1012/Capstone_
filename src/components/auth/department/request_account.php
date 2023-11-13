@@ -2,10 +2,10 @@
 <div class="register-box">
     <div class="card shadow rounded-lg">
         <div class="card-header text-center">
-            <h4 class="text-gray-900 mt-4">Request Account</h4>
+            <h3 class="text-gray-900 mt-4">Request Account</h3>
         </div>
 
-        <div class="card-body login-card-body rounded-lg">
+        <div class="card-body rounded-lg">
             <form action="../components/core/auth/department/request_account.php" id="form" method="post" autocomplete="on">
                 <div class="row">
                     <!-- First name input -->
@@ -15,7 +15,7 @@
                             <input type="text" class="form-control" name="request-firstname" id="firstname">
                         </div>
                     </div>
-                    
+
                     <!-- Last name input -->
                     <div class="col">
                         <div class="mb-2">
@@ -25,23 +25,17 @@
                     </div>
                 </div>
 
-                <div class="row">
-                    <div class="col">
-                        <!-- Contact input-->
-                        <div class="mb-2">
-                            <label class="h6" for="phone">Contact Number</label>
-                            <input type="number" class="form-control" name="request-phone" id="phone">
-                        </div>
+                <!-- Contact input-->
+                <div class="mb-2">
+                    <label class="h6" for="phone">Contact Number</label>
+                        <input type="number" class="form-control" name="request-phone" id="phone">
                     </div>
 
-                    <div class="col">
-                        <!-- Email input -->
-                        <div class="mb-2">
-                            <label class="h6" for="email">Email</label>
-                            <input type="email" class="form-control" name="request-email" id="email">
-                        </div>
+                <!-- Email input -->
+                <div class="mb-2">
+                    <label class="h6" for="email">Email</label>
+                        <input type="email" class="form-control" name="request-email" id="email">
                     </div>
-                </div>
 
                 <!-- Select Department -->
                 <div class="row">
@@ -52,7 +46,6 @@
                             <?= displayDepartmentTypeOptions($pdo) ?>
                         </select>
                     </div>
-                </div>
 
                 <!-- Password input -->
                 <div class="mb-2">
@@ -70,8 +63,6 @@
                     </div>
                 </div>
 
-                <br>
-
                 <!-- Register button -->
                 <div class="text-center mt-2 mb-3">
                     <button class="btn btn-block btn-primary">Request</button>
@@ -81,7 +72,7 @@
             <hr>
             
             <!-- Link to login -->
-            <p class="text-center small">Have an account? <a href="../department/index.php">Login.</a></p>
+            <p class="text-center small">Already have an account? <a href="../department/index.php">Login.</a></p>
         </div>
     </div>
 </div>

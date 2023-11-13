@@ -8,14 +8,14 @@
         <div class="card-body login-card-body rounded-lg">
             <form action="../../index3.html" method="post">
                 <!-- Email input -->
-                <div class="mb-3">
+                <div class="mb-2">
                     <label class="h6" for="email">Email</label>
                     <input type="email" class="form-control" id="email">
                 </div>
             </form>
 
             <!-- Request new password link -->
-            <div class="text-center mt-2 mb-3">
+            <div class="text-center mt-2 mb-2">
                 <a href="../admin/home.php" class="btn btn-block btn-primary">Request new password</a>
             </div>
 

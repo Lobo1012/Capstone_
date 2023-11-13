@@ -2,7 +2,7 @@
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-body p-5 text-center">
-                <h4 class="text-gray-900 mt-4">Verify</h4>
+            <h4 class="text-gray-900 mt-4">Verify</h4>
                 <p class="small">Your code was sent to you via email</p>
 
                 <div class="otp mb-4">
