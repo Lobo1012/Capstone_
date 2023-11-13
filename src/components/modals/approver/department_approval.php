@@ -41,11 +41,16 @@
             <div class="modal-body">
                 <form action="../components/core/admin/approval/department_approval/reject_request.php"
                     id="reject-request-form" method="POST">
+                    <h5 class="bold description">Do you want to reject this request?</h5>
+                    <br>
                     <!-- Hidden Id -->
                     <input type="hidden" name="reject_id" class="id" >
+                    <input type="hidden" name="customer_id" id="custReject_id">
+                    <div class="form-group">
+                        <label class="h6" for="message">Message</label>
+                        <textarea type="text" name="message" class="form-control" id="message" required></textarea>
+                    </div>
                 </form>
-
-                <h5 class="bold description">Do you want to reject this request?</h5>
             </div>
 
             <div class="modal-footer">

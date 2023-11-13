@@ -30,7 +30,6 @@
                                     <th><h6>Event Name</h6></th>
                                     <th><h6>Total Amount</h6></th>
                                     <th><h6>Booked By</h6></th>
-                                    <!-- <th><h6>Book Status</h6></th> -->
                                     <th><h6>Payment Status</h6></th>
                                     <th><h6>Action</h6></th>
                                 </tr>
@@ -48,14 +47,6 @@
                                             <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
                                             <td class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></td>
 
-                                            <!-- <?php if ($status === 'pending'): ?>
-                                                <td><p class="small"><span class="badge badge-warning"><?///= htmlspecialchars(ucfirst($status)) ?></span></p></td>
-                                            <?php elseif ($status === 'scheduled'): ?>
-                                                <td><p class="small"><span class="badge badge-success"><?//= htmlspecialchars(ucfirst($status)) ?></span></p></td>
-                                            <?php elseif ($status === 'unscheduled'): ?>
-                                                <td><p class="small"><span class="badge badge-danger"><?//= htmlspecialchars(ucfirst($status)) ?></span></p></td>
-                                            <?php endif; ?> -->
-                                            
                                             <?php if ($booking['paymentStatus'] === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($booking['paymentStatus'])) ?></span></p></td>
                                             <?php elseif ($booking['paymentStatus'] === 'Paid'): ?>
@@ -69,13 +60,13 @@
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php elseif ($status === 'unscheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <button class="btn btn-success btn-sm mark-as-paid" data-id="<?= $request_id  ?> "><i class="bi bi-receipt"></i> Paid</button>
+                                                    <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt"></i> Paid</button>
                                                 <?php elseif ($status === 'scheduled'): ?>
                                                         <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                        <button class="btn btn-danger btn-sm mark-as-paid" data-id="<?= $request_id  ?> "><i class="bi bi-receipt-cutoff"></i> Unpaid</button>
+                                                        <button class="btn btn-danger btn-sm showUnpaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt-cutoff"></i> Unpaid</button>
                                                 <?php endif; ?>
                                             </td>
-                                        </tr>s
+                                        </tr>
                                     <?php endforeach; ?>
                                 </tbody>
                         </table>

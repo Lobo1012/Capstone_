@@ -375,3 +375,119 @@ function getCustomerTransactionRow(object $pdo, int $id): string {
         throw new Exception('Get customer booking row failed. Error: ' . $e->getMessage());
     }
 }
+
+
+// Get customer full name.
+function getCustomerName(object $pdo, int $customer_id): string {
+    try {
+        $get_query = 'SELECT first_name, last_name FROM customers WHERE customer_id = :customer_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':customer_id', $customer_id);
+
+        if ($stmt->execute()) {
+            $customer = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($customer) {
+                return $customer['first_name'] . ' ' . $customer['last_name'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get customer name failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Gets customer email.
+function getCustomerEmail(object $pdo, int $customer_id): string {
+    try {
+        $get_query = 'SELECT email FROM customers WHERE customer_id = :customer_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':customer_id', $customer_id);
+
+        if ($stmt->execute()) {
+            $customer = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($customer) {
+                return $customer['email'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get customer email failed. Error: ' . $e->getMessage());
+    }
+}
+
+function paidCustomerBooking(PDO $pdo, int $paid_id): bool
+{
+    $payment_status = 'Paid';
+    $new_status = 'scheduled';
+
+    try {
+        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status, status = :booking_status WHERE booking_id = :paid_id";
+        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :paid_id";
+
+        $pdo->beginTransaction();
+
+        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
+        $updateBookingsStatement->bindParam(':paid_id', $paid_id, PDO::PARAM_INT);
+        $updateBookingsStatement->bindParam(':payment_status', $payment_status, PDO::PARAM_STR);
+        $updateBookingsStatement->bindParam(':booking_status', $new_status, PDO::PARAM_STR);
+
+        $updateSchedulesStatement = $pdo->prepare($updateSchedulesQuery);
+        $updateSchedulesStatement->bindParam(':paid_id', $paid_id, PDO::PARAM_INT);
+        $updateSchedulesStatement->bindParam(':schedule_status', $new_status, PDO::PARAM_STR);
+
+        $updateBookingsSuccess = $updateBookingsStatement->execute();
+        $updateSchedulesSuccess = $updateSchedulesStatement->execute();
+
+        if ($updateBookingsSuccess && $updateSchedulesSuccess) {
+            $pdo->commit();
+            return true;
+        } else {
+            $pdo->rollBack();
+            return false;
+        }
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Mark as paid customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function unpaidCustomerBooking(PDO $pdo, int $unpaid_id): bool
+{
+    $payment_status = 'Unpaid';
+    $new_status = 'unscheduled';
+
+    try {
+        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status, status = :booking_status WHERE booking_id = :unpaid_id";
+        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :unpaid_id";
+
+        $pdo->beginTransaction();
+
+        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
+        $updateBookingsStatement->bindParam(':unpaid_id', $unpaid_id, PDO::PARAM_INT);
+        $updateBookingsStatement->bindParam(':payment_status', $payment_status, PDO::PARAM_STR);
+        $updateBookingsStatement->bindParam(':booking_status', $new_status, PDO::PARAM_STR);
+
+        $updateSchedulesStatement = $pdo->prepare($updateSchedulesQuery);
+        $updateSchedulesStatement->bindParam(':unpaid_id', $unpaid_id, PDO::PARAM_INT);
+        $updateSchedulesStatement->bindParam(':schedule_status', $new_status, PDO::PARAM_STR);
+
+        $updateBookingsSuccess = $updateBookingsStatement->execute();
+        $updateSchedulesSuccess = $updateSchedulesStatement->execute();
+
+        if ($updateBookingsSuccess && $updateSchedulesSuccess) {
+            $pdo->commit();
+            return true;
+        } else {
+            $pdo->rollBack();
+            return false;
+        }
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Mark as unpaid customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+

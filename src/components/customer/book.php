@@ -70,9 +70,10 @@
                                                     <button class="btn btn-success btn-sm booking-pay" data-id="<?= $request_id ?>" title="Proceed Payment"><i class="bi bi-credit-card-fill"></i></button>
                                                 <?php elseif ($status === 'unscheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/permit.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Payment Slip PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                    <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/payment_slip.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Payment Slip PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                     <?php elseif ($status === 'scheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/permit.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Permit PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>

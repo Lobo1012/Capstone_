@@ -947,10 +947,24 @@ $(function() {
 
 // Modal Paid
 $(function() {
-    // Display Paid Data
+    // Display Booking Data
     $(document).on('click', '.showBookingDetails', function(e) {
         e.preventDefault();
         $('#displayCustomerBookingSchedule').modal('show');
+        var id = $(this).data('id');
+        getPaymentRow(id);
+    });
+
+    $(document).on('click', '.showPaidBtn', function(e) {
+        e.preventDefault();
+        $('#CustomerPaidModal').modal('show');
+        var id = $(this).data('id');
+        getPaymentRow(id);
+    });
+
+    $(document).on('click', '.showUnpaidBtn', function(e) {
+        e.preventDefault();
+        $('#CustomerUnpaidModal').modal('show');
         var id = $(this).data('id');
         getPaymentRow(id);
     });
@@ -966,6 +980,7 @@ $(function() {
             dataType: 'json',
             success: function(response) {
                 $('.id').val(response.booking_id);
+                $('.booker_id').val(response.customer_id);
                 $('#display_referenceID').text(response.booking_id);
                 $('#display_transactionDate').text(response.transaction_date);
                 $('#display_customerID').text(response.customer_id);

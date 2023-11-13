@@ -51,15 +51,15 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Paidbooking"><b>Paid Booking</b></h4>
+                <h4 class="modal-title" id="Paidbooking"><b>Unpaid Booking</b></h4>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/approval/customer_approval/paid_booking.php"
+                <form action="../components/core/admin/booking/customer/paid_booking.php"
                     id="Paid-booking-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="hidden" name="Paid_id" class="id" >
-                    <input type="hidden" name="customer_id" id="user_id">
+                    <input type="hidden" name="paid_id" class="id" >
+                    <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
                 <h5 class="bold description">Do you want to Paid this booking?</h5>
@@ -70,6 +70,36 @@
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
                 <!-- Yes Button -->
                 <button class="btn btn-primary btn-sm" form="Paid-booking-form">Paid</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Paid customer booking-->
+<div class="modal fade" id="CustomerUnpaidModal" tabindex="-1" role="dialog" aria-labelledby="Unpaidbooking"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="Unpaidbooking"><b>Unpaid Booking</b></h4>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/booking/customer/unpaid_booking.php"
+                    id="Unpaid-booking-form" method="POST">
+                    <!-- Hidden Id -->
+                    <input type="hidden" name="unpaid_id" class="id" >
+                    <input type="hidden" name="customer_id" class="booker_id">
+                </form>
+
+                <h5 class="bold description">Do you want to Unpaid this booking?</h5>
+            </div>
+
+            <div class="modal-footer">
+                <!-- No button -->
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
+                <!-- Yes Button -->
+                <button class="btn btn-primary btn-sm" form="Unpaid-booking-form">Paid</button>
             </div>
         </div>
     </div>
