@@ -45,7 +45,7 @@
                     <br>
                     <!-- Hidden Id -->
                     <input type="hidden" name="reject_id" class="id" >
-                    <input type="hidden" name="customer_id" id="custReject_id">
+                    <input type="hidden" name="department_id" id="deptReject_id">
                     <div class="form-group">
                         <label class="h6" for="message">Message</label>
                         <textarea type="text" name="message" class="form-control" id="message" required></textarea>

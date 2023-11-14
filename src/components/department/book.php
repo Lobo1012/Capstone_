@@ -42,23 +42,22 @@
                                         <tr>
                                             <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
                                             <?php $request_id = $booking['deptRequest_id'];
+                                            $department_id = $booking['department_id'];
+                                            $booking_id = $booking['booking_id'];
                                             $status = $booking['status']; ?>
                                             <?php foreach (getDepartmentRequestById( $pdo, $request_id)as $request): ?>
                                                 <td><p class="small"><?= htmlspecialchars($request['event_name']) ?></p></td>
                                                 <td><p class="small"><?= htmlspecialchars($request['venue_name']) ?></p></td>
                                                 <td><p class="small"><?= htmlspecialchars($request['equipments']) ?></p></td>
                                             <?php endforeach; ?>
-<!--                                             
-                                            <td>  
-                                                <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?//= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                <button class="btn btn-success btn-sm deptbook-confirm" data-id="<?//= $request_id ?>" title="Confirm Booking""><i class="bi bi-check-square-fill" ></i></button>
-                                            </td> -->
                                             <td>
                                                 <?php if ($status === 'pending'): ?>
                                                     <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-success btn-sm deptbook-confirm" data-id="<?= $request_id ?>" title="Confirm Booking"><i class="bi bi-check-square-fill" ></i></button>
                                                 <?php elseif ($status === 'scheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/department_permit.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Permit PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                    <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/department_contract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>
@@ -73,3 +72,4 @@
         </div>
     </div> 
 </section>
+

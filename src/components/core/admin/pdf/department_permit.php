@@ -11,11 +11,11 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     $department_id = $_GET['department_id'];
     $request_id = $_GET['request_id'];
 
-    $sql = "SELECT bookings.*, departments.first_name, department_users.last_name, department_users.email, department_users.phone, department_users.address, department_requests.*
+    $sql = "SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.email, department_users.phone, department_users.department_name, department_requests.*
             FROM bookings
             INNER JOIN department_users ON bookings.department_id = department_users.department_id
-            INNER JOIN department_requests ON bookings.departmentRequest_id = department_requests.request_id
-            WHERE bookings.booking_id = :booking_id and bookings.department_id = :department_id and bookings.departmentRequest_id= :request_id";
+            INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id
+            WHERE bookings.booking_id = :booking_id and bookings.department_id = :department_id and bookings.deptRequest_id= :request_id";
 
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':booking_id', $booking_id);
@@ -53,7 +53,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
 
     <p>Date: $currentDate</p>
 
-    <p>This permit is granted to {$row['first_name']} {$row['last_name']} to use the {$row['venue_name']} from {$eventStart} to {$eventEnd} for the purpose of hosting {$row['event_name']}.</p>
+    <p>This permit is granted to {$row['first_name']} {$row['last_name']} the dean of {$row['department_name']} to use the {$row['venue_name']} from {$eventStart} to {$eventEnd} for the purpose of hosting {$row['event_name']}.</p>
 
     <p>The permit holder is responsible for ensuring that the event is conducted in a safe and orderly manner, and that all applicable laws and regulations are complied with.</p>
 
@@ -61,20 +61,20 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
 
     <p>This permit is not transferable.</p>
 
-    <p><strong>Client Information:</strong></p>
+    <p><strong>Department Head Information:</strong></p>
+    <p>Department Name: {$row['department_name']}</p>
     <p>Name: {$row['first_name']} {$row['last_name']}</p>
     <p>Email: {$row['email']}</p>
     <p>Phone: {$row['phone']}</p>
-    <p>Address: {$row['address']}</p>
 
-    <p>Client's Signature: _______________________</p>
+    <p>Department's Head Signature: _______________________</p>
     <br>
     <hr>
     <p><strong>Campus Director:</strong></p>
     <p style=\"text-decoration: underline;\">JEFFRY V. OCAY Ph.D.</p>
     <p>Campus Director's Signature: _______________________</p>
 
-    <p><strong>IGP:</strong></p>
+    <p><strong>Director, Income Generating Projects:</strong></p>
     <p style=\"text-decoration: underline;\">Prof. ROGELIO D. BASAS</p>
     <p>IGP's Signature: _______________________</p>
     ";

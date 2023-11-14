@@ -9,16 +9,16 @@
             <div class="modal-body">
                 <form action="../components/core/admin/booking/department/booking_confirm.php" id="confirm-form" method="POST">
                     <!-- text Id -->
-                    <input type="text" name="booking_id" class="id">
-                    <input type="text" name="venue_name"  id="venueNameConfirm" >
-                    <input type="text" name="event_name"  id="eventNameConfirm" >
-                    <input type="text" name="eventType"  id="event_type" >
-                    <input type="text" name="organization"  id="org" >
-                    <input type="text" name="description"  id="description" >
-                    <input type="text" name="book_by"  value="<?=$_SESSION['department_name']?>">
-                    <input type="text" name="role"  value="<?=$_SESSION['department_role']?>">
-                    <input type="text" name="event_start"  id="event_started" >
-                    <input type="text" name="event_end"  id="event_ended" >
+                    <input type="hidden" name="booking_id" class="id">
+                    <input type="hidden" name="venue_name"  id="venueNameConfirm" >
+                    <input type="hidden" name="event_name"  id="eventNameConfirm" >
+                    <input type="hidden" name="eventType"  id="event_type" >
+                    <input type="hidden" name="organization"  id="org" >
+                    <input type="hidden" name="description"  id="description" >
+                    <input type="hidden" name="book_by"  value="<?=$_SESSION['department_name']?>">
+                    <input type="hidden" name="role"  value="<?=$_SESSION['department_role']?>">
+                    <input type="hidden" name="event_start"  id="event_started" >
+                    <input type="hidden" name="event_end"  id="event_ended" >
                 </form>
                     
                 <h5 class="bold description">Do you want to Confirm your booking?</h5>

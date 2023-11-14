@@ -234,6 +234,30 @@ function getDepartmentEmail(object $pdo, int $department_id): string {
     }
 }
 
+//Department account request approve
+function approveDepartmentAccountRequest(object $pdo, int $department_id): bool {
+    $new_status = 'active';
+    try {    
+        $update_query = <<<'SQL'
+            UPDATE department_users
+            SET status = :new_status
+            WHERE department_id = :department_id;
+        SQL;
+    
+        $stmt = $pdo->prepare($update_query);
+        $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $stmt->bindParam(':new_status', $new_status, PDO::PARAM_STR);
+        $update_success = $stmt->execute();
+    
+        if ($update_success) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Approving Department request account failed. Error: ' . $e->getMessage());
+    }
+}
+
 //Department account request reject
 function rejectDepartmentAccountRequest(object $pdo, int $department_id): bool {
     $new_status = 'rejected';
@@ -254,7 +278,7 @@ function rejectDepartmentAccountRequest(object $pdo, int $department_id): bool {
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Approving Department request account failed. Error: ' . $e->getMessage());
+        throw new Exception('Rejecting Department request account failed. Error: ' . $e->getMessage());
     }
 }
 

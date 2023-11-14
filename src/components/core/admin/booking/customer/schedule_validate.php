@@ -14,8 +14,6 @@ function bookingScheduleValidate(
 ): string {
     if ($error = validateBookingFields($event_name, $organization, $description, $venue_name, $event_started, $event_ended)) {
         return $error;
-    } elseif ($error = validateBookingEvent($event_name)) {
-        return $error;
     } elseif ($error = validateBookingOrganization($organization)) {
         return $error;
     } elseif ($error = validateBookingDescription($description)) {
@@ -42,16 +40,6 @@ function validateBookingFields(
         empty($event_ended)
     ) {
         return 'All fields are required.';
-    }
-    return '';
-}
-
-// Validate the event name.
-function validateBookingEvent(string $event_name): string {
-    if (strlen($event_name) < 2) {
-        return 'Event name is too short.';
-    } elseif (strlen($event_name) > 100) {
-        return 'Event name is too long.';
     }
     return '';
 }

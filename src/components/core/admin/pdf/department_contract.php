@@ -11,11 +11,11 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     $department_id = $_GET['department_id'];
     $request_id = $_GET['request_id'];
 
-    $sql = "SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.email, department_users.phone, department_users.address, customer_requests.*
+    $sql = "SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.email, department_users.phone, department_users.department_name, department_requests.*
             FROM bookings
             INNER JOIN department_users ON bookings.department_id = department_users.department_id
-            INNER JOIN department_requests ON bookings.departmentRequest_id = department_requests.request_id
-            WHERE bookings.booking_id = :booking_id and bookings.department_id = :department_id and bookings.departmentRequest_id= :request_id";
+            INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id
+            WHERE bookings.booking_id = :booking_id and bookings.department_id = :department_id and bookings.deptRequest_id= :request_id";
 
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':booking_id', $booking_id);
@@ -70,10 +70,11 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     </ul>
 
     <p><strong>Department Head Information:</strong></p>
+    <p>Department Name: {$row['department_name']}</p>
     <p>Name: {$row['first_name']} {$row['last_name']}</p>
     <p>Email: {$row['email']}</p>
     <p>Phone: {$row['phone']}</p>
-    <p>Address: {$row['address']}</p>
+    
 
     <p><strong>Organizer Information:</strong></p>
     <p>Name: Event Organizer</p>

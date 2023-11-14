@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // Delete the approve token column value of the department request
                     deleteApproveToken($pdo, $departmentRequest_id);
                     // Redirect to the booking page after successful book a schedule.
-                    redirectWithMessage('data_success', 'Booked Successfully!', "../../../../../department/booking.php");
+                    redirectWithMessage('data_success', 'Booking Added Successfully!', "../../../../../department/booking.php");
                 } else {
                     redirectWithMessage('data_error', 'Booking failed.', "../../../../../department/booking.php");
                 }

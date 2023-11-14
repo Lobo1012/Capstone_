@@ -674,6 +674,8 @@ $(function() {
             dataType: 'json',
             success: function(response) {
                 $('.id').val(response.request_id);
+                $('#user_id').val(response.department_id);
+                $('#custReject_id').val(response.department_id);
                 $('#display_organization').text(response.organization);
                 $('#display_eventname').text(response.event_name);
                 $('#display_venue').text(response.venue_name);
