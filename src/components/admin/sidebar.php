@@ -1,48 +1,56 @@
-<!-- Main sidebar container -->
+<!-- Admin sidebar -->
 <aside class="main-sidebar sidebar-dark-primary">
-  <!-- Profile Sidebar -->
+  <!-- Head sidebar -->
   <a href="../admin/home.php" class="brand-link">
+    <!-- Brand logo -->
     <?php if ($page_photo !== 'N/A'): ?>
       <img src="../../src/uploads/page/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="brand-image img-circle elevation-3" style="opacity: .8" alt="brand">
     <?php else: ?>
       <img src="../assets/image/4.png" class="brand-image img-circle elevation-3" style="opacity: .8" alt="brand">
     <?php endif; ?>
-
+    <!-- Brand name -->
     <span class="brand-text"><?= htmlspecialchars($page_brand) ?></span>
   </a>
+
+  <!-- Content sidebar -->
   <div id="target" class="sidebar">
-    <!-- Sidebar Menu -->
     <nav class="mt-2">
-      <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu"
-        data-accordion="false">
+      <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
+        <!-- Monitor -->
         <li class="nav-header">
           <p class="h6">Monitor</p>
         </li>
-        <li class="nav-item"><a href="../admin/home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i>
+        <li class="nav-item">
+          <a href="../admin/home.php" class="nav-link">
+            <i class="nav-icon bi bi-tv-fill"></i>
             <p class="ml-2 h6">Dashboard</p>
           </a>
         </li>
-        <!--Approval List-->
-        <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-clipboard2-check-fill"></i>
+        <li class="nav-item">
+          <a href="#" class="nav-link">
+            <i class="nav-icon bi bi-clipboard2-check-fill"></i>
             <p class="ml-2 h6">Approval List<i class="bi bi-chevron-left right"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
               <a href="../admin/customer-approval.php" class="nav-link">
                 <i class="nav-icon bi bi-people-fill"></i>
-                <p class="ml-2 h6">Customer </p>
+                <p class="ml-2 h6">Customer</p>
               </a>
             </li>
             <li class="nav-item">
               <a href="../admin/department-approval.php" class="nav-link">
                 <i class="nav-icon bi bi-person-fill"></i>
-                <p class="ml-2 h6">Department </p>
+                <p class="ml-2 h6">Department</p>
               </a>
             </li>
           </ul>
-          
-          <!-- Manage Accounts -->
-        <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-person-fill-gear"></i>
+        </li>
+
+        <!-- Manage Accounts -->
+        <li class="nav-item">
+          <a href="#" class="nav-link">
+            <i class="nav-icon bi bi-person-fill-gear"></i>
             <p class="ml-2 h6">Manage Accounts<i class="bi bi-chevron-left right"></i></p>
           </a>
           <ul class="nav nav-treeview">
@@ -66,7 +74,7 @@
             </li>
             <li class="nav-item">
               <a href="../admin/department-account.php" class="nav-link">
-              <i class="nav-icon bi bi-person-fill"></i>
+                <i class="nav-icon bi bi-person-fill"></i>
                 <p class="ml-2 h6">Department</p>
               </a>
             </li>
@@ -77,43 +85,53 @@
               </a>
             </li>
           </ul>
+        </li>
 
         <!-- Bookings -->
         <li class="nav-header">
           <p class="h6">Bookings</p>
-        </li>  
-        <li class="nav-item"><a href="../admin/department_book.php" class="nav-link">
-          <i class="nav-icon bi bi-person-fill"></i>
+        </li>
+        <li class="nav-item">
+          <a href="../admin/department_book.php" class="nav-link">
+            <i class="nav-icon bi bi-person-fill"></i>
             <p class="ml-2 h6">Department Head</p>
           </a>
         </li>
-        <li class="nav-item"><a href="../admin/customer_book.php" class="nav-link">
-          <i class="nav-icon bi bi-people-fill"></i>
+        <li class="nav-item">
+          <a href="../admin/customer_book.php" class="nav-link">
+            <i class="nav-icon bi bi-people-fill"></i>
             <p class="ml-2 h6">Customers</p>
           </a>
         </li>
         <li class="nav-header">
           <p class="h6">Schedule</p>
         </li>
-        <li class="nav-item"><a href="../admin/calendar.php" class="nav-link"><i
-              class="nav-icon bi bi-calendar-date-fill"></i>
+        <li class="nav-item">
+          <a href="../admin/calendar.php" class="nav-link">
+            <i class="nav-icon bi bi-calendar-date-fill"></i>
             <p class="ml-2 h6">Calendar</p>
-          </a></li>
-
-        <li class="nav-header">
-          <p class="h6">Customize</p>
+          </a>
         </li>
-        <li class="nav-item"><a href="../admin/eventTypes.php" class="nav-link"><i
-              class="nav-icon bi bi-collection-fill"></i>
+
+        <!-- Manage -->
+        <li class="nav-header">
+          <p class="h6">Manage</p>
+        </li>
+        <li class="nav-item">
+          <a href="../admin/eventTypes.php" class="nav-link">
+            <i class="nav-icon bi bi-collection-fill"></i>
             <p class="ml-2 h6">Event Types</p>
           </a>
         </li>
-        <li class="nav-item"><a href="../admin/department.php" class="nav-link">
-          <i class="nav-icon bi bi-diagram-3-fill"></i>
+        <li class="nav-item">
+          <a href="../admin/department.php" class="nav-link">
+            <i class="nav-icon bi bi-diagram-3-fill"></i>
             <p class="ml-2 h6">Department</p>
           </a>
         </li>
-        <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-building-fill"></i>
+        <li class="nav-item">
+          <a href="#" class="nav-link">
+            <i class="nav-icon bi bi-building-fill"></i>
             <p class="ml-2 h6">Venue Settings<i class="bi bi-chevron-left right"></i></p>
           </a>
           <ul class="nav nav-treeview">
@@ -126,33 +144,42 @@
             <li class="nav-item">
               <a href="../admin/equipments.php" class="nav-link">
                 <i class="nav-icon bi bi-lightbulb-fill"></i>
-                <p class="ml-2 h6">Equipments</p>
+                <p class="ml-2 h6">Manage Equipments</p>
               </a>
             </li>
           </ul>
         </li>
-        <li class="nav-item"><a href="../admin/pages.php" class="nav-link">
-        <i class="nav-icon bi bi-stack"></i>
-            <p class="ml-2 h6">Pages</p>
-          </a>
-        </li>
-        <li class="nav-item"><a href="../admin/pages.php" class="nav-link">
-        <i class="nav-icon bi bi-file-earmark-text-fill"></i>
+        <li class="nav-item">
+          <a href="#" class="nav-link">
+            <i class="nav-icon bi bi-diagram-3-fill"></i>
             <p class="ml-2 h6">Reports</p>
           </a>
         </li>
-        <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-gear-fill"></i>
+
+        <!-- Settings -->
+        <li class="nav-item">
+          <a href="#" class="nav-link">
+            <i class="nav-icon bi bi-gear-fill"></i>
             <p class="ml-2 h6">Settings<i class="bi bi-chevron-left right"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a href="../admin/backup.php" class="nav-link">
+              <a href="../admin/pages.php" class="nav-link">
+                <i class="nav-icon bi bi-stack"></i>
+                <p class="ml-2 h6">Customize Pages</p>
+              </a>
+            </li>
+          </ul>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a href="#" class="nav-link">
                 <i class="nav-icon bi bi-arrow-repeat"></i>
                 <p class="ml-2 h6">Backup</p>
               </a>
             </li>
           </ul>
         </li>
+      </ul>
     </nav>
   </div>
 </aside>
