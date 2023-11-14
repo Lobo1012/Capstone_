@@ -9,6 +9,8 @@ $page_title = '';
 $page_hero = '';
 $page_about = '';
 $page_photo = '';
+$about_photo_b = '';
+$about_photo_a = '';
 
 // Fetch page brand.
 if (!empty($page_data) && isset($page_data[0]['brand'])) {
@@ -29,7 +31,18 @@ if (!empty($page_data) && isset($page_data[0]['hero'])) {
 if (!empty($page_data) && isset($page_data[0]['about'])) {
     $page_about = $page_data[0]['about'];
 }
+
 // Fetch page photo.
-if (!empty($page_data) && isset($page_data[0]['photo'])) {
-    $page_photo = $page_data[0]['photo'];
+if (!empty($page_data) && isset($page_data[0]['brand_photo'])) {
+    $page_photo = $page_data[0]['brand_photo'];
+}
+
+// Fetch page photo.
+if (!empty($page_data) && isset($page_data[0]['about_photo_a'])) {
+    $about_photo_a = $page_data[0]['about_photo_a'];
+}
+
+// Fetch page photo.
+if (!empty($page_data) && isset($page_data[0]['about_photo_b'])) {
+    $about_photo_b = $page_data[0]['about_photo_b'];
 }

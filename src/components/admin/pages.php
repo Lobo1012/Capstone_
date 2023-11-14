@@ -39,6 +39,7 @@
                                             <img src="../assets/image/4.png" class="brand-image img-circle elevation-3" style="opacity: .8" alt="brand">
                                         <?php endif; ?>
                                     </div>
+                                    <!-- Brand logo file -->
                                     <label for="logo" class="file-upload btn btn-primary btn-sm shadow">
                                         <i class="bi bi-cloud-arrow-up-fill"></i> Select a logo
                                         <input type="file" name="logo" id="logo">
@@ -55,28 +56,48 @@
                                 <h4 class="text-primary">Customize Page</h4>
                             </div>
                             <hr>
+                            <!-- Brand name input -->
                             <div class="form-group row">
                                 <label for="brand-name" class="col-sm-2 col-form-label">Brand name:</label>
                                 <div class="col-sm-10">
                                     <input type="text" name="brand-name" class="form-control" id="brand-name" value="<?= htmlspecialchars($page_brand) ?>">
                                 </div>
                             </div>
+                            <!-- Brand title input -->
                             <div class="form-group row">
                                 <label for="title" class="col-sm-2 col-form-label">Title:</label>
                                 <div class="col-sm-10">
                                     <input type="text" name="title" class="form-control" id="title" value="<?= htmlspecialchars($page_title) ?>">
                                 </div>
                             </div>
+                            <!-- Brand hero input -->
                             <div class="form-group row">
                                 <label for="hero" class="col-sm-2 col-form-label">Hero:</label>
                                 <div class="col-sm-10">
                                     <input type="text" name="hero" class="form-control" id="hero" value="<?= htmlspecialchars($page_hero) ?>">
                                 </div>
                             </div>
+                            <!-- Brand about input -->
                             <div class="form-group row">
                                 <label for="about" class="col-sm-2 col-form-label">About:</label>
                                 <div class="col-sm-10">
                                     <textarea id="about" name="about" class="form-control" ><?= htmlspecialchars($page_about) ?></textarea>
+                                </div>
+                            </div>
+                            <!-- About photo a file -->
+                            <div class="form-group">
+                                <label class="h6" for="about-photo-a">About Photo A:</label>
+                                <div class="custom-file">
+                                    <input type="file" name="about-photo-a" class="custom-file-input" id="about-photo-a">
+                                    <label class="custom-file-label" for="Photo">Select a photo</label>
+                                </div>
+                            </div>
+                            <!-- About photo b file -->
+                            <div class="form-group">
+                                <label class="h6" for="about-photo-b">About Photo B:</label>
+                                <div class="custom-file">
+                                    <input type="file" name="about-photo-b" class="custom-file-input" id="about-photo-b">
+                                    <label class="custom-file-label" for="Photo">Select a photo</label>
                                 </div>
                             </div>
                             <div class="form-group row">

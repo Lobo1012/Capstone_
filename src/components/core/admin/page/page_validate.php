@@ -3,8 +3,17 @@
 declare(strict_types=1);
 
 // Validator for edit page
-function editPageValidator(object $pdo, string $brand, string $title, string $hero, string $about, array $photo): string {
-    if ($error = validateNoChanges($pdo, $brand, $title, $hero, $about, $photo)) {
+function editPageValidator(
+    object $pdo, 
+    string $brand, 
+    string $title, 
+    string $hero, 
+    string $about, 
+    array $photo, 
+    array $photo_a, 
+    array $photo_b
+): string {
+    if ($error = validateNoChanges($pdo, $brand, $title, $hero, $about, $photo, $photo_a, $photo_b)) {
         return $error;
     } elseif ($error = validateBrand($brand)) {
         return $error;
@@ -14,7 +23,7 @@ function editPageValidator(object $pdo, string $brand, string $title, string $he
         return $error;
     } elseif ($error = validateAbout($about)) {
         return $error;
-    } elseif ($error = validatePhoto($photo)) {
+    } elseif ($error = validatePhoto($photo, $photo_a, $photo_b)) {
         return $error;
     }
     return '';
@@ -54,31 +63,54 @@ function validateHero(string $hero): string {
 function validateAbout(string $about): string {
     if (strlen($about) < 4) {
         return 'About is too short.';
-    } elseif (strlen($about) > 800) {
+    } elseif (strlen($about) > 1500) {
         return 'About is too long.';
     }
     return '';
 }
 
 // Validates the photo.
-function validatePhoto(array $photo): string {
-    $allowed_types = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF', 'JPG'];
+function validatePhoto(array $photo, array $photo_a, array $photo_b): string {
+    $allowed_types = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF'];
     $max_size = 5 * 1024 * 1024; // 5MB
 
     $image_type = strtolower(pathinfo($photo['name'], PATHINFO_EXTENSION));
+    $image_type_a = strtolower(pathinfo($photo_a['name'], PATHINFO_EXTENSION));
+    $image_type_b = strtolower(pathinfo($photo_b['name'], PATHINFO_EXTENSION));
 
-    if (empty($photo['tmp_name'])) {
+    if (empty($photo['tmp_name']) && empty($photo_a['tmp_name']) && empty($photo_b['tmp_name'])) {
         return '';
-    } elseif (!in_array($image_type, $allowed_types)) {
-        return 'Invalid image type. Allowed: jpg, jpeg, png, gif.';
-    } elseif ($photo['size'] > $max_size) {
-        return 'Image is too large. Maximum 5MB.';
     }
+
+    if (!empty($photo['tmp_name'])) {
+        if (!in_array($image_type, $allowed_types)) {
+            return 'Invalid image type for photo. Allowed: jpg, jpeg, png, gif.';
+        } elseif ($photo['size'] > $max_size) {
+            return 'Image for photo is too large. Maximum 5MB.';
+        }
+    }
+
+    if (!empty($photo_a['tmp_name'])) {
+        if (!in_array($image_type_a, $allowed_types)) {
+            return 'Invalid image type for photo_a. Allowed: jpg, jpeg, png, gif.';
+        } elseif ($photo_a['size'] > $max_size) {
+            return 'Image for photo_a is too large. Maximum 5MB.';
+        }
+    }
+
+    if (!empty($photo_b['tmp_name'])) {
+        if (!in_array($image_type_b, $allowed_types)) {
+            return 'Invalid image type for photo_b. Allowed: jpg, jpeg, png, gif.';
+        } elseif ($photo_b['size'] > $max_size) {
+            return 'Image for photo_b is too large. Maximum 5MB.';
+        }
+    }
+
     return '';
 }
 
 // Validate page input changes.
-function validateNoChanges(object $pdo, string $brand, string $title, string $hero, string $about, array $photo): string {
+function validateNoChanges(object $pdo, string $brand, string $title, string $hero, string $about, array $photo, array $photo_a, array $photo_b): string {
     try {
         $id = 1;
 
@@ -94,7 +126,9 @@ function validateNoChanges(object $pdo, string $brand, string $title, string $he
             $page['title'] === $title &&
             $page['hero'] === $hero &&
             $page['about'] === $about &&
-            empty($photo['name'])
+            empty($photo['name']) &&
+            empty($photo_a['name']) &&
+            empty($photo_b['name'])
         ) {
             return 'No changes were made.';
         }

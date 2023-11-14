@@ -13,13 +13,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $hero = $_POST['hero'];
     $about = $_POST['about'];
     $photo = $_FILES['logo'];
+    $photo_a = $_FILES['about-photo-a'];
+    $photo_b = $_FILES['about-photo-b'];
 
-    $error = editPageValidator($pdo, $brand, $title, $hero, $about, $photo);
+    $error = editPageValidator($pdo, $brand, $title, $hero, $about, $photo, $photo_a, $photo_b);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/pages.php');
     } else {
-        $success = updatePage($pdo, $brand, $title, $hero, $about, $photo);
+        $success = updatePage($pdo, $brand, $title, $hero, $about, $photo, $photo_a, $photo_b);
 
         if ($success === true) {
             redirectWithMessage('data_success', 'Page updated successfully!', '../../../../admin/pages.php');
