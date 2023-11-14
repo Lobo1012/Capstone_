@@ -46,7 +46,6 @@ html {
   line-height: 1.15;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-  overflow-x: hidden;
   scroll-behavior: smooth;
 }
 
@@ -68,6 +67,11 @@ body {
 
 [tabindex="-1"]:focus:not(:focus-visible) {
   outline: 0 !important;
+}
+
+::selection {
+  background: #93c5fd;
+  color: var(--dark);
 }
 
 hr {
@@ -116,12 +120,6 @@ ol ul,
 ul ol {
   margin-bottom: 0;
 }
-
-::-webkit-scrollbar {
-  width: 3px;
-  background: #fff;
-}
-
 
 dt {
   font-weight: 700;
@@ -3423,9 +3421,10 @@ input[type="button"].btn-block {
 .dropdown-item {
   display: block;
   width: 100%;
-  padding: 0.25rem 1rem;
+  padding: 0.1rem 1rem;
   clear: both;
   font-weight: 400;
+  line-height: 1.5;
   color: #212529;
   text-align: inherit;
   white-space: nowrap;
@@ -15334,10 +15333,9 @@ body.text-sm .control-sidebar {
 }
 
 .navbar-nav > .user-menu > .dropdown-menu {
-  border-top-left-radius: 0;
-  border-top-right-radius: 0;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
   padding: 0;
-  width: 280px;
 }
 
 .navbar-nav > .user-menu > .dropdown-menu,
@@ -34988,17 +34986,43 @@ a.close.disabled, a.disabled.mailbox-attachment-close {
 
 .login-box {
   width: 400px;
+  -ms-flex-align: center;
+  background-color: #e9ecef;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  height: 100vh;
+  -ms-flex-pack: center;
+  justify-content: center;
 }
 
 .register-box {
   width: 500px;
+  -ms-flex-align: center;
+  background-color: #e9ecef;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  height: 100vh;
+  -ms-flex-pack: center;
+  justify-content: center;
 }
 
 @media (max-width: 576px) {
   .login-box,
   .register-box {
-    margin-top: .5rem;
-    width: 90%;
+  width: 90%;
+  -ms-flex-align: center;
+  background-color: #e9ecef;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  height: 100vh;
+  -ms-flex-pack: center;
+  justify-content: center;
   }
 }
 
