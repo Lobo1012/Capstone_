@@ -79,3 +79,18 @@ function fetchPageData(object $pdo): array {
         throw new Exception('Fetch page data failed. Error: ' . $e->getMessage());
     }
 }
+
+function fetchScheduleData(object $pdo): array {
+    try {
+        $get_query = 'SELECT * FROM schedule WHERE status = "scheduled" AND event_started >= CURRENT_TIMESTAMP ORDER BY event_started ASC;';
+        $stmt = $pdo->prepare($get_query);
+        $stmt->execute();
+        if ($stmt->rowCount() > 0) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch page data failed. Error: ' . $e->getMessage());
+    }
+}
+

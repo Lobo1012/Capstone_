@@ -1,6 +1,7 @@
 <?php
   require_once __DIR__ . "/src/components/core/admin/page/page.php";
   require_once __DIR__ . "/src/components/core/admin/page/page_fetch_data.php";
+  $schedules = fetchScheduleData($pdo);
 ?>
 
 <!doctype html>
@@ -157,64 +158,34 @@
 
     <!-- Section 3-->
     <section class="bg-white dark:bg-gray-900 antialiased">
-      <div class="max-w-screen-xl px-4 py-8 mx-auto lg:px-6 sm:py-16 lg:py-24">
-        <div class="max-w-3xl mx-auto text-center">
-          <h2 class="text-4xl font-extrabold leading-tight tracking-tight text-gray-900 dark:text-white">
-            Schedule
-          </h2>
+        <div class="max-w-screen-xl px-4 py-8 mx-auto lg:px-6 sm:py-16 lg:py-24">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-4xl font-extrabold leading-tight tracking-tight text-gray-900 dark:text-white">
+                    Schedule
+                </h2>
 
-          <div class="mt-4">
-          </div>
+                <div class="mt-4">
+                </div>
+            </div>
+
+            <div class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
+                <div class="-my-4 divide-y divide-gray-200 dark:divide-gray-700">
+                    <?php foreach ($schedules as $schedule): ?>
+                        <div class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
+                            <p class="w-32 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
+                                <?php echo date('F j h:00 A', strtotime($schedule['event_started'])) . ' - ' . date('F j h:00 A', strtotime($schedule['event_ended']));?>
+                            </p>
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                                <a href="#"
+                                  class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline">
+                                  <?php echo $schedule['event_name']; ?>
+                                </a>
+                            </h3>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
         </div>
-
-        <div class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
-          <div class="-my-4 divide-y divide-gray-200 dark:divide-gray-700">
-            <div class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
-              <p class="w-32 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
-                08:00 - 10:00
-              </p>
-              <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                <a href="#"
-                  class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline">Lorem ipsum
-                  dolor sit amet, consectetur adipiscing elit.</a>
-              </h3>
-            </div>
-
-            <div class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
-              <p class="w-32 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
-                11:00 - 14:00
-              </p>
-              <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                <a href="#"
-                  class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline">Lorem ipsum
-                  dolor sit amet, consectetur adipiscing elit.</a>
-              </h3>
-            </div>
-
-            <div class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
-              <p class="w-32 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
-                15:00 - 18:00
-              </p>
-              <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                <a href="#"
-                  class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline">Lorem ipsum
-                  dolor sit amet, consectetur adipiscing elit.</a>
-              </h3>
-            </div>
-
-            <div class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
-              <p class="w-32 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
-                19:00 - 21:00
-              </p>
-              <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                <a href="#"
-                  class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline">Lorem ipsum
-                  dolor sit amet, consectetur adipiscing elit.</a>
-              </h3>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
   </main>
 
