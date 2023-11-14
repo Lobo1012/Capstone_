@@ -15,7 +15,7 @@
                 </div>
 
                 <!-- Search -->
-                <div class="text-center mt-2 mb-2">
+                <div class="text-center mt-3 mb-2">
                     <button type="submit" class="btn btn-primary btn-block">Search</button>
                 </div>   
             </form>

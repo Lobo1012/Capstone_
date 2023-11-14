@@ -6,55 +6,47 @@
 
         <div class="card-body">
 
-            <form action="../components/core/admin/change_password/customer_change_pass.php" class="form-horizontal" id="reset-password-form" method="POST" autocomplete="off">
-                        <!-- Hidden Email -->
-                        <input type="text" name="email" value="<?= $_SESSION['reset_email']?>"/>
+            <form action="../components/core/admin/change_password/customer_change_pass.php" class="form-horizontal"
+                id="reset-password-form" method="POST" autocomplete="off">
+                <!-- Hidden Email -->
+                <input type="hidden" name="email" value="<?= $_SESSION['reset_email'] ?>" />
+                
+                <div class="mb-2">
+                    <label class="h6" for="new-pass">New Password</label>
+                    <div class="input-group">
+                        <input type="password" name="new-pass" class="form-control" id="new-pass" required>
+                        <div class="input-group-append">
+                            <span class="input-group-text">
+                                <i class="bi bi-eye-fill" id="show-new-password"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
 
-                        <div class="row">
-                            <!-- New password input -->
-                            <div class="col">
-                                <div class="mb-2">
-                                    <label class="h6" for="new-pass">New Password</label>
-                                    <div class="input-group">
-                                        <input type="password" name="new-pass" class="form-control" id="new-pass" required>
-                                        <div class="input-group-append">
-                                            <span class="input-group-text">
-                                                <i class="fa fa-eye" id="show-new-password"></i>
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                <div class="mb-2">
+                    <label class="h6" for="retype-new-pass">Re-type New Password</label>
+                    <div class="input-group">
+                        <input type="password" name="retype-new-pass" class="form-control" id="retype-new-pass" required>
+                        <div class="input-group-append">
+                            <span class="input-group-text">
+                                <i class="bi bi-eye-fill" id="show-retype-new-password"></i>
+                            </span>
                         </div>
-                        <div class="row">
-                            <!-- Re-type new password input -->
-                            <div class="col">
-                                <div class="mb-2">
-                                    <label class="h6" for="retype-new-pass">Re-type New Password</label>
-                                    <div class="input-group">
-                                        <input type="password" name="retype-new-pass" class="form-control" id="retype-new-pass" required>
-                                        <div class="input-group-append">
-                                            <span class="input-group-text">
-                                                <i class="fa fa-eye" id="show-retype-new-password"></i>
-                                            </span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
+                    </div>
+                </div>
+
+
+                <!-- Login button -->
+                <div class="text-center mt-3 mb-2 h6">
+                    <button class="btn btn-block btn-primary">Reset</button>
+                </div>
             </form>
 
             <hr>
-            <div class="mt-3 mb-2 text-center">
-                <button class="btn btn-primary btn-sm" form="reset-password-form">Change Password</button>
-            </div>
-            
-            <br>
-            <p class="mt-3 mb-2 text-center small">
+            <!-- forgot password link -->
+            <h6 class="text-center small">
                 <a href="../customer/index.php">Login</a>
-            </p>
+            </h6>
         </div>
     </div>
 </div>
-
