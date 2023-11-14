@@ -5,9 +5,7 @@ require_once __DIR__ . '/../../../../database/conn.php';
 
 require_once('../../../../../vendor/tcpdf/tcpdf.php');
 
-if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["request_id"])){
-
-    // $pdo = connect();
+if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["request_id"])) {
 
     $booking_id = $_GET['booking_id'];
     $customer_id = $_GET['customer_id'];
@@ -40,13 +38,15 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
 
     $pdf->SetFont('helvetica', '', 11);
 
-    // $pdf->Image('../../../../assets/image/evsu-2.png', 15, 5, 30, '', 'PNG', '', '', false, 300, '', false);
     $currentDate = date("Y-m-d H:i:s"); // Get the current date and time
     $pdf->Cell(0, 10, 'Date: ' . $currentDate, 0, 1, 'R'); // Display the current date
 
+    $pdf->Cell(0, 10, 'VENUE RESERVATION PAYMENT SLIP', 0, 1, 'C');
 
-    $pdf->Cell(0, 10, 'Venue Reservation Payment Slip', 0, 1, 'C');
+    $pdf->Cell(35, 10, '', 0, 0);
+    $pdf->Cell(155, 10, '', 0, 1);
 
+    $pdf->Cell(0, 10, 'CUSTOMER INFORMATION', 1, 1, 'C');
     $pdf->Cell(35, 10, 'Customer Name:', 1, 0);
     $pdf->Cell(60, 10, $row['first_name'] . ' ' . $row['last_name'], 1, 0);
 
@@ -59,7 +59,10 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     $pdf->Cell(40, 10, 'Address:', 1, 0);
     $pdf->Cell(55, 10, $row['address'], 1, 1);
 
-    $pdf->Cell(0, 10, 'Booking ID:' . ' ' . $row['booking_id'], 1, 1, 'C');
+    $pdf->Cell(35, 10, '', 0, 0);
+    $pdf->Cell(155, 10, '', 0, 1);
+
+    $pdf->Cell(0, 10, 'BOOKING INFORMATION', 1, 1, 'C');
 
     $pdf->Cell(35, 10, 'Event Name:', 1, 0);
     $pdf->Cell(60, 10, $row['event_name'], 1, 0);
@@ -72,14 +75,13 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
 
     $pdf->Cell(40, 10, 'Transaction Date:', 1, 0);
     $pdf->Cell(55, 10, $row['transaction_date'], 1, 1);
-    
+
     $pdf->Cell(35, 10, 'Payment Status:', 1, 0);
     $pdf->Cell(60, 10, $row['paymentStatus'], 1, 0);
 
     $pdf->Cell(40, 10, 'Payment Type:', 1, 0);
     $pdf->Cell(55, 10, $row['paymentType'], 1, 1);
 
-    
     $pdf->Cell(35, 10, 'Equipments:', 1, 0);
     $pdf->Cell(155, 10, $row['equipments'], 1, 1);
 
@@ -97,6 +99,5 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
 
     $pdf->Output('payment_slip_' . $row['booking_id'] . '.pdf', 'I');
     exit;  // Ensure no further output after download
-
 }
 ?>
