@@ -229,6 +229,9 @@ function customerIsVerified(object $pdo, string $email): string {
 // Customer OTP validator.
 function customerOTPValidator(PDO $pdo, int $entered_otp): string{
     try {
+        if($entered_otp == NULL){
+            return 'OTP is NULL.';
+        }
         $get_query = 'SELECT * FROM customers WHERE otp = :otp;';
     
         $stmt = $pdo->prepare($get_query);
