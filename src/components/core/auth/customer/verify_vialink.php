@@ -11,13 +11,14 @@ if (isset($_GET["otp"]) && isset($_GET["email"])
 && !isset($_POST["action"])){
 
     $entered_otp = $_GET["otp"];
-    $customer_id = getAllCustomerIDByOTP($pdo, $entered_otp);
 
     $error = customerOTPValidator($pdo, $entered_otp);
 
     if ($error > 0) {
         redirectWithMessage('register-error', strval($error), '../../../../customer/register-otp.php');
     } else {
+        
+        $customer_id = getAllCustomerIDByOTP($pdo, $entered_otp);
         $success = customerVerify($pdo, $customer_id);
 
         if ($success === true) {

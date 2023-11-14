@@ -9,13 +9,14 @@ require_once __DIR__ . '/customer.php';
 // Customer verify OTP form handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $entered_otp = $_POST['otp-1'] . $_POST['otp-2'] . $_POST['otp-3'] . $_POST['otp-4'] . $_POST['otp-5'] . $_POST['otp-6'];
-    $customer_id = getAllCustomerIDByOTP($pdo, $entered_otp);
 
     $error = customerOTPValidator($pdo, $entered_otp);
-
+    
     if ($error > 0) {
         redirectWithMessage('register-error', strval($error), '../../../../customer/register-otp.php');
     } else {
+        
+        $customer_id = getAllCustomerIDByOTP($pdo, $entered_otp);
         $success = customerVerify($pdo, $customer_id);
 
         if ($success === true) {
