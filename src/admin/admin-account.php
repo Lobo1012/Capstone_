@@ -18,7 +18,6 @@ require_once __DIR__ . "/../components/accounts/admin_manage.php";
 require_once __DIR__ . "/../components/modals/profile/admin_profile.php";
 require_once __DIR__ . "/../components/modals/change_password/admin_change_pass.php";
 require_once __DIR__ . "/../components/modals/admin/admin_delete.php";
-require_once __DIR__ . "/../components/modals/admin/admin_display.php";
 require_once __DIR__ . "/../components/modals/admin/admin_edit.php";
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
 require_once __DIR__ . "/../components/modals/admin/admin_register.php";

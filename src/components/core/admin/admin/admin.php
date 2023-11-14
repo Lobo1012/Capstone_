@@ -79,32 +79,3 @@ function deleteAdmin(object $pdo, int $admin_id): bool {
         throw new Exception('Delete admin account failed. Error: ' . $e->getMessage());
     }
 }
-
-// Displays an HTML table of admin information.
-function displayAdminsTable(object $pdo): void {
-    foreach (getAdmins($pdo) as $admin) {
-        echo '<tr>';
-            echo '<td><p class="small">' . htmlspecialchars(strval($admin['admin_id'])) . '</p></td>';
-            echo '<td><p class="small">' . htmlspecialchars($admin['username']) . '</p></td>';
-            echo '<td><p class="small">' . htmlspecialchars($admin['email']) . '</p></td>';
-
-            if ($admin['photo'] !== 'N/A') {
-                echo '<td><img src="../../src/uploads/admin/' . htmlspecialchars(strval($admin['admin_id'])) . '/' . htmlspecialchars($admin['photo']) . '" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Admin"></td>';
-            } else {
-                echo '<td><img src="../assets/image/evsu-2.png" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Admin"></td>';
-            }
-            
-            if ($admin['status'] === 'active') {
-                echo '<td><p class="small"><span class="badge badge-success">' . htmlspecialchars(ucfirst($admin['status'])) . '</span></p></td>';
-            } elseif ($admin['status'] === 'inactive') {
-                echo '<td><p class="small"><span class="badge badge-danger">' . htmlspecialchars(ucfirst($admin['status'])) . '</span></p></td>';
-            }
-            
-            echo '<td>
-                <button class="btn btn-secondary btn-sm" id="admin-details-btn" data-id="' . $admin['admin_id'] . '" title="Details"><i class="bi bi-search"></i></button>
-                <button class="btn btn-primary btn-sm" id="admin-edit-btn" data-id="' . $admin['admin_id'] .'" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                <button class="btn btn-danger btn-sm" id="admin-delete-btn" data-id="' . $admin['admin_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
-            </td>';
-        echo '</tr>';
-    }
-}
