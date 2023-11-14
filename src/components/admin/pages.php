@@ -34,7 +34,7 @@
                                 <div class="user-profile">
                                     <div class="user-avatar">
                                         <?php if ($page_photo !== 'N/A'): ?>
-                                            <img src="../../src/uploads/page/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="img-fluid img-thumbnail img-circle" alt="brand">
+                                            <img src="../../src/uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="img-fluid img-thumbnail img-circle" alt="brand">
                                         <?php else: ?>
                                             <img src="../assets/image/4.png" class="brand-image img-circle elevation-3" style="opacity: .8" alt="brand">
                                         <?php endif; ?>
