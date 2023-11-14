@@ -56,9 +56,63 @@ function approverPasswordValidator(object $pdo, string $current_pass, string $ne
     return '';
 }
 
+// Admin reset password validator.
+function adminResetPasswordValidator(object $pdo, string $new_pass, string $retype_new_pass, string $email): string {
+    if ($error = validateResetEmptyInputs($new_pass, $retype_new_pass)) {
+        return $error;
+    } elseif ($error = validatePasswordStrength($new_pass)) {
+        return $error;
+    } elseif ($error = validateMatchPassword($new_pass, $retype_new_pass)) {
+        return $error;
+    }
+    return '';
+}
+
+// Customer reset password validator.
+function customerResetPasswordValidator(object $pdo, string $new_pass, string $retype_new_pass, string $email): string {
+    if ($error = validateResetEmptyInputs($new_pass, $retype_new_pass)) {
+        return $error;
+    } elseif ($error = validatePasswordStrength($new_pass)) {
+        return $error;
+    } elseif ($error = validateMatchPassword($new_pass, $retype_new_pass)) {
+        return $error;
+    }
+    return '';
+}
+
+// Department reset password validator.
+function departmentResetPasswordValidator(object $pdo, string $new_pass, string $retype_new_pass, string $email): string {
+    if ($error = validateResetEmptyInputs($new_pass, $retype_new_pass)) {
+        return $error;
+    } elseif ($error = validatePasswordStrength($new_pass)) {
+        return $error;
+    } elseif ($error = validateMatchPassword($new_pass, $retype_new_pass)) {
+        return $error;
+    }
+    return '';
+}
+
+// Approver reset password validator.
+function approverResetPasswordValidator(object $pdo, string $new_pass, string $retype_new_pass, string $email): string {
+    if ($error = validateResetEmptyInputs($new_pass, $retype_new_pass)) {
+        return $error;
+    } elseif ($error = validatePasswordStrength($new_pass)) {
+        return $error;
+    } elseif ($error = validateMatchPassword($new_pass, $retype_new_pass)) {
+        return $error;
+    }
+    return '';
+}
+
 // Validate empty inputs.
 function validateEmptyInputs(string $current_pass, string $new_pass, string $retype_new_pass): string {
     if (empty($current_pass) || empty($new_pass) || empty($retype_new_pass)) {
+        return 'All fields are required.';
+    }
+    return '';
+}
+function validateResetEmptyInputs(string $new_pass, string $retype_new_pass): string {
+    if (empty($new_pass) || empty($retype_new_pass)) {
         return 'All fields are required.';
     }
     return '';
