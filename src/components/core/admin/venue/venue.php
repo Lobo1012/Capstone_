@@ -194,9 +194,9 @@ function displayVenuesTable(object $pdo): void {
             echo '<td><p class="small">₱' . htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) . '</p></td>';
 
             if ($venue['photo'] !== 'N/A') {
-                echo '<td><img src="../../src/uploads/venue/' . htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo']) . '" class="user-image rounded shadow" style="cursor:pointer" height="30" width="30" alt="Venue" title="Click to view"></td>';
+                echo '<td><img src="../../src/uploads/venue/' . htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo']) . '" class="venue-img shadow" style="cursor:pointer" height="30" width="30" alt="Venue"></td>';
             } else {
-                echo '<td><img src="../assets/image/evsu-2.png" class="user-image rounded shadow" style="cursor:pointer" height="30" width="30" alt="Venue" title="Click to view"></td>';
+                echo '<td><img src="../assets/image/evsu-2.png" class="venue-img shadow" style="cursor:pointer" height="30" width="30" alt="Venue"></td>';
             }
 
             echo '<td>

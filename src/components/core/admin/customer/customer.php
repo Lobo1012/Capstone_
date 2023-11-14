@@ -120,6 +120,12 @@ function displayCustomersTable(object $pdo): void {
             echo '<td><p class="small">' . htmlspecialchars($customer['first_name']) . ' ' . htmlspecialchars($customer['last_name']) . '</p></td>';
             echo '<td><p class="small">' . htmlspecialchars($customer['email']) . '</p></td>';
 
+            if ($customer['photo'] !== 'N/A') {
+                echo '<td><img src="../../src/uploads/customer/' . htmlspecialchars(strval($customer['customer_id'])) . '/' . htmlspecialchars($customer['photo']) . '" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Customer"></td>';
+            } else {
+                echo '<td><img src="../assets/image/4.png" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Customer"></td>';
+            }
+
             if ($customer['status'] === 'active') {
                 echo '<td><p class="small"><span class="badge badge-success">' . htmlspecialchars(ucfirst($customer['status'])) . '</span></p></td>';
             } elseif ($customer['status'] === 'inactive') {

@@ -47,3 +47,13 @@
         </div>
     </div>
 </section>
+
+<style>
+    .venue-img {
+        border-radius: 0.1rem;
+        transition: transform 0.4s ease-in-out;
+    }
+    .venue-img:hover {
+        transform: scale(10.0);
+    }
+</style>

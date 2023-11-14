@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="../dist/style/icon.min.css">
     <link rel="stylesheet" href="../dist/style/check.min.css">
     <link rel="stylesheet" href="../dist/style/profile.min.css">
-
+    
     <!-- Pace Js -->
     <link rel="stylesheet" href="https://unpkg.com/placeholder-loading/dist/css/placeholder-loading.min.css">
     <!-- Overlay Scrollbar -->

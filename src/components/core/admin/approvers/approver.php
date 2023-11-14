@@ -89,6 +89,12 @@ function displayApproversTable(object $pdo): void {
             echo '<td><p class="small">' . htmlspecialchars($approver['first_name']) . ' ' . htmlspecialchars($approver['last_name']) . '</p></td>';
             echo '<td><p class="small">' . htmlspecialchars($approver['email']) . '</p></td>';
 
+            if ($approver['photo'] !== 'N/A') {
+                echo '<td><img src="../../src/uploads/approver/' . htmlspecialchars(strval($approver['approver_id'])) . '/' . htmlspecialchars($approver['photo']) . '" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Approver"></td>';
+            } else {
+                echo '<td><img src="../assets/image/evsu-2.png" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Approver"></td>';
+            }
+
             if ($approver['status'] === 'active') {
                 echo '<td><p class="small"><span class="badge badge-success">' . htmlspecialchars(ucfirst($approver['status'])) . '</span></p></td>';
             } elseif ($approver['status'] === 'inactive') {

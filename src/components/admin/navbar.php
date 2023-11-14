@@ -24,16 +24,16 @@
         </span>
       </a>
       
-      <div class="dropdown-menu">
-        <a class="dropdown-item mt-1 admin" data-id="<?= $_SESSION['admin_id'] ?>">
+      <div class="dropdown-menu" id="profile-btns">
+        <a class="dropdown-item mt-1 admin" data-id="<?= $_SESSION['admin_id'] ?>" style="cursor:pointer;">
           <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
         </a>
-        <a class="dropdown-item mt-1 adminChangePass" data-id="<?= $_SESSION['admin_id'] ?>">
+        <a class="dropdown-item mt-1 adminChangePass" data-id="<?= $_SESSION['admin_id'] ?>" style="cursor:pointer;">
           <i class="drop-icon bi bi-key-fill mr-2"></i>Password
         </a>
-        <a class="dropdown-item mt-1 mb-1 logout">
+        <button class="dropdown-item mt-1 mb-1 logout" style="color:#FF0000;cursor:pointer;">
           <i class="drop-icon bi bi-power mr-2"></i>Logout
-        </a>
+        </button>
       </div>
     </li>
   </ul>

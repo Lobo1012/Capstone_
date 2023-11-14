@@ -29,6 +29,7 @@
                                     <th><h6>Id</h6></th>
                                     <th><h6>Name</h6></th>
                                     <th><h6>Email</h6></th>
+                                    <th><h6>Photo</h6></th>
                                     <th><h6>Status</h6></th>
                                     <th><h6>Action</h6></th>
                                 </tr>
@@ -43,3 +44,13 @@
         </div>
     </div>
 </section>
+
+<style>
+    .manage-account-img {
+        border-radius: 0.1rem;
+        transition: transform 0.4s ease-in-out;
+    }
+    .manage-account-img:hover {
+        transform: scale(10.0);
+    }
+</style>

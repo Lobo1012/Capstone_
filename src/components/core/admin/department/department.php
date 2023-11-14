@@ -152,6 +152,12 @@ function displayDepartmentUsersTable(object $pdo): void {
             echo '<td><p class="small">' . htmlspecialchars($department['first_name']) . ' ' . htmlspecialchars($department['last_name']) . '</p></td>';
             echo '<td><p class="small">' . htmlspecialchars($department['email']) . '</p></td>';
 
+            if ($department['photo'] !== 'N/A') {
+                echo '<td><img src="../../src/uploads/department/' . htmlspecialchars(strval($department['department_id'])) . '/' . htmlspecialchars($department['photo']) . '" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Department"></td>';
+            } else {
+                echo '<td><img src="../assets/image/evsu-2.png" class="manage-account-img shadow" id="venue-image" style="cursor:pointer" height="30" width="30" alt="Department"></td>';
+            }
+
             if ($department['status'] === 'active') {
                 echo '<td><p class="small"><span class="badge badge-success">' . htmlspecialchars(ucfirst($department['status'])) . '</span></p></td>';
             } elseif ($department['status'] === 'inactive') {
@@ -174,6 +180,12 @@ function displayDepartmentRequestAccountsTable(object $pdo): void {
             echo '<td><p class="small">' . htmlspecialchars(strval($department['department_id'])) . '</p></td>';
             echo '<td><p class="small">' . htmlspecialchars($department['first_name']) . ' ' . htmlspecialchars($department['last_name']) . '</p></td>';
             echo '<td><p class="small">' . htmlspecialchars($department['email']) . '</p></td>';
+
+            if ($department['photo'] !== 'N/A') {
+                echo '<td><img src="../../src/uploads/department/' . htmlspecialchars(strval($department['department_id'])) . '/' . htmlspecialchars($department['photo']) . '" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Department"></td>';
+            } else {
+                echo '<td><img src="../assets/image/evsu-2.png" class="manage-account-img shadow" id="venue-image" style="cursor:pointer" height="30" width="30" alt="Department"></td>';
+            }
 
             if ($department['status'] === 'pending') {
                 echo '<td><p class="small"><span class="badge badge-warning">' . htmlspecialchars(ucfirst($department['status'])) . '</span></p></td>';

@@ -88,6 +88,12 @@ function displayAdminsTable(object $pdo): void {
             echo '<td><p class="small">' . htmlspecialchars($admin['username']) . '</p></td>';
             echo '<td><p class="small">' . htmlspecialchars($admin['email']) . '</p></td>';
 
+            if ($admin['photo'] !== 'N/A') {
+                echo '<td><img src="../../src/uploads/admin/' . htmlspecialchars(strval($admin['admin_id'])) . '/' . htmlspecialchars($admin['photo']) . '" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Admin"></td>';
+            } else {
+                echo '<td><img src="../assets/image/evsu-2.png" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Admin"></td>';
+            }
+            
             if ($admin['status'] === 'active') {
                 echo '<td><p class="small"><span class="badge badge-success">' . htmlspecialchars(ucfirst($admin['status'])) . '</span></p></td>';
             } elseif ($admin['status'] === 'inactive') {

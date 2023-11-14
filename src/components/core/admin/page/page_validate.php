@@ -54,7 +54,7 @@ function validateHero(string $hero): string {
 function validateAbout(string $about): string {
     if (strlen($about) < 4) {
         return 'About is too short.';
-    } elseif (strlen($about) > 200) {
+    } elseif (strlen($about) > 800) {
         return 'About is too long.';
     }
     return '';
