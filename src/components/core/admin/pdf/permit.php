@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../../../database/conn.php';
 
 require_once('../../../../../vendor/tcpdf/tcpdf.php');
 
-if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["request_id"])){
+if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["request_id"])) {
 
     $booking_id = $_GET['booking_id'];
     $customer_id = $_GET['customer_id'];
@@ -24,6 +24,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     $stmt->execute();
 
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
     // Create new PDF document
     $pdf = new TCPDF();
 
@@ -45,7 +46,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     // Format event start and event end values
     $eventStart = date("F j, g:i A", strtotime($row['event_started']));
     $eventEnd = date("F j, g:i A", strtotime($row['event_ended']));
-    
+
     // Content
     $content = "
     <h3 style=\"text-align: center;\">EVENT PERMIT</h3>
@@ -60,21 +61,23 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
 
     <p>This permit is not transferable.</p>
 
-    <p>Customer Name:</p>
-    <p>{$row['first_name']} {$row['last_name']}</p>
+    <p><strong>Client Information:</strong></p>
+    <p>Name: {$row['first_name']} {$row['last_name']}</p>
+    <p>Email: {$row['email']}</p>
+    <p>Phone: {$row['phone']}</p>
+    <p>Address: {$row['address']}</p>
 
-    <p>Signature: _______________________</p>
+    <p>Client's Signature: _______________________</p>
     <br>
     <hr>
-    <p>Campus Director:</p>
+    <p><strong>Campus Director:</strong></p>
     <p style=\"text-decoration: underline;\">JEFFRY V. OCAY Ph.D.</p>
-    
-    <p>IGP:</p>
+    <p>Campus Director's Signature: _______________________</p>
+
+    <p><strong>IGP:</strong></p>
     <p style=\"text-decoration: underline;\">Prof. ROGELIO D. BASAS</p>
-    
-
+    <p>IGP's Signature: _______________________</p>
     ";
-
 
     $pdf->writeHTML($content, true, 0, true, 0);
 
@@ -82,19 +85,3 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     $pdf->Output('event_permit.pdf', 'I');
 }
 ?>
-
-<!-- 
-<p>Venue Schedule</p>
-
-    <table>
-        <tr>
-            <th>Start Time</th>
-            <th>End Time</th>
-            <th>Event Name</th>
-        </tr>
-        <tr>
-            <td>{$eventStart}</td>
-            <td>{$eventEnd}</td>
-            <td>{$row['event_name']}</td>
-        </tr>
-    </table> -->
