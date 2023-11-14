@@ -44,7 +44,7 @@ $bodyContent .= "<p>Dear $user,</p>";
 $bodyContent .= "You have requested to reset your password for your account.";
 $bodyContent .= "Please click on the following link to reset your password:";
 $bodyContent .= "<p>-------------------------------------------------------------</p>";
-$bodyContent .= '<p><a href="http://localhost/github/capstone_/src/customer/reset-password.php?otp='.$otp.'&email='.$email.'" target="_blank">http://localhost/github/capstone_/src/customer/reset-password.php?otp='.$otp.'&email='.$email.'</a></p>';
+$bodyContent .= '<p><a href="http://localhost/github/capstone_/src/components/core/auth/customer/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset" target="_blank">http://localhost/github/capstone_/src/components/core/auth/customer/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset</a></p>';
 $bodyContent.='<br>';
 $bodyContent.='<p>If you did not request to reset your password, please disregard this email.</p>';
 $bodyContent .='<p>Thanks,</p>';

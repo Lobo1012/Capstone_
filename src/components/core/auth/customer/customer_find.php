@@ -9,14 +9,14 @@ require_once __DIR__ . '/customer.php';
 // Password reset form handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['find-email'];
-    $customer = getCustomerByEmail($pdo, $email);
-    $user = $customer['first_name'] . ' ' . $customer['last_name'];
 
     $error = customerEmailValidator($pdo, $email);
 
     if ($error > 0) {
         redirectWithMessage('login-error', strval($error), '../../../../customer/find_account.php');
     } else {
+        $customer = getCustomerByEmail($pdo, $email);
+        $user = $customer['first_name'] . ' ' . $customer['last_name'];
         $expFormat = mktime(date("H"), date("i"), date("s"), date("m")  , date("d")+1, date("Y"));
         $expDate = date("Y-m-d H:i:s",$expFormat);
         // Generate an OTP and send a password reset email

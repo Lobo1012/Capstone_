@@ -260,7 +260,7 @@ function customerEmailValidator(object $pdo, string $email): string {
 // Validate login email.
 function check_password_reset_temp(object $pdo, string $email): string {
         try {
-            $get_query = 'SELECT * FROM customers WHERE email = :email;';
+            $get_query = 'SELECT * FROM `password_reset_temp` WHERE email = :email;';
 
             $stmt = $pdo->prepare($get_query);
             $stmt->bindParam(':email', $email, PDO::PARAM_STR);
@@ -273,4 +273,33 @@ function check_password_reset_temp(object $pdo, string $email): string {
         } catch (Exception $e) {
             throw new Exception('Validate check_password_reset_temp failed. Error: ' . $e->getMessage());
         }
+}
+
+function customerResetValidator(object $pdo, string $otp, string $email, string $curDate): string {
+    try {
+        // Check if the OTP and email exist in the password_reset_temp table
+        $check_query = "SELECT * FROM `password_reset_temp` WHERE `otp` = :otp AND `email` = :email";
+        $stmt = $pdo->prepare($check_query);
+        $stmt->bindParam(':otp', $otp, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 0) {
+            return 'The link is invalid/expired.';
+        }
+
+        // Fetch the expiration date (expDate) from the retrieved record
+        $row = $stmt->fetch();
+        $expDate = $row['expDate'];
+
+        // Check if the current date is less than or equal to the expiration date
+        if (strtotime($curDate) > strtotime($expDate)) {
+            return 'The link is expired.';
+        }
+
+        // If all conditions are met, return an empty string indicating the OTP and email are valid
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Customer reset validation failed. Error: ' . $e->getMessage());
+    }
 }

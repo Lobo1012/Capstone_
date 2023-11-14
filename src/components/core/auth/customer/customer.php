@@ -169,7 +169,7 @@ function generateOTP(): int {
 }
 
 // Customer register.
-function insert_password_reset_temp(
+function insertTempEmail(
     object $pdo, 
     string $email, 
     int $otp,
@@ -178,7 +178,7 @@ function insert_password_reset_temp(
     try {
 
         $insert_query = <<<'SQL'
-            INSERT INTO `password_reset_temp` (`email`, `key`, `expDate`)
+            INSERT INTO `password_reset_temp` (`email`, `otp`, `expDate`)
             VALUES (:email, :otp, :expDate);
         SQL;
         
