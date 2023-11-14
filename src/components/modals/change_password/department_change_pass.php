@@ -20,7 +20,7 @@
                                     <input type="password" name="current-pass" class="form-control" id="current-pass" required>
                                     <div class="input-group-append">
                                         <span class="input-group-text">
-                                            <i class="fa fa-eye" id="show-password"></i>
+                                            <i class="bi bi-eye-fill" id="show-password"></i>
                                         </span>
                                     </div>
                                 </div>
@@ -37,7 +37,7 @@
                                     <input type="password" name="new-pass" class="form-control" id="new-pass" required>
                                     <div class="input-group-append">
                                         <span class="input-group-text">
-                                            <i class="fa fa-eye" id="show-new-password"></i>
+                                            <i class="bi bi-eye-fill" id="show-new-password"></i>
                                         </span>
                                     </div>
                                 </div>
@@ -52,7 +52,7 @@
                                     <input type="password" name="retype-new-pass" class="form-control" id="retype-new-pass" required>
                                     <div class="input-group-append">
                                         <span class="input-group-text">
-                                            <i class="fa fa-eye" id="show-retype-new-password"></i>
+                                            <i class="bi bi-eye-fill" id="show-retype-new-password"></i>
                                         </span>
                                     </div>
                                 </div>
