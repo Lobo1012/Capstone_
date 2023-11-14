@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 // Update system page.
-function updatePage(object $pdo, string $brand, string $title, string $hero, string $about, array $photo): bool {
+function updatePage(object $pdo, string $brand, string $title, string $hero, string $about, array $photo, array $photo_a, array $photo_b): bool {
     $page_id = 1;
 
     try {
@@ -16,17 +16,17 @@ function updatePage(object $pdo, string $brand, string $title, string $hero, str
             WHERE page_id = :id;
         SQL;
 
-        $stmt = $pdo->prepare($update_query);
-        $stmt->bindParam(':brand', $brand, PDO::PARAM_STR);
-        $stmt->bindParam(':title', $title, PDO::PARAM_STR);
-        $stmt->bindParam(':hero', $hero, PDO::PARAM_STR);
-        $stmt->bindParam(':about', $about, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $page_id, PDO::PARAM_INT);
-        $stmt->execute();
+        $stmt_update = $pdo->prepare($update_query);
+        $stmt_update->bindParam(':brand', $brand, PDO::PARAM_STR);
+        $stmt_update->bindParam(':title', $title, PDO::PARAM_STR);
+        $stmt_update->bindParam(':hero', $hero, PDO::PARAM_STR);
+        $stmt_update->bindParam(':about', $about, PDO::PARAM_STR);
+        $stmt_update->bindParam(':id', $page_id, PDO::PARAM_INT);
+        $stmt_update->execute();
 
-        // Check if the photo was uploaded successfully
+        // Check if the brand photo was uploaded successfully
         if (!empty($photo['tmp_name']) && is_uploaded_file($photo['tmp_name'])) {
-            $upload_folder = '../../../../uploads/page';
+            $upload_folder = '../../../../uploads/brand';
             $pages_folder = $upload_folder . '/' . $page_id;
 
             if (!file_exists($pages_folder)) {
@@ -41,14 +41,76 @@ function updatePage(object $pdo, string $brand, string $title, string $hero, str
                 // Update the pages photo file name in the database
                 $update_photo_query = <<<'SQL'
                     UPDATE page
-                    SET photo = :photo
+                    SET brand_photo = :photo
                     WHERE page_id = :id;
                 SQL;
 
-                $stmt = $pdo->prepare($update_photo_query);
-                $stmt->bindValue(':id', $page_id, PDO::PARAM_INT);
-                $stmt->bindValue(':photo', $unique_name, PDO::PARAM_STR);
-                $stmt->execute();
+                $stmt_photo = $pdo->prepare($update_photo_query);
+                $stmt_photo->bindValue(':id', $page_id, PDO::PARAM_INT);
+                $stmt_photo->bindValue(':photo', $unique_name, PDO::PARAM_STR);
+                $stmt_photo->execute();
+            } else {
+                $pdo->rollBack();
+                return false; // Photo upload failed
+            }
+        }
+
+        // Check if the about photo A was uploaded successfully
+        if (!empty($photo_a['tmp_name']) && is_uploaded_file($photo_a['tmp_name'])) {
+            $upload_folder = '../../../../uploads/about_a';
+            $pages_folder = $upload_folder . '/' . $page_id;
+
+            if (!file_exists($pages_folder)) {
+                mkdir($pages_folder, 0755, true);
+            }
+
+            $file_extension = pathinfo($photo_a['name'], PATHINFO_EXTENSION);
+            $unique_name = uniqid() . '.' . $file_extension;
+            $image_path = $pages_folder . '/' . $unique_name;
+
+            if (move_uploaded_file($photo_a['tmp_name'], $image_path)) {
+                // Update the pages photo file name in the database
+                $update_photo_query_a = <<<'SQL'
+                    UPDATE page
+                    SET about_photo_a = :photo_a
+                    WHERE page_id = :id;
+                SQL;
+
+                $stmt_photo_a = $pdo->prepare($update_photo_query_a);
+                $stmt_photo_a->bindValue(':id', $page_id, PDO::PARAM_INT);
+                $stmt_photo_a->bindValue(':photo_a', $unique_name, PDO::PARAM_STR);
+                $stmt_photo_a->execute();
+            } else {
+                $pdo->rollBack();
+                return false; // Photo upload failed
+            }
+        }
+
+        // Check if the about photo B was uploaded successfully
+        if (!empty($photo_b['tmp_name']) && is_uploaded_file($photo_b['tmp_name'])) {
+            $upload_folder = '../../../../uploads/about_b';
+            $pages_folder = $upload_folder . '/' . $page_id;
+
+            if (!file_exists($pages_folder)) {
+                mkdir($pages_folder, 0755, true);
+            }
+
+            $file_extension = pathinfo($photo_b['name'], PATHINFO_EXTENSION);
+            $unique_name = uniqid() . '.' . $file_extension;
+            $image_path = $pages_folder . '/' . $unique_name;
+
+            if (move_uploaded_file($photo_b['tmp_name'], $image_path)) {
+                // Update the pages photo file name in the database
+                $update_photo_query_b = <<<'SQL'
+                    UPDATE page
+                    SET about_photo_b = :photo_b
+                    WHERE page_id = :id;
+                SQL;
+
+                $stmt_photo_b = $pdo->prepare($update_photo_query_b);
+                $stmt_photo_b->bindValue(':id', $page_id, PDO::PARAM_INT);
+                $stmt_photo_b->bindValue(':photo_b', $unique_name, PDO::PARAM_STR);
+                $stmt_photo_b->execute();
             } else {
                 $pdo->rollBack();
                 return false; // Photo upload failed

@@ -199,7 +199,9 @@ CREATE TABLE page (
   title VARCHAR(50) NOT NULL,
   hero VARCHAR(100) NOT NULL,
   about TEXT NOT NULL,
-  photo VARCHAR(255) NOT NULL,
+  brand_photo VARCHAR(255) NOT NULL,
+  about_photo_a VARCHAR(255) NOT NULL,
+  about_photo_b VARCHAR(255) NOT NULL,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
@@ -242,5 +244,5 @@ INSERT INTO `admin` (`admin_id`, `username`, `email`, `phone`, `password`, `crea
 VALUES (1, 'admin', 'adminemail@evsu.edu.ph', '09596959669', '$2y$12$6rXLZAVlHFA73vnWh380DeM5yeUnn7u1aOnqLkzwmg0XkaYHiJmmi', '2023-09-28 12:22:51');
 
 -- Insert page default data.
-INSERT INTO `page` (`page_id`, `brand`, `title`, `hero`, `about`, `photo`, `updated_at`)
-VALUES (1, 'EVRS', 'Book a Venue and Schedule efficiently', 'We are making landing page to make user friendly with good UX, This is test landing page only.', 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reiciendis ex doloribus placeat libero excepturi ad quas delectus suscipit iure quasi.', 'N/A', '2023-09-28 12:22:51');
+INSERT INTO `page` (`page_id`, `brand`, `title`, `hero`, `about`, `brand_photo`, `about_photo_a`, `about_photo_b`, `updated_at`)
+VALUES (1, 'EVRS', 'Book a Venue and Schedule efficiently', 'We are making landing page to make user friendly with good UX, This is test landing page only.', 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reiciendis ex doloribus placeat libero excepturi ad quas delectus suscipit iure quasi.', 'N/A', 'N/A', 'N/A', '2023-09-28 12:22:51');

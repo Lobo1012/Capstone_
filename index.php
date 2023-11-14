@@ -28,7 +28,7 @@
         <a href="/" class="flex items-center">
           <!-- Logo display -->
           <?php if ($page_photo !== 'N/A'): ?>
-            <img src="./src/uploads/page/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
+            <img src="./src/uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
           <?php else: ?>
             <img src="./src/assets/image/4.png" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
           <?php endif; ?>
@@ -149,9 +149,18 @@
           </p>
         </div>
         <div class="grid grid-cols-2 gap-4 mt-8">
-          <img class="w-full rounded-lg shadow-xl dark:shadow-gray-800" src="src/assets/image/Sana.jpg" alt="Chae">
-          <img class="mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" src="src/assets/image/Sana.jpg"
-            alt="Twice">
+          <!-- About photo A display -->
+          <?php if ($about_photo_a !== 'N/A'): ?>
+            <img src="./src/uploads/about_a/<?= 1 . '/' . htmlspecialchars($about_photo_a) ?>" class="w-full rounded-lg shadow-xl dark:shadow-gray-800" alt="about-a" />
+          <?php else: ?>
+            <img src="./src/assets/image/basketball-court.jpeg" class="w-full rounded-lg shadow-xl dark:shadow-gray-800" alt="about-a" />
+          <?php endif; ?>
+          <!-- About photo A display -->
+          <?php if ($about_photo_b !== 'N/A'): ?>
+            <img src="./src/uploads/about_b/<?= 1 . '/' . htmlspecialchars($about_photo_b) ?>" class="mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" alt="about-b" />
+          <?php else: ?>
+            <img src="./src/assets/image/function-hall.jpg" class="mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" alt="about-b" />
+          <?php endif; ?>
         </div>
       </div>
     </section>
