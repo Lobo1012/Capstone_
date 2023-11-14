@@ -190,3 +190,71 @@ function displayDepartmentRequestAccountsTable(object $pdo): void {
         echo '</tr>';
     }
 }
+
+
+// Get department full name.
+function getDepartmentName(object $pdo, int $department_id): string {
+    try {
+        $get_query = 'SELECT first_name, last_name FROM department_users WHERE department_id = :department_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':department_id', $department_id);
+
+        if ($stmt->execute()) {
+            $department = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($department) {
+                return $department['first_name'] . ' ' . $department['last_name'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get Department name failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Gets department email.
+function getDepartmentEmail(object $pdo, int $department_id): string {
+    try {
+        $get_query = 'SELECT email FROM department_users WHERE department_id = :department_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':department_id', $department_id);
+
+        if ($stmt->execute()) {
+            $department = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($department) {
+                return $department['email'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get Department email failed. Error: ' . $e->getMessage());
+    }
+}
+
+//Department account request reject
+function rejectDepartmentAccountRequest(object $pdo, int $department_id): bool {
+    $new_status = 'rejected';
+    try {    
+        $update_query = <<<'SQL'
+            UPDATE department_users
+            SET status = :new_status
+            WHERE department_id = :department_id;
+        SQL;
+    
+        $stmt = $pdo->prepare($update_query);
+        $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $stmt->bindParam(':new_status', $new_status, PDO::PARAM_STR);
+        $update_success = $stmt->execute();
+    
+        if ($update_success) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Approving Department request account failed. Error: ' . $e->getMessage());
+    }
+}
+

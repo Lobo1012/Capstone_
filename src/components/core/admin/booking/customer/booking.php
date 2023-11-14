@@ -491,3 +491,33 @@ function unpaidCustomerBooking(PDO $pdo, int $unpaid_id): bool
     }
 }
 
+function deleteCustomerBooking(PDO $pdo, int $delete_id): bool
+{
+    try {
+        $deleteBookingsQuery = "DELETE FROM bookings WHERE booking_id = :delete_id";
+        $deleteSchedulesQuery = "DELETE FROM schedule WHERE booking_id = :delete_id";
+
+        $pdo->beginTransaction();
+
+        $deleteBookingsStatement = $pdo->prepare($deleteBookingsQuery);
+        $deleteBookingsStatement->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+
+        $deleteSchedulesStatement = $pdo->prepare($deleteSchedulesQuery);
+        $deleteSchedulesStatement->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+
+        $deleteBookingsSuccess = $deleteBookingsStatement->execute();
+        $deleteSchedulesSuccess = $deleteSchedulesStatement->execute();
+
+        if ($deleteBookingsSuccess && $deleteSchedulesSuccess) {
+            $pdo->commit();
+            return true;
+        } else {
+            $pdo->rollBack();
+            return false;
+        }
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Delete customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+

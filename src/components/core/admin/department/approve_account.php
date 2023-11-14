@@ -1,24 +1,24 @@
 <?php
 
-require_once __DIR__ . '/../../../functions/session.php';
-require_once __DIR__ . '/../../../../../database/conn.php';
-require_once __DIR__ . '/../../../functions/redirect.php';
-require_once __DIR__ . '/approval.php';
+require_once __DIR__ . '/../../functions/session.php';
+require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/department_validate.php';
+require_once __DIR__ . '/department.php';
 
 // Approving request handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $approve_id = (int)$_POST['approve-id'];
-    $approval_token = bin2hex(random_bytes(8));
-    $email = getCustomerEmail($pdo, $customer_id);
-    $user = getCustomerName($pdo, $customer_id);
+    $department_id = (int)$_POST['approve-id'];
+    $email = getDepartmentEmail($pdo, $department_id);
+    $user = getDepartmentName($pdo, $department_id);
 
-    $success = approveCustomerRequest($pdo, $approve_id, $approver_id, $approval_token);
+    $success = approveDepartmentAccountRequest($pdo, $department_id);
 
     if ($success === true) {
-        include '../../../mail/send_approve-token.php';
-        redirectWithMessage('data_success', 'Customer request approved! Approval token has been sent to Customer ID ' . $approve_id . '.', '../../../../../approver/customer_requests.php');
+        include '../../mail/notify_deptAccRequestApproved.php';
+        redirectWithMessage('data_success', 'Department Account Request approved! ', '../../../../admin/account-requests.php');
     } else {
-        redirectWithMessage('data_error', 'Approve request error.', '../../../../../approver/customer_requests.php');
+        redirectWithMessage('data_error', 'Approve Acount request error.', '../../../../admin/account-requests.php');
     }
 }
 

@@ -58,12 +58,17 @@
                                             <td>
                                                 <?php if ($status === 'pending'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt" title="Paid"></i></button>
+                                                    <button class="btn btn-warning btn-sm showUnpaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt-cutoff" title="Unpaid"></i></button>
+                                                    <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                                 <?php elseif ($status === 'unscheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt"></i> Paid</button>
+                                                    <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt" title="Paid"></i></button>
+                                                    <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                                 <?php elseif ($status === 'scheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <button class="btn btn-danger btn-sm showUnpaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt-cutoff"></i> Unpaid</button>
+                                                    <button class="btn btn-warning btn-sm showUnpaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt-cutoff" title="Unpaid"></i></button>
+                                                    <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>

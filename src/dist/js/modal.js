@@ -962,6 +962,13 @@ $(function() {
         getPaymentRow(id);
     });
 
+    $(document).on('click', '.showDeleteBookingBtn', function(e) {
+        e.preventDefault();
+        $('#CustomerDeleteBookingModal').modal('show');
+        var id = $(this).data('id');
+        getPaymentRow(id);
+    });
+
     $(document).on('click', '.showUnpaidBtn', function(e) {
         e.preventDefault();
         $('#CustomerUnpaidModal').modal('show');

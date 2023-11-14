@@ -1,24 +1,25 @@
 <?php
 
-require_once __DIR__ . '/../../../functions/session.php';
-require_once __DIR__ . '/../../../../../database/conn.php';
-require_once __DIR__ . '/../../../functions/redirect.php';
-require_once __DIR__ . '/approval.php';
+require_once __DIR__ . '/../../functions/session.php';
+require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/department_validate.php';
+require_once __DIR__ . '/department.php';
 
-// Dissapproving request handler.
+// Approving request handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $reject_id = (int)$_POST['reject-id'];
+    $department_id = (int)$_POST['reject-id'];
     $message = $_POST['message'];
-    $email = getCustomerEmail($pdo, $customer_id);
-    $user = getCustomerName($pdo, $customer_id);
+    $email = getDepartmentEmail($pdo, $department_id);
+    $user = getDepartmentName($pdo, $department_id);
 
-    $success = rejectCustomerRequest($pdo, $reject_id, $approver_id, $customer_id);
+    $success = rejectDepartmentAccountRequest($pdo, $department_id);
 
     if ($success === true) {
-        include '../../../mail/send_reject-msg.php';
-        redirectWithMessage('data_success', 'Customer ID ' . $reject_id . ' request rejected!', '../../../../../approver/customer_requests.php');
-    }else{
-        redirectWithMessage('data_error', 'Reject request failed.', '../../../../../approver/customer_requests.php');
+        include '../../mail/notify_deptAccRequestRejected.php';
+        redirectWithMessage('data_success', 'Department Account Request rejected! ', '../../../../admin/account-requests.php');
+    } else {
+        redirectWithMessage('data_error', 'Reject Acount request error.', '../../../../admin/account-requests.php');
     }
 }
 

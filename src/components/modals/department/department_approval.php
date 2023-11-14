@@ -8,7 +8,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/department/" id="approve-request-form" method="POST">
+                <form action="../components/core/admin/department/approve_account.php" id="approve-request-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="approve-id" class="id" >
                 </form>
@@ -37,12 +37,17 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/approval/department_approval/reject_request.php" id="reject-request-form" method="POST">
-                    <!-- Hidden Id -->
+                <form action="../components/core/admin/department/reject_account.php" id="reject-request-form" method="POST">
+                <h5 class="bold description">Do you want to reject this account?</h5>
+                <!-- Hidden Id -->
                     <input type="hidden" name="reject-id" class="id" >
+                    <div class="form-group">
+                        <label class="h6" for="message">Message</label>
+                        <textarea type="text" name="message" class="form-control" id="message" required></textarea>
+                    </div>
                 </form>
 
-                <h5 class="bold description">Do you want to reject this account?</h5>
+                
             </div>
 
             <div class="modal-footer">
