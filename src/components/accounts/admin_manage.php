@@ -62,24 +62,39 @@
                                                             <h4 class="modal-title"><b>Admin Account Details</b></h4>
                                                         </div>
 
-                                                        <div class="modal-body clearfix">
-                                                            <?php if ($admin['photo'] !== 'N/A'): ?>
-                                                                <img src="../../src/uploads/admin/<?= htmlspecialchars(strval($admin['admin_id'])) . '/' . htmlspecialchars($admin['photo']) ?>" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
-                                                            <?php elseif ($admin['status'] === 'inactive'): ?>
-                                                                <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
-                                                            <?php endif; ?>
+                                                        <div class="modal-body text-center">
+                                                        <?php if ($admin['photo'] !== 'N/A'): ?>
+                                                            <img src="../../src/uploads/admin/<?= htmlspecialchars(strval($admin['admin_id'])) . '/' . htmlspecialchars($admin['photo']) ?>"
+                                                                class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
+                                                        <?php elseif ($admin['status'] === 'inactive'): ?>
+                                                            <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px"
+                                                                height="150px" alt="Admin">
+                                                        <?php endif; ?>
+                                                        </div>
+
+                                                        <div class="modal-body">
 
                                                             <dl class="row h6">
                                                                 <dt class="col-sm-3">Username: </dt>
-                                                                <dd id="username-detail" class="col-sm-9 font-weight-normal"><?= htmlspecialchars($admin['username']) ?></dd>
+                                                                <dd id="username-detail" class="col-sm-9 font-weight-normal">
+                                                                    <?= htmlspecialchars($admin['username']) ?>
+                                                                </dd>
                                                                 <dt class="col-sm-3">Email: </dt>
-                                                                <dd id="email-detail" class="col-sm-9 font-weight-normal"><?= htmlspecialchars($admin['email']) ?></dd>
+                                                                <dd id="email-detail" class="col-sm-9 font-weight-normal">
+                                                                    <?= htmlspecialchars($admin['email']) ?>
+                                                                </dd>
                                                                 <dt class="col-sm-3">Contact No: </dt>
-                                                                <dd id="phone-detail" class="col-sm-9 font-weight-normal"><?= htmlspecialchars($admin['phone']) ?></dd>
+                                                                <dd id="phone-detail" class="col-sm-9 font-weight-normal">
+                                                                    <?= htmlspecialchars($admin['phone']) ?>
+                                                                </dd>
                                                                 <dt class="col-sm-3">Role: </dt>
-                                                                <dd id="role-detail" class="col-sm-9 font-weight-normal"><?= htmlspecialchars($admin['role']) ?></dd>
+                                                                <dd id="role-detail" class="col-sm-9 font-weight-normal">
+                                                                    <?= htmlspecialchars($admin['role']) ?>
+                                                                </dd>
                                                                 <dt class="col-sm-3">Status: </dt>
-                                                                <dd id="status-detail" class="col-sm-9 font-weight-normal"><?= htmlspecialchars($admin['status']) ?></dd>
+                                                                <dd id="status-detail" class="col-sm-9 font-weight-normal">
+                                                                    <?= htmlspecialchars($admin['status']) ?>
+                                                                </dd>
                                                             </dl>
                                                         </div>
 
