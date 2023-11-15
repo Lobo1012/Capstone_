@@ -67,7 +67,8 @@
                                                                 <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Department">
                                                             <?php endif; ?>
                                                         </div>
-                                                        <div class="modal-body clearfix">
+
+                                                        <div class="modal-body">
                                                             <dl class="row h6">
                                                                 <dt class="col-sm-3">First Name: </dt>
                                                                 <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['first_name']) ?></dd>

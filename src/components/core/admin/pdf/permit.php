@@ -82,6 +82,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     $pdf->writeHTML($content, true, 0, true, 0);
 
     // Output the PDF to the browser or save to a file
-    $pdf->Output('event_permit.pdf', 'I');
+    $pdf->Output('event_permit.pdf', 'D');
+    exit;
 }
 ?>

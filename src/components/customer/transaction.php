@@ -41,6 +41,7 @@
                                             <td class="small"><?= htmlspecialchars($booking['transaction_date']) ?></td>
                                             <?php $booking_id = $booking['booking_id'];?>
                                             <?php $request_id = $booking['customerRequest_id'];?>
+                                            <?php $customer_id = $booking['customer_id'];?>
                                             <?php $status = $booking['status'];?>
 
                                             <?php foreach (getCustomerRequestById( $pdo, $request_id)as $request): ?>
@@ -58,7 +59,14 @@
                                             
                                             <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
                                             <td>
-                                                <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <?php if ($status === 'unscheduled'): ?>
+                                                    <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/payment_slip.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Payment Slip PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                <?php elseif ($status === 'scheduled'): ?>
+                                                    <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-success text-danger btn-sm" href="../components/core/admin/pdf/transaction_receipt.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Receipt PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                <?php endif; ?>
+                                            
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
