@@ -17,7 +17,7 @@
                     <img src="../../src/uploads/department/<?= htmlspecialchars(strval($department_id)) . '/' . htmlspecialchars($department_photo) ?>"
                         class="user-image rounded-circle shadow" alt="Department profile" title="Profile">
                 <?php else: ?>
-                    <img src="../assets/image/4.png" class="user-image rounded-circle shadow" alt="Department profile"
+                    <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Department profile"
                         title="Profile">
                 <?php endif; ?>
 
@@ -27,13 +27,13 @@
             </a>
 
             <div class="dropdown-menu">
-                <a class="dropdown-item mt-1 department" data-id="<?= $_SESSION['department_id'] ?>" style="cursor:pointer;">
+                <a class="dropdown-item mt-1 department" data-id="<?= $_SESSION['department_id'] ?>">
                     <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
                 </a>
-                <a class="dropdown-item mt-1 departmentChangePass" data-id="<?= $_SESSION['department_id'] ?>" style="cursor:pointer;">
+                <a class="dropdown-item mt-1 departmentChangePass" data-id="<?= $_SESSION['department_id'] ?>">
                     <i class="drop-icon bi bi-key-fill mr-2"></i>Password
                 </a>
-                <a class="dropdown-item mt-1 mb-1 logout" style="cursor:pointer;">
+                <a class="dropdown-item mt-1 mb-1 logout">
                     <i class="drop-icon bi bi-power mr-2"></i>Logout
                 </a>
             </div>

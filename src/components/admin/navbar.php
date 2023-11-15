@@ -16,7 +16,7 @@
         <?php if ($admin_photo !== 'N/A'): ?>
           <img src="../../src/uploads/admin/<?= htmlspecialchars(strval($admin_id)) . '/' . htmlspecialchars($admin_photo) ?>" class="user-image rounded-circle shadow" alt="Admin profile" title="Profile">
         <?php else: ?>
-          <img src="../assets/image/evsu-2.png" class="user-image rounded-circle shadow" alt="Admin profile" title="Profile">
+          <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Admin profile" title="Profile">
         <?php endif; ?>
 
         <span class="d-none d-md-inline ml-1 h6">
@@ -25,13 +25,13 @@
       </a>
       
       <div class="dropdown-menu" id="profile-btns">
-        <a class="dropdown-item mt-1 admin" data-id="<?= $_SESSION['admin_id'] ?>" style="cursor:pointer;">
+        <a class="dropdown-item mt-1 admin" data-id="<?= $_SESSION['admin_id'] ?>">
           <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
         </a>
-        <a class="dropdown-item mt-1 adminChangePass" data-id="<?= $_SESSION['admin_id'] ?>" style="cursor:pointer;">
+        <a class="dropdown-item mt-1 adminChangePass" data-id="<?= $_SESSION['admin_id'] ?>">
           <i class="drop-icon bi bi-key-fill mr-2"></i>Password
         </a>
-        <button class="dropdown-item mt-1 mb-1 logout" style="color:#FF0000;cursor:pointer;">
+        <button class="dropdown-item mt-1 mb-1 logout">
           <i class="drop-icon bi bi-power mr-2"></i>Logout
         </button>
       </div>

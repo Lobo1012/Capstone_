@@ -66,7 +66,7 @@
                                                         <?php if ($approver['photo'] !== 'N/A'): ?>
                                                                 <img src="../../src/uploads/approver/<?= htmlspecialchars(strval($approver['approver_id'])) . '/' . htmlspecialchars($approver['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Approver">
                                                             <?php else: ?>
-                                                                <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Approver">
+                                                                <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Approver">
                                                             <?php endif; ?>
                                                         </div>
 

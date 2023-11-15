@@ -16,7 +16,7 @@
                 <?php if ($approver_photo !== 'N/A'): ?>
                     <img src="../../src/uploads/approver/<?= htmlspecialchars(strval($approver_id)) . '/' . htmlspecialchars($approver_photo) ?>" class="user-image rounded-circle shadow" alt="Approver profile" title="Profile">
                 <?php else: ?>
-                    <img src="../assets/image/4.png" class="user-image rounded-circle shadow" alt="Approver profile" title="Profile">
+                    <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Approver profile" title="Profile">
                 <?php endif; ?>
 
                 <span class="d-none d-md-inline ml-1 h6">
@@ -25,13 +25,13 @@
             </a>
             
             <div class="dropdown-menu">
-                <a class="dropdown-item mt-1 approver" data-id="<?= $_SESSION['approver_id'] ?>" style="cursor:pointer;">
+                <a class="dropdown-item mt-1 approver" data-id="<?= $_SESSION['approver_id'] ?>">
                     <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
                 </a>
-                <a class="dropdown-item mt-1 approverChangePass" data-id="<?= $_SESSION['approver_id'] ?>" style="cursor:pointer;">
+                <a class="dropdown-item mt-1 approverChangePass" data-id="<?= $_SESSION['approver_id'] ?>">
                     <i class="drop-icon bi bi-key-fill mr-2"></i>Password
                 </a>
-                <a class="dropdown-item mt-1 mb-1 logout" style="color:#FF0000;cursor:pointer;">
+                <a class="dropdown-item mt-1 mb-1 logout">
                     <i class="drop-icon bi bi-power mr-2"></i>Logout
                 </a>
             </div>

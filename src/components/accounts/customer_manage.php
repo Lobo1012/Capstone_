@@ -63,7 +63,7 @@
                                                         <?php if ($customer['photo'] !== 'N/A'): ?>
                                                                 <img src="../../src/uploads/customer/<?= htmlspecialchars(strval($customer['customer_id'])) . '/' . htmlspecialchars($customer['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Customer">
                                                             <?php else: ?>
-                                                                <img src="../assets/image/4.png" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Customer">
+                                                                <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Customer">
                                                             <?php endif; ?>
                                                         </div>
 

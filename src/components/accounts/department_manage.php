@@ -66,7 +66,7 @@
                                                         <?php if ($department['photo'] !== 'N/A'): ?>
                                                                 <img src="../../src/uploads/department/<?= htmlspecialchars(strval($department['department_id'])) . '/' . htmlspecialchars($department['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Department">
                                                             <?php else: ?>
-                                                                <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Department">
+                                                                <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Department">
                                                             <?php endif; ?>
                                                         </div>
 
