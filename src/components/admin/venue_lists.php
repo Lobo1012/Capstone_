@@ -44,7 +44,7 @@
                                         <td><p class="small">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?></p></td>
 
                                         <td>
-                                            <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $venue['venue_id'] ?>" title="View Photo"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $venue['venue_id'] ?>" title="View Photo"><i class="bi bi-image"></i></button>
                                             <button class="btn btn-primary btn-sm editVenuebtn" data-id="<?= $venue['venue_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
                                             <button class="btn btn-danger btn-sm deleteVenuebtn" data-id="<?= $venue['venue_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
 
