@@ -230,7 +230,7 @@
 </footer>
 
   <!-- Flowbite -->
-  <script src="src/dist/js/toggle_theme.js"></script>
+  <script src="src/dist/js/toggle_theme.min.js"></script>
   <!-- Tailwind -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="tailwind.config.js"></script>
