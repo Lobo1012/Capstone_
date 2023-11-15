@@ -64,11 +64,9 @@
 
                                                         <div class="modal-body text-center">
                                                         <?php if ($admin['photo'] !== 'N/A'): ?>
-                                                            <img src="../../src/uploads/admin/<?= htmlspecialchars(strval($admin['admin_id'])) . '/' . htmlspecialchars($admin['photo']) ?>"
-                                                                class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
+                                                            <img src="../../src/uploads/admin/<?= htmlspecialchars(strval($admin['admin_id'])) . '/' . htmlspecialchars($admin['photo']) ?>" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
                                                         <?php elseif ($admin['status'] === 'inactive'): ?>
-                                                            <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px"
-                                                                height="150px" alt="Admin">
+                                                            <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
                                                         <?php endif; ?>
                                                         </div>
 
