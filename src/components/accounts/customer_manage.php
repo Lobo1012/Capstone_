@@ -53,34 +53,36 @@
 
                                             <!-- Customer account modal -->
                                             <div class="modal fade" id="detailsModal<?= $customer['customer_id'] ?>">
-                                                <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-dialog modal-lg">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
                                                             <h4 class="modal-title"><b>Customer Account Details</b></h4>
                                                         </div>
 
-                                                        <div class="modal-body clearfix">
-                                                            <?php if ($customer['photo'] !== 'N/A'): ?>
-                                                                <img src="../../src/uploads/customer/<?= htmlspecialchars(strval($customer['customer_id'])) . '/' . htmlspecialchars($customer['photo']) ?>" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Customer">
+                                                        <div class="modal-body text-center">
+                                                        <?php if ($customer['photo'] !== 'N/A'): ?>
+                                                                <img src="../../src/uploads/customer/<?= htmlspecialchars(strval($customer['customer_id'])) . '/' . htmlspecialchars($customer['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Customer">
                                                             <?php else: ?>
-                                                                <img src="../assets/image/4.png" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Customer">
+                                                                <img src="../assets/image/4.png" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Customer">
                                                             <?php endif; ?>
+                                                        </div>
 
+                                                        <div class="modal-body clearfix">
                                                             <dl class="row h6">
                                                                 <dt class="col-sm-3">First Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($customer['first_name']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['first_name']) ?></dd>
                                                                 <dt class="col-sm-3">Last Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($customer['last_name']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['last_name']) ?></dd>
                                                                 <dt class="col-sm-3">Email: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($customer['email']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['email']) ?></dd>
                                                                 <dt class="col-sm-3">Contact Number: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($customer['phone']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['phone']) ?></dd>
                                                                 <dt class="col-sm-3">Address: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($customer['address']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['address']) ?></dd>
                                                                 <dt class="col-sm-3">Role: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($customer['role']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['role']) ?></dd>
                                                                 <dt class="col-sm-3">Status: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($customer['status']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['status']) ?></dd>
                                                             </dl>
                                                         </div>
 

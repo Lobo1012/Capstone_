@@ -56,32 +56,34 @@
 
                                             <!-- Approver account modal -->
                                             <div class="modal fade" id="detailsModal<?= $approver['approver_id'] ?>">
-                                                <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-dialog modal-lg">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
                                                             <h4 class="modal-title"><b>Approver Account Details</b></h4>
                                                         </div>
 
-                                                        <div class="modal-body clearfix">
-                                                            <?php if ($approver['photo'] !== 'N/A'): ?>
-                                                                <img src="../../src/uploads/approver/<?= htmlspecialchars(strval($approver['approver_id'])) . '/' . htmlspecialchars($approver['photo']) ?>" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Approver">
+                                                        <div class="modal-body text-center">
+                                                        <?php if ($approver['photo'] !== 'N/A'): ?>
+                                                                <img src="../../src/uploads/approver/<?= htmlspecialchars(strval($approver['approver_id'])) . '/' . htmlspecialchars($approver['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Approver">
                                                             <?php else: ?>
-                                                                <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Approver">
+                                                                <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Approver">
                                                             <?php endif; ?>
+                                                        </div>
 
+                                                        <div class="modal-body">
                                                             <dl class="row h6">
                                                                 <dt class="col-sm-3">First Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($approver['first_name']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['first_name']) ?></dd>
                                                                 <dt class="col-sm-3">Last Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($approver['last_name']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['last_name']) ?></dd>
                                                                 <dt class="col-sm-3">Email: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($approver['email']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['email']) ?></dd>
                                                                 <dt class="col-sm-3">Contact Number: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($approver['phone']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['phone']) ?></dd>
                                                                 <dt class="col-sm-3">Role: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($approver['role']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['role']) ?></dd>
                                                                 <dt class="col-sm-3">Status: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($approver['status']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['status']) ?></dd>
                                                             </dl>
                                                         </div>
 

@@ -56,7 +56,7 @@
 
                                             <!-- Admin account modal -->
                                             <div class="modal fade" id="detailsModal<?= $admin['admin_id'] ?>">
-                                                <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-dialog modal-lg">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
                                                             <h4 class="modal-title"><b>Admin Account Details</b></h4>
@@ -64,14 +64,13 @@
 
                                                         <div class="modal-body text-center">
                                                         <?php if ($admin['photo'] !== 'N/A'): ?>
-                                                            <img src="../../src/uploads/admin/<?= htmlspecialchars(strval($admin['admin_id'])) . '/' . htmlspecialchars($admin['photo']) ?>" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
+                                                            <img src="../../src/uploads/admin/<?= htmlspecialchars(strval($admin['admin_id'])) . '/' . htmlspecialchars($admin['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Admin">
                                                         <?php elseif ($admin['status'] === 'inactive'): ?>
-                                                            <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
+                                                            <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Admin">
                                                         <?php endif; ?>
                                                         </div>
 
                                                         <div class="modal-body">
-
                                                             <dl class="row h6">
                                                                 <dt class="col-sm-3">Username: </dt>
                                                                 <dd id="username-detail" class="col-sm-9 font-weight-normal">

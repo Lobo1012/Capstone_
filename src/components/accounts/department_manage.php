@@ -56,34 +56,36 @@
 
                                             <!-- Department account modal -->
                                             <div class="modal fade" id="detailsModal<?= $department['department_id'] ?>">
-                                                <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-dialog modal-lg">
                                                     <div class="modal-content">
                                                         <div class="modal-header">
                                                             <h4 class="modal-title"><b>Department Account Details</b></h4>
                                                         </div>
 
-                                                        <div class="modal-body clearfix">
-                                                            <?php if ($department['photo'] !== 'N/A'): ?>
-                                                                <img src="../../src/uploads/department/<?= htmlspecialchars(strval($department['department_id'])) . '/' . htmlspecialchars($department['photo']) ?>" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Department">
+                                                        <div class="modal-body text-center">
+                                                        <?php if ($department['photo'] !== 'N/A'): ?>
+                                                                <img src="../../src/uploads/department/<?= htmlspecialchars(strval($department['department_id'])) . '/' . htmlspecialchars($department['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Department">
                                                             <?php else: ?>
-                                                                <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Department">
+                                                                <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Department">
                                                             <?php endif; ?>
+                                                        </div>
 
+                                                        <div class="modal-body clearfix">
                                                             <dl class="row h6">
                                                                 <dt class="col-sm-3">First Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($department['first_name']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['first_name']) ?></dd>
                                                                 <dt class="col-sm-3">Last Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($department['last_name']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['last_name']) ?></dd>
                                                                 <dt class="col-sm-3">Email: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($department['email']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['email']) ?></dd>
                                                                 <dt class="col-sm-3">Contact Number: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($department['phone']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['phone']) ?></dd>
                                                                 <dt class="col-sm-3">Department: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($department['department_name']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['department_name']) ?></dd>
                                                                 <dt class="col-sm-3">Role: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($department['role']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['role']) ?></dd>
                                                                 <dt class="col-sm-3">Status: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($department['status']) ?></dd>
+                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['status']) ?></dd>
                                                             </dl>
                                                         </div>
 
