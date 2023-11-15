@@ -30,7 +30,7 @@
           <?php if ($page_photo !== 'N/A'): ?>
             <img src="./src/uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
           <?php else: ?>
-            <img src="./src/assets/image/4.png" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
+            <img src="./src/assets/image/profile.jpg" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
           <?php endif; ?>
           <!-- Brand name display -->
           <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white"><?= htmlspecialchars($page_brand) ?></span>
