@@ -111,32 +111,3 @@ function deleteCustomer(object $pdo, int $customer_id): bool {
         throw new Exception('Delete customer account failed. Error: ' . $e->getMessage());
     }
 }
-
-// Displays an HTML table of customer information.
-function displayCustomersTable(object $pdo): void {
-    foreach (gerCustomers($pdo) as $customer) {
-        echo '<tr>';
-            echo '<td><p class="small">' . htmlspecialchars(strval($customer['customer_id'])) . '</p></td>';
-            echo '<td><p class="small">' . htmlspecialchars($customer['first_name']) . ' ' . htmlspecialchars($customer['last_name']) . '</p></td>';
-            echo '<td><p class="small">' . htmlspecialchars($customer['email']) . '</p></td>';
-
-            if ($customer['photo'] !== 'N/A') {
-                echo '<td><img src="../../src/uploads/customer/' . htmlspecialchars(strval($customer['customer_id'])) . '/' . htmlspecialchars($customer['photo']) . '" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Customer"></td>';
-            } else {
-                echo '<td><img src="../assets/image/4.png" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Customer"></td>';
-            }
-
-            if ($customer['status'] === 'active') {
-                echo '<td><p class="small"><span class="badge badge-success">' . htmlspecialchars(ucfirst($customer['status'])) . '</span></p></td>';
-            } elseif ($customer['status'] === 'inactive') {
-                echo '<td><p class="small"><span class="badge badge-danger">' . htmlspecialchars(ucfirst($customer['status'])) . '</span></p></td>';
-            }
-            
-            echo '<td>
-                <button class="btn btn-secondary btn-sm customer_details" data-id="' . $customer['customer_id'] . '" title="Details"><i class="bi bi-search"></i></button>
-                <button class="btn btn-primary btn-sm editCustomerbtn" data-id="' . $customer['customer_id'] . '" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                <button class="btn btn-danger btn-sm deleteCustomer_acc" data-id="' . $customer['customer_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
-            </td>';
-        echo '</tr>';
-    }
-}

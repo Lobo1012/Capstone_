@@ -80,32 +80,3 @@ function deleteApprover(object $pdo, int $approver_id): bool {
         throw new Exception('Delete approver account failed. Error: ' . $e->getMessage());
     }
 }
-
-// Displays an HTML table of approver information.
-function displayApproversTable(object $pdo): void {
-    foreach (getApprovers($pdo) as $approver) {
-        echo '<tr>';
-            echo '<td><p class="small">' . htmlspecialchars(strval($approver['approver_id'])) . '</p></td>';
-            echo '<td><p class="small">' . htmlspecialchars($approver['first_name']) . ' ' . htmlspecialchars($approver['last_name']) . '</p></td>';
-            echo '<td><p class="small">' . htmlspecialchars($approver['email']) . '</p></td>';
-
-            if ($approver['photo'] !== 'N/A') {
-                echo '<td><img src="../../src/uploads/approver/' . htmlspecialchars(strval($approver['approver_id'])) . '/' . htmlspecialchars($approver['photo']) . '" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Approver"></td>';
-            } else {
-                echo '<td><img src="../assets/image/evsu-2.png" class="manage-account-img shadow" style="cursor:pointer" height="30" width="30" alt="Approver"></td>';
-            }
-
-            if ($approver['status'] === 'active') {
-                echo '<td><p class="small"><span class="badge badge-success">' . htmlspecialchars(ucfirst($approver['status'])) . '</span></p></td>';
-            } elseif ($approver['status'] === 'inactive') {
-                echo '<td><p class="small"><span class="badge badge-danger">' . htmlspecialchars(ucfirst($approver['status'])) . '</span></p></td>';
-            }
-            
-            echo '<td>
-                <button class="btn btn-secondary btn-sm approver_details" data-id="' . $approver['approver_id'] . '" title="Details"><i class="bi bi-search"></i></button>
-                <button class="btn btn-primary btn-sm editApproverbtn" data-id="' . $approver['approver_id'] . '" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                <button class="btn btn-danger btn-sm deleteApprover_acc" data-id="' . $approver['approver_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
-            </td>';
-        echo '</tr>';
-    }
-}

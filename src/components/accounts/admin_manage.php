@@ -54,7 +54,7 @@
                                             <button class="btn btn-primary btn-sm" id="admin-edit-btn" data-id="<?= $admin['admin_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
                                             <button class="btn btn-danger btn-sm" id="admin-delete-btn" data-id="<?= $admin['admin_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
 
-                                            <!-- Admin account Display -->
+                                            <!-- Admin account modal -->
                                             <div class="modal fade" id="detailsModal<?= $admin['admin_id'] ?>">
                                                 <div class="modal-dialog modal-dialog-centered">
                                                     <div class="modal-content">
