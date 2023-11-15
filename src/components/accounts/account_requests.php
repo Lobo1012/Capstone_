@@ -60,13 +60,15 @@
                                                             <h4 class="modal-title"><b>Department Pending Account Details</b></h4>
                                                         </div>
 
-                                                        <div class="modal-body clearfix">
+                                                        <div class="modal-body text-center">
                                                             <?php if ($department['photo'] !== 'N/A'): ?>
                                                                 <img src="../../src/uploads/department/<?= htmlspecialchars(strval($department['department_id'])) . '/' . htmlspecialchars($department['photo']) ?>" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Department">
                                                             <?php else: ?>
                                                                 <img src="../assets/image/evsu-2.png" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Department">
                                                             <?php endif; ?>
+                                                        </div>
 
+                                                        <div class="modal-body">
                                                             <dl class="row h6">
                                                                 <dt class="col-sm-3">First Name: </dt>
                                                                 <dd class="col-sm-9 font-weight-normal pb-2"><?= htmlspecialchars($department['first_name']) ?></dd>
