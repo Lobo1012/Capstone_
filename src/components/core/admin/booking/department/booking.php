@@ -62,11 +62,11 @@ function createBookingSchedule(
 ): bool {
     try {
         $pdo->beginTransaction();
-
+        $status = 'scheduled';
         // Insert booking schedule.
         $insert_query = <<<'SQL'
-            INSERT INTO schedule (booking_id, event_name, organization, description, event_type, venue_name, event_started, event_ended, bookedBy, role)
-            VALUES (:booking_id, :event_name, :organization, :description, :event_type, :venue_name, :event_started, :event_ended, :bookedBy, :role);
+            INSERT INTO schedule (booking_id, event_name, organization, description, event_type, venue_name, event_started, event_ended, bookedBy, status, role)
+            VALUES (:booking_id, :event_name, :organization, :description, :event_type, :venue_name, :event_started, :event_ended, :bookedBy, :schedule_status, :role);
         SQL;
 
         $insert_stmt = $pdo->prepare($insert_query);
@@ -79,6 +79,7 @@ function createBookingSchedule(
         $insert_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
         $insert_stmt->bindParam(':bookedBy', $booked_by, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':schedule_status', $status, PDO::PARAM_STR);
         $insert_stmt->bindParam(':role', $role, PDO::PARAM_STR);
         $insert_stmt->execute();
         
