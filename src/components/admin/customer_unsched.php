@@ -22,6 +22,9 @@
         <div class="row">
             <div class="col-12">
                 <div class="card card-outline card-dark shadow">
+                    <div class="card-header">
+                        <a href="" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
+                    </div>
                     <div class="card-body">
                         <table id="example" class="table">
                             <thead>

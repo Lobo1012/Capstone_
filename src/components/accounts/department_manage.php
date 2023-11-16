@@ -24,6 +24,7 @@
                 <div class="card card-outline card-dark shadow">
                     <div class="card-header ">
                         <button class='btn btn-primary btn-sm addDepartmentbtn'><i class="bi bi-plus-lg"></i> Add Account</button>
+                        <a href="" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
                     </div>
                     <div class="card-body">
                         <table id="example" class="table">

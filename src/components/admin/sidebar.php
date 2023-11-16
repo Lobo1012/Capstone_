@@ -149,12 +149,6 @@
             </li>
           </ul>
         </li>
-        <li class="nav-item">
-          <a href="#" class="nav-link">
-            <i class="nav-icon bi bi-diagram-3-fill"></i>
-            <p class="ml-2 h6">Reports</p>
-          </a>
-        </li>
 
         <!-- Settings -->
         <li class="nav-item">
