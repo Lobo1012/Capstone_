@@ -3,6 +3,7 @@
   require_once __DIR__ . "/src/components/core/admin/page/page_fetch_data.php";
   $schedules = fetchScheduleData($pdo);
   ?>
+  
 <!doctype html>
 <html lang="en" class="dark">
   <head>
