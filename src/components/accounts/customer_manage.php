@@ -50,51 +50,51 @@
                                             <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $customer['customer_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                             <button class="btn btn-primary btn-sm editCustomerbtn" data-id="' . $customer['customer_id'] . '" title="Edit"><i class="bi bi-pen-fill"></i></button>
                                             <button class="btn btn-danger btn-sm deleteCustomer_acc" data-id="' . $customer['customer_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
-
-                                            <!-- Customer account modal -->
-                                            <div class="modal fade" id="detailsModal<?= $customer['customer_id'] ?>">
-                                                <div class="modal-dialog modal-lg">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h4 class="modal-title"><b>Customer Account Details</b></h4>
-                                                        </div>
-
-                                                        <div class="modal-body text-center">
-                                                        <?php if ($customer['photo'] !== 'N/A'): ?>
-                                                                <img src="../../src/uploads/customer/<?= htmlspecialchars(strval($customer['customer_id'])) . '/' . htmlspecialchars($customer['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Customer">
-                                                            <?php else: ?>
-                                                                <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Customer">
-                                                            <?php endif; ?>
-                                                        </div>
-
-                                                        <div class="modal-body clearfix">
-                                                            <dl class="row h6">
-                                                                <dt class="col-sm-3">First Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['first_name']) ?></dd>
-                                                                <dt class="col-sm-3">Last Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['last_name']) ?></dd>
-                                                                <dt class="col-sm-3">Email: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['email']) ?></dd>
-                                                                <dt class="col-sm-3">Contact Number: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['phone']) ?></dd>
-                                                                <dt class="col-sm-3">Address: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['address']) ?></dd>
-                                                                <dt class="col-sm-3">Role: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['role']) ?></dd>
-                                                                <dt class="col-sm-3">Status: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['status']) ?></dd>
-                                                            </dl>
-                                                        </div>
-
-                                                        <div class="modal-footer">
-                                                            <!-- Close button -->
-                                                            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
                                         </td>
                                     </tr>
+
+                                    <!-- Customer account modal -->
+                                    <div class="modal fade" id="detailsModal<?= $customer['customer_id'] ?>">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title"><b>Customer Account Details</b></h4>
+                                                </div>
+
+                                                <div class="modal-body text-center">
+                                                    <?php if ($customer['photo'] !== 'N/A'): ?>
+                                                <img src="../../src/uploads/customer/<?= htmlspecialchars(strval($customer['customer_id'])) . '/' . htmlspecialchars($customer['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Customer">
+                                                    <?php else: ?>
+                                                <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Customer">
+                                                    <?php endif; ?>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <dl class="row h6">
+                                                        <dt class="col-sm-3">First Name: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['first_name']) ?></dd>
+                                                            <dt class="col-sm-3">Last Name: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['last_name']) ?></dd>
+                                                            <dt class="col-sm-3">Email: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['email']) ?></dd>
+                                                            <dt class="col-sm-3">Contact Number: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['phone']) ?></dd>
+                                                            <dt class="col-sm-3">Address: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['address']) ?></dd>
+                                                            <dt class="col-sm-3">Role: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['role']) ?></dd>
+                                                            <dt class="col-sm-3">Status: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['status']) ?></dd>
+                                                        </dl>
+                                                    </div>
+
+                                                    <div class="modal-footer">
+                                                    <!-- Close button -->
+                                                    <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 <?php endforeach; ?>
                             </tbody>
                         </table>

@@ -53,57 +53,57 @@
                                             <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $admin['admin_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                             <button class="btn btn-primary btn-sm" id="admin-edit-btn" data-id="<?= $admin['admin_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
                                             <button class="btn btn-danger btn-sm" id="admin-delete-btn" data-id="<?= $admin['admin_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-
-                                            <!-- Admin account modal -->
-                                            <div class="modal fade" id="detailsModal<?= $admin['admin_id'] ?>">
-                                                <div class="modal-dialog modal-lg">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h4 class="modal-title"><b>Admin Account Details</b></h4>
-                                                        </div>
-
-                                                        <div class="modal-body text-center">
-                                                            <?php if ($admin['photo'] !== 'N/A'): ?>
-                                                                <img src="../../src/uploads/admin/<?= htmlspecialchars(strval($admin['admin_id'])) . '/' . htmlspecialchars($admin['photo']) ?>" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
-                                                            <?php else: ?>
-                                                                <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
-                                                            <?php endif; ?>
-                                                        </div>
-
-                                                        <div class="modal-body">
-                                                            <dl class="row h6">
-                                                                <dt class="col-sm-3">Username: </dt>
-                                                                <dd id="username-detail" class="col-sm-9 font-weight-normal">
-                                                                    <?= htmlspecialchars($admin['username']) ?>
-                                                                </dd>
-                                                                <dt class="col-sm-3">Email: </dt>
-                                                                <dd id="email-detail" class="col-sm-9 font-weight-normal">
-                                                                    <?= htmlspecialchars($admin['email']) ?>
-                                                                </dd>
-                                                                <dt class="col-sm-3">Contact No: </dt>
-                                                                <dd id="phone-detail" class="col-sm-9 font-weight-normal">
-                                                                    <?= htmlspecialchars($admin['phone']) ?>
-                                                                </dd>
-                                                                <dt class="col-sm-3">Role: </dt>
-                                                                <dd id="role-detail" class="col-sm-9 font-weight-normal">
-                                                                    <?= htmlspecialchars($admin['role']) ?>
-                                                                </dd>
-                                                                <dt class="col-sm-3">Status: </dt>
-                                                                <dd id="status-detail" class="col-sm-9 font-weight-normal">
-                                                                    <?= htmlspecialchars($admin['status']) ?>
-                                                                </dd>
-                                                            </dl>
-                                                        </div>
-
-                                                        <div class="modal-footer">
-                                                            <!-- Close button -->
-                                                            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
                                         </td>
                                     </tr>
+
+                                    <!-- Admin account modal -->
+                                    <div class="modal fade" id="detailsModal<?= $admin['admin_id'] ?>">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title"><b>Admin Account Details</b></h4>
+                                                </div>
+
+                                                <div class="modal-body text-center">
+                                                    <?php if ($admin['photo'] !== 'N/A'): ?>
+                                                <img src="../../src/uploads/admin/<?= htmlspecialchars(strval($admin['admin_id'])) . '/' . htmlspecialchars($admin['photo']) ?>" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
+                                                    <?php else: ?>
+                                                <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Admin">
+                                                    <?php endif; ?>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <dl class="row h6">
+                                                        <dt class="col-sm-3">Username: </dt>
+                                                        <dd id="username-detail" class="col-sm-9 font-weight-normal">
+                                                            <?= htmlspecialchars($admin['username']) ?>
+                                                        </dd>
+                                                        <dt class="col-sm-3">Email: </dt>
+                                                        <dd id="email-detail" class="col-sm-9 font-weight-normal">
+                                                            <?= htmlspecialchars($admin['email']) ?>
+                                                        </dd>
+                                                        <dt class="col-sm-3">Contact No: </dt>
+                                                        <dd id="phone-detail" class="col-sm-9 font-weight-normal">
+                                                            <?= htmlspecialchars($admin['phone']) ?>
+                                                        </dd>
+                                                        <dt class="col-sm-3">Role: </dt>
+                                                        <dd id="role-detail" class="col-sm-9 font-weight-normal">
+                                                            <?= htmlspecialchars($admin['role']) ?>
+                                                        </dd>
+                                                        <dt class="col-sm-3">Status: </dt>
+                                                        <dd id="status-detail" class="col-sm-9 font-weight-normal">
+                                                            <?= htmlspecialchars($admin['status']) ?>
+                                                        </dd>
+                                                    </dl>
+                                                </div>
+
+                                                <div class="modal-footer">
+                                                <!-- Close button -->
+                                                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 <?php endforeach; ?>
                             </tbody>
                         </table>

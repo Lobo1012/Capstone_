@@ -50,58 +50,58 @@
                                         <?php endif; ?>
                                         
                                         <td>
-                                        <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $approver['approver_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $approver['approver_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                             <button class="btn btn-primary btn-sm editApproverbtn" data-id="<?= $approver['approver_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
                                             <button class="btn btn-danger btn-sm deleteApprover_acc" data-id="<?= $approver['approver_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                        </td>
+                                    </tr>
 
-                                            <!-- Approver account modal -->
-                                            <div class="modal fade" id="detailsModal<?= $approver['approver_id'] ?>">
-                                                <div class="modal-dialog modal-lg">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h4 class="modal-title"><b>Approver Account Details</b></h4>
-                                                        </div>
+                                    <!-- Approver account modal -->
+                                    <div class="modal fade" id="detailsModal<?= $approver['approver_id'] ?>">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title"><b>Approver Account Details</b></h4>
+                                                </div>
 
-                                                        <div class="modal-body text-center">
-                                                        <?php if ($approver['photo'] !== 'N/A'): ?>
-                                                                <img src="../../src/uploads/approver/<?= htmlspecialchars(strval($approver['approver_id'])) . '/' . htmlspecialchars($approver['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Approver">
-                                                            <?php else: ?>
-                                                                <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Approver">
-                                                            <?php endif; ?>
-                                                        </div>
+                                                <div class="modal-body text-center">
+                                                    <?php if ($approver['photo'] !== 'N/A'): ?>
+                                                        <img src="../../src/uploads/approver/<?= htmlspecialchars(strval($approver['approver_id'])) . '/' . htmlspecialchars($approver['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Approver">
+                                                    <?php else: ?>
+                                                        <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Approver">
+                                                    <?php endif; ?>
+                                                </div>
 
-                                                        <div class="modal-body">
-                                                            <dl class="row h6">
-                                                                <dt class="col-sm-3">First Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['first_name']) ?></dd>
-                                                                <dt class="col-sm-3">Last Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['last_name']) ?></dd>
-                                                                <dt class="col-sm-3">Email: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['email']) ?></dd>
-                                                                <dt class="col-sm-3">Contact Number: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['phone']) ?></dd>
-                                                                <dt class="col-sm-3">Role: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['role']) ?></dd>
-                                                                <dt class="col-sm-3">Status: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['status']) ?></dd>
-                                                            </dl>
-                                                        </div>
+                                                <div class="modal-body">
+                                                    <dl class="row h6">
+                                                        <dt class="col-sm-3">First Name: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['first_name']) ?></dd>
+                                                            <dt class="col-sm-3">Last Name: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['last_name']) ?></dd>
+                                                            <dt class="col-sm-3">Email: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['email']) ?></dd>
+                                                            <dt class="col-sm-3">Contact Number: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['phone']) ?></dd>
+                                                            <dt class="col-sm-3">Role: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['role']) ?></dd>
+                                                            <dt class="col-sm-3">Status: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['status']) ?></dd>
+                                                        </dl>
+                                                    </div>
 
-                                                        <div class="modal-footer">
-                                                            <!-- Close button -->
-                                                            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                                                        </div>
+                                                    <div class="modal-footer">
+                                                        <!-- Close button -->
+                                                        <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
-                            </tbody>
-                        </table>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>

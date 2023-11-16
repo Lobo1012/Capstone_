@@ -51,51 +51,51 @@
                                             <button class="btn btn-primary btn-sm approve departmentApproveBtn" data-id="<?= $department['department_id'] ?>" title="Approve"><i class="bi bi-hand-thumbs-up-fill"></i></button>
                                             <button class="btn btn-danger btn-sm approve departmentDisapproveBtn" data-id="<?= $department['department_id'] ?>" title="Disapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
                                             <button class="btn btn-danger btn-sm deleteDepartment_acc" data-id="<?= $department['department_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-
-                                            <!-- Department account modal -->
-                                            <div class="modal fade" id="detailsModal<?= $department['department_id'] ?>">
-                                                <div class="modal-dialog modal-lg">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h4 class="modal-title"><b>Department Pending Account Details</b></h4>
-                                                        </div>
-
-                                                        <div class="modal-body text-center">
-                                                            <?php if ($department['photo'] !== 'N/A'): ?>
-                                                                <img src="../../src/uploads/department/<?= htmlspecialchars(strval($department['department_id'])) . '/' . htmlspecialchars($department['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Department">
-                                                            <?php else: ?>
-                                                                <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Department">
-                                                            <?php endif; ?>
-                                                        </div>
-
-                                                        <div class="modal-body">
-                                                            <dl class="row h6">
-                                                                <dt class="col-sm-3">First Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['first_name']) ?></dd>
-                                                                <dt class="col-sm-3">Last Name: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['last_name']) ?></dd>
-                                                                <dt class="col-sm-3">Email: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['email']) ?></dd>
-                                                                <dt class="col-sm-3">Contact Number: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['phone']) ?></dd>
-                                                                <dt class="col-sm-3">Department: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['department_name']) ?></dd>
-                                                                <dt class="col-sm-3">Role: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['role']) ?></dd>
-                                                                <dt class="col-sm-3">Status: </dt>
-                                                                <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['status']) ?></dd>
-                                                            </dl>
-                                                        </div>
-
-                                                        <div class="modal-footer">
-                                                            <!-- Close button -->
-                                                            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
                                         </td>
                                     </tr>
+
+                                    <!-- Department account modal -->
+                                    <div class="modal fade" id="detailsModal<?= $department['department_id'] ?>">
+                                        <div class="modal-dialog modal-lg">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title"><b>Department Pending Account Details</b></h4>
+                                                </div>
+
+                                                <div class="modal-body text-center">
+                                                    <?php if ($department['photo'] !== 'N/A'): ?>
+                                                <img src="../../src/uploads/department/<?= htmlspecialchars(strval($department['department_id'])) . '/' . htmlspecialchars($department['photo']) ?>" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Department">
+                                                    <?php else: ?>
+                                                <img src="../assets/image/profile.jpg" class="img-fluid mt-3 rounded-sm" width="150px" height="150px" alt="Department">
+                                                    <?php endif; ?>
+                                                </div>
+
+                                                <div class="modal-body">
+                                                    <dl class="row h6">
+                                                        <dt class="col-sm-3">First Name: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['first_name']) ?></dd>
+                                                            <dt class="col-sm-3">Last Name: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['last_name']) ?></dd>
+                                                            <dt class="col-sm-3">Email: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['email']) ?></dd>
+                                                            <dt class="col-sm-3">Contact Number: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['phone']) ?></dd>
+                                                            <dt class="col-sm-3">Department: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['department_name']) ?></dd>
+                                                            <dt class="col-sm-3">Role: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['role']) ?></dd>
+                                                            <dt class="col-sm-3">Status: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['status']) ?></dd>
+                                                        </dl>
+                                                    </div>
+
+                                                    <div class="modal-footer">
+                                                    <!-- Close button -->
+                                                    <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 <?php endforeach; ?>
                             </tbody>
                         </table>

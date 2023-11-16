@@ -69,13 +69,13 @@
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
                 <!-- Yes Button -->
-                <button class="btn btn-success btn-sm" form="Paid-booking-form">Paid</button>
+                <button class="btn btn-primary btn-sm" form="Paid-booking-form">Paid</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Unaid customer booking-->
+<!-- Unpaid customer booking-->
 <div class="modal fade" id="CustomerUnpaidModal" tabindex="-1" role="dialog" aria-labelledby="Unpaidbooking"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -99,7 +99,7 @@
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
                 <!-- Yes Button -->
-                <button class="btn btn-warning btn-sm" form="Unpaid-booking-form">Unpaid</button>
+                <button class="btn btn-danger btn-sm" form="Unpaid-booking-form">Unpaid</button>
             </div>
         </div>
     </div>
