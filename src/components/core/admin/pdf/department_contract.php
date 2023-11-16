@@ -5,92 +5,152 @@ require_once __DIR__ . '/../../../../database/conn.php';
 
 require_once('../../../../../vendor/tcpdf/tcpdf.php');
 
-if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["request_id"])) {
+if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["request_id"])) {
 
     $booking_id = $_GET['booking_id'];
-    $department_id = $_GET['department_id'];
+    $customer_id = $_GET['customer_id'];
     $request_id = $_GET['request_id'];
 
-    $sql = "SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.email, department_users.phone, department_users.department_name, department_requests.*
+    $sql = "SELECT bookings.*, customers.first_name, customers.last_name, customers.email, customers.phone, customers.address, customer_requests.*
             FROM bookings
-            INNER JOIN department_users ON bookings.department_id = department_users.department_id
-            INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id
-            WHERE bookings.booking_id = :booking_id and bookings.department_id = :department_id and bookings.deptRequest_id= :request_id";
+            INNER JOIN customers ON bookings.customer_id = customers.customer_id
+            INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id
+            WHERE bookings.booking_id = :booking_id and bookings.customer_id = :customer_id and bookings.customerRequest_id= :request_id";
 
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':booking_id', $booking_id);
-    $stmt->bindParam(':department_id', $department_id);
+    $stmt->bindParam(':customer_id', $customer_id);
     $stmt->bindParam(':request_id', $request_id);
     $stmt->execute();
 
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // Create new PDF document
-    $pdf = new TCPDF();
+        // Extend the TCPDF class to create custom Header and Footer
+    class MYPDF extends TCPDF {
 
-    // Set document information
-    $pdf->SetCreator('TCPDF');
-    $pdf->SetAuthor('Event Organizer');
-    $pdf->SetTitle('Event Contract');
-    $pdf->SetSubject('Event Contract');
-    $pdf->SetKeywords('Event Contract, TCPDF, example, PHP');
+        //Page header
+        public function Header() {
+            // Logo
+            $image_file = '../../../../assets/image/2.jpg';
+            $this->Image($image_file, 39, 10, 20, '', 'JPG', '', 'T', false, 300, '', false, false, 0, false, false, false);
 
-    // Add a page
+            // Set font
+            $this->SetFont('helvetica', 'B', 12);
+
+            // Title
+            $this->MultiCell(90, 9, "REPUBLIC OF THE PHILIPPINES\nEASTERN VISAYAS STATE UNIVERSITY\nOrmoc Campus", 0, 'C');
+        }
+
+        // Page footer
+        public function Footer() {
+            // Position at 15 mm from bottom
+            $this->SetY(-15);
+            // Set font
+            $this->SetFont('helvetica', 'I', 8);
+            // Page number
+            $this->Cell(0, 10, 'Page '.$this->getAliasNumPage().'/'.$this->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
+        }
+    }
+
+    // create new PDF document
+    $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
+
+    // set document information
+    $pdf->SetCreator(PDF_CREATOR);
+    $pdf->SetAuthor('EVERDEV');
+    $pdf->SetTitle('Payment Slip');
+    $pdf->SetSubject('Payment Slip');
+    $pdf->SetKeywords('TCPDF, PDF, example, test, guide');
+
+    // set default header data
+    $pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+
+    // set header and footer fonts
+    $pdf->setHeaderFont(Array(PDF_FONT_NAME_MAIN, '', PDF_FONT_SIZE_MAIN));
+    $pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
+
+    // set default monospaced font
+    $pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
+
+    // set margins
+    $pdf->SetMargins(PDF_MARGIN_LEFT, PDF_MARGIN_TOP, PDF_MARGIN_RIGHT);
+    $pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
+    $pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
+
+    // set auto page breaks
+    $pdf->SetAutoPageBreak(TRUE, PDF_MARGIN_BOTTOM);
+
+    // set image scale factor
+    $pdf->setImageScale(PDF_IMAGE_SCALE_RATIO);
+
+    // ---------------------------------------------------------
+
+    // set font
+    $pdf->SetFont('helvetica', '', 11);
+
+    // add a page
     $pdf->AddPage();
 
-    // Set font
-    $pdf->SetFont('helvetica', '', 12);
+    $currentDate = date("Y-m-d H:i:s"); // Get the current date and time
+    $pdf->Cell(0, 10, 'Date: ' . $currentDate, 0, 1, 'R'); // Display the current date
 
-    // Get the current date
-    $currentDate = date("F j, Y");
-    // Format event start and event end values
-    $eventStart = date("F j, g:i A", strtotime($row['event_started']));
-    $eventEnd = date("F j, g:i A", strtotime($row['event_ended']));
+    $pdf->Cell(0, 10, 'VENUE RESERVATION PAYMENT SLIP', 0, 1, 'C');
 
-    // Content
-    $content = "
-    <h3 style=\"text-align: center;\">EVENT CONTRACT</h3>
+    $pdf->Cell(35, 10, '', 0, 0);
+    $pdf->Cell(155, 10, '', 0, 1);
 
-    <p>Date: $currentDate</p>
+    $pdf->Cell(0, 10, 'CUSTOMER INFORMATION', 1, 1, 'C');
+    $pdf->Cell(35, 10, 'Customer Name:', 1, 0);
+    $pdf->Cell(60, 10, $row['first_name'] . ' ' . $row['last_name'], 1, 0);
 
-    <p>This contract is entered into by and between {$row['first_name']} {$row['last_name']} (hereinafter referred to as the 'Client') and the Event Organizer (hereinafter referred to as the 'Organizer') for the use of the {$row['venue_name']} on the following terms and conditions:</p>
+    $pdf->Cell(40, 10, 'Email:', 1, 0);
+    $pdf->Cell(55, 10, $row['email'], 1, 1);
 
-    <p><strong>Event Details:</strong></p>
-    <p>Event Name: {$row['event_name']}</p>
-    <p>Venue: {$row['venue_name']}</p>
-    <p>Event Start: {$eventStart}</p>
-    <p>Event End: {$eventEnd}</p>
+    $pdf->Cell(35, 10, 'Phone Number:', 1, 0);
+    $pdf->Cell(60, 10, $row['phone'], 1, 0);
 
-    <p><strong>Terms and Conditions:</strong></p>
-    <ul>
-        <li>The Department Head is responsible for any damage caused to the venue or its facilities during the event.</li>
-        <li>The Department Head shall adhere to all applicable laws and regulations during the event.</li>
-        <li>The contract is not transferable without the written consent of the Organizer.</li>
-        <!-- Add more terms and conditions as needed -->
-    </ul>
+    $pdf->Cell(40, 10, 'Address:', 1, 0);
+    $pdf->Cell(55, 10, $row['address'], 1, 1);
 
-    <p><strong>Department Head Information:</strong></p>
-    <p>Department Name: {$row['department_name']}</p>
-    <p>Name: {$row['first_name']} {$row['last_name']}</p>
-    <p>Email: {$row['email']}</p>
-    <p>Phone: {$row['phone']}</p>
-    
+    $pdf->Cell(35, 10, '', 0, 0);
+    $pdf->Cell(155, 10, '', 0, 1);
 
-    <p><strong>Organizer Information:</strong></p>
-    <p>Name: Event Organizer</p>
-    <p>Contact: info@eventorganizer.com</p>
+    $pdf->Cell(0, 10, 'BOOKING INFORMATION', 1, 1, 'C');
 
-    <p>Department Head's Signature: _______________________</p>
-    
-    <hr>
-    <p>Organizer's Representative:</p>
-    <p style=\"text-decoration: underline;\">John Doe</p>
-    <p>Contact: john.doe@eventorganizer.com</p>
-    ";
+    $pdf->Cell(35, 10, 'Event Name:', 1, 0);
+    $pdf->Cell(60, 10, $row['event_name'], 1, 0);
 
-    $pdf->writeHTML($content, true, 0, true, 0);
+    $pdf->Cell(40, 10, 'Event Duration:', 1, 0);
+    $pdf->Cell(55, 10, $row['event_duration'] . ' ' . "Hr/s", 1, 1);
 
-    // Output the PDF to the browser or save to a file
-    $pdf->Output('event_contract.pdf', 'I');
+    $pdf->Cell(35, 10, 'Venue Name:', 1, 0);
+    $pdf->Cell(60, 10, $row['venue_name'], 1, 0);
+
+    $pdf->Cell(40, 10, 'Transaction Date:', 1, 0);
+    $pdf->Cell(55, 10, $row['transaction_date'], 1, 1);
+
+    $pdf->Cell(35, 10, 'Payment Status:', 1, 0);
+    $pdf->Cell(60, 10, $row['paymentStatus'], 1, 0);
+
+    $pdf->Cell(40, 10, 'Payment Type:', 1, 0);
+    $pdf->Cell(55, 10, $row['paymentType'], 1, 1);
+
+    $pdf->Cell(35, 10, 'Equipments:', 1, 0);
+    $pdf->Cell(155, 10, $row['equipments'], 1, 1);
+
+    $pdf->Cell(35, 10, '', 0, 0);
+    $pdf->Cell(155, 10, '', 0, 1);
+
+    $pdf->Cell(50, 10, 'Total Venue Fee:', 0, 0);
+    $pdf->Cell(100, 10, 'PHP' . ' ' .  number_format($row['venueTotal_fee'], 2), 0, 1);
+
+    $pdf->Cell(50, 10, 'Total Equipment Fee:', 0, 0);
+    $pdf->Cell(100, 10, 'PHP' . ' ' .  number_format($row['totalEquipmentFee'], 2), 0, 1);
+
+    $pdf->Cell(50, 10, 'Total Payment:', 0, 0);
+    $pdf->Cell(50, 10, 'PHP' . ' ' .  number_format($row['totalPaymentFee'], 2), 1, 0);
+
+    $pdf->Output('payment_slip' . $row['booking_id'] . '.pdf', 'I');
+    exit;  // Ensure no further output after download
 }
 ?>
