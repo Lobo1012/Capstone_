@@ -16,7 +16,7 @@ if (
     $otp = $_GET["otp"];
     $email = $_GET["email"];
     $curDate = date("Y-m-d H:i:s");
-    $error = customerResetValidator($pdo, $otp, $email, $curDate);
+    $error = departmentResetValidator($pdo, $otp, $email, $curDate);
 
     if (!empty($error)) {
         redirectWithMessage('login-error', $error, '../../../../department/find_account.php');

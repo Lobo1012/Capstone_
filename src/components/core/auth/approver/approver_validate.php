@@ -189,3 +189,33 @@ function validateLoginPassword(object $pdo, string $email, string $password): st
         throw new Exception('Validate approver password failed. Error: ' . $e->getMessage());
     }
 }
+
+function approverResetValidator(object $pdo, string $otp, string $email, string $curDate): string {
+    try {
+        // Check if the OTP and email exist in the password_reset_temp table
+        $check_query = "SELECT * FROM `password_reset_temp` WHERE `otp` = :otp AND `email` = :email";
+
+        $stmt = $pdo->prepare($check_query);
+        $stmt->bindParam(':otp', $otp, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 0) {
+            return 'The link is invalid/expired.';
+        }
+
+        // Fetch the expiration date (expDate) from the retrieved record
+        $row = $stmt->fetch();
+        $expDate = $row['expDate'];
+
+        // Check if the current date is less than or equal to the expiration date
+        if (strtotime($curDate) > strtotime($expDate)) {
+            return 'The link is expired.';
+        }
+
+        // If all conditions are met, return an empty string indicating the OTP and email are valid
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Approver reset validation failed. Error: ' . $e->getMessage());
+    }
+}

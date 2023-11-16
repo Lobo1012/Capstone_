@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../../../database/conn.php';
 
 // Retrieve booking data
 $sql = "SELECT booking_id, customerRequest_id, customer_id, totalPaymentFee, paymentType, paymentStatus, 
-status, transaction_date FROM bookings; WHERE customer_id IS NOT NULL";
+status, transaction_date FROM bookings; WHERE role = 'outsider-renter'";
 
 $stmt = $pdo->query($sql);
 

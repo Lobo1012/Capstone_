@@ -253,7 +253,7 @@ function check_password_reset_temp(object $pdo, string $email): string {
 }
 
 // Reset password validator
-function DepartmentResetValidator(object $pdo, string $otp, string $email, string $curDate): string {
+function departmentResetValidator(object $pdo, string $otp, string $email, string $curDate): string {
     try {
         // Check if the OTP and email exist in the password_reset_temp table
         $check_query = "SELECT * FROM `password_reset_temp` WHERE `otp` = :otp AND `email` = :email";
