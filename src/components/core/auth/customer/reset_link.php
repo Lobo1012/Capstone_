@@ -6,7 +6,13 @@ require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/customer_validate.php';
 require_once __DIR__ . '/customer.php';
 
-if (isset($_GET["otp"]) && isset($_GET["email"]) && isset($_GET["action"]) && ($_GET["action"] == "reset") && !isset($_POST["action"])) {
+if (
+    isset($_GET["otp"]) && 
+    isset($_GET["email"]) && 
+    isset($_GET["action"]) && 
+    ($_GET["action"] == "reset") && 
+    !isset($_POST["action"])
+) {
     $otp = $_GET["otp"];
     $email = $_GET["email"];
     $curDate = date("Y-m-d H:i:s");

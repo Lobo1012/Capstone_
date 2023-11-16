@@ -26,8 +26,7 @@
                 <div class="mb-2">
                     <label class="h6" for="retype-new-pass">Re-type New Password</label>
                     <div class="input-group">
-                        <input type="password" name="retype-new-pass" class="form-control" id="retype-new-pass"
-                            required>
+                        <input type="password" name="retype-new-pass" class="form-control" id="retype-new-pass" required>
                         <div class="input-group-append">
                             <span class="input-group-text">
                                 <i class="bi bi-eye-fill" id="show-retype-new-password"></i>

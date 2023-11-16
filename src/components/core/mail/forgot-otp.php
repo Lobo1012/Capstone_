@@ -34,7 +34,7 @@ $mail->AddCC($email, $user);
 $mail->isHTML(true);  // Set email format to HTML
 
 $bodyContent = "<!DOCTYPE html>";
-$bodyContent .= "<html>";
+$bodyContent .= "<html lang='en'>";
 $bodyContent .= "<head>";
 $bodyContent .= "<meta charset='utf-8'>";
 $bodyContent .= "</head>";

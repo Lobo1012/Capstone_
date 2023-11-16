@@ -144,22 +144,24 @@ function getAllCustomerIDByOTP(object $pdo, string $entered_otp): int {
     }
 }
 
-
+// Get customer by email.
 function getCustomerByEmail(object $pdo, string $email): array {
     try {
-      $get_query = 'SELECT * FROM customers WHERE email = :email';
+        $get_query = 'SELECT * FROM customers WHERE email = :email';
+        
         $getStmt = $pdo->prepare($get_query);
         $getStmt->bindParam(':email', $email);
         $getStmt->execute();
         $customerData = $getStmt->fetch(PDO::FETCH_ASSOC);
+
         if ($customerData) {
             return $customerData; // Return the customer's email as a string
         } else {
             return []; // Return an empty array if no customer is found
         }
-        } catch (Exception $e) {
+    } catch (Exception $e) {
         throw new Exception('Validate get customers OTP. Error: ' . $e->getMessage());
-        }
+    }
 }
 
 // Generate a 6-digit OTP.
@@ -168,7 +170,7 @@ function generateOTP(): int {
     return $otp;
 }
 
-// Customer register.
+// Customer reset password.
 function insertTempEmail(
     object $pdo, 
     string $email, 
@@ -176,7 +178,6 @@ function insertTempEmail(
     string $expDate
 ): bool {
     try {
-
         $insert_query = <<<'SQL'
             INSERT INTO `password_reset_temp` (`email`, `otp`, `expDate`)
             VALUES (:email, :otp, :expDate);

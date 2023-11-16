@@ -229,9 +229,10 @@ function customerIsVerified(object $pdo, string $email): string {
 // Customer OTP validator.
 function customerOTPValidator(PDO $pdo, int $entered_otp): string{
     try {
-        if($entered_otp == NULL){
+        if ($entered_otp == NULL) {
             return 'OTP is NULL.';
         }
+
         $get_query = 'SELECT * FROM customers WHERE otp = :otp;';
     
         $stmt = $pdo->prepare($get_query);
@@ -259,26 +260,27 @@ function customerEmailValidator(object $pdo, string $email): string {
 
 // Validate login email.
 function check_password_reset_temp(object $pdo, string $email): string {
-        try {
-            $get_query = 'SELECT * FROM `password_reset_temp` WHERE email = :email;';
+    try {
+        $get_query = 'SELECT * FROM `password_reset_temp` WHERE email = :email;';
 
-            $stmt = $pdo->prepare($get_query);
-            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-            $stmt->execute();
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
 
-            if ($stmt->rowCount() === 1) {
-                return 'An email has already been sent to you on how to reset your password. Please Check your email.';
-            }
-            return '';
-        } catch (Exception $e) {
-            throw new Exception('Validate check_password_reset_temp failed. Error: ' . $e->getMessage());
+        if ($stmt->rowCount() === 1) {
+            return 'An email has already been sent to you on how to reset your password. Please Check your email.';
         }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate check_password_reset_temp failed. Error: ' . $e->getMessage());
+    }
 }
 
 function customerResetValidator(object $pdo, string $otp, string $email, string $curDate): string {
     try {
         // Check if the OTP and email exist in the password_reset_temp table
         $check_query = "SELECT * FROM `password_reset_temp` WHERE `otp` = :otp AND `email` = :email";
+
         $stmt = $pdo->prepare($check_query);
         $stmt->bindParam(':otp', $otp, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);

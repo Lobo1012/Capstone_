@@ -223,3 +223,60 @@ function validateLoginStatus(object $pdo, string $email): string {
         throw new Exception('Validate department status failed. Error: ' . $e->getMessage());
     }
 }
+
+// Department Email validator.
+function departmentEmailValidator(object $pdo, string $email): string {
+    if ($error = validateLoginEmail($pdo, $email)) {
+        return $error;
+    } elseif ($error = check_password_reset_temp($pdo, $email)) {
+        return $error;
+    }
+    return '';
+}
+
+// Validate check password.
+function check_password_reset_temp(object $pdo, string $email): string {
+    try {
+        $get_query = 'SELECT * FROM `password_reset_temp` WHERE email = :email;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 1) {
+            return 'An email has already been sent to you on how to reset your password. Please Check your email.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate check_password_reset_temp failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Reset password validator
+function DepartmentResetValidator(object $pdo, string $otp, string $email, string $curDate): string {
+    try {
+        // Check if the OTP and email exist in the password_reset_temp table
+        $check_query = "SELECT * FROM `password_reset_temp` WHERE `otp` = :otp AND `email` = :email";
+
+        $stmt = $pdo->prepare($check_query);
+        $stmt->bindParam(':otp', $otp, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 0) {
+            return 'The link is invalid/expired.';
+        }
+
+        // Fetch the expiration date (expDate) from the retrieved record
+        $row = $stmt->fetch();
+        $expDate = $row['expDate'];
+
+        // Check if the current date is less than or equal to the expiration date
+        if (strtotime($curDate) > strtotime($expDate)) {
+            return 'The link is expired.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Customer reset validation failed. Error: ' . $e->getMessage());
+    }
+}
