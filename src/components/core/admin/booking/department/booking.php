@@ -198,22 +198,28 @@ function getDepartmentRequestById(object $pdo, string $request_id): array {
     }
 }
 
-// Display bookings.
-function displayDepartmentBookings(object $pdo): void {
+function getDepartmentBookings(object $pdo): array {
+    $role = 'department-head';
+    
     try {
-        // Iterates over the approval requests and displays them in a table.
-        foreach(displayBookings($pdo) as $booking) {
-            echo '<tr>';
-                echo '<td>' . htmlspecialchars($booking['event_name']) . '</td>';
-                echo '<td>' . htmlspecialchars($booking['organization']) . '</td>';
-                echo '<td>' . htmlspecialchars($booking['description']) . '</td>';
-                echo '<td>' . htmlspecialchars($booking['venue_name']) . '</td>';
-                echo '<td>' . date('m/d/Y g:i A', strtotime($booking['event_started'])) . '</td>';
-                echo '<td>' . date('m/d/Y g:i A', strtotime($booking['event_ended'])) . '</td>';
-            echo '</tr>';
+        $get_query = 'SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name, department_requests.event_name,
+        department_requests.organization, department_requests.description, department_requests.event_type,
+        department_requests.venue_name, department_requests.event_started, department_requests.event_ended,
+        department_requests.equipments,  department_requests.time_requested,  department_requests.approver_id    
+        FROM bookings
+        INNER JOIN department_users ON bookings.department_id = department_users.department_id
+        INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id WHERE bookings.role = :role;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
         }
+        return [];
     } catch (Exception $e) {
-        throw new Exception('Fetch department bookings data failed. Error: ' . $e->getMessage());
+        throw new Exception('Get department booking failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -292,5 +298,172 @@ function getDepartmentBookingRow(object $pdo, int $id): string {
         return '';
     } catch (Exception $e) {
         throw new Exception('Fetch department booking row failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getDepartmentTransactionRow(object $pdo, int $id): string {
+    try {
+        $get_query = <<<'SQL'
+            SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name, 
+            department_requests.event_name, department_requests.organization, department_requests.description, department_requests.equipments,
+            department_requests.event_type, department_requests.venue_name, department_requests.event_started, 
+            department_requests.event_ended, department_requests.time_requested, department_requests.approver_id    
+            FROM bookings
+            INNER JOIN department_users ON bookings.department_id = department_users.department_id
+            INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id 
+            WHERE deptRequest_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $row = $stmt->fetch();
+
+        if ($row) {
+            return json_encode($row);
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get department booking row failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Get department full name.
+function getDepartmentName(object $pdo, int $department_id): string {
+    try {
+        $get_query = 'SELECT first_name, last_name FROM department_users WHERE department_id = :department_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':department_id', $department_id);
+
+        if ($stmt->execute()) {
+            $department = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($department) {
+                return $department['first_name'] . ' ' . $department['last_name'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get department name failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Gets department email.
+function getDepartmentEmail(object $pdo, int $department_id): string {
+    try {
+        $get_query = 'SELECT email FROM department_users WHERE department_id = :department_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':department_id', $department_id);
+
+        if ($stmt->execute()) {
+            $department = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($department) {
+                return $department['email'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get department email failed. Error: ' . $e->getMessage());
+    }
+}
+function scheduleDepartmentBooking(PDO $pdo, int $schedule_id): bool
+{
+    
+    $new_status = 'scheduled';
+
+    try {
+        $updateBookingsQuery = "UPDATE bookings SET  status = :booking_status WHERE booking_id = :schedule_id";
+        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :schedule_id";
+
+        $pdo->beginTransaction();
+
+        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
+        $updateBookingsStatement->bindParam(':schedule_id', $schedule_id, PDO::PARAM_INT);
+        $updateBookingsStatement->bindParam(':booking_status', $new_status, PDO::PARAM_STR);
+
+        $updateSchedulesStatement = $pdo->prepare($updateSchedulesQuery);
+        $updateSchedulesStatement->bindParam(':schedule_id', $schedule_id, PDO::PARAM_INT);
+        $updateSchedulesStatement->bindParam(':schedule_status', $new_status, PDO::PARAM_STR);
+
+        $updateBookingsSuccess = $updateBookingsStatement->execute();
+        $updateSchedulesSuccess = $updateSchedulesStatement->execute();
+
+        if ($updateBookingsSuccess && $updateSchedulesSuccess) {
+            $pdo->commit();
+            return true;
+        } else {
+            $pdo->rollBack();
+            return false;
+        }
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Mark as "Scheduled" Department booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function unscheduleDepartmentBooking(PDO $pdo, int $unschedule_id): bool
+{
+    $new_status = 'unscheduled';
+
+    try {
+        $updateBookingsQuery = "UPDATE bookings SET status = :booking_status WHERE booking_id = :unschedule_id";
+        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :unschedule_id";
+
+        $pdo->beginTransaction();
+
+        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
+        $updateBookingsStatement->bindParam(':unschedule_id', $unschedule_id, PDO::PARAM_INT);
+        $updateBookingsStatement->bindParam(':booking_status', $new_status, PDO::PARAM_STR);
+
+        $updateSchedulesStatement = $pdo->prepare($updateSchedulesQuery);
+        $updateSchedulesStatement->bindParam(':unschedule_id', $unschedule_id, PDO::PARAM_INT);
+        $updateSchedulesStatement->bindParam(':schedule_status', $new_status, PDO::PARAM_STR);
+
+        $updateBookingsSuccess = $updateBookingsStatement->execute();
+        $updateSchedulesSuccess = $updateSchedulesStatement->execute();
+
+        if ($updateBookingsSuccess && $updateSchedulesSuccess) {
+            $pdo->commit();
+            return true;
+        } else {
+            $pdo->rollBack();
+            return false;
+        }
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Mark as "unscheduled" Department booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function deleteDepartmentBooking(PDO $pdo, int $delete_id): bool
+{
+    try {
+        $deleteBookingsQuery = "DELETE FROM bookings WHERE booking_id = :delete_id";
+        $deleteSchedulesQuery = "DELETE FROM schedule WHERE booking_id = :delete_id";
+
+        $pdo->beginTransaction();
+
+        $deleteBookingsStatement = $pdo->prepare($deleteBookingsQuery);
+        $deleteBookingsStatement->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+
+        $deleteSchedulesStatement = $pdo->prepare($deleteSchedulesQuery);
+        $deleteSchedulesStatement->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+
+        $deleteBookingsSuccess = $deleteBookingsStatement->execute();
+        $deleteSchedulesSuccess = $deleteSchedulesStatement->execute();
+
+        if ($deleteBookingsSuccess && $deleteSchedulesSuccess) {
+            $pdo->commit();
+            return true;
+        } else {
+            $pdo->rollBack();
+            return false;
+        }
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Delete Department booking failed. Error: ' . $e->getMessage());
     }
 }

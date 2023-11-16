@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = createBookingSchedule($pdo, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $booked_by, $role, $payment_option );
         
         if ($success === true) {
-            redirectWithMessage('data_success', 'Your booking is successfully scheduled. Please go to the cashier and pay the exact amount.', '../../../../../customer/booking.php');
+            redirectWithMessage('data_success', 'Your booking is confirmed. Please download the payment slip and go to the cashier and pay the exact amount.', '../../../../../customer/booking.php');
         }else{
             redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../customer/booking.php');
         }

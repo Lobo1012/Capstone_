@@ -737,6 +737,49 @@ $(function () {
         function e(e) {
             $.ajax({
                 type: "POST",
+                url: "../components/core/admin/booking/department/transaction_row.php",
+                data: { id: e },
+                dataType: "json",
+                success: function (e) {
+                    $(".id").val(e.booking_id),
+                        $(".booker_id").val(e.department_id),
+                        $("#display_referenceID").text(e.booking_id),
+                        $("#display_transactionDate").text(e.transaction_date),
+                        $("#display_departmentID").text(e.department_id),
+                        $("#display_eventName").text(e.event_name),
+                        $("#display_departmentName").text(e.first_name + " " + e.last_name),
+                        $("#display_Dept").text(e.department_name),
+                        $("#display_equipments").text(e.equipments),
+                        $("#display_venue").text(e.venue_name),
+                        $("#display_booking_status").text(e.status)
+                },
+            });
+        }
+        $(document).on("click", ".showDeptBookingDetails", function (t) {
+            t.preventDefault(), $("#displayDepartmentBookingSchedule").modal("show");
+            var a = $(this).data("id");
+            e(a);
+        }),
+            $(document).on("click", ".showScheduleBtn", function (t) {
+                t.preventDefault(), $("#DepartmentSchedModal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
+            $(document).on("click", ".showDelDeptBookingBtn", function (t) {
+                t.preventDefault(), $("#DepartmentDeleteBookingModal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
+            $(document).on("click", ".showUnscheduleBtn", function (t) {
+                t.preventDefault(), $("#DepartmentUnSchedModal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            });
+    }),
+    $(function () {
+        function e(e) {
+            $.ajax({
+                type: "POST",
                 url: "../components/core/admin/department_type/department_row.php",
                 data: { id: e },
                 dataType: "json",

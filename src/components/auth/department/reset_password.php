@@ -6,7 +6,7 @@
 
         <div class="card-body">
 
-            <form action="../components/core/admin/change_password/customer_change_pass.php" class="form-horizontal"
+            <form action="../components/core/admin/change_password/department_reset_pass.php" class="form-horizontal"
                 id="reset-password-form" method="POST" autocomplete="off">
                 <!-- Hidden Email -->
                 <input type="hidden" name="email" value="<?= $_SESSION['reset_email'] ?>" />
@@ -26,8 +26,7 @@
                 <div class="mb-2">
                     <label class="h6" for="retype-new-pass">Re-type New Password</label>
                     <div class="input-group">
-                        <input type="password" name="retype-new-pass" class="form-control" id="retype-new-pass"
-                            required>
+                        <input type="password" name="retype-new-pass" class="form-control" id="retype-new-pass" required>
                         <div class="input-group-append">
                             <span class="input-group-text">
                                 <i class="bi bi-eye-fill" id="show-retype-new-password"></i>

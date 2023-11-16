@@ -118,3 +118,55 @@ function departmentLogout(): void {
     }
     session_destroy();
 }
+
+// Get department by email.
+function getDepartmentByEmail(object $pdo, string $email): array {
+    try {
+        $get_query = 'SELECT * FROM department_users WHERE email = :email';
+
+        $getStmt = $pdo->prepare($get_query);
+        $getStmt->bindParam(':email', $email);
+        $getStmt->execute();
+        $department_data = $getStmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($department_data) {
+            return $department_data;
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Validate get department OTP. Error: ' . $e->getMessage());
+    }
+}
+
+// Generate a 6-digit OTP.
+function generateOTP(): int {
+    $otp = (int)rand(100000, 999999);
+    return $otp;
+}
+
+// Department reset password
+function insertTempEmail(
+    object $pdo, 
+    string $email, 
+    int $otp,
+    string $expDate
+): bool {
+    try {
+        $insert_query = <<<'SQL'
+            INSERT INTO `password_reset_temp` (`email`, `otp`, `expDate`)
+            VALUES (:email, :otp, :expDate);
+        SQL;
+        
+        $stmt = $pdo->prepare($insert_query);
+        $stmt->bindParam(':otp', $otp);
+        $stmt->bindParam(':email', $email);
+        $stmt->bindParam(':expDate', $expDate);
+
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Insert_password_reset_temp failed. Error: ' . $e->getMessage());
+    }
+}

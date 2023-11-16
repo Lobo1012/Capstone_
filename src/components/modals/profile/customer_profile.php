@@ -7,7 +7,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/profile/customer_profile.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on" enctype="multipart/form-data">
+                <form action="../components/core/admin/profile/customer_profile.php" class="form-horizontal" id="profile-form" method="POST" autocomplete="on" enctype="multipart/form-data">
                     <!-- Hidden Id -->
                     <input type="hidden" name="id" class="id">
 
@@ -68,7 +68,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Update button -->
-                <button class="btn btn-primary btn-sm" form="request-form">Update</button>
+                <button class="btn btn-primary btn-sm" form="profile-form">Update</button>
             </div>
         </div>
     </div>

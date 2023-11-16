@@ -6,7 +6,7 @@
 
         <div class="card-body">
 
-            <form action="../components/core/admin/change_password/customer_change_pass.php" class="form-horizontal"
+            <form action="../components/core/admin/change_password/customer_reset_pass.php" class="form-horizontal"
                 id="reset-password-form" method="POST" autocomplete="off">
                 <!-- Hidden Email -->
                 <input type="hidden" name="email" value="<?= $_SESSION['reset_email'] ?>" />
