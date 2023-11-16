@@ -132,6 +132,7 @@ CREATE TABLE bookings (
   paymentStatus ENUM('Paid', 'Partially Paid', 'Unpaid', 'N/A', 'pending') NOT NULL DEFAULT 'N/A',
   status ENUM('pending','unscheduled','scheduled') NOT NULL DEFAULT 'pending',
   payment_date TIMESTAMP NULL,
+  -- transaction_id VARCHAR(50) UNIQUE, -- Adjust the length based on your requirements
   role ENUM('department-head', 'outsider-renter') NOT NULL,
   transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
 );

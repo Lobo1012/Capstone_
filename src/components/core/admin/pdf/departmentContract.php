@@ -11,7 +11,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     $department_id = $_GET['department_id'];
     $request_id = $_GET['request_id'];
 
-    $sql = "SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.email, department_users.phone, department_users.department_name, department_requests.*
+    $sql = "SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.email, department_users.phone, department_users.department_name, department_users.role, department_requests.*
             FROM bookings
             INNER JOIN department_users ON bookings.department_id = department_users.department_id
             INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id
@@ -96,6 +96,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     // Format event start and event end values
     $firstname = strtoupper($row['first_name']);
     $lastname = strtoupper($row['last_name']);
+    $role = strtoupper($row['role']);
 
     $eventStart = date("F j, g:i A", strtotime($row['event_started']));
     $eventEnd = date("F j, g:i A", strtotime($row['event_ended']));
@@ -113,20 +114,24 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     <p style=\"line-height: 0.5;\">Organization: <span style=\"text-decoration: underline;\">{$row['organization']}</span></p>
     <p style=\"line-height: 0.5;\">Venue: <span style=\"text-decoration: underline;\">{$row['venue_name']}</span></p>
 
-    <p style=\"line-height: 0.5;\">Schedule Date: <span  style=\"text-decoration: underline;\">{$eventStart} - {$eventEnd}</span></p>
-    
+    <p style=\"line-height: 0.5;\">Schedule Date:</p>
+    <p style=\"line-height: 0.5; text-indent: 50px;\">From: <span  style=\"text-decoration: underline;\">{$eventStart}</span></p>
+    <p style=\"line-height: 0.5; text-indent: 66px;\">To: <span  style=\"text-decoration: underline;\">{$eventEnd}</span></p>
+    <p style=\"line-height: 0.5;\"><STRONG>WITHOUT RENTAL</STRONG></p>
     <p style=\"line-height: 0.5;\">Purpose: <span style=\"text-decoration: underline;\">{$row['description']}</span></p>
     
-    <p style=\"text-align: justify; border: 1px solid black; text-indent: 50px; line-height: 1.2;\">The booking of the above venue shall be made one week before 
-    the said scheduled date and subject to CHANGE/CANCELLATION in case there will be an urgent activity of the university. 
-    The requesting personnel/officials are hereby responsible for the cleanliness and orderliness after the conduct of the said activity.</p>
-
+    <div style=\"text-align: justify; border: 1px solid black;line-height: 1.5; text-indent: 50px;\">
+        The booking of the above venue shall be made one week before 
+        the said scheduled date and subject to CHANGE/CANCELLATION in case there will be an urgent activity of the university. 
+        The requesting personnel/officials are hereby responsible for the cleanliness and orderliness after the conduct of the said activity.
+    </div>
+    
     <br>
 
     <p style=\"line-height: 1;\">Requested by:</p>
     <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 50px;\"><strong>$firstname $lastname</strong></p>
-    <p style=\"line-height: 0.5;\">Position: Department Head</p>
-    <p style=\"line-height: 0.5;\">Contact No.: {$row['phone']}</p>
+    <p style=\"line-height: 0.5;\">Position: <span style=\"text-decoration: underline;\">$role</span></p>
+    <p style=\"line-height: 0.5;\">Contact No.: <span style=\"text-decoration: underline;\">{$row['phone']}</span></p>
 
     
     <p style=\"line-height: 1; text-indent: 360px;\">Booked by:</p>
@@ -138,7 +143,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 70px;\"><strong>RUSTICO B. BADILLA, MAEd</strong></p>
     <p style=\"line-height: 0.5;\">Head, Administrative and Finance Services Department</p>
     <br>
-    <p style=\"line-height: 1;\">Approved by:</p>
+    <p style=\"line-height: 1;\">Approved:</p>
     <p style=\"line-height: 0.5; text-decoration: underline;  text-indent: 70px;\"><strong>DR. JEFFREY V. OCAY</strong></p>
     <p style=\"line-height: 0.5; text-indent: 75px;\">Director, EVSU-Ormoc</p>
 ";
@@ -149,7 +154,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     // ---------------------------------------------------------
 
     //Close and output PDF document
-    $pdf->Output('permit&contract.pdf', 'I');
+    $pdf->Output('permit&contract.pdf', 'D');
 
     //============================================================+
     // END OF FILE
