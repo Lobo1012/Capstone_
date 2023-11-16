@@ -11,7 +11,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     $customer_id = $_GET['customer_id'];
     $request_id = $_GET['request_id'];
 
-    $sql = "SELECT bookings.*, customers.first_name, customers.last_name, customers.email, customers.phone, customers.role, customers.address, customer_requests.*
+    $sql = "SELECT bookings.*, customers.first_name, customers.last_name, customers.email, customers.phone, customers.address, customer_requests.*
             FROM bookings
             INNER JOIN customers ON bookings.customer_id = customers.customer_id
             INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id
