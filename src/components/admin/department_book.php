@@ -30,12 +30,52 @@
                                     <th><h6>Event Name</h6></th>
                                     <th><h6>Venue Name</h6></th>
                                     <th><h6>Booked By</h6></th>
+                                    <th><h6>Department</h6></th>
+                                    <th><h6>Status</h6></th>
                                     <th><h6>Actions</h6></th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php displayDepartmentBookings($pdo); ?>
-                            </tbody>
+                                    <?php foreach (getDepartmentBookings($pdo) as $booking): ?>
+                                        <tr>
+                                            <td class="small"><?= htmlspecialchars($booking['booking_id']) ?></td>
+                                            <?php $booking_id = $booking['booking_id'];?>
+                                            <?php $request_id = $booking['deptRequest_id'];?>
+                                            <?php $status = $booking['status'];?>
+
+                                            <td class="small"><?=$booking['event_name']?></td>
+
+                                            <td class="small"><?=$booking['venue_name']?></td>
+                                            <td class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></td>
+                                            <td class="small"><?=$booking['department_name']?></td>
+
+                                            <?php if ($status === 'pending'): ?>
+                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
+                                            <?php elseif ($status === 'scheduled'): ?>
+                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
+                                            <?php elseif ($status === 'unscheduled'): ?>
+                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
+                                            <?php endif; ?>
+
+                                            <td>
+                                                <?php if ($status === 'pending'): ?>
+                                                    <button class="btn btn-secondary btn-sm showDeptBookingDetails" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-success btn-sm showScheduleBtn" data-id="<?= $request_id  ?> "><i class="bi bi-calendar-check-fill" title="Schedule"></i></button>
+                                                    <button class="btn btn-warning btn-sm showUnscheduleBtn" data-id="<?= $request_id  ?> "><i class="bi bi-calendar-x-fill" title="Unschedule"></i></button>
+                                                    <button class="btn btn-danger btn-sm showDelDeptBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                                <?php elseif ($status === 'unscheduled'): ?>
+                                                    <button class="btn btn-secondary btn-sm showDeptBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-success btn-sm showScheduleBtn" data-id="<?= $request_id  ?> "><i class="bi bi-calendar-check-fill" title="Schedule"></i></button>
+                                                    <button class="btn btn-danger btn-sm showDelDeptBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                                <?php elseif ($status === 'scheduled'): ?>
+                                                    <button class="btn btn-secondary btn-sm showDeptBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-warning btn-sm showUnscheduleBtn" data-id="<?= $request_id  ?> "><i class="bi bi-calendar-x-fill" title="Unschedule"></i></button>
+                                                    <button class="btn btn-danger btn-sm showDelDeptBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                                <?php endif; ?>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
                         </table>
                     </div>
                 </div>

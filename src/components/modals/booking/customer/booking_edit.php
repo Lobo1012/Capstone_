@@ -7,7 +7,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/approval/customer_approval/create_request.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
+                <form action="../components/core/admin/approval/customer_approval/create_request.php" class="form-horizontal" id="bookedit-form" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
 

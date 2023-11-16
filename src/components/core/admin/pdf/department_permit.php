@@ -71,11 +71,11 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     <br>
     <hr>
     <p><strong>Campus Director:</strong></p>
-    <p style=\"text-decoration: underline;\">JEFFRY V. OCAY Ph.D.</p>
+    <p style=\"text-decoration: underline;\">CAMPUS DIRECTOR NAME</p>
     <p>Campus Director's Signature: _______________________</p>
 
     <p><strong>Director, Income Generating Projects:</strong></p>
-    <p style=\"text-decoration: underline;\">Prof. ROGELIO D. BASAS</p>
+    <p style=\"text-decoration: underline;\">IGP DIRECTOR NAME</p>
     <p>IGP's Signature: _______________________</p>
     ";
 
@@ -85,3 +85,13 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     $pdf->Output('event_permit.pdf', 'D');
 }
 ?>
+    <!-- <p>Department's Head Signature: _______________________</p>
+    <br>
+    <hr>
+    <p><strong>Campus Director:</strong></p>
+    <p style=\"text-decoration: underline;\">JEFFRY V. OCAY Ph.D.</p>
+    <p>Campus Director's Signature: _______________________</p>
+
+    <p><strong>Director, Income Generating Projects:</strong></p>
+    <p style=\"text-decoration: underline;\">Prof. ROGELIO D. BASAS</p>
+    <p>IGP's Signature: _______________________</p> -->
