@@ -91,6 +91,6 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     $pdf->writeHTML($content, true, 0, true, 0);
 
     // Output the PDF to the browser or save to a file
-    $pdf->Output('event_contract.pdf', 'D');
+    $pdf->Output('event_contract.pdf', 'I');
 }
 ?>
