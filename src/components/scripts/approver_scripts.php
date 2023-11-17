@@ -42,3 +42,4 @@
 <script src="../dist/js/select.min.js"></script>
 <script src="../dist/js/form.min.js"></script>
 <script src="../dist/js/show_pass.min.js"></script>
+<script src="../dist/js/reset_pass.js"></script>
