@@ -85,7 +85,7 @@
                                                     <button class="btn btn-warning btn-sm showUnscheduleBtn" data-id="<?= $request_id  ?> "><i class="bi bi-calendar-x-fill" title="Unschedule"></i></button>
                                                     <button class="btn btn-default btn-sm showCancelDeptBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-lg" title="Cancel Booking"></i></button>
                                                     <button class="btn btn-danger btn-sm showDelDeptBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                                    <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>

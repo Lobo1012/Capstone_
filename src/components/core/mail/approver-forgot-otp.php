@@ -44,7 +44,7 @@ $bodyContent .= "<p>Dear $user,</p>";
 $bodyContent .= "You have requested to reset your password for your account.";
 $bodyContent .= "Please click on the following link to reset your password:";
 $bodyContent .= "<p>-------------------------------------------------------------</p>";
-$bodyContent .= '<p><a href="http://localhost/github/capstone_/src/components/core/auth/approver/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset" target="_blank">http://localhost/github/capstone_/src/components/core/auth/approver/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset</a></p>';
+$bodyContent .= '<p><a href="https://everdevthesis.tech/src/components/core/auth/approver/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset" target="_blank">http://localhost/github/capstone_/src/components/core/auth/approver/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset</a></p>';
 $bodyContent.='<br>';
 $bodyContent.='<p>If you did not request to reset your password, please disregard this email.</p>';
 $bodyContent .='<p>Thanks,</p>';
@@ -52,7 +52,7 @@ $bodyContent .='<p>EVRS Team</p>';
 $bodyContent .= "</body>";
 $bodyContent .= "</html>";
 
-$mail->Subject = "Fortgot - Password - Reset - Everdevthesis.tech";
+$mail->Subject = "Forgot - Password - Reset - Everdevthesis.tech";
 $mail->Body    = $bodyContent;
 $mail->AltBody = "This is the plain text version of the email content";
 

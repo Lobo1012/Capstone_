@@ -49,7 +49,7 @@ $bodyContent .= "Or,";
 $bodyContent .= "<br>";
 $bodyContent .= "<p>Click on the following link to verify your account.</p>";
 $bodyContent .= "<p>-------------------------------------------------------------</p>";
-$bodyContent .= '<p><a href="http://localhost/github/capstone_/src/components/core/auth/customer/verify_vialink.php?otp='.$otp.'&email='.$email.'&action=verify" target="_blank">http://localhost/github/capstone_/src/components/core/auth/customer/verify_vialink.php?otp='.$otp.'&email='.$email.'&action=verify</a></p>';
+$bodyContent .= '<p><a href="https://everdevthesis.tech/src/components/core/auth/customer/verify_vialink.php?otp='.$otp.'&email='.$email.'&action=verify" target="_blank">http://localhost/github/capstone_/src/components/core/auth/customer/verify_vialink.php?otp='.$otp.'&email='.$email.'&action=verify</a></p>';
 $bodyContent.='<p>Please be sure to copy the entire link into your browser.</p>';
 $bodyContent.='<p>You cannot Login unless you are verified!.</p>';
 $bodyContent .='<p>Thanks,</p>';
