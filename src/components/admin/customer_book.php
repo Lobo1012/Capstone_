@@ -92,7 +92,7 @@
                                                     <button class="btn btn-warning btn-sm showUnpaid BookingBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt-cutoff" title="Unpaid Booking"></i></button>
                                                     <button class="btn btn-default btn-sm showCancelCustomerBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-lg" title="Cancel Booking"></i></button>
                                                     <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                                    <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php endif; ?>
                                             </td>
 

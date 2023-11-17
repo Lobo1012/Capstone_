@@ -36,7 +36,7 @@
                     </div>
                 </form>               
             </div>
-                    
+            
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>

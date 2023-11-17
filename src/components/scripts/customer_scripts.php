@@ -4,9 +4,6 @@
 <!-- Load jQuery Migrate plugin -->  
 <script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js"></script>
 
-<!-- Load Bootstrap JS -->
-<script src="../plugins/bootstrap/js/bootstrap.min.js"></script>
-
 <!-- Load FullCalendar -->
 <script src='https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.9/index.global.min.js'></script>
 
