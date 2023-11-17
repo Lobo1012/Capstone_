@@ -157,8 +157,9 @@ CREATE TABLE schedule (
 -- This table stores information about the venues that are available for reservation.
 CREATE TABLE venues (
   venue_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  venue_name VARCHAR(100) UNIQUE NOT NULL,
+  venue_name VARCHAR(100) NOT NULL,
   price DECIMAL(10,2),
+  description TEXT NULL,
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

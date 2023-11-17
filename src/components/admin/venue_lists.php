@@ -62,6 +62,8 @@
                                                             <?php else: ?>
                                                                 <img src="../assets/image/basketball-court.jpeg" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Venue">
                                                             <?php endif; ?>
+
+                                                            <p class="pt-3"><?= htmlspecialchars($venue['description']) ?></p>
                                                         </div>
 
                                                         <div class="modal-footer">

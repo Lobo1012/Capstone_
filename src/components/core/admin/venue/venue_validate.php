@@ -3,14 +3,14 @@
 declare(strict_types=1);
 
 // Create venue validator.
-function venueCreateValidator(object $pdo, string $venue, int $price, $photo): string {
+function venueCreateValidator(object $pdo, string $venue, int $price, string $description, array $photo): string {
     if ($error = validateInputFields($venue, $price, $photo)) {
         return $error;
     } elseif ($error = validateVenueName($venue)) {
         return $error;
-    } elseif ($error = validatePrice($price)) {
+    } elseif ($error = validateVenueDescription($description)) {
         return $error;
-    } elseif ($error = validateCreateDuplicate($pdo, $venue)) {
+    } elseif ($error = validatePrice($price)) {
         return $error;
     } elseif ($error = validatePhoto($photo)) {
         return $error;
@@ -19,14 +19,14 @@ function venueCreateValidator(object $pdo, string $venue, int $price, $photo): s
 }
 
 // Edit venue validator.
-function venueEditValidator(object $pdo, string $venue, int $price, array $photo, int $id): string {
-    if ($error = validateNoChanges($pdo, $venue, $price, $photo, $id)) {
+function venueEditValidator(object $pdo, string $venue, int $price, string $description, array $photo, int $id): string {
+    if ($error = validateNoChanges($pdo, $venue, $price, $description, $photo, $id)) {
         return $error;
     } elseif ($error = validateVenueName($venue)) {
         return $error;
-    } elseif ($error = validatePrice($price)) {
+    } elseif ($error = validateVenueDescription($description)) {
         return $error;
-    } elseif ($error = validateEditDuplicate($pdo, $venue, $id)) {
+    } elseif ($error = validatePrice($price)) {
         return $error;
     }
     return '';
@@ -50,6 +50,14 @@ function validateVenueName(string $venue): string {
     return '';
 }
 
+// Validate venue description.
+function validateVenueDescription(string $description): string {
+    if (strlen($description) < 5) {
+        return 'Description is too short.';
+    }
+    return '';
+}
+
 // Validate venue price.
 function validatePrice(int $price): string {
     if (!is_numeric($price)) {
@@ -60,43 +68,6 @@ function validatePrice(int $price): string {
         return 'The price cannot be zero.';
     }
     return '';
-}
-
-// Validate create venue name duplicates.
-function validateCreateDuplicate(object $pdo, string $venue): string {   
-    try {
-        $get_query = 'SELECT * FROM venues WHERE venue_name = :venue_name;';
-
-        $stmt = $pdo->prepare($get_query);
-        $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
-        $stmt->execute();
-
-        if ($stmt->rowCount() > 0) {
-            return 'Venue ' . $venue . ' already exists.';
-        }
-        return '';
-    } catch (Exception $e) {
-        throw new Exception('Check venue name failed. Error: ' . $e->getMessage());
-    }
-}
-
-// Validate edit venue name duplicates.
-function validateEditDuplicate(object $pdo, string $venue, int $id): string {   
-    try {
-        $get_query = 'SELECT * FROM venues WHERE venue_name = :venue_name AND venue_id != :id;';
-
-        $stmt = $pdo->prepare($get_query);
-        $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $id, PDO::PARAM_STR);
-        $stmt->execute();
-
-        if ($stmt->rowCount() > 0) {
-            return 'Venue ' . $venue . ' already exists.';
-        }
-        return '';
-    } catch (Exception $e) {
-        throw new Exception('Check venue name failed. Error: ' . $e->getMessage());
-    }
 }
 
 // Validates a photo.
@@ -117,7 +88,7 @@ function validatePhoto(array $photo): string {
 }
 
 // Validate venue input changes.
-function validateNoChanges(object $pdo, string $venue, int $price, array $photo, int $id): string {
+function validateNoChanges(object $pdo, string $venue, int $price, string $description, array $photo, int $id): string {
     try {
         $get_query = 'SELECT * FROM venues WHERE venue_id = :id;';
         
@@ -129,6 +100,7 @@ function validateNoChanges(object $pdo, string $venue, int $price, array $photo,
         if (
             $venue_['venue_name'] === $venue && 
             (int)$venue_['price'] === $price &&
+            $venue_['description'] === $description &&
             empty($photo['name'])
         ) {
             return 'No changes made to venue ID ' . $id . '.';

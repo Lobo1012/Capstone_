@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . "/src/components/core/admin/page/page.php";
 require_once __DIR__ . "/src/components/core/admin/page/page_fetch_data.php";
+require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
 $schedules = fetchScheduleData($pdo);
 ?>
 
@@ -197,39 +198,21 @@ $schedules = fetchScheduleData($pdo);
           <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">Venue Pricing</h2>
         </div>
         <div class="space-y-8 lg:grid lg:grid-cols-3 sm:gap-6 xl:gap-10 lg:space-y-0">
+        <!-- Display Venue -->
+        <?php foreach(displayVenueNames($pdo) as $venue): ?>
           <div class="max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
             <a href="#">
-              <img class="rounded-t-lg h-50" src="./src/assets/image/function-hall.jpg" alt="Venue" />
+              <img src="./src/uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['photo']) ?>" style="width: 100%; height: 240px" alt="Venue">
             </a>
             <div class="p-5">
               <a href="#">
-                <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">IT Rooms</h5>
+                <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"><?= htmlspecialchars($venue['venue_name']) ?></h5>
               </a>
-              <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">₱200 per hour</p>
+              <p class="mb-3 font-normal text-gray-700 dark:text-gray-300">₱<?= htmlspecialchars($venue['price']) ?> per Hour</p>
+              <p class="mb-3 font-normal text-gray-700 dark:text-gray-400"><?= htmlspecialchars($venue['description']) ?></p>
             </div>
           </div>
-          <div class="max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
-            <a href="#">
-              <img class="rounded-t-lg h-50" src="./src/assets/image/function-hall.jpg" alt="Venue" />
-            </a>
-            <div class="p-5">
-              <a href="#">
-                <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Evsu Sport Court</h5>
-              </a>
-              <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">₱400 per hour</p>
-            </div>
-          </div>
-          <div class="max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
-            <a href="#">
-              <img class="rounded-t-lg h-50" src="./src/assets/image/function-hall.jpg" alt="Venue" />
-            </a>
-            <div class="p-5">
-              <a href="#">
-                <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">Evsu Function Hall</h5>
-              </a>
-              <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">₱250 per hour</p>
-            </div>
-          </div>
+        <?php endforeach; ?>
         </div>
       </div>
     </section>
@@ -249,11 +232,11 @@ $schedules = fetchScheduleData($pdo);
             <?php foreach ($schedules as $schedule): ?>
               <div class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
                 <p class="w-32 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
-                  <?php echo date('F j h:00 A', strtotime($schedule['event_started'])) . ' - ' . date('F j h:00 A', strtotime($schedule['event_ended'])); ?>
+                  <?= date('F j h:00 A', strtotime($schedule['event_started'])) . ' - ' . date('F j h:00 A', strtotime($schedule['event_ended'])) ?>
                 </p>
                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
                   <a href="#" class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline">
-                    <?php echo $schedule['event_name']; ?>
+                    <?= $schedule['event_name'] ?>
                   </a>
                 </h3>
               </div>

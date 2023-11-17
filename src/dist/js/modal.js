@@ -325,7 +325,7 @@ $(function () {
                     data: { id: e },
                     dataType: "json",
                     success: function (e) {
-                        $(".id").val(e.venue_id), $("#venueName").val(e.venue_name), $("#venuePrice").val(e.price), $("#venue_name_").text(e.venue_name);
+                        $(".id").val(e.venue_id), $("#venueName").val(e.venue_name), $("#venueDescription").val(e.description), $("#venuePrice").val(e.price), $("#venue_name_").text(e.venue_name);
                     },
                     error(e) {
                         console.log(e);

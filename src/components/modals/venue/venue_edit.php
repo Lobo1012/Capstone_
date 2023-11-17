@@ -23,6 +23,12 @@
                         <input type="number" name="price" id="venuePrice" class="form-control">
                     </div>
 
+                    <!-- Description textarea -->
+                    <div class="form-group">
+                        <label class="h6" for="venueDescription">Description</label>
+                        <textarea type="text" name="description" class="form-control" id="venueDescription"></textarea>
+                    </div>
+
                     <!-- Venue photo file -->
                     <div class="form-group">
                         <label class="h6" for="venue-photo">Venue Photo</label>

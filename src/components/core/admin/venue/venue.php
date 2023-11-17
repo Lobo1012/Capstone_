@@ -3,16 +3,17 @@
 declare(strict_types=1);
 
 // Create venue.
-function createVenue(object $pdo, string $venue, int $price, array $photo): bool {
+function createVenue(object $pdo, string $venue, int $price, string $description, array $photo): bool {
     try {
         $pdo->beginTransaction();
         
         // Create new venue.
-        $insert_venue_query = 'INSERT INTO venues (venue_name, price) VALUES (:venue_name, :price);';
+        $insert_venue_query = 'INSERT INTO venues (venue_name, price, description) VALUES (:venue_name, :price, :desc);';
 
         $stmt = $pdo->prepare($insert_venue_query);
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_INT);
+        $stmt->bindParam(':desc', $description, PDO::PARAM_STR);
         $stmt->execute();
 
         // Get the last inserted ID
@@ -54,17 +55,22 @@ function createVenue(object $pdo, string $venue, int $price, array $photo): bool
 }
 
 // Update venue.
-function updateVenue(object $pdo, int $id, string $venue, int $price, array $photo): bool {
+function updateVenue(object $pdo, int $id, string $venue, int $price, string $description, array $photo): bool {
     try {
         $pdo->beginTransaction();
         
         // Update venue information.
-        $update_venue_query = 'UPDATE venues SET venue_name = :venue_name, price = :price WHERE venue_id = :id;';
-
+        $update_venue_query = <<<'SQL'
+            UPDATE venues
+            SET venue_name = :venue_name, price = :price, description = :desc
+            WHERE venue_id = :id;
+        SQL;
+        
         $stmt = $pdo->prepare($update_venue_query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_INT);
+        $stmt->bindParam(':desc', $description, PDO::PARAM_STR);
         $stmt->execute();
 
         // Check if the photo was uploaded successfully
