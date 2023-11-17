@@ -5,19 +5,18 @@
         </div>
 
         <div class="card-body">
-
             <form action="../components/core/admin/change_password/customer_reset_pass.php" class="form-horizontal"
                 id="reset-password-form" method="POST" autocomplete="off">
                 <!-- Hidden Email -->
                 <input type="hidden" name="email" value="<?= $_SESSION['reset_email'] ?>" />
                 
                 <div class="mb-2">
-                    <label class="h6" for="new-pass">New Password</label>
+                    <label class="h6" for="new-password">New Password</label>
                     <div class="input-group">
-                        <input type="password" name="new-pass" class="form-control" id="new-pass" required>
+                        <input type="password" name="new-password" class="form-control" id="new-pass" required>
                         <div class="input-group-append">
                             <span class="input-group-text">
-                                <i class="bi bi-eye-fill" id="show-new-password"></i>
+                                <i class="bi bi-eye-fill" id="show-new"></i>
                             </span>
                         </div>
                     </div>
@@ -26,10 +25,10 @@
                 <div class="mb-2">
                     <label class="h6" for="retype-new-pass">Re-type New Password</label>
                     <div class="input-group">
-                        <input type="password" name="retype-new-pass" class="form-control" id="retype-new-pass" required>
+                        <input type="password" name="retype-new-password" class="form-control" id="retype-new-pass" required>
                         <div class="input-group-append">
                             <span class="input-group-text">
-                                <i class="bi bi-eye-fill" id="show-retype-new-password"></i>
+                                <i class="bi bi-eye-fill" id="show-retype"></i>
                             </span>
                         </div>
                     </div>

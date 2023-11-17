@@ -14,10 +14,10 @@
                 <div class="mb-2">
                     <label class="h6" for="new-pass">New Password</label>
                     <div class="input-group">
-                        <input type="password" name="new-pass" class="form-control" id="new-pass" required>
+                        <input type="password" name="new-password" class="form-control" id="new-pass" required>
                         <div class="input-group-append">
                             <span class="input-group-text">
-                                <i class="bi bi-eye-fill" id="show-new-password"></i>
+                                <i class="bi bi-eye-fill" id="show-new"></i>
                             </span>
                         </div>
                     </div>
@@ -26,10 +26,10 @@
                 <div class="mb-2">
                     <label class="h6" for="retype-new-pass">Re-type New Password</label>
                     <div class="input-group">
-                        <input type="password" name="retype-new-pass" class="form-control" id="retype-new-pass" required>
+                        <input type="password" name="retype-new-password" class="form-control" id="retype-new-pass" required>
                         <div class="input-group-append">
                             <span class="input-group-text">
-                                <i class="bi bi-eye-fill" id="show-retype-new-password"></i>
+                                <i class="bi bi-eye-fill" id="show-retype"></i>
                             </span>
                         </div>
                     </div>
