@@ -4,9 +4,13 @@ require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
 
-// Retrieve booking data
-$sql = "SELECT booking_id, customerRequest_id, customer_id, totalPaymentFee, paymentType, paymentStatus, 
-status, transaction_date FROM bookings; WHERE role = 'outsider-renter'";
+$sql = "SELECT bookings.booking_id, bookings.status, customers.first_name, customers.last_name,
+            customer_requests.event_name, customer_requests.venue_name, customer_requests.event_started, 
+            customer_requests.event_ended, bookings.totalPaymentFee, bookings.paymentStatus, bookings.transaction_date
+            FROM bookings
+            INNER JOIN customers ON bookings.customer_id = customers.customer_id
+            INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id
+            WHERE bookings.role = 'outsider-renter'";
 
 $stmt = $pdo->query($sql);
 
@@ -23,12 +27,15 @@ if ($stmt->rowCount() > 0) {
     // Output header
     fputcsv($output, array(
         "Booking ID",
-        "Customer Request ID",
-        "Customer ID",
-        "Total Payment Fee",
-        "Payment Type",
-        "Payment Status",
         "Booking Status",
+        "First Name",
+        "Last Name",
+        "Event Name",
+        "Venue",
+        "Event Start",
+        "Event End",
+        "Total Amount",
+        "Payment Status",
         "Transaction Date"
     ));
 
@@ -38,9 +45,6 @@ if ($stmt->rowCount() > 0) {
     }
 
     fclose($output);
-    exit;  // Ensure no further output after download
-    // // Redirect after download
-    // redirectWithMessage('data_success', 'Bookings CSV Downloaded Successfully!', "../../../../../customer/booking.php");
 } else {
     echo "No booking records found.";
     

@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = insertTempEmail($pdo, $email, $otp, $expDate);
 
         if ($success === true) {
-            include_once '../../mail/forgot-otp.php';
+            include_once '../../mail/customer-forgot-otp.php';
             redirectWithMessage('login-success', 'An email has been sent to you with instructions on how to reset your password.', '../../../../customer/find_account.php');
         } else {
             redirectWithMessage('login-error', 'Email Find Error.', '../../../../customer/index.php');
