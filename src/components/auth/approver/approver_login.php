@@ -34,12 +34,11 @@
                     <button class="btn btn-block btn-primary">Login</button>
                 </div>
             </form>
-            
             <hr>
 
             <!-- Forgot password link -->
             <p class="text-center small">
-                <a href="../approver/forgot-password.php">Forgot password?</a>
+                <a href="../approver/find_account.php">Forgot password?</a>
             </p>
         </div>
     </div>

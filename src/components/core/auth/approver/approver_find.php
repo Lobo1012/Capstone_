@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($error > 0) {
         redirectWithMessage('login-error', strval($error), '../../../../approver/find_account.php');
     } else {
-        $approver = getapproverByEmail($pdo, $email);
+        $approver = getApproverByEmail($pdo, $email);
         $user = $approver['first_name'] . ' ' . $approver['last_name'];
         $expFormat = mktime(date("H"), date("i"), date("s"), date("m")  , date("d")+1, date("Y"));
         $expDate = date("Y-m-d H:i:s",$expFormat);
@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = insertTempEmail($pdo, $email, $otp, $expDate);
 
         if ($success === true) {
-            include_once '../../mail/forgot-otp.php';
+            include_once '../../mail/approver-forgot-otp.php';
             redirectWithMessage('login-success', 'An email has been sent to you with instructions on how to reset your password.', '../../../../approver/find_account.php');
         } else {
             redirectWithMessage('login-error', 'Email Find Error.', '../../../../approver/index.php');

@@ -188,3 +188,84 @@ function validateLoginPassword(object $pdo, string $username, string $password):
         throw new Exception('validate admin password failed. Error: ' . $e->getMessage());
     }
 }
+
+// Validate login email.
+function validateLoginEmail(object $pdo, string $email): string {
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        return 'Please enter a valid email.';
+    } else {
+        try {
+            $get_query = 'SELECT * FROM admin WHERE email = :email;';
+
+            $stmt = $pdo->prepare($get_query);
+            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->execute();
+
+            if ($stmt->rowCount() === 0) {
+                return 'Email is not found.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Validate admin email failed. Error: ' . $e->getMessage());
+        }
+    }
+}
+
+
+// admin Email validator.
+function adminEmailValidator(object $pdo, string $email): string {
+    if ($error = validateLoginEmail($pdo, $email)) {
+        return $error;
+    } elseif ($error = check_password_reset_temp($pdo, $email)) {
+        return $error;
+    }
+    return '';
+}
+
+// Validate check password.
+function check_password_reset_temp(object $pdo, string $email): string {
+    try {
+        $get_query = 'SELECT * FROM `password_reset_temp` WHERE email = :email;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 1) {
+            return 'An email has already been sent to you on how to reset your password. Please Check your email.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate check_password_reset_temp failed. Error: ' . $e->getMessage());
+    }
+}
+
+function adminResetValidator(object $pdo, string $otp, string $email, string $curDate): string {
+    try {
+        // Check if the OTP and email exist in the password_reset_temp table
+        $check_query = "SELECT * FROM `password_reset_temp` WHERE `otp` = :otp AND `email` = :email";
+
+        $stmt = $pdo->prepare($check_query);
+        $stmt->bindParam(':otp', $otp, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 0) {
+            return 'The link is invalid/expired.';
+        }
+
+        // Fetch the expiration date (expDate) from the retrieved record
+        $row = $stmt->fetch();
+        $expDate = $row['expDate'];
+
+        // Check if the current date is less than or equal to the expiration date
+        if (strtotime($curDate) > strtotime($expDate)) {
+            return 'The link is expired.';
+        }
+
+        // If all conditions are met, return an empty string indicating the OTP and email are valid
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('admin reset validation failed. Error: ' . $e->getMessage());
+    }
+}

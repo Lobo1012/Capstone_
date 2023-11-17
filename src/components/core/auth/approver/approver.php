@@ -75,3 +75,56 @@ function approverLogout(): void {
     }
     session_destroy();
 }
+
+
+// Get approver by email.
+function getApproverByEmail(object $pdo, string $email): array {
+    try {
+        $get_query = 'SELECT * FROM approvers WHERE email = :email';
+
+        $getStmt = $pdo->prepare($get_query);
+        $getStmt->bindParam(':email', $email);
+        $getStmt->execute();
+        $approver_data = $getStmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($approver_data) {
+            return $approver_data;
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Validate get approver OTP. Error: ' . $e->getMessage());
+    }
+}
+
+// Generate a 6-digit OTP.
+function generateOTP(): int {
+    $otp = (int)rand(100000, 999999);
+    return $otp;
+}
+
+// approver reset password
+function insertTempEmail(
+    object $pdo, 
+    string $email, 
+    int $otp,
+    string $expDate
+): bool {
+    try {
+        $insert_query = <<<'SQL'
+            INSERT INTO `password_reset_temp` (`email`, `otp`, `expDate`)
+            VALUES (:email, :otp, :expDate);
+        SQL;
+        
+        $stmt = $pdo->prepare($insert_query);
+        $stmt->bindParam(':otp', $otp);
+        $stmt->bindParam(':email', $email);
+        $stmt->bindParam(':expDate', $expDate);
+
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Insert_password_reset_temp failed. Error: ' . $e->getMessage());
+    }
+}

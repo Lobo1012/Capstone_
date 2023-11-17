@@ -39,7 +39,7 @@
 
             <!-- Link to forgot password -->
             <h6 class="text-center small">
-                <a href="../admin/forgot_pass.php">Forgot password?</a>
+                <a href="../admin/find_account.php">Forgot password?</a>
             </h6>
         </div>
     </div>
