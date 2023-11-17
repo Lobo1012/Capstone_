@@ -101,7 +101,7 @@ function validateEditDuplicate(object $pdo, string $venue, int $id): string {
 
 // Validates a photo.
 function validatePhoto(array $photo): string {
-    $allowed_types = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF', 'JPG', 'HEIC'];
+    $allowed_types = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF'];
     $max_size = 5 * 1024 * 1024; // 5MB
 
     $image_type = strtolower(pathinfo($photo['name'], PATHINFO_EXTENSION));
@@ -109,7 +109,7 @@ function validatePhoto(array $photo): string {
     if (empty($photo['tmp_name'])) {
         return '';
     } elseif (!in_array($image_type, $allowed_types)) {
-        return 'Invalid image type. Allowed: jpg, jpeg, png, gif, heif.';
+        return 'Invalid image type. Allowed: jpg, jpeg, png, gif.';
     } elseif ($photo['size'] > $max_size) {
         return 'Image is too large. Maximum 5MB.';
     }

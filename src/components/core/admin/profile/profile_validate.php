@@ -353,7 +353,7 @@ function validateDepartmentName(string $department): string {
 
 // Validates a photo.
 function validatePhoto(array $photo): string {
-    $allowedTypes = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF', 'JPG' ,'HEIC'];
+    $allowedTypes = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF'];
     $maxSize = 5 * 1024 * 1024; // 5MB
 
     $imageType = strtolower(pathinfo($photo['name'], PATHINFO_EXTENSION));
@@ -361,7 +361,7 @@ function validatePhoto(array $photo): string {
     if (empty($photo['tmp_name'])) {
         return '';
     } elseif (!in_array($imageType, $allowedTypes)) {
-        return 'Invalid image type. Allowed: jpg, jpeg, png, gif, heif.';
+        return 'Invalid image type. Allowed: jpg, jpeg, png, gif.';
     } elseif ($photo['size'] > $maxSize) {
         return 'Image is too large. Maximum 5MB.';
     }
