@@ -732,6 +732,11 @@ $(function () {
                 var a = $(this).data("id");
                 e(a);
             });
+            $(document).on("click", ".showCancelCustomerBtn", function (t) {
+                t.preventDefault(), $("#CustomerBookingCancel").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            });
     }),
     $(function () {
         function e(e) {
@@ -772,6 +777,11 @@ $(function () {
             }),
             $(document).on("click", ".showUnscheduleBtn", function (t) {
                 t.preventDefault(), $("#DepartmentUnSchedModal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            });
+            $(document).on("click", ".showCancelDeptBtn", function (t) {
+                t.preventDefault(), $("#DeptBookingCancel").modal("show");
                 var a = $(this).data("id");
                 e(a);
             });

@@ -105,6 +105,36 @@
     </div>
 </div>
 
+<!-- Cancelled customer booking-->
+<div class="modal fade" id="CustomerBookingCancel" tabindex="-1" role="dialog" aria-labelledby="Cancelledbooking"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="Cancelledbooking"><b>Cancell Booking</b></h4>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/booking/customer/cancelled_booking.php"
+                    id="Cancelled-booking-form" method="POST">
+                    <!-- Hidden Id -->
+                    <input type="hidden" name="cancelled_id" class="id" >
+                    <input type="hidden" name="customer_id" class="booker_id">
+                </form>
+
+                <h5 class="bold description">Do you want to mark as 'Cancelled' this booking?</h5>
+            </div>
+
+            <div class="modal-footer">
+                <!-- No button -->
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
+                <!-- Yes Button -->
+                <button class="btn btn-danger btn-sm" form="Cancelled-booking-form">Yes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Delete customer booking-->
 <div class="modal fade" id="CustomerDeleteBookingModal" tabindex="-1" role="dialog" aria-labelledby="deletebooking"
     aria-hidden="true">

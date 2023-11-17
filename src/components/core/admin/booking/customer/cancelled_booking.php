@@ -1,0 +1,26 @@
+<?php
+
+require_once __DIR__ . '/../../../functions/session.php';
+require_once __DIR__ . '/../../../../../database/conn.php';
+require_once __DIR__ . '/../../../functions/redirect.php';
+// require_once __DIR__ . '/schedule_validate.php';
+require_once __DIR__ . '/booking.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $cancelled_id = (int)$_POST['cancelled_id'];
+    $customer_id = (int)$_POST['customer_id'];
+    $email = getCustomerEmail($pdo, $customer_id);
+    $user = getCustomerName($pdo, $customer_id);
+
+    $success = cancelledCustomerBooking($pdo, $cancelled_id);
+
+    if ($success === true) {
+        // include '../../../mail/send_receipt.php';
+        redirectWithMessage('data_success', 'Customer Booking has been mark as cancelled.', '../../../../../admin/customer_book.php');
+    } else {
+        redirectWithMessage('data_error', 'Cancel Customer Booking error.', '../../../../../admin/customer_book.php');
+    }
+}
+
+// Close the database connection.
+$pdo = null;

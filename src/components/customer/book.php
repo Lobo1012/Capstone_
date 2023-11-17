@@ -32,7 +32,7 @@
                                     <tr>
                                         <th class="h6">ID</th>
                                         <th class="h6">Venue</th>
-                                        <th class="h6">Event Duration</th>
+                                        <!-- <th class="h6">Event Duration</th> -->
                                         <th class="h6">Venue Total Fee</th>
                                         <th class="h6">Equipments Fee</th>
                                         <th class="h6">Total Payment</th>
@@ -51,7 +51,7 @@
 
                                             <?php foreach (getCustomerRequestById( $pdo, $request_id)as $request): ?>
                                                 <td class="small"><?= htmlspecialchars($request['venue_name']) ?></td>
-                                                <td class="small"><?= htmlspecialchars($request['event_duration']) ?> hour's</td>
+                                                <!-- <td class="small"><?//= htmlspecialchars($request['event_duration']) ?> hour's</td> -->
                                                 <td class="small">₱<?= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></td>
                                                 <td class="small">₱<?= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></td>
                                             <?php endforeach; ?>

@@ -491,6 +491,40 @@ function unpaidCustomerBooking(PDO $pdo, int $unpaid_id): bool
     }
 }
 
+function cancelledCustomerBooking(PDO $pdo, int $cancelled_id): bool
+{
+    $new_status = 'cancelled';
+
+    try {
+        $updateBookingsQuery = "UPDATE bookings SET status = :booking_status WHERE booking_id = :cancelled_id";
+        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :cancelled_id";
+
+        $pdo->beginTransaction();
+
+        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
+        $updateBookingsStatement->bindParam(':cancelled_id', $cancelled_id, PDO::PARAM_INT);
+        $updateBookingsStatement->bindParam(':booking_status', $new_status, PDO::PARAM_STR);
+
+        $updateSchedulesStatement = $pdo->prepare($updateSchedulesQuery);
+        $updateSchedulesStatement->bindParam(':cancelled_id', $cancelled_id, PDO::PARAM_INT);
+        $updateSchedulesStatement->bindParam(':schedule_status', $new_status, PDO::PARAM_STR);
+
+        $updateBookingsSuccess = $updateBookingsStatement->execute();
+        $updateSchedulesSuccess = $updateSchedulesStatement->execute();
+
+        if ($updateBookingsSuccess && $updateSchedulesSuccess) {
+            $pdo->commit();
+            return true;
+        } else {
+            $pdo->rollBack();
+            return false;
+        }
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Mark as cancelled customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
 function deleteCustomerBooking(PDO $pdo, int $delete_id): bool
 {
     try {

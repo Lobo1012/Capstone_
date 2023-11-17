@@ -130,7 +130,7 @@ CREATE TABLE bookings (
   totalPaymentFee DECIMAL(10,2),
   paymentType ENUM('Cash', 'GCash', 'N/A') NOT NULL DEFAULT 'N/A',
   paymentStatus ENUM('Paid', 'Partially Paid', 'Unpaid', 'N/A', 'pending') NOT NULL DEFAULT 'N/A',
-  status ENUM('pending','unscheduled','scheduled') NOT NULL DEFAULT 'pending',
+  status ENUM('pending','unscheduled','scheduled','cancelled') NOT NULL DEFAULT 'pending',
   payment_date TIMESTAMP NULL,
   -- transaction_id VARCHAR(50) UNIQUE, -- Adjust the length based on your requirements
   role ENUM('department-head', 'outsider-renter') NOT NULL,
@@ -150,7 +150,7 @@ CREATE TABLE schedule (
   event_ended DATETIME NOT NULL,
   bookedBy VARCHAR(100) NOT NULL,
   role ENUM('department-head', 'outsider-renter') NOT NULL,
-  status ENUM('unscheduled','scheduled') NOT NULL DEFAULT 'scheduled',
+  status ENUM('unscheduled','scheduled','cancelled') NOT NULL DEFAULT 'scheduled',
   date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

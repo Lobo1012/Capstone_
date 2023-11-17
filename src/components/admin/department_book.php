@@ -57,6 +57,8 @@
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
                                             <?php elseif ($status === 'scheduled'): ?>
                                                 <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
+                                            <?php elseif ($status === 'cancelled'): ?>
+                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
                                             <?php elseif ($status === 'unscheduled'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
                                             <?php endif; ?>
@@ -66,14 +68,22 @@
                                                     <button class="btn btn-secondary btn-sm showDeptBookingDetails" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-success btn-sm showScheduleBtn" data-id="<?= $request_id  ?> "><i class="bi bi-calendar-check-fill" title="Schedule"></i></button>
                                                     <button class="btn btn-warning btn-sm showUnscheduleBtn" data-id="<?= $request_id  ?> "><i class="bi bi-calendar-x-fill" title="Unschedule"></i></button>
+                                                    <button class="btn btn-default btn-sm showCancelDeptBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-lg" title="Cancel Booking"></i></button>
+                                                    <button class="btn btn-danger btn-sm showDelDeptBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                                <?php elseif ($status === 'cancelled'): ?>
+                                                    <button class="btn btn-secondary btn-sm showDeptBookingDetails" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-success btn-sm showScheduleBtn" data-id="<?= $request_id  ?> "><i class="bi bi-calendar-check-fill" title="Schedule"></i></button>
+                                                    <button class="btn btn-warning btn-sm showUnscheduleBtn" data-id="<?= $request_id  ?> "><i class="bi bi-calendar-x-fill" title="Unschedule"></i></button>
                                                     <button class="btn btn-danger btn-sm showDelDeptBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                                 <?php elseif ($status === 'unscheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm showDeptBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-success btn-sm showScheduleBtn" data-id="<?= $request_id  ?> "><i class="bi bi-calendar-check-fill" title="Schedule"></i></button>
+                                                    <button class="btn btn-default btn-sm showCancelDeptBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-lg" title="Cancel Booking"></i></button>
                                                     <button class="btn btn-danger btn-sm showDelDeptBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                                 <?php elseif ($status === 'scheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm showDeptBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-warning btn-sm showUnscheduleBtn" data-id="<?= $request_id  ?> "><i class="bi bi-calendar-x-fill" title="Unschedule"></i></button>
+                                                    <button class="btn btn-default btn-sm showCancelDeptBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-lg" title="Cancel Booking"></i></button>
                                                     <button class="btn btn-danger btn-sm showDelDeptBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                                     <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php endif; ?>
