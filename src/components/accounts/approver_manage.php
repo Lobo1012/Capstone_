@@ -24,7 +24,7 @@
                 <div class="card card-outline card-dark shadow">
                     <div class="card-header ">
                         <button class='btn btn-primary btn-sm addApproverbtn'><i class="bi bi-plus-lg"></i> Add Account</button>
-                        <a href="../components/core/admin/excel_reports/user_accounts.php" title="Accounts Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
+                        <a href="../components/core/admin/excel_reports/approver_accounts.php" title="Approver accounts Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
                     </div>
                     <div class="card-body">
                         <table id="example" class="table">

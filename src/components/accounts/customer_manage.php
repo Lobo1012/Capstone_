@@ -23,7 +23,7 @@
             <div class="col-12">
                 <div class="card card-outline card-dark shadow">
                     <div class="card-header">
-                        <a href="../components/core/admin/excel_reports/user_accounts.php" title="Accounts Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
+                        <a href="../components/core/admin/excel_reports/customer_accounts.php" title="Customer accounts Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
                     </div>
                     <div class="card-body">
                         <table id="example" class="table">
@@ -51,8 +51,8 @@
                                         
                                         <td>
                                             <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $customer['customer_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm editCustomerbtn" data-id="' . $customer['customer_id'] . '" title="Edit"><i class="bi bi-pen-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm deleteCustomer_acc" data-id="' . $customer['customer_id'] . '" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                            <button class="btn btn-primary btn-sm editCustomerbtn" data-id="<?= $customer['customer_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm deleteCustomer_acc" data-id="<?= $customer['customer_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
                                     </tr>
 
