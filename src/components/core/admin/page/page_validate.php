@@ -71,7 +71,7 @@ function validateAbout(string $about): string {
 
 // Validates the photo.
 function validatePhoto(array $photo, array $photo_a, array $photo_b): string {
-    $allowed_types = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF'];
+    $allowed_types = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF', 'HEIC'];
     $max_size = 5 * 1024 * 1024; // 5MB
 
     $image_type = strtolower(pathinfo($photo['name'], PATHINFO_EXTENSION));
@@ -84,7 +84,7 @@ function validatePhoto(array $photo, array $photo_a, array $photo_b): string {
 
     if (!empty($photo['tmp_name'])) {
         if (!in_array($image_type, $allowed_types)) {
-            return 'Invalid image type for photo. Allowed: jpg, jpeg, png, gif.';
+            return 'Invalid image type for photo. Allowed: jpg, jpeg, png, gif, heif.';
         } elseif ($photo['size'] > $max_size) {
             return 'Image for photo is too large. Maximum 5MB.';
         }
@@ -92,7 +92,7 @@ function validatePhoto(array $photo, array $photo_a, array $photo_b): string {
 
     if (!empty($photo_a['tmp_name'])) {
         if (!in_array($image_type_a, $allowed_types)) {
-            return 'Invalid image type for photo_a. Allowed: jpg, jpeg, png, gif.';
+            return 'Invalid image type for photo_a. Allowed: jpg, jpeg, png, gif, heif.';
         } elseif ($photo_a['size'] > $max_size) {
             return 'Image for photo_a is too large. Maximum 5MB.';
         }
@@ -100,7 +100,7 @@ function validatePhoto(array $photo, array $photo_a, array $photo_b): string {
 
     if (!empty($photo_b['tmp_name'])) {
         if (!in_array($image_type_b, $allowed_types)) {
-            return 'Invalid image type for photo_b. Allowed: jpg, jpeg, png, gif.';
+            return 'Invalid image type for photo_b. Allowed: jpg, jpeg, png, gif, heif.';
         } elseif ($photo_b['size'] > $max_size) {
             return 'Image for photo_b is too large. Maximum 5MB.';
         }
