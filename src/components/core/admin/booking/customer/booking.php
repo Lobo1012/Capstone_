@@ -554,4 +554,3 @@ function deleteCustomerBooking(PDO $pdo, int $delete_id): bool
         throw new Exception('Delete customer booking failed. Error: ' . $e->getMessage());
     }
 }
-

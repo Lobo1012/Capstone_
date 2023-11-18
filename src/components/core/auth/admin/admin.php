@@ -46,6 +46,7 @@ function adminLogin(object $pdo, string $username, string $password): bool {
         if ($admin && password_verify($password, $admin['password'])) {
             session_regenerate_id();
             $_SESSION['admin_id'] = $admin['admin_id'];
+            $_SESSION['admin_last_regeneration'] = time();
             return true;
         }
         return false;
@@ -65,7 +66,7 @@ function adminLogout(): void {
         setcookie(
             session_name(),
             '',
-            time() - 3600,
+            time() - 3600, // 30 minutes
             $params["path"],
             $params["domain"],
             $params["secure"],
@@ -74,7 +75,6 @@ function adminLogout(): void {
     }
     session_destroy();
 }
-
 
 // Get admin by email.
 function getAdminByEmail(object $pdo, string $email): array {

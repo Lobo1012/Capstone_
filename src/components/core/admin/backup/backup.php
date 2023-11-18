@@ -13,7 +13,7 @@ $dir = dirname(__FILE__);
 
 $link = mysqli_connect($host, $user, $pass);
 if (!$link) {
-    die('Not connected : ' . mysql_error());
+    die('Not connected!');
 }
 
 if (!$db_list = mysqli_query($link, "SHOW DATABASES"))

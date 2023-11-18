@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 // Create venue validator.
-function venueCreateValidator(object $pdo, string $venue, int $price, string $description, array $photo): string {
+function venueCreateValidator(string $venue, int $price, string $description, array $photo): string {
     if ($error = validateInputFields($venue, $price, $photo)) {
         return $error;
     } elseif ($error = validateVenueName($venue)) {

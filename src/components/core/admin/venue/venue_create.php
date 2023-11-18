@@ -1,8 +1,8 @@
 <?php
 
-require_once __DIR__ . '/../../functions/session.php';
-require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/../../functions/admin_session.php';
+require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/venue_validate.php';
 require_once __DIR__ . '/venue.php';
 
@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = $_POST['description'];
     $photo = $_FILES['photo'];
 
-    $error = venueCreateValidator($pdo, $venue, $price, $description, $photo);
+    $error = venueCreateValidator($venue, $price, $description, $photo);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/manage_venue.php');

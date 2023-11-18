@@ -90,6 +90,7 @@ function departmentLogin(object $pdo, string $email, string $password): bool {
             $_SESSION['department_id'] = $department['department_id'];
             $_SESSION['department_role'] = $department['role'];
             $_SESSION['department_name'] = $department['first_name'] . ' ' . $department['last_name'];
+            $_SESSION['last_regeneration'] = time();
             return true;
         }
         return false;
@@ -109,7 +110,7 @@ function departmentLogout(): void {
         setcookie(
             session_name(),
             '',
-            time() - 3600,
+            time() - 3600, // 30 minutes
             $params["path"],
             $params["domain"],
             $params["secure"],

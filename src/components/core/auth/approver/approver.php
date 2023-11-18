@@ -47,6 +47,7 @@ function approverLogin(object $pdo, string $email, string $password): bool {
             session_regenerate_id();
             $_SESSION['approver_id'] = $approver['approver_id'];
             $_SESSION['approver_name'] = $approver['first_name'] . ' ' . $approver['last_name'];
+            $_SESSION['last_regeneration'] = time();
             return true;
         }
         return false;

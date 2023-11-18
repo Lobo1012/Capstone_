@@ -60,6 +60,7 @@ function customerLogin(object $pdo, string $email, string $password): bool {
             $_SESSION['customer_address'] = $customer['address'];
             $_SESSION['customer_password'] = $customer['password'];
             $_SESSION['customer_role'] = $customer['role'];
+            $_SESSION['last_regeneration'] = time();
             return true;
         }
         return false;

@@ -26,6 +26,7 @@ function getTotalUsers(PDO $pdo): int {
     }
 }
 
+// Total events pending display.
 function getTotalPending(PDO $pdo): int {
     try {
         $totalPendingsQuery = <<<SQL
@@ -49,6 +50,7 @@ function getTotalPending(PDO $pdo): int {
     }
 }
 
+// Total approved dashboard display.
 function getTotalApproved(PDO $pdo): int {
     try {
         $totalApprovedQuery = <<<SQL
@@ -72,7 +74,7 @@ function getTotalApproved(PDO $pdo): int {
     }
 }
 
-
+// Total events dashboard display.
 function getTotalEvents(PDO $pdo): int {
     try {
         $totalEventsQuery = <<<SQL
@@ -95,7 +97,3 @@ function getTotalEvents(PDO $pdo): int {
         throw new Exception('Retrieving total events failed. Error: ' . $e->getMessage());
     }
 }
-
-
-?>
-

@@ -1,7 +1,7 @@
 <?php
 
-require_once __DIR__ . '/../../../functions/session.php';
 require_once __DIR__ . '/../../../../../database/conn.php';
+require_once __DIR__ . '/../../../functions/session.php';
 
 // Get the event details.
 $query = "SELECT * FROM `customer_request` WHERE `approval_token` LIKE ".$_POST['value']." LIMIT 1";

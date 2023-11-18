@@ -8,11 +8,11 @@ function startSession() {
     ini_set('session.use_strict_mode', 1);
 
     session_set_cookie_params([
-        'lifetime' => 1800, // 30 minutes
-        'path' => '/',
-        'secure' => true, // Set this to true only if the website uses HTTPS.
-        'httponly' => true,
-        'samesite' => 'Lax'
+        'lifetime' => 60 * 30, // The lifetime of the session cookie in seconds (5 minutes).
+        'path' => '/', // The path on the server where the cookie will be available. '/' means it's available for the entire domain.
+        'secure' => true, // If set to true, the cookie will only be sent over secure (HTTPS) connections.
+        'httponly' => true, // If set to true, the cookie will be accessible only through the HTTP protocol, not through JavaScript.
+        'samesite' => 'Lax' // The SameSite attribute of the cookie, set to 'Lax' for a more secure default behavior.
     ]);
 
     session_start();
