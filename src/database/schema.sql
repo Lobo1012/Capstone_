@@ -237,13 +237,17 @@ ALTER TABLE `schedule`
 ADD CONSTRAINT FK_BookingID
 FOREIGN KEY (`booking_id`) REFERENCES `bookings`(`booking_id`);
 
--- [ Admin Account ] --
+-- [ Admin Account ]
 -- Username: admin
 -- Password: Admin@1234
 
+-- [ Admin Real Email ]
+-- Email: evsueventvenuereservation@gmail.com
+-- Password: EVSU@everdevsystem2023
+
 -- Insert admin default account
 INSERT INTO `admin` (`admin_id`, `username`, `email`, `phone`, `password`, `created_at`) 
-VALUES (1, 'admin', 'adminemail@evsu.edu.ph', '09596959669', '$2y$12$6rXLZAVlHFA73vnWh380DeM5yeUnn7u1aOnqLkzwmg0XkaYHiJmmi', '2023-09-28 12:22:51');
+VALUES (1, 'admin', 'evsueventvenuereservation@gmail.com', '09596959669', '$2y$12$6rXLZAVlHFA73vnWh380DeM5yeUnn7u1aOnqLkzwmg0XkaYHiJmmi', '2023-09-28 12:22:51');
 
 -- Insert page default data.
 INSERT INTO `page` (`page_id`, `brand`, `title`, `hero`, `about`, `brand_photo`, `about_photo_a`, `about_photo_b`, `updated_at`)
