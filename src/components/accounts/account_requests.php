@@ -45,14 +45,14 @@
 
                                         <?php if ($department['status'] === 'pending'): ?>
                                             <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></p></td>
-                                        <?php elseif ($department['status'] === 'inactive'): ?>
+                                        <?php elseif ($department['status'] === 'rejected'): ?>
                                             <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></p></td>
                                         <?php endif; ?>
 
                                         <td>
                                             <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $department['department_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm approve departmentApproveBtn" data-id="<?= $department['department_id'] ?>" title="Approve"><i class="bi bi-hand-thumbs-up-fill"></i></button>
-                                            <button class="btn btn-danger btn-sm approve departmentDisapproveBtn" data-id="<?= $department['department_id'] ?>" title="Disapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
+                                            <button class="btn btn-primary btn-sm departmentApproveBtn" data-id="<?= $department['department_id'] ?>" title="Approve"><i class="bi bi-hand-thumbs-up-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm departmentDisapproveBtn" data-id="<?= $department['department_id'] ?>" title="Disapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
                                             <button class="btn btn-danger btn-sm deleteDepartment_acc" data-id="<?= $department['department_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
                                     </tr>
