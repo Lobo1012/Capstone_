@@ -31,8 +31,8 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
         //Page header
         public function Header() {
             // Logo
-            $image_file = '../../../../assets/image/2.jpg';
-            $this->Image($image_file, 39, 10, 20, '', 'JPG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+            $image_file = '../../../../assets/image/evsu-2.png';
+            $this->Image($image_file, 39, 10, 20, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
 
             // Set font
             $this->SetFont('helvetica', 'B', 12);
