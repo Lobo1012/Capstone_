@@ -174,18 +174,18 @@ $schedules = fetchScheduleData($pdo);
           <!-- About photo A display -->
           <?php if ($about_photo_a !== 'N/A'): ?>
             <img src="./src/uploads/about_a/<?= 1 . '/' . htmlspecialchars($about_photo_a) ?>"
-              class="w-full rounded-lg shadow-xl dark:shadow-gray-800" alt="about-a" />
+              class="w-full rounded-lg shadow-xl dark:shadow-gray-800" alt="about" />
           <?php else: ?>
-            <img src="./src/assets/image/basketball-court.jpeg" class="w-full rounded-lg shadow-xl dark:shadow-gray-800"
+            <img src="./src/assets/image/chae-1.jpg" class="w-full rounded-lg shadow-xl dark:shadow-gray-800"
               alt="about-a" />
           <?php endif; ?>
           <!-- About photo A display -->
           <?php if ($about_photo_b !== 'N/A'): ?>
             <img src="./src/uploads/about_b/<?= 1 . '/' . htmlspecialchars($about_photo_b) ?>"
-              class="mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" alt="about-b" />
+              class="mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" alt="about" />
           <?php else: ?>
-            <img src="./src/assets/image/function-hall.jpg"
-              class="mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" alt="about-b" />
+            <img src="./src/assets/image/chae-2.jpg"
+              class="mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" alt="about" />
           <?php endif; ?>
         </div>
       </div>
