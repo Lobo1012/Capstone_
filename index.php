@@ -202,7 +202,7 @@ $schedules = fetchScheduleData($pdo);
         <?php foreach(displayVenueNames($pdo) as $venue): ?>
           <div class="max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
             <a href="#">
-              <img src="./src/uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['photo']) ?>" style="width: 100%; height: 240px" alt="Venue">
+              <img src="./src/uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['photo']) ?>" class="rounded-t-lg" style="width: 100%; height: 240px" alt="Venue">
             </a>
             <div class="p-5">
               <a href="#">
