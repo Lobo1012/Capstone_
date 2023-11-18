@@ -5,14 +5,13 @@
         </div>
 
         <div class="card-body">
-
             <form action="../components/core/admin/change_password/approver_reset_pass.php" class="form-horizontal"
                 id="reset-password-form" method="POST" autocomplete="off">
                 <!-- Hidden Email -->
                 <input type="hidden" name="email" value="<?= $_SESSION['reset_email'] ?>" />
                 
                 <div class="mb-2">
-                    <label class="h6" for="new-pass">New Password</label>
+                    <label class="h6" for="new-password">New Password</label>
                     <div class="input-group">
                         <input type="password" name="new-password" class="form-control" id="new-pass" required>
                         <div class="input-group-append">
@@ -45,7 +44,7 @@
             <hr>
             <!-- forgot password link -->
             <h6 class="text-center small">
-                <a href="../approver/index.php">Login</a>
+                <a href="../customer/index.php">Login</a>
             </h6>
         </div>
     </div>

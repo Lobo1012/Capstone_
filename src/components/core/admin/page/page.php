@@ -144,7 +144,7 @@ function fetchPageData(object $pdo): array {
 
 function fetchScheduleData(object $pdo): array {
     try {
-        $get_query = 'SELECT * FROM schedule WHERE status = "scheduled" AND event_started >= CURRENT_TIMESTAMP ORDER BY event_started ASC;';
+        $get_query = 'SELECT * FROM schedule WHERE status = "scheduled" AND event_started >= CURRENT_TIMESTAMP ORDER BY event_started ASC LIMIT 10;';
         $stmt = $pdo->prepare($get_query);
         $stmt->execute();
         if ($stmt->rowCount() > 0) {

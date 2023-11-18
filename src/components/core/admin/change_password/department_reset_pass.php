@@ -9,8 +9,8 @@ require_once __DIR__ . '/change_pass.php';
 // department change password handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'];
-    $new_pass = $_POST['new-pass'];
-    $retype_new_pass = $_POST['retype-new-pass'];
+    $new_pass = $_POST['new-password'];
+    $retype_new_pass = $_POST['retype-new-password'];
 
     // Validate change password inputs.
     $error = departmentResetPasswordValidator($pdo, $new_pass, $retype_new_pass, $email);
