@@ -16,8 +16,7 @@
     <!-- Bs Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <!-- Bs Icheck -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/icheck-bootstrap/3.0.1/icheck-bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/icheck-bootstrap/3.0.1/icheck-bootstrap.min.css">
 
     <!-- Minified Css -->
     <link rel="stylesheet" href="dist/style/index.min.css">
@@ -64,7 +63,6 @@
             </div>
         </div>
     </div>
-    <script src=""></script>
 </body>
 
 </html>
