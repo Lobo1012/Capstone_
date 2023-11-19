@@ -4,12 +4,35 @@
     <ul class="navbar-nav">
         <li class="nav-item" title="Menu">
             <a class="nav-link" data-widget="pushmenu" href="#" role="button">
-            <h5><i class="bi bi-list"></i></h5><a>
-        </li>   
+                <h5><i class="bi bi-list"></i></h5><a>
+        </li>
     </ul>
 
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
+        <!-- Notifications Dropdown Menu -->
+        <li class="nav-item dropdown">
+            <div class="nav-link" data-toggle="dropdown">
+                <i class="bi bi-bell-fill"></i>
+                <span class="badge badge-danger navbar-badge">3</span>
+            </div>
+            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+                <div class="dropdown-item">
+                    <h3 class="dropdown-item-title">Your requests is approved</h3>
+                    <p class="text-sm">Approved token: 2232bdsd3e3br3</p>
+                </div>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-item">
+                    <h3 class="dropdown-item-title">Your requests is disapproved</h3>
+                    <p class="text-sm">Sorry for blahblah</p>
+                </div>
+                <div class="dropdown-divider"></div>
+                <div class="dropdown-item">
+                    <h3 class="dropdown-item-title">Your requests is approved</h3>
+                    <p class="text-sm">Max 3 message only</p>
+                </div>
+            </div>
+        </li>
         <!-- Profile Dropdown Menu -->
         <li class="nav-item dropdown user-menu">
             <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
