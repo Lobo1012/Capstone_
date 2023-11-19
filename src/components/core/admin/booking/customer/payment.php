@@ -8,6 +8,7 @@ require_once __DIR__ . '/booking.php';
 
 // Create schedule handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $customer_id = (int)$_SESSION['customer_id'];
     $booking_id = (int)$_POST['booking_id'];
     $organization = $_POST['organization'];
     $venue_name = $_POST['venue_name'];
@@ -32,6 +33,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = createBookingSchedule($pdo, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $booked_by, $role, $payment_option );
         
         if ($success === true) {
+
+            $notification_type = "You've confirmed your booking.";
+            $notification_message = "Please download the payment slip located on the 'My Bookings' page and proceed to the cashier to pay the exact amount.";
+            insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+            
             redirectWithMessage('data_success', 'Your booking is confirmed. Please download the payment slip and go to the cashier and pay the exact amount.', '../../../../../customer/booking.php');
         }else{
             redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../customer/booking.php');

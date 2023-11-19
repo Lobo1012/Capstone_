@@ -11,28 +11,55 @@
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
         <!-- Notifications Dropdown Menu -->
+        
         <li class="nav-item dropdown">
             <div class="nav-link" data-toggle="dropdown">
                 <i class="bi bi-bell-fill"></i>
-                <span class="badge badge-danger navbar-badge">3</span>
-            </div>
-            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-                <div class="dropdown-item">
-                    <h3 class="dropdown-item-title">Your requests is approved</h3>
-                    <p class="text-sm">Approved token: 2232bdsd3e3br3</p>
+                <span id="notificationCount" class="badge badge-danger navbar-badge" ><?=$customer_notif_count?></span>
                 </div>
+                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" id="notificationList">
+                <?php if (empty($dept_notifications)): ?>
+                    <div class="dropdown-item text-center">
+                        <h3 class="dropdown-item-title">You currently have no notifications.</h3>
+                    </div>
+                <?php else: ?>
+                <?php foreach ($customer_notifications as $notification): ?>
+                    <div class="dropdown-item">
+                        <h3 class="dropdown-item-title"><?= htmlspecialchars(ucfirst($notification['notification_type'])) ?></h3>
+                        <p class="text-sm"><?= htmlspecialchars(ucfirst($notification['notification_message'])) ?></p>
+                        <p class="text-sm text-muted">
+                        <?php
+                            // Set the timezone to Asia/Manila
+                            date_default_timezone_set('Asia/Manila');
+
+                            // Assuming $notification['created_at'] is in a valid datetime format
+                            $notificationTime = new DateTime($notification['created_at']);
+                            $currentTime = new DateTime();
+                            $timeDiff = $currentTime->diff($notificationTime);
+
+                            if ($timeDiff->y > 0 || $timeDiff->m > 0 || $timeDiff->d > 0) {
+                                // Display the full date and year if the notification is more than a day old
+                                echo $notificationTime->format('F j, Y');
+                            } elseif ($timeDiff->h > 0) {
+                                // Display hours ago if it's within the same day
+                                echo $timeDiff->h . ' hour/s ago';
+                            } elseif ($timeDiff->i > 0) {
+                                // Display minutes ago if it's within the same hour
+                                echo $timeDiff->i . ' min/s ago';
+                            } else {
+                                // Display just now if it's within the same minute
+                                echo 'Just now';
+                            }
+                        ?>
+                        </p>
+                    </div>
+                <?php endforeach; ?>
+                <?php endif; ?>
                 <div class="dropdown-divider"></div>
-                <div class="dropdown-item">
-                    <h3 class="dropdown-item-title">Your requests is disapproved</h3>
-                    <p class="text-sm">Sorry for blahblah</p>
-                </div>
-                <div class="dropdown-divider"></div>
-                <div class="dropdown-item">
-                    <h3 class="dropdown-item-title">Your requests is approved</h3>
-                    <p class="text-sm">Max 3 message only</p>
-                </div>
             </div>
         </li>
+    
+
         <!-- Profile Dropdown Menu -->
         <li class="nav-item dropdown user-menu">
             <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">

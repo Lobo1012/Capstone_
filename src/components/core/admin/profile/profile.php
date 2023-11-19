@@ -339,3 +339,44 @@ function fetchApproverData(object $pdo): array {
         throw new Exception('Fetch approver data failed. Error: ' . $e->getMessage());
     }
 }
+
+// Customer fetch Notification.
+function fetchCustomerNotification(object $pdo, int $customer_notif_id): array
+{
+    try {
+        $get_query = 'SELECT * FROM notifications WHERE customer_id = ? ORDER BY created_at DESC LIMIT 3;';
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(1, $customer_notif_id);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch customer Notification failed. Error: ' . $e->getMessage());
+    }
+}
+
+// department fetch Notification.
+function fetchDeptNotification(object $pdo, int $dept_notif_id): array
+{
+    try {
+        $get_query = 'SELECT * FROM notifications WHERE department_id = ? ORDER BY created_at DESC LIMIT 3;';
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(1, $dept_notif_id);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch department Notification failed. Error: ' . $e->getMessage());
+    }
+}
+
+
+

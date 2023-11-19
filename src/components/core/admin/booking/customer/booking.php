@@ -554,3 +554,13 @@ function deleteCustomerBooking(PDO $pdo, int $delete_id): bool
         throw new Exception('Delete customer booking failed. Error: ' . $e->getMessage());
     }
 }
+
+// Function to insert notification into the database
+function insertNotification($pdo, $customer_id, $notification_type, $notification_message) {
+    $sql = "INSERT INTO notifications (customer_id, notification_type, notification_message) VALUES (:customer_id, :notification_type, :notification_message)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':customer_id', $customer_id);
+    $stmt->bindParam(':notification_type', $notification_type);
+    $stmt->bindParam(':notification_message', $notification_message);
+    $stmt->execute();
+}

@@ -16,6 +16,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($success === true) {
         // include '../../../mail/send_receipt.php';
+
+        $notification_type = "Your Booking has been scheduled!";
+        $notification_message = "Please download and print the Contract PDF in 'My Bookings' page.";
+        insertNotification($pdo, $department_id, $notification_type, $notification_message);
+
         redirectWithMessage('data_success', 'Department Booking has been mark as scheduled.', '../../../../../admin/department_book.php');
     } else {
         redirectWithMessage('data_error', 'Schedule department Booking error.', '../../../../../admin/department_book.php');

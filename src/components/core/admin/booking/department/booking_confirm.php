@@ -8,6 +8,7 @@ require_once __DIR__ . '/booking.php';
 
 // Create schedule handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $department_id = (int)$_SESSION['department_id'];
     $booking_id = (int)$_POST['booking_id'];
     $organization = $_POST['organization'];
     $venue_name = $_POST['venue_name'];
@@ -48,6 +49,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($success === true) {
+
+            $notification_type = "Your Booking has been scheduled!";
+            $notification_message = "Please download and print the Contract PDF in 'My Bookings' page.";
+            insertNotification($pdo, $department_id, $notification_type, $notification_message);
+
             redirectWithMessage('data_success', 'Your booking is succesfully scheduled. You can wait until it starts.', '../../../../../department/booking.php');
         } else {
             redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../department/booking.php');

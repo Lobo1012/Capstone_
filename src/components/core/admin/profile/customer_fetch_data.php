@@ -35,3 +35,9 @@ if (!empty($customer_data) && isset($customer_data[$id]['photo'])) {
 if (!empty($customer_data) && isset($customer_data[$id]['created_at'])) {
     $customer_created = $customer_data[$id]['created_at'];
 }
+
+$customer_notif_id = $_SESSION['customer_id'];
+
+$customer_notifications = fetchCustomerNotification($pdo, $customer_notif_id);
+
+$customer_notif_count = count($customer_notifications);

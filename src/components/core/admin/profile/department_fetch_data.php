@@ -35,3 +35,9 @@ if (!empty($department_data) && isset($department_data[$id]['photo'])) {
 if (!empty($department_data) && isset($department_data[$id]['created_at'])) {
     $department_created = $department_data[$id]['created_at'];
 }
+
+$dept_notif_id = $_SESSION['department_id'];
+
+$dept_notifications = fetchDeptNotification($pdo, $dept_notif_id);
+
+$dept_notif_count = count($dept_notifications);

@@ -18,6 +18,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($success === true) {
         include '../../../mail/send_approve-token.php';
+
+        // Insert notification into the database
+        $notification_type = "Your Request has been Approved!";
+        $notification_message = "Please check your email for your approval token.";
+        insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+
         redirectWithMessage('data_success', 'Customer request approved! Approval token has been sent to Customer ID ' . $approve_id . '.', '../../../../../approver/customer_requests.php');
     } else {
         redirectWithMessage('data_error', 'Approve request error.', '../../../../../approver/customer_requests.php');

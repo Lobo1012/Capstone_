@@ -18,6 +18,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($success === true) {
         include '../../../mail/send_reject-msg.php';
+
+        // Insert notification into the database
+        $notification_type = "Your Request has been Rejected!";
+        $notification_message = "Reason:" . ' ' . $message;
+        insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+
         redirectWithMessage('data_success', 'Customer ID ' . $reject_id . ' request rejected!', '../../../../../approver/customer_requests.php');
     }else{
         redirectWithMessage('data_error', 'Reject request failed.', '../../../../../approver/customer_requests.php');
