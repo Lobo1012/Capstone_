@@ -303,5 +303,4 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
   <!-- Load Pace JS -->
   <script src="https://cdn.jsdelivr.net/npm/pace-js@latest/pace.min.js" defer></script>
 </body>
-
 </html>

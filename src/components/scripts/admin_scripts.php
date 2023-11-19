@@ -32,7 +32,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js" async></script>
 
 <!-- ApexChart Js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.44.0/apexcharts.min.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts" async></script>
 
 <!-- Load Custom Minified JS -->
 <script src="../dist/js/modal.min.js" async></script>
