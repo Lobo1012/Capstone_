@@ -32,7 +32,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js" async></script>
 
 <!-- ApexChart Js -->
-<script src="https://cdn.jsdelivr.net/npm/apexcharts" async></script>
+<script src="https://cdn.jsdelivr.net/npm/apexcharts" defer></script>
 
 <!-- Load Custom Minified JS -->
 <script src="../dist/js/modal.min.js" async></script>
@@ -46,4 +46,4 @@
 <script src="../dist/js/form.min.js" async></script>
 <script src="../dist/js/show_pass.min.js" async></script>
 <script src="../dist/js/reset_pass.min.js" async></script>
-<script src="../dist/js/apexchart.min.js" async></script>
+<script src="../dist/js/apexchart.min.js" defer></script>
