@@ -142,17 +142,52 @@ function fetchPageData(object $pdo): array {
     }
 }
 
+// Fetch schedules data.
 function fetchScheduleData(object $pdo): array {
     try {
-        $get_query = 'SELECT * FROM schedule WHERE status = "scheduled" AND event_started >= CURRENT_TIMESTAMP ORDER BY event_started ASC LIMIT 10;';
+        $get_query = <<<'SQL'
+            SELECT * FROM schedule
+            WHERE status = 'scheduled' AND event_started >= CURRENT_TIMESTAMP
+            ORDER BY event_started ASC
+            LIMIT 10;
+        SQL;
+
         $stmt = $pdo->prepare($get_query);
         $stmt->execute();
+
         if ($stmt->rowCount() > 0) {
             return $stmt->fetchAll(PDO::FETCH_ASSOC);
         }
         return [];
     } catch (Exception $e) {
-        throw new Exception('Fetch page data failed. Error: ' . $e->getMessage());
+        throw new Exception('Fetch schedules data failed. Error: ' . $e->getMessage());
     }
 }
 
+// Fetch the count venues data.
+function isVenueEmpty(object $pdo): bool {
+    try {
+        $get_query = 'SELECT * FROM venues;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->execute();
+
+        return $stmt->rowCount() === 0;
+    } catch (Exception $e) {
+        throw new Exception('Count schedules data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Fetch the count schedules data.
+function isScheduleEmpty(object $pdo): bool {
+    try {
+        $get_query = 'SELECT * FROM schedule;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->execute();
+
+        return $stmt->rowCount() === 0;
+    } catch (Exception $e) {
+        throw new Exception('Count schedules data failed. Error: ' . $e->getMessage());
+    }
+}

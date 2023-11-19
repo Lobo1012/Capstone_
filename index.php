@@ -2,7 +2,6 @@
 require_once __DIR__ . "/src/components/core/admin/page/page.php";
 require_once __DIR__ . "/src/components/core/admin/page/page_fetch_data.php";
 require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
-$schedules = fetchScheduleData($pdo);
 ?>
 
 <!doctype html>
@@ -197,23 +196,29 @@ $schedules = fetchScheduleData($pdo);
         <div class="mx-auto max-w-screen-md text-center mb-8 lg:mb-12">
           <h2 class="mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white">Venue Pricing</h2>
         </div>
-        <div class="space-y-8 lg:grid lg:grid-cols-3 sm:gap-6 xl:gap-10 lg:space-y-0">
-        <!-- Display Venue -->
-        <?php foreach(displayVenueNames($pdo) as $venue): ?>
-          <div class="max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
-            <a href="#">
-              <img src="./src/uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['photo']) ?>" class="rounded-t-lg" style="width: 100%; height: 240px" alt="Venue">
-            </a>
-            <div class="p-5">
-              <a href="#">
-                <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"><?= htmlspecialchars($venue['venue_name']) ?></h5>
-              </a>
-              <p class="mb-3 font-normal text-gray-700 dark:text-gray-300">₱<?= htmlspecialchars($venue['price']) ?> per Hour</p>
-              <p class="mb-3 font-normal text-gray-700 dark:text-gray-400"><?= htmlspecialchars($venue['description']) ?></p>
+        <!-- Display Venues -->
+        <?php if (isVenueEmpty($pdo) === true): ?>
+          <p class="mb-10 text-lg font-normal text-gray-500 dark:text-gray-400 lg:text-center lg:text-xl xl:px-60">
+            There are no venues available at this time. Please check back later for updates.
+          </p>
+          <?php else: ?>
+            <div class="space-y-8 lg:grid lg:grid-cols-3 sm:gap-6 xl:gap-10 lg:space-y-0">
+              <?php foreach(displayVenueNames($pdo) as $venue): ?>
+                <div class="max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+                  <a href="#">
+                    <img src="./src/uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['photo']) ?>" class="rounded-t-lg" style="width: 100%; height: 240px" alt="Venue">
+                  </a>
+                  <div class="p-5">
+                    <a href="#">
+                      <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"><?= htmlspecialchars($venue['venue_name']) ?></h5>
+                    </a>
+                    <p class="mb-3 font-normal text-gray-700 dark:text-gray-300">₱<?= htmlspecialchars($venue['price']) ?> per Hour</p>
+                    <p class="mb-3 font-normal text-gray-700 dark:text-gray-400"><?= htmlspecialchars($venue['description']) ?></p>
+                  </div>
+                </div>
+              <?php endforeach; ?>
             </div>
-          </div>
-        <?php endforeach; ?>
-        </div>
+          <?php endif; ?>
       </div>
     </section>
 
@@ -227,22 +232,29 @@ $schedules = fetchScheduleData($pdo);
           <div class="mt-4">
           </div>
         </div>
-        <div class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
-          <div class="-my-4 divide-y divide-gray-200 dark:divide-gray-700">
-            <?php foreach ($schedules as $schedule): ?>
-              <div class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
-                <p class="w-50 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
-                  <?= date('F j h:00 A', strtotime($schedule['event_started'])) . ' - ' . date('F j h:00 A', strtotime($schedule['event_ended'])) ?>
-                </p>
-                <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                  <a href="#" class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline">
-                    <?= $schedule['event_name'] ?>
-                  </a>
-                </h3>
+        <!-- Display Schedules -->
+        <?php if (isScheduleEmpty($pdo) === true): ?>
+          <p class="mb-10 text-lg font-normal text-gray-500 dark:text-gray-400 lg:text-center lg:text-xl xl:px-60">
+            No available schedules at the moment. Book your event now!
+          </p>
+        <?php else: ?>
+          <div class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
+            <?php foreach (fetchScheduleData($pdo) as $schedule): ?>
+              <div class="-my-4 divide-y divide-gray-200 dark:divide-gray-700">
+                <div class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
+                  <p class="w-50 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
+                    <?= date('F j h:00 A', strtotime($schedule['event_started'])) . ' - ' . date('F j h:00 A', strtotime($schedule['event_ended'])) ?>
+                  </p>
+                  <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                    <a href="#" class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline">
+                      <?= $schedule['event_name'] ?>
+                    </a>
+                  </h3>
+                </div>
               </div>
             <?php endforeach; ?>
           </div>
-        </div>
+        <?php endif; ?>
       </div>
     </section>
   </main>
