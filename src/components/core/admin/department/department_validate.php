@@ -116,7 +116,7 @@ function checkIfDataChanged(object $pdo, string $firstname, string $lastname, st
             $current_department['last_name'] === $lastname &&
             $current_department['email'] === $email &&
             $current_department['phone'] === $phone &&
-            $current_department['phone'] === $dept_name
+            $current_department['department_name'] === $dept_name
         ) {
             return 'No changes made to department ID ' . $dept_id . '.';
         }
