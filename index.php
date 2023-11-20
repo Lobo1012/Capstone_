@@ -6,6 +6,7 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
 
 <!doctype html>
 <html lang="en" class="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="author" content="Corton, Lobo, Saludaga">
@@ -150,8 +151,10 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
           </a>
           <a href="#schedule"
             class="text-gray-600 bg-white-100 hover:bg-gray-100 hover:text-blue-600 border border-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-white dark:border-gray-700 font-medium rounded-lg text-base px-6 py-2.5 text-center inline-flex justify-center items-center">
-            <svg class="w-[18px] h-[18px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm3.982 13.982a1 1 0 0 1-1.414 0l-3.274-3.274A1.012 1.012 0 0 1 9 10V6a1 1 0 0 1 2 0v3.586l2.982 2.982a1 1 0 0 1 0 1.414Z"/>
+            <svg class="w-[18px] h-[18px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+              viewBox="0 0 20 20">
+              <path
+                d="M10 0a10 10 0 1 0 10 10A10.011 10.011 0 0 0 10 0Zm3.982 13.982a1 1 0 0 1-1.414 0l-3.274-3.274A1.012 1.012 0 0 1 9 10V6a1 1 0 0 1 2 0v3.586l2.982 2.982a1 1 0 0 1 0 1.414Z" />
             </svg>
             <span class="ml-2">Explore Schedule</span>
           </a>
@@ -200,24 +203,32 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
           <p class="mb-10 text-lg font-normal text-gray-500 dark:text-gray-400 lg:text-center lg:text-xl xl:px-60">
             There are no venues available at this time. Please check back later for updates.
           </p>
-          <?php else: ?>
-            <div class="space-y-8 lg:grid lg:grid-cols-3 sm:gap-6 xl:gap-10 lg:space-y-0">
-              <?php foreach(displayVenueNames($pdo) as $venue): ?>
-                <div class="max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+        <?php else: ?>
+          <div class="space-y-8 lg:grid lg:grid-cols-3 sm:gap-6 xl:gap-10 lg:space-y-0">
+            <?php foreach (displayVenueNames($pdo) as $venue): ?>
+              <div class="max-w-sm bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700">
+                <a href="#">
+                  <img
+                    src="./src/uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['photo']) ?>"
+                    class="rounded-t-lg" style="width: 100%; height: 240px" alt="Venue">
+                </a>
+                <div class="p-5">
                   <a href="#">
-                    <img src="./src/uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['photo']) ?>" class="rounded-t-lg" style="width: 100%; height: 240px" alt="Venue">
+                    <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
+                      <?= htmlspecialchars($venue['venue_name']) ?>
+                    </h5>
                   </a>
-                  <div class="p-5">
-                    <a href="#">
-                      <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"><?= htmlspecialchars($venue['venue_name']) ?></h5>
-                    </a>
-                    <p class="mb-3 font-normal text-gray-700 dark:text-gray-300">₱<?= htmlspecialchars($venue['price']) ?> per Hour</p>
-                    <p class="mb-3 font-normal text-gray-700 dark:text-gray-400"><?= htmlspecialchars($venue['description']) ?></p>
-                  </div>
+                  <p class="mb-3 font-normal text-gray-700 dark:text-gray-300">₱
+                    <?= htmlspecialchars($venue['price']) ?> per Hour
+                  </p>
+                  <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">
+                    <?= htmlspecialchars($venue['description']) ?>
+                  </p>
                 </div>
-              <?php endforeach; ?>
-            </div>
-          <?php endif; ?>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
       </div>
     </section>
 
@@ -254,7 +265,7 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
           <img src="./src/uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>"
             class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
         <?php else: ?>
-            <img src="./src/assets/image/profile.jpg" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
+          <img src="./src/assets/image/profile.jpg" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
         <?php endif; ?>
       </a>
       <p class="my-6 text-gray-500 dark:text-gray-400">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
@@ -292,9 +303,10 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
   <!-- Load jQuery -->
   <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
   <script src="./src/plugins/jquery/jquery.min.js"></script>
-  <!-- Load jQuery Migrate plugin -->  
+  <!-- Load jQuery Migrate plugin -->
   <script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js"></script>
   <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
   <script src="./src/dist/js/page.js"></script>
 </body>
+
 </html>
