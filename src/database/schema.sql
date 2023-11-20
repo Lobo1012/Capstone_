@@ -38,6 +38,8 @@ CREATE TABLE notifications (
   notification_id INT AUTO_INCREMENT PRIMARY KEY,
   customer_id INT NULL,
   department_id INT NULL,
+  approver_id INT NULL,
+  admin_id INT NULL,
   notification_type VARCHAR(50) NOT NULL,
   notification_message TEXT NOT NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
