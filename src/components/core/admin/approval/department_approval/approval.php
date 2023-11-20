@@ -339,3 +339,12 @@ function insertNotification($pdo, $department_id, $notification_type, $notificat
     $stmt->bindParam(':notification_message', $notification_message);
     $stmt->execute();
 }
+
+// Function to insert notification into the database
+function insertApproverNotification($pdo, $notification_type, $notification_message) {
+    $sql = "INSERT INTO approver_notifications (notification_type, notification_message) VALUES (:notification_type, :notification_message)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':notification_type', $notification_type);
+    $stmt->bindParam(':notification_message', $notification_message);
+    $stmt->execute();
+}

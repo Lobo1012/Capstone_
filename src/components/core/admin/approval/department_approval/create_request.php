@@ -47,6 +47,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($success === true) {
+
+            $user = getDepartmentName($pdo, $department_id);
+            // Insert notification into approver the database
+            $notification_type = "department request";
+            $notification_message = "New event reservation request from". ' ' .$user. ".";
+            insertApproverNotification($pdo, $notification_type, $notification_message);
+
             redirectWithMessage('data_success', 'Request Sent!', '../../../../../department/request.php');
         } else {
             redirectWithMessage('data_error', 'Request failed.', '../../../../../department/request.php');

@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../functions/admin_session.php';
 // Fetch Notification handler.
 $admin_id = $_SESSION['admin_id'];
 
-$sql = "SELECT * FROM notifications WHERE admin_id = ?";
+$sql = "SELECT * FROM notifications WHERE admin_id = ? ORDER BY created_at DESC;";
 $stmt = $pdo->prepare($sql);
 $stmt->bindParam(1, $admin_id);
 $stmt->execute();

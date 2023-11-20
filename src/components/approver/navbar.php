@@ -13,10 +13,11 @@
         <!-- Notifications Dropdown Menu -->
         <li class="nav-item dropdown">
             <div class="nav-link" data-toggle="dropdown">
-                <i class="bi bi-bell-fill"></i>
-                <span id="approverNotificationCount" class="badge badge-danger navbar-badge" ></span>
+                <i class="bi bi-bell-fill" id='notification_bell'></i>
+                <span id="approverNotificationisViewedCount" class="badge badge-danger navbar-badge" >0</span>
             </div>
-                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" id="approverNotificationList">
+                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" 
+                style=" max-height: 350px; overflow-x: hidden; verflow-y: scroll;" id="approverNotificationList">
             </div>
         </li>
         <!-- Profile Dropdown Menu -->
