@@ -59,6 +59,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($success === true) {
+
+            $user = getCustomerName($pdo, $customer_id);
+            // Insert notification into approver the database
+            $notification_type = "customer request";
+            $notification_message = "New event reservation request from". ' ' .$user. ".";
+            insertApproverNotification($pdo, $notification_type, $notification_message);
+
             redirectWithMessage('data_success', 'Request sent!', '../../../../../customer/request.php');
         } else {
             redirectWithMessage('data_error', 'Request failed.', '../../../../../customer/request.php');
