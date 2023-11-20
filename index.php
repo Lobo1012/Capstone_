@@ -237,21 +237,8 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
             No available schedules at the moment. Book your event now!
           </p>
         <?php else: ?>
-          <div class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
-            <?php foreach (fetchScheduleData($pdo) as $schedule): ?>
-              <div class="-my-4 divide-y divide-gray-200 dark:divide-gray-700">
-                <div class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
-                  <p class="w-50 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
-                    <?= date('F j h:00 A', strtotime($schedule['event_started'])) . ' - ' . date('F j h:00 A', strtotime($schedule['event_ended'])) ?>
-                  </p>
-                  <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                    <a href="#" class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline">
-                      <?= $schedule['event_name'] ?>
-                    </a>
-                  </h3>
-                </div>
-              </div>
-            <?php endforeach; ?>
+          <div id="scheduleContainer" class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
+            <!-- Schedules will be dynamically added here -->
           </div>
         <?php endif; ?>
       </div>
@@ -302,5 +289,12 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
   <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js" defer></script>
   <!-- Load Pace JS -->
   <script src="https://cdn.jsdelivr.net/npm/pace-js@latest/pace.min.js" defer></script>
+  <!-- Load jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
+  <script src="./src/plugins/jquery/jquery.min.js"></script>
+  <!-- Load jQuery Migrate plugin -->  
+  <script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="./src/dist/js/page.js"></script>
 </body>
 </html>

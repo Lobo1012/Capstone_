@@ -33,6 +33,7 @@
 
 <!-- Load Custom Minified JS -->
 <script src="../dist/js/modal.min.js"></script>
+<script src="../dist/js/notification.js"></script>
 <script src="../dist/js/app.min.js"></script>
 <script src="../dist/js/index.min.js"></script>
 <script src="../dist/js/fileinput.min.js"></script>

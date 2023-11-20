@@ -14,48 +14,9 @@
         <li class="nav-item dropdown">
             <div class="nav-link" data-toggle="dropdown">
                 <i class="bi bi-bell-fill"></i>
-                <span id="notificationCount" class="badge badge-danger navbar-badge" ><?=$dept_notif_count?></span>
-                </div>
-                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" id="notificationList">
-                <?php if (empty($dept_notifications)): ?>
-                    <div class="dropdown-item text-center">
-                        <h3 class="dropdown-item-title">You currently have no notifications.</h3>
-                    </div>
-                <?php else: ?>
-                <?php foreach ($dept_notifications as $notification): ?>
-                    <div class="dropdown-item">
-                        <h3 class="dropdown-item-title"><?= htmlspecialchars(ucfirst($notification['notification_type'])) ?></h3>
-                        <p class="text-sm"><?= htmlspecialchars(ucfirst($notification['notification_message'])) ?></p>
-                        <p class="text-sm text-muted">
-                        <?php
-                            // Set the timezone to Asia/Manila
-                            date_default_timezone_set('Asia/Manila');
-
-                            // Assuming $notification['created_at'] is in a valid datetime format
-                            $notificationTime = new DateTime($notification['created_at']);
-                            $currentTime = new DateTime();
-                            $timeDiff = $currentTime->diff($notificationTime);
-
-                            if ($timeDiff->y > 0 || $timeDiff->m > 0 || $timeDiff->d > 0) {
-                                // Display the full date and year if the notification is more than a day old
-                                echo $notificationTime->format('F j, Y');
-                            } elseif ($timeDiff->h > 0) {
-                                // Display hours ago if it's within the same day
-                                echo $timeDiff->h . ' hour/s ago';
-                            } elseif ($timeDiff->i > 0) {
-                                // Display minutes ago if it's within the same hour
-                                echo $timeDiff->i . ' min/s ago';
-                            } else {
-                                // Display just now if it's within the same minute
-                                echo 'Just now';
-                            }
-                        ?>
-
-                    </p>
-                    </div>
-                <?php endforeach; ?>
-                <?php endif; ?>
-                <div class="dropdown-divider"></div>
+                <span id="deptNotificationCount" class="badge badge-danger navbar-badge" ></span>
+            </div>
+                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" id="deptNotificationList">
             </div>
         </li>
     
