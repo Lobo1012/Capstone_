@@ -102,7 +102,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- book button -->
-                <button class="btn btn-primary btn-sm" form="bookpayment">Pay now</button>
+                <button class="btn btn-primary btn-sm" form="bookpayment">Confirm</button>
             </div>
         </div>
     </div>

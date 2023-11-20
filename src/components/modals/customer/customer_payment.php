@@ -67,7 +67,7 @@
 
             <div class="modal-footer">
                 <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
                 <button class="btn btn-primary btn-sm" form="Paid-booking-form">Paid</button>
             </div>
@@ -97,7 +97,7 @@
 
             <div class="modal-footer">
                 <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
                 <button class="btn btn-danger btn-sm" form="Unpaid-booking-form">Unpaid</button>
             </div>
@@ -111,7 +111,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Cancelledbooking"><b>Cancell Booking</b></h4>
+                <h4 class="modal-title" id="Cancelledbooking"><b>Cancel Booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -127,9 +127,9 @@
 
             <div class="modal-footer">
                 <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="Cancelled-booking-form">Yes</button>
+                <button class="btn btn-danger btn-sm" form="Cancelled-booking-form">Cancel</button>
             </div>
         </div>
     </div>
@@ -156,7 +156,7 @@
 
             <div class="modal-footer">
                 <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
                 <button class="btn btn-danger btn-sm" form="delete-booking-form">Delete</button>
             </div>

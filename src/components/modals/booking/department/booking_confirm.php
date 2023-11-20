@@ -26,9 +26,9 @@
                 
             <div class="modal-footer">
                 <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
-                <button class="btn btn-primary btn-sm" form="confirm-form">Yes</button>
+                <button class="btn btn-primary btn-sm" form="confirm-form">Confirm</button>
             </div>
         </div>
     </div>

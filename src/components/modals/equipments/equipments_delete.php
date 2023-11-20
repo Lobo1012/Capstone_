@@ -15,7 +15,7 @@
             
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Delete button -->
                 <button name="deleteequipment" class="btn btn-danger btn-sm" form="delete-form">Delete</button>
             </div>

@@ -98,7 +98,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- book button -->
-                <button class="btn btn-primary btn-sm" form="book-form">book</button>
+                <button class="btn btn-primary btn-sm" form="book-form">Book</button>
             </div>
         </div>
     </div>

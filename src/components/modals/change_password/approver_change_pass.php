@@ -66,7 +66,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Change password button -->
-                <button class="btn btn-primary btn-sm" form="change-pass-form">Change Password</button>
+                <button class="btn btn-primary btn-sm" form="change-pass-form">Update</button>
             </div>
         </div>
     </div>

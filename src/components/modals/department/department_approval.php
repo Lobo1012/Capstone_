@@ -18,7 +18,7 @@
 
             <div class="modal-footer">
                 <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
                 <button class="btn btn-primary btn-sm" form="approve-request-form">Approve</button>
             </div>
@@ -52,7 +52,7 @@
 
             <div class="modal-footer">
                 <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
                 <button class="btn btn-danger btn-sm" form="reject-request-form">Disapprove</button>
             </div>
