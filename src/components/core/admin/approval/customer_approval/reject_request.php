@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
         $notif_type = "customer request";
-        $notif_message = "A reservation request from".' '. $user . 'has been rejected by'. ' ' . $approver . '.' ;
+        $notif_message = "A reservation request from".' '. $user . ' '. 'has been rejected by'. ' ' . $approver . '.' ;
         insertAdminNotification($pdo, $notif_type, $notif_message);
 
         redirectWithMessage('data_success', 'Customer ID ' . $reject_id . ' request rejected!', '../../../../../approver/customer_requests.php');

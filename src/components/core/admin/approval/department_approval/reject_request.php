@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             insertNotification($pdo, $department_id, $notification_type, $notification_message);
              // Insert admin notification into the database
             $notif_type = "department request";
-            $notif_message = "A reservation request from".' '. $user . 'has been rejected by'. ' ' . $approver . '.' ;
+            $notif_message = "A reservation request from".' '. $user . ' '. 'has been rejected by'. ' ' . $approver . '.' ;
             insertAdminNotification($pdo, $notif_type, $notif_message);
 
             // Redirect back to the request approval page if approving success.;

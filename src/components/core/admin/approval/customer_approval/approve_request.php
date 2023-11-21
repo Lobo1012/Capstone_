@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
         $notif_type = "customer request";
-        $notif_message = "A reservation request from".' '. $user . 'has been approved by'. ' ' . $approver . '.' ;
+        $notif_message = "A reservation request from".' '. $user . ' '. 'has been approved by'. ' ' . $approver . '.' ;
         insertAdminNotification($pdo, $notif_type, $notif_message);
 
         redirectWithMessage('data_success', 'Customer request approved! Approval token has been sent to Customer ID ' . $approve_id . '.', '../../../../../approver/customer_requests.php');
