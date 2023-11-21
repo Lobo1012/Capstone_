@@ -503,6 +503,26 @@ function deleteDepartmentBooking(PDO $pdo, int $delete_id): bool
     }
 }
 
+function getDepartmentType(object $pdo, int $department_id): string {
+    try {
+        $get_query = 'SELECT department_name FROM department_users WHERE department_id = :department_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':department_id', $department_id);
+
+        if ($stmt->execute()) {
+            $department = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($department) {
+                return $department['department_name'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get department name failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Function to insert customer notification into the database
 function insertNotification($pdo, $department_id, $notification_type, $notification_message) {
     $sql = "INSERT INTO notifications (department_id, notification_type, notification_message) VALUES (:department_id, :notification_type, :notification_message)";

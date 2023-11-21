@@ -284,6 +284,26 @@ function getDepartmentName(object $pdo, int $department_id): string {
     }
 }
 
+function getDepartmentType(object $pdo, int $department_id): string {
+    try {
+        $get_query = 'SELECT department_name FROM department_users WHERE department_id = :department_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':department_id', $department_id);
+
+        if ($stmt->execute()) {
+            $department = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($department) {
+                return $department['department_name'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get department name failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Gets the email address of the department with the given ID.
 function getDepartmentEmail(object $pdo, int $department_id): string {
     try {

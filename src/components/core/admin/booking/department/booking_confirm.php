@@ -53,11 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $notification_type = "Your Booking has been scheduled!";
             $notification_message = "Please download and print the Contract PDF in 'My Bookings' page.";
             insertNotification($pdo, $department_id, $notification_type, $notification_message);
-
+            
+            $department = getDepartmentType($pdo, $department_id);
             $user = getDepartmentName($pdo, $department_id);
             // Insert admin notification into the database
             $notif_type = "department booking";
-            $notif_message = $user. ' ' . "confirmed his/her booking.";
+            $notif_message = $user. ' ' . 'from'. ' ' .$department. ' ' . "confirmed his/her booking.";
             insertAdminNotification($pdo, $notif_type, $notif_message);        
 
             redirectWithMessage('data_success', 'Your booking is succesfully scheduled. You can wait until it starts.', '../../../../../department/booking.php');
