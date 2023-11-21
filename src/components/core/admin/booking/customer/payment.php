@@ -37,6 +37,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $notification_type = "You've confirmed your booking.";
             $notification_message = "Please download the payment slip located on the 'My Bookings' page and proceed to the cashier to pay the exact amount.";
             insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+
+            $user = getCustomerName($pdo, $customer_id);
+            // Insert admin notification into the database
+            $notif_type = "customer booking";
+            $notif_message = $user. ' ' . "Selected walk-in payment for his/her booking.";
+            insertAdminNotification($pdo, $notif_type, $notif_message);
             
             redirectWithMessage('data_success', 'Your booking is confirmed. Please download the payment slip and go to the cashier and pay the exact amount.', '../../../../../customer/booking.php');
         }else{

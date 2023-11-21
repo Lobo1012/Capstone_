@@ -21,6 +21,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = adminRegister($pdo, $username, $email, $phone, $password);
 
         if ($success === true) {
+
+            $notif_type = "admin account";
+            $notif_message = "New admin account has been registered.";
+            insertAdminNotification($pdo, $notif_type, $notif_message);
+
             // Redirect to the admin acounts page after successful registration.
             redirectWithMessage('data_success', 'Admin account created successfully!', '../../../../admin/admin-account.php');
         } else {

@@ -241,16 +241,10 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
           <div class="mt-4">
           </div>
         </div>
-        <!-- Display Schedules -->
-        <?php if (isScheduleEmpty($pdo) === true): ?>
-          <p class="mb-10 text-lg font-normal text-gray-500 dark:text-gray-400 lg:text-center lg:text-xl xl:px-60">
-            No available schedules at the moment. Book your event now!
-          </p>
-        <?php else: ?>
+        
           <div id="scheduleContainer" class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
             <!-- Schedules will be dynamically added here -->
           </div>
-        <?php endif; ?>
       </div>
     </section>
   </main>

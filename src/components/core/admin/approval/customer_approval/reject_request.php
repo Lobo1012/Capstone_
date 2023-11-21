@@ -13,6 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $message = $_POST['message'];
     $email = getCustomerEmail($pdo, $customer_id);
     $user = getCustomerName($pdo, $customer_id);
+    $approver = getApproverName($pdo,$approver_id);
 
     $success = rejectCustomerRequest($pdo, $reject_id, $approver_id, $customer_id);
 
@@ -23,6 +24,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $notification_type = "Your Request has been Rejected!";
         $notification_message = "Reason:" . ' ' . $message;
         insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+
+        $notif_type = "customer request";
+        $notif_message = "A reservation request from".' '. $user . 'has been rejected by'. ' ' . $approver . '.' ;
+        insertAdminNotification($pdo, $notif_type, $notif_message);
 
         redirectWithMessage('data_success', 'Customer ID ' . $reject_id . ' request rejected!', '../../../../../approver/customer_requests.php');
     }else{

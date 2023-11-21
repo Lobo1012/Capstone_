@@ -503,12 +503,21 @@ function deleteDepartmentBooking(PDO $pdo, int $delete_id): bool
     }
 }
 
-// Function to insert notification into the database
+// Function to insert customer notification into the database
 function insertNotification($pdo, $department_id, $notification_type, $notification_message) {
     $sql = "INSERT INTO notifications (department_id, notification_type, notification_message) VALUES (:department_id, :notification_type, :notification_message)";
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':department_id', $department_id);
     $stmt->bindParam(':notification_type', $notification_type);
     $stmt->bindParam(':notification_message', $notification_message);
+    $stmt->execute();
+}
+
+// Function to insert admin notification into the database
+function insertAdminNotification($pdo, $notif_type, $notif_message) {
+    $sql = "INSERT INTO admin_notifications (notification_type, notification_message) VALUES (:notif_type, :notif_message)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':notif_type', $notif_type);
+    $stmt->bindParam(':notif_message', $notif_message);
     $stmt->execute();
 }

@@ -400,7 +400,7 @@ function getCustomerApprovalRow(object $pdo, int $id): string {
     }
 }
 
-// Function to insert notification into the database
+// Function to insert customer notification into the database
 function insertNotification($pdo, $customer_id, $notification_type, $notification_message) {
     $sql = "INSERT INTO notifications (customer_id, notification_type, notification_message) VALUES (:customer_id, :notification_type, :notification_message)";
     $stmt = $pdo->prepare($sql);
@@ -410,11 +410,20 @@ function insertNotification($pdo, $customer_id, $notification_type, $notificatio
     $stmt->execute();
 }
 
-// Function to insert notification into the database
+// Function to insert approver notification into the database
 function insertApproverNotification($pdo, $notification_type, $notification_message) {
     $sql = "INSERT INTO approver_notifications (notification_type, notification_message) VALUES (:notification_type, :notification_message)";
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':notification_type', $notification_type);
     $stmt->bindParam(':notification_message', $notification_message);
+    $stmt->execute();
+};
+
+// Function to insert admin notification into the database
+function insertAdminNotification($pdo, $notif_type, $notif_message) {
+    $sql = "INSERT INTO admin_notifications (notification_type, notification_message) VALUES (:notif_type, :notif_message)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':notif_type', $notif_type);
+    $stmt->bindParam(':notif_message', $notif_message);
     $stmt->execute();
 }

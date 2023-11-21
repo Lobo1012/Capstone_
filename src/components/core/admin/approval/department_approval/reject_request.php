@@ -13,6 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $message = $_POST['message'];
     $email = getDepartmentEmail($pdo, $department_id);
     $user = getDepartmentName($pdo, $department_id);
+    $approver = getApproverName($pdo, $approver_id);
 
     try {
         // Attempt to approve a request.
@@ -21,10 +22,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($success === true) {
             include '../../../mail/send_reject-msg.php';
 
-            // Insert notification into the database
+            // Insert customer notification into the database
             $notification_type = "Your Request has been Rejected!";
             $notification_message = "Reason:" . ' ' . $message;
             insertNotification($pdo, $department_id, $notification_type, $notification_message);
+             // Insert admin notification into the database
+            $notif_type = "department request";
+            $notif_message = "A reservation request from".' '. $user . 'has been rejected by'. ' ' . $approver . '.' ;
+            insertAdminNotification($pdo, $notif_type, $notif_message);
 
             // Redirect back to the request approval page if approving success.;
             redirectWithMessage('data_success', 'Department user ID ' . $reject_id . ' request rejected! ', '../../../../../approver/department_requests.php');

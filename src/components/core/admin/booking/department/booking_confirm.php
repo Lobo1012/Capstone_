@@ -54,6 +54,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $notification_message = "Please download and print the Contract PDF in 'My Bookings' page.";
             insertNotification($pdo, $department_id, $notification_type, $notification_message);
 
+            $user = getDepartmentName($pdo, $department_id);
+            // Insert admin notification into the database
+            $notif_type = "department booking";
+            $notif_message = $user. ' ' . "confirmed his/her booking.";
+            insertAdminNotification($pdo, $notif_type, $notif_message);        
+
             redirectWithMessage('data_success', 'Your booking is succesfully scheduled. You can wait until it starts.', '../../../../../department/booking.php');
         } else {
             redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../department/booking.php');

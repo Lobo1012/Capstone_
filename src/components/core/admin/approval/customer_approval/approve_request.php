@@ -13,6 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $approval_token = bin2hex(random_bytes(8));
     $email = getCustomerEmail($pdo, $customer_id);
     $user = getCustomerName($pdo, $customer_id);
+    $approver = getApproverName($pdo,$approver_id);
 
     $success = approveCustomerRequest($pdo, $approve_id, $approver_id, $approval_token);
 
@@ -23,6 +24,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $notification_type = "Your Request has been Approved!";
         $notification_message = "Please check your email for your approval token.";
         insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+
+        $notif_type = "customer request";
+        $notif_message = "A reservation request from".' '. $user . 'has been approved by'. ' ' . $approver . '.' ;
+        insertAdminNotification($pdo, $notif_type, $notif_message);
 
         redirectWithMessage('data_success', 'Customer request approved! Approval token has been sent to Customer ID ' . $approve_id . '.', '../../../../../approver/customer_requests.php');
     } else {

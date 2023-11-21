@@ -7,7 +7,7 @@ require_once __DIR__ . '/../../functions/admin_session.php';
 function getIsViewedCount() {
     global $pdo;
 
-    $query = "SELECT COUNT(*) as count FROM approver_notifications WHERE is_viewed = 0";
+    $query = "SELECT COUNT(*) as count FROM admin_notifications WHERE is_viewed = 0";
 
     try {
         $stmt = $pdo->query($query);
@@ -34,7 +34,7 @@ function updateIsViewed() {
 
     try {
         // Update is_viewed to 1 for all notifications
-        $query = "UPDATE approver_notifications SET is_viewed = 1";
+        $query = "UPDATE admin_notifications SET is_viewed = 1";
         $stmt = $pdo->prepare($query);
         $stmt->execute();
 

@@ -52,7 +52,13 @@ CREATE TABLE approver_notifications (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-
+CREATE TABLE admin_notifications (
+  notification_id INT AUTO_INCREMENT PRIMARY KEY,
+  notification_type VARCHAR(50) NOT NULL,
+  notification_message TEXT NOT NULL,
+  is_viewed TINYINT(1) NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 
 CREATE TABLE IF NOT EXISTS `password_reset_temp` (
   email varchar(250) NOT NULL,

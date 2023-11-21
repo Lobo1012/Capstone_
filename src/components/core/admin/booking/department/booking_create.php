@@ -29,6 +29,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($success === true) {
                     // Delete the approve token column value of the department request
                     deleteApproveToken($pdo, $departmentRequest_id);
+
+                    $user = getDepartmentName($pdo, $department_id);
+                     // Insert admin notification into the database
+                    $notif_type = "department booking";
+                    $notif_message = "New booking has been added from". ' ' .$user. ".";
+                    insertAdminNotification($pdo, $notif_type, $notif_message);
                     // Redirect to the booking page after successful book a schedule.
                     redirectWithMessage('data_success', 'Booking Added Successfully!', "../../../../../department/booking.php");
                 } else {

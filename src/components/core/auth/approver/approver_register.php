@@ -21,6 +21,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $success = approverRegister($pdo, $first_name, $last_name, $email, $phone, $password);
 
+        $notif_type = "approver account";
+        $notif_message = "New approver account has been registered.";
+        insertAdminNotification($pdo, $notif_type, $notif_message);
+
         if ($success === true) {
             redirectWithMessage('data_success', 'Approver account created successfully!', '../../../../admin/approver-account.php');
         } else {

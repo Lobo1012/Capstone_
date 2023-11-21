@@ -197,3 +197,12 @@ function insertTempEmail(
         throw new Exception('Insert_password_reset_temp failed. Error: ' . $e->getMessage());
     }
 }
+
+// Function to insert admin notification into the database
+function insertAdminNotification($pdo, $notif_type, $notif_message) {
+    $sql = "INSERT INTO admin_notifications (notification_type, notification_message) VALUES (:notif_type, :notif_message)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':notif_type', $notif_type);
+    $stmt->bindParam(':notif_message', $notif_message);
+    $stmt->execute();
+}

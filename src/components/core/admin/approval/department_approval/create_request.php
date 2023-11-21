@@ -54,6 +54,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $notification_message = "New event reservation request from". ' ' .$user. ".";
             insertApproverNotification($pdo, $notification_type, $notification_message);
 
+             // Insert admin notification into the database
+            $notif_type = $notification_type;
+            $notif_message = $notification_message;
+            insertAdminNotification($pdo, $notif_type, $notif_message);
+
             redirectWithMessage('data_success', 'Request Sent!', '../../../../../department/request.php');
         } else {
             redirectWithMessage('data_error', 'Request failed.', '../../../../../department/request.php');

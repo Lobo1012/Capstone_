@@ -25,10 +25,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $totalPaymentFee = (int)$customerRequest['totalPaymentFee'];
 
                 $success = createBooking($pdo, $customerRequest_id, $customer_id, $totalPaymentFee);
-            
+                
                 if ($success === true) {
                     // Delete the approve token column value of the customer request
                     deleteApproveToken($pdo, $customerRequest_id);
+                    $user = getCustomerName($pdo, $customer_id);
+                     // Insert admin notification into the database
+                    $notif_type = "customer booking";
+                    $notif_message = "New booking has been added from". ' ' .$user. ".";
+                    insertAdminNotification($pdo, $notif_type, $notif_message);
+                    
                     // Redirect to the booking page after successful book a schedule.
                     redirectWithMessage('data_success', 'New Booking Added Successfully!', "../../../../../customer/booking.php");
                 } else {

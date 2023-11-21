@@ -4,25 +4,26 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/admin_session.php';
 
-// Clear Notification handler.
-if (isset($_POST['adminNotifId'])) {
-    $adminNotifId = $_POST['adminNotifId'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    
+    try {
+        // SQL query to delete all notifications for the admin
+        $sql = "DELETE FROM admin_notifications";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute();
 
-    // Delete all notifications for the specified admin ID
-    $sql = "DELETE FROM notifications WHERE admin_id = ?";
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(1, $adminNotifId);
-    $stmt->execute();
+        // Close the database connection
+        $pdo = null;
 
-    // Check if the deletion was successful
-    if ($stmt->rowCount() > 0) {
+        // Send a success response
         echo json_encode(['success' => true]);
-    } else {
-        echo json_encode(['success' => false]);
+
+    } catch (PDOException $e) {
+        // Handle database errors
+        echo json_encode(['error' => 'Failed to clear notifications.']);
     }
 } else {
-    echo json_encode(['success' => false]);
+    // Send an error response for non-POST requests
+    echo json_encode(['error' => 'Invalid request method.']);
 }
 
-// Close the database connection.
-$pdo = null;

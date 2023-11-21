@@ -25,6 +25,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = customerRegister($pdo, $first_name, $last_name, $email, $phone, $address, $password, $otp);
 
         if ($success === true) {
+
+            $notif_type = "customer account";
+            $notif_message = "New customer account has been registered.";
+            insertAdminNotification($pdo, $notif_type, $notif_message);
+            
             include_once '../../mail/register-otp.php';
             redirectWithMessage('register-success', 'OTP has been Sent to your Email!', '../../../../customer/register-otp.php');
         } else {

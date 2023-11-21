@@ -23,6 +23,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = departmentRegister($pdo, $first_name, $last_name, $email, $phone, $password, $dept_name);
 
         if ($success === true) {
+
+            $notif_type = "department account";
+            $notif_message = "New department account request has been registered.";
+            insertAdminNotification($pdo, $notif_type, $notif_message);
+
             redirectWithMessage('data_success', 'Department account created successfully!', '../../../../admin/department-account.php');
         } else {
             redirectWithMessage('data_error', 'Department account create failed.', '../../../../admin/department-account.php');
