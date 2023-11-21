@@ -22,9 +22,6 @@
     <link rel="stylesheet" href="dist/style/index.min.css">
     <link rel="stylesheet" href="dist/style/loader.min.css">
     <link rel="stylesheet" href="dist/style/check.min.css">
-
-    <!-- Pace Js -->
-    <link rel="stylesheet" href="https://unpkg.com/placeholder-loading/dist/css/placeholder-loading.min.css">
     <link rel="icon" href="assets/image/evsu-2.png" type="image/x-icon">
 </head>
 
@@ -53,9 +50,7 @@
                 <div class="text-center mb-3">
                     <a href="department/index.php" class="btn btn-block btn-default"><i class="bi bi-diagram-3-fill mr-2"></i>Department</a></a href="department/index.php">
                 </div>
-
                 <hr>
-
                 <!-- Link to forgot password -->
                 <h6 class="text-center small">
                     <a href="../index.php">Back</a>

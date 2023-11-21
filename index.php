@@ -16,7 +16,6 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
   <!-- Flowbite -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.css" />
   <!-- Pace Js -->
-  <link rel="stylesheet" href="https://unpkg.com/placeholder-loading/dist/css/placeholder-loading.min.css">
   <link href="src/dist/style/landing.min.css" rel="stylesheet" />
   <link rel="icon" href="src/assets/image/evsu-2.png" type="image/x-icon">
 </head>
@@ -298,15 +297,12 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
   <script src="https://cdn.tailwindcss.com" defer></script>
   <script src="tailwind.config.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js" defer></script>
-  <!-- Load Pace JS -->
   <script src="https://cdn.jsdelivr.net/npm/pace-js@latest/pace.min.js" defer></script>
-  <!-- Load jQuery -->
   <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
   <script src="./src/plugins/jquery/jquery.min.js"></script>
-  <!-- Load jQuery Migrate plugin -->
   <script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js"></script>
   <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-  <script src="./src/dist/js/page.js"></script>
+  <script src="./src/dist/js/page.min.js"></script>
 </body>
 
 </html>

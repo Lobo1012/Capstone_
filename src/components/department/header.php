@@ -21,13 +21,10 @@
     <link rel="stylesheet" href="../dist/style/index.min.css">
     <link rel="stylesheet" href="../dist/style/datatable.min.css">
     <link rel="stylesheet" href="../dist/style/custom_button.min.css">
-    <link rel="stylesheet" href="../dist/style/loader.min.css">
     <link rel="stylesheet" href="../dist/style/icon.min.css">
     <link rel="stylesheet" href="../dist/style/check.min.css">
     <link rel="stylesheet" href="../dist/style/profile.min.css">
 
-    <!-- Pace Js -->
-    <link rel="stylesheet" href="https://unpkg.com/placeholder-loading/dist/css/placeholder-loading.min.css">
     <!-- Overlay Scrollbar -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.13.3/css/OverlayScrollbars.min.css">
     <!-- select2 -->
