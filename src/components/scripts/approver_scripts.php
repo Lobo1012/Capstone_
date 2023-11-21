@@ -39,4 +39,4 @@
 <script src="../dist/js/select.min.js"></script>
 <script src="../dist/js/form.min.js"></script>
 <script src="../dist/js/show_pass.min.js"></script>
-<script src="../dist/js/notifications/approver_notifications.js"></script>
+<script src="../dist/js/notifications/approver_notifications.min.js"></script>
