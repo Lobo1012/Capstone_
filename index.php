@@ -251,12 +251,17 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
               <div class="-my-4 divide-y divide-gray-200 dark:divide-gray-700">
                 <div class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
                   <p class="w-50 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
-                    <?= date('F j h:00 A', strtotime($schedule['event_started'])) . ' - ' . date('F j h:00 A', strtotime($schedule['event_ended'])) ?>
+                    <?= htmlspecialchars(date('F j h:00 A', strtotime($schedule['event_started']))) . ' - ' . htmlspecialchars(date('F j h:00 A', strtotime($schedule['event_ended']))) ?>
                   </p>
                   <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                    <a href="#" class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline">
-                      <?= $schedule['event_name'] ?>
-                    </a>
+                    <p class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white">
+                      <?= htmlspecialchars($schedule['event_name']) ?>
+                    </p>
+                  </h3>
+                  <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                    <p class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white">
+                      <?= htmlspecialchars($schedule['venue_name']) ?>
+                    </p>
                   </h3>
                 </div>
               </div>

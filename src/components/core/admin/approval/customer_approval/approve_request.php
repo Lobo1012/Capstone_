@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // Insert notification into the database
         $notification_type = "Your Request has been Approved!";
-        $notification_message = "Please check your email for your approval token.";
+        $notification_message = "Please check your email for your booking approval token. Then, go to the 'My Bookings' section and click the 'Book' button. Enter your approval token to create a new booking.";
         insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
         $notif_type = "customer request";
