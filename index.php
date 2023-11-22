@@ -24,7 +24,7 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
   <header class="w-full bg-white dark:bg-gray-900">
     <nav class="lg:px-6 py-2.5">
       <div class="px-4 flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
-        <a href="#home" class="flex items-center">
+        <a href="/" class="flex items-center">
           <!-- Logo display -->
           <?php if ($page_photo !== 'N/A'): ?>
             <img src="./src/uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>"
@@ -86,7 +86,7 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
         <div class="hidden justify-between items-center w-full lg:flex lg:w-auto lg:order-1" id="mobile-menu-2">
           <ul class="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
             <li>
-              <a href="#home"
+              <a href="/"
                 class="block py-2 pr-4 pl-3 text-white rounded bg-primary-700 lg:bg-transparent lg:text-primary-700 lg:p-0 dark:text-white"
                 aria-current="page">Home</a>
             </li>
@@ -217,8 +217,8 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
                       <?= htmlspecialchars($venue['venue_name']) ?>
                     </h5>
                   </a>
-                  <p class="mb-3 font-normal text-gray-700 dark:text-gray-300">₱
-                    <?= htmlspecialchars($venue['price']) ?> per Hour
+                  <p class="mb-3 font-normal text-gray-700 dark:text-gray-300">
+                    ₱<?= htmlspecialchars($venue['price']) ?> per Hour
                   </p>
                   <p class="mb-3 font-normal text-gray-700 dark:text-gray-400">
                     <?= htmlspecialchars($venue['description']) ?>
@@ -238,13 +238,31 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
           <h2 class="text-4xl font-extrabold leading-tight tracking-tight text-gray-900 dark:text-white">
             Schedule
           </h2>
-          <div class="mt-4">
-          </div>
+          <div class="mt-4"></div>
         </div>
-        
-          <div id="scheduleContainer" class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
-            <!-- Schedules will be dynamically added here -->
+        <!-- Display Schedules -->
+        <?php if (isScheduleEmpty($pdo) === true): ?>
+          <p class="mb-10 text-lg font-normal text-gray-500 dark:text-gray-400 lg:text-center lg:text-xl xl:px-60">
+            No available schedules at the moment. Book your event now!
+          </p>
+        <?php else: ?>
+          <div class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
+            <?php foreach (fetchScheduleData($pdo) as $schedule): ?>
+              <div class="-my-4 divide-y divide-gray-200 dark:divide-gray-700">
+                <div class="flex flex-col gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center">
+                  <p class="w-50 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0">
+                    <?= date('F j h:00 A', strtotime($schedule['event_started'])) . ' - ' . date('F j h:00 A', strtotime($schedule['event_ended'])) ?>
+                  </p>
+                  <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                    <a href="#" class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline">
+                      <?= $schedule['event_name'] ?>
+                    </a>
+                  </h3>
+                </div>
+              </div>
+            <?php endforeach; ?>
           </div>
+        <?php endif; ?>
       </div>
     </section>
   </main>
@@ -264,7 +282,7 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
       <p class="my-6 text-gray-500 dark:text-gray-400">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
       <ul class="flex flex-wrap justify-center items-center mb-6 text-gray-900 dark:text-white">
         <li>
-          <a href="#home" class="mr-4 hover:underline md:mr-6 ">Home</a>
+          <a href="/" class="mr-4 hover:underline md:mr-6 ">Home</a>
         </li>
         <li>
           <a href="#about" class="mr-4 hover:underline md:mr-6 ">About</a>
@@ -280,8 +298,7 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
         </li>
       </ul>
       <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">
-        Copyright
-        <?= date('Y') ?> <a href="#" class="hover:underline">EVSU Venue Reservation</a>. All rights reserved.
+        Copyright <?= date('Y') ?> <a href="#" class="hover:underline">EVSU Venue Reservation</a>. All rights reserved.
       </span>
     </div>
   </footer>
@@ -296,7 +313,6 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
   <script src="./src/plugins/jquery/jquery.min.js"></script>
   <script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js"></script>
   <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
-  <script src="./src/dist/js/page.min.js"></script>
 </body>
 
 </html>
