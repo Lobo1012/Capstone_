@@ -14,13 +14,14 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EVSU Event Venue Reservation</title>
   <!-- Flowbite -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.css"/>
   <link href="src/dist/style/landing.min.css" rel="stylesheet" />
   <link rel="icon" href="src/assets/image/evsu-2.png" type="image/x-icon">
   <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="tailwind.config.js"></script>
-  <!-- Jquery -->
+  <script src="https://cdn.tailwindcss.com" defer></script>
+  <script src="tailwind.config.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js" defer></script>
+  <!-- JQuery -->
   <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
   <script src="./src/plugins/jquery/jquery.min.js"></script>
   <script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js"></script>
@@ -314,7 +315,7 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
       </span>
     </div>
   </footer>
-  <script src="src/dist/js/mode.min.js"></script>
-  <script src="src/dist/js/toggle_theme.min.js"></script>
+  <!-- Flowbite -->
+  <script src="src/dist/js/toggle_theme.min.js" defer></script>
 </body>
 </html>
