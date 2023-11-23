@@ -42,18 +42,18 @@
                                         <td><p class="small"><?= htmlspecialchars(strval($venue['venue_id'])) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($venue['venue_name']) ?></p></td>
                                         <td><p class="small">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?></p></td>
-
                                         <td>
                                             <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $venue['venue_id'] ?>" title="View Photo"><i class="bi bi-image"></i></button>
                                             <button class="btn btn-primary btn-sm editVenuebtn" data-id="<?= $venue['venue_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
                                             <button class="btn btn-danger btn-sm deleteVenuebtn" data-id="<?= $venue['venue_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-
-                                            <!-- Venue photo modal -->
-                                            <div class="modal fade" id="detailsModal<?= $venue['venue_id'] ?>">
-                                                <div class="modal-dialog modal-dialog-centered">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            <h4 class="modal-title"><b>Venue Photo</b></h4>
+                                        </td>
+                                    </tr>
+                                    <!-- Venue photo modal -->
+                                    <div class="modal fade" id="detailsModal<?= $venue['venue_id'] ?>">
+                                        <div class="modal-dialog modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h4 class="modal-title"><b>Venue Photo</b></h4>
                                                         </div>
 
                                                         <div class="modal-body text-center">
@@ -73,14 +73,12 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
-                            </tbody>
-                        </table>
+                                        <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
-</section>
+        </section>
