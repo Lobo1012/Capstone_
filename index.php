@@ -15,9 +15,16 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
   <title>EVSU Event Venue Reservation</title>
   <!-- Flowbite -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.css" />
-  <!-- Pace Js -->
   <link href="src/dist/style/landing.min.css" rel="stylesheet" />
   <link rel="icon" href="src/assets/image/evsu-2.png" type="image/x-icon">
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="tailwind.config.js"></script>
+  <!-- Jquery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
+  <script src="./src/plugins/jquery/jquery.min.js"></script>
+  <script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 </head>
 
 <body class="antialiased">
@@ -307,17 +314,7 @@ require_once __DIR__ . "/src/components/core/admin/venue/venue.php";
       </span>
     </div>
   </footer>
-  <!-- Flowbite -->
-  <script src="src/dist/js/toggle_theme.min.js" defer></script>
-  <!-- Tailwind -->
-  <script src="https://cdn.tailwindcss.com" defer></script>
-  <script src="tailwind.config.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/pace-js@latest/pace.min.js" defer></script>
-  <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
-  <script src="./src/plugins/jquery/jquery.min.js"></script>
-  <script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js"></script>
-  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="src/dist/js/mode.min.js"></script>
+  <script src="src/dist/js/toggle_theme.min.js"></script>
 </body>
-
 </html>
