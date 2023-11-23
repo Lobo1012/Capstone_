@@ -44,7 +44,7 @@
                                         <td><p class="small"><?= htmlspecialchars($department['email']) ?></p></td>
 
                                         <?php if ($department['status'] === 'pending'): ?>
-                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></p></td>
+                                            <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></p></td>
                                         <?php elseif ($department['status'] === 'rejected'): ?>
                                             <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></p></td>
                                         <?php endif; ?>
