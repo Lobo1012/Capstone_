@@ -37,7 +37,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?= displayEquipmentsTable($pdo) ?>
+                                <p class="small"><?= displayEquipmentsTable($pdo) ?></p>
                             </tbody>
                         </table>
                     </div>

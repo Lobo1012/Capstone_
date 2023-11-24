@@ -38,20 +38,20 @@
                                     <th><h6>Actions</h6></th>
                                 </tr>
                             </thead>
-                            <tbody>
+                                <tbody>
                                     <?php foreach (getDepartmentBookings($pdo) as $booking): ?>
                                         <tr>
-                                            <td class="small"><?= htmlspecialchars($booking['booking_id']) ?></td>
+                                            <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
                                             <?php $booking_id = $booking['booking_id'];?>
                                             <?php $request_id = $booking['deptRequest_id'];?>
                                             <?php $department_id = $booking['department_id'];?>
                                             <?php $status = $booking['status'];?>
 
-                                            <td class="small"><?=$booking['event_name']?></td>
+                                            <td><p class="small"><?=$booking['event_name']?></p></td>
 
-                                            <td class="small"><?=$booking['venue_name']?></td>
-                                            <td class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></td>
-                                            <td class="small"><?=$booking['department_name']?></td>
+                                            <td><p class="small"><?=$booking['venue_name']?></p></td>
+                                            <td><p class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></p></td>
+                                            <td><p class="small"><?=$booking['department_name']?></p></td>
 
                                             <?php if ($status === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
@@ -91,10 +91,10 @@
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>
-                        </table>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>

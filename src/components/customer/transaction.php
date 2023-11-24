@@ -38,15 +38,15 @@
                                 <tbody>
                                     <?php foreach (getCustomerTransactionById($pdo) as $booking): ?>
                                         <tr>
-                                            <td class="small"><?= htmlspecialchars($booking['transaction_date']) ?></td>
+                                            <td><p class="small"><?= htmlspecialchars($booking['transaction_date']) ?></p></td>
                                             <?php $booking_id = $booking['booking_id'];?>
                                             <?php $request_id = $booking['customerRequest_id'];?>
                                             <?php $customer_id = $booking['customer_id'];?>
                                             <?php $status = $booking['status'];?>
 
                                             <?php foreach (getCustomerRequestById( $pdo, $request_id)as $request): ?>
-                                                <td class="small">₱<?= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></td>
-                                                <td class="small">₱<?= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></td>
+                                                <td><p class="small">₱<?= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></p></td>
+                                                <td><p class="small">₱<?= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></p></td>
                                             <?php endforeach; ?>
                                             
                                             <?php if ($booking['paymentStatus'] === 'Partially Paid'): ?>
@@ -66,7 +66,6 @@
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/transaction_receipt.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Receipt PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php endif; ?>
-                                            
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

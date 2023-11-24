@@ -50,13 +50,13 @@
                                             <?php $customer_id = $booking['customer_id'];?>
 
                                             <?php foreach (getCustomerRequestById( $pdo, $request_id)as $request): ?>
-                                                <td class="small"><?= htmlspecialchars($request['venue_name']) ?></td>
+                                                <td><p class="small"><?= htmlspecialchars($request['venue_name']) ?></p></td>
                                                 <!-- <td class="small"><?//= htmlspecialchars($request['event_duration']) ?> hour's</td> -->
-                                                <td class="small">₱<?= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></td>
-                                                <td class="small">₱<?= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></td>
+                                                <td><p class="small">₱<?= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></p></td>
+                                                <td><p class="small">₱<?= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></p></td>
                                             <?php endforeach; ?>
                                             
-                                            <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
+                                                <td><p class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></p></td>
                                             <?php if ($status  === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($status )) ?></span></p></td>
                                             <?php elseif ($status  === 'scheduled'): ?>

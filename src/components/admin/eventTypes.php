@@ -36,7 +36,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?= displayEventTypesTable($pdo) ?>
+                                <p class="small"><?= displayEventTypesTable($pdo) ?></p>
                             </tbody>
                         </table>
                     </div>

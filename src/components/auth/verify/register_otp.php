@@ -4,23 +4,24 @@
         <div class="card-body p-5 text-center">
             <h4 class="text-gray-900 mt-4">Register</h4>
             <p class="small">Enter the OTP sent to your email to register.</p>
-
             <form action="../components/core/auth/customer/verify_otp.php" method="post" autocomplete="off">
                 <div class="otp mb-4">
-                    <input type="number" name="otp-1" />
-                    <input type="number" name="otp-2" disabled />
-                    <input type="number" name="otp-3" disabled />
-                    <input type="number" name="otp-4" disabled />
-                    <input type="number" name="otp-5" disabled />
-                    <input type="number" name="otp-6" disabled />
+                    <input type="number" class="form-control" name="otp-1" />
+                    <input type="number" class="form-control" name="otp-2" disabled />
+                    <input type="number" class="form-control" name="otp-3" disabled />
+                    <input type="number" class="form-control" name="otp-4" disabled />
+                    <input type="number" class="form-control" name="otp-5" disabled />
+                    <input type="number" class="form-control" name="otp-6" disabled />
                 </div>
-
-                <button class="btn btn-block btn-primary">Verify</button>
+                <!-- Login button -->
+                <div class="text-center mt-2 mb-2">
+                    <button class="btn btn-block btn-primary">Verify</button>
+                </div>
             </form>
 
-            <h6 class="resend text-muted mt-4">
+            <p class="text-muted small mt-4">
                 Didn't receive code? <a href="../resend-register-otp.php">Request again</a>
-            </h6>
+            </p>
         </div>
     </div>
 </div>

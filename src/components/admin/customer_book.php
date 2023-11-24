@@ -41,16 +41,16 @@
                                 <tbody>
                                     <?php foreach (getCustomerBookings($pdo) as $booking): ?>
                                         <tr>
-                                            <td class="small"><?= htmlspecialchars($booking['booking_id']) ?></td>
+                                            <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
                                             <?php $booking_id = $booking['booking_id'];?>
                                             <?php $customer_id = $booking['customer_id'];?>
                                             <?php $request_id = $booking['customerRequest_id'];?>
                                             <?php $status = $booking['status'];?>
 
-                                            <td class="small"><?=$booking['event_name']?></td>
+                                            <td><p class="small"><?=$booking['event_name']?></td>
 
-                                            <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
-                                            <td class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></td>
+                                            <td><p class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></p></td>
+                                            <td><p class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></p></td>
 
                                             <?php if ($status === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
@@ -95,14 +95,13 @@
                                                     <button class="btn btn-default btn-sm showCancelCustomerBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-lg" title="Cancel Booking"></i></button>
                                                 <?php endif; ?>
                                             </td>
-
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>
-                        </table>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
