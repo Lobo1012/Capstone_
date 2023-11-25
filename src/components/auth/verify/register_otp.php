@@ -19,7 +19,7 @@
                 </div>
             </form>
             <p class="text-muted text-center small mt-4">
-                Didn't receive code? <a href="../components/core/auth/customer/customer_register.php">Request again</a>
+                Didn't receive code? <a href="#">Request again</a>
             </p>
         </div>
     </div>
