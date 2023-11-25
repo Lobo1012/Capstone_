@@ -80,7 +80,7 @@
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['last_name']) ?></dd>
                                                             <dt class="col-sm-3">Email: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['email']) ?></dd>
-                                                            <dt class="col-sm-3">Contact Number: </dt>
+                                                            <dt class="col-sm-3">Contact No: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['phone']) ?></dd>
                                                             <dt class="col-sm-3">Address: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['address']) ?></dd>

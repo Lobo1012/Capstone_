@@ -14,31 +14,31 @@
                     <!-- First name -->
                     <div class="form-group">
                         <label class="h6" for="fname">First Name </label>
-                        <input type="text" name="fname" id="fname" class="form-control" placeholder="Enter First Name">
+                        <input type="text" name="fname" id="fname" class="form-control">
                     </div>
 
                     <!-- Last name -->
                     <div class="form-group">
                         <label class="h6" for="lname">Last Name</label>
-                        <input type="text" name="lname" id="lname" class="form-control" placeholder="Enter Last Name">
+                        <input type="text" name="lname" id="lname" class="form-control">
                     </div>
 
                     <!-- Email -->
                     <div class="form-group">
                         <label class="h6" for="_email_">Email</label>
-                        <input type="text" name="email" id="_email_" class="form-control" placeholder="Enter Email">
+                        <input type="text" name="email" id="_email_" class="form-control">
                     </div>
 
                     <!-- Phone Number -->
                     <div class="form-group">
                         <label class="h6" for="_phone_">Contact Number</label>
-                        <input type="number" name="contact" id="_phone_" class="form-control" placeholder="Enter Phone Number">
+                        <input type="number" name="contact" id="_phone_" class="form-control">
                     </div>
 
                     <!-- Department Name -->
                     <div class="form-group">
                         <label class="h6" for="_dept_name_">Department Name</label>
-                        <input type="text" name="dept_name" id="_dept_name_" class="form-control" placeholder="Enter Department Name">
+                        <input type="text" name="dept_name" id="_dept_name_" class="form-control">
                     </div>
                 </form>
             </div>

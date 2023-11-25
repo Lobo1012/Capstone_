@@ -14,31 +14,31 @@
                     <!-- First name input -->
                     <div class="form-group">
                         <label class="h6" for="fname">First Name</label>
-                        <input type="text" name="fname" id="fname" class="form-control" placeholder="Enter First Name">
+                        <input type="text" name="fname" id="fname" class="form-control">
                     </div>
 
                     <!-- Last name input -->
                     <div class="form-group">
                         <label class="h6" for="lname">Last Name</label>
-                        <input type="text" name="lname" id="lname" class="form-control" placeholder="Enter Last Name">
+                        <input type="text" name="lname" id="lname" class="form-control">
                     </div>
 
                     <!-- Email input -->
                     <div class="form-group">
                         <label class="h6" for="email">Email</label>
-                        <input type="text" name="email" id="email" class="form-control" placeholder="Enter Email">
+                        <input type="text" name="email" id="email" class="form-control">
                     </div>
 
                     <!-- Phone number input -->
                     <div class="form-group">
                         <label for="phone">Contact Number</label>
-                        <input type="text" name="contact" id="phone" class="form-control" placeholder="Enter Phone Number">
+                        <input type="text" name="contact" id="phone" class="form-control">
                     </div>
 
                     <!-- Address input -->
                     <div class="form-group">
                         <label class="h6" for="address">Address</label>
-                        <input type="text" name="address" id="address" class="form-control" placeholder="Enter Address">
+                        <input type="text" name="address" id="address" class="form-control">
                     </div>
                 </form>
             </div>

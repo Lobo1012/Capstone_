@@ -81,7 +81,7 @@
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['last_name']) ?></dd>
                                                             <dt class="col-sm-3">Email: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['email']) ?></dd>
-                                                            <dt class="col-sm-3">Contact Number: </dt>
+                                                            <dt class="col-sm-3">Contact No: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['phone']) ?></dd>
                                                             <dt class="col-sm-3">Department: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['department_name']) ?></dd>

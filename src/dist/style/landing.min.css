@@ -1,1 +1,1 @@
-html{scroll-behavior:smooth}::selection{background:#dbeafe;color:#0f172a}
+@import url(https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap);html{scroll-behavior:smooth}body{font-family:Roboto,sans-serif}::selection{background:#dbeafe;color:#0f172a}

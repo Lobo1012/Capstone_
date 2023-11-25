@@ -59,7 +59,7 @@
 
                                     <!-- Approver account modal -->
                                     <div class="modal fade" id="detailsModal<?= $approver['approver_id'] ?>">
-                                        <div class="modal-dialog">
+                                        <div class="modal-dialog modal-lg">
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title"><b>Approver Account Details</b></h4>
@@ -81,7 +81,7 @@
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['last_name']) ?></dd>
                                                             <dt class="col-sm-3">Email: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['email']) ?></dd>
-                                                            <dt class="col-sm-3">Contact Number: </dt>
+                                                            <dt class="col-sm-3">Contact No: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['phone']) ?></dd>
                                                             <dt class="col-sm-3">Role: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($approver['role']) ?></dd>
