@@ -14,7 +14,6 @@
 
     <!-- Minified Css -->
     <link rel="stylesheet" href="../dist/style/index.min.css">
-    <link rel="stylesheet" href="../dist/style/loader.min.css">
     <link rel="stylesheet" href="../dist/style/check.min.css">
     <link rel="stylesheet" href="../dist/style/otp.min.css">
 
@@ -27,4 +26,4 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.13.3/css/OverlayScrollbars.min.css">
     <link rel="icon" href="../assets/image/evsu-2.png" type="image/x-icon">
 </head>
-    <body class="hold-transition login-page">
+    <body class="hold-transition login-page antialiased">

@@ -1,9 +1,9 @@
 <!-- Register OTP content -->
 <div class="register-otp">
     <div class="card shadow rounded-lg">
-        <div class="card-body p-5 text-center">
-            <h4 class="text-gray-900 mt-4">Register</h4>
-            <p class="small">Enter the OTP sent to your email to register.</p>
+        <div class="card-body rounded-lg">
+            <h4 class="text-gray-900 text-center mt-4">Register</h4>
+            <p class="small text-center">Enter the OTP sent to your email to register.</p>
             <form action="../components/core/auth/customer/verify_otp.php" method="post" autocomplete="off">
                 <div class="otp mb-4">
                     <input type="number" class="form-control" name="otp-1" />
@@ -18,9 +18,8 @@
                     <button class="btn btn-block btn-primary">Verify</button>
                 </div>
             </form>
-
-            <p class="text-muted small mt-4">
-                Didn't receive code? <a href="../resend-register-otp.php">Request again</a>
+            <p class="text-muted text-center small mt-4">
+                Didn't receive code? <a href="../components/core/auth/customer/customer_register.php">Request again</a>
             </p>
         </div>
     </div>

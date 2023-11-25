@@ -4,7 +4,7 @@
             <h3 class="text-gray-900 mt-4">Reset Your Password</h3>
         </div>
 
-        <div class="card-body">
+        <div class="card-body rounded-lg">
 
             <form action="../components/core/admin/change_password/admin_reset_pass.php" class="form-horizontal"
                 id="reset-password-form" method="POST" autocomplete="off">
