@@ -1,5 +1,5 @@
 <header class="w-full bg-white dark:bg-gray-900" id="navbar">
-    <nav class="lg:px-6 py-2.5">
+    <nav class="nav load-hidden lg:px-6 py-2.5" id="nav">
         <div class="px-4 flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
             <a href="/" class="flex items-center">
                 <!-- Logo display -->

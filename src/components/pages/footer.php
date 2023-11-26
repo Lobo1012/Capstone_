@@ -1,5 +1,5 @@
 <footer class="p-4 bg-white md:p-8 lg:p-10 dark:bg-gray-800" id="footer">
-    <div class="mx-auto max-w-screen-xl text-center">
+    <div class="nav mx-auto max-w-screen-xl text-center" id="nav">
         <a href="#" class="flex justify-center items-center text-2xl font-semibold text-gray-900 dark:text-white">
             <!-- Logo display -->
             <?php if ($page_photo !== 'N/A'): ?>

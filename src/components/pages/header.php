@@ -9,6 +9,7 @@
     <title><?= $title ?></title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.css" />
     <link href="src/dist/style/landing.min.css" rel="stylesheet" />
+    <link href="src/dist/style/scroll.min.css" rel="stylesheet" />
     <link rel="icon" href="src/assets/image/evsu-2.png" type="image/x-icon">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -24,7 +25,7 @@
         }
     </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js"></script>
-
+    <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
 </head>
 <body class="antialiased">
 </body>
