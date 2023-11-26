@@ -25,6 +25,7 @@ function createCustomerRequest(
     int $equipmentTotalPrice,
     int $totalPayment
 ): bool {
+    date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
     $customer_request_time = $date_time->format('Y-m-d H:i:s');
 
@@ -45,7 +46,8 @@ function createCustomerRequest(
                 venueTotal_fee,
                 equipments,
                 totalEquipmentFee,
-                totalPaymentFee
+                totalPaymentFee,
+                time_requested
             )
             VALUES (
                 :customer_id,
@@ -60,7 +62,8 @@ function createCustomerRequest(
                 :venueRentalFee,
                 :equipments,
                 :totalEquipmentFee,
-                :totalPaymentFee
+                :totalPaymentFee,
+                :customer_request_time
             );
         SQL;
 
@@ -84,6 +87,7 @@ function createCustomerRequest(
         $insert_stmt->bindParam(':equipments', $serializedEquipments, PDO::PARAM_STR);
         $insert_stmt->bindParam(':totalEquipmentFee', $equipmentTotalPrice, PDO::PARAM_INT);
         $insert_stmt->bindParam(':totalPaymentFee', $totalPayment, PDO::PARAM_INT);
+        $insert_stmt->bindParam(':customer_request_time', $customer_request_time, PDO::PARAM_STR);
         $insert_success = $insert_stmt->execute();
 
         $update_stmt = $pdo->prepare($update_query);

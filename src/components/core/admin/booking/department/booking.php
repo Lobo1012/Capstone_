@@ -476,32 +476,28 @@ function cancelledDepartmentBooking(PDO $pdo, int $cancelled_id): bool
 function deleteDepartmentBooking(PDO $pdo, int $delete_id): bool
 {
     try {
-        $deleteBookingsQuery = "DELETE FROM bookings WHERE booking_id = :delete_id";
-        $deleteSchedulesQuery = "DELETE FROM schedule WHERE booking_id = :delete_id";
-
         $pdo->beginTransaction();
 
-        $deleteBookingsStatement = $pdo->prepare($deleteBookingsQuery);
-        $deleteBookingsStatement->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
-
+        // Delete all schedules related to the booking
+        $deleteSchedulesQuery = "DELETE FROM schedule WHERE booking_id = :delete_id";
         $deleteSchedulesStatement = $pdo->prepare($deleteSchedulesQuery);
         $deleteSchedulesStatement->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+        $deleteSchedulesStatement->execute();
 
-        $deleteBookingsSuccess = $deleteBookingsStatement->execute();
-        $deleteSchedulesSuccess = $deleteSchedulesStatement->execute();
+        // Delete the booking itself
+        $deleteBookingsQuery = "DELETE FROM bookings WHERE booking_id = :delete_id";
+        $deleteBookingsStatement = $pdo->prepare($deleteBookingsQuery);
+        $deleteBookingsStatement->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+        $deleteBookingsStatement->execute();
 
-        if ($deleteBookingsSuccess && $deleteSchedulesSuccess) {
-            $pdo->commit();
-            return true;
-        } else {
-            $pdo->rollBack();
-            return false;
-        }
+        $pdo->commit();
+        return true;
     } catch (Exception $e) {
         $pdo->rollBack();
         throw new Exception('Delete Department booking failed. Error: ' . $e->getMessage());
     }
 }
+
 
 function getDepartmentType(object $pdo, int $department_id): string {
     try {

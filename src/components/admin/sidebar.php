@@ -103,6 +103,12 @@
             <p class="ml-2 h6">Customers</p>
           </a>
         </li>
+        <li class="nav-item">
+          <a href="../admin/customer_payments.php" class="nav-link">
+            <i class="nav-icon bi bi-wallet-fill"></i>
+            <p class="ml-2 h6">Customer Payments</p>
+          </a>
+        </li>
         <li class="nav-header">
           <p class="h6">Schedule</p>
         </li>

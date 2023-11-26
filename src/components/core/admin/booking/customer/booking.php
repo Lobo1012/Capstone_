@@ -528,21 +528,51 @@ function cancelledCustomerBooking(PDO $pdo, int $cancelled_id): bool
 function deleteCustomerBooking(PDO $pdo, int $delete_id): bool
 {
     try {
-        $deleteBookingsQuery = "DELETE FROM bookings WHERE booking_id = :delete_id";
+        $pdo->beginTransaction();
+
+        // Delete all schedules related to the booking
         $deleteSchedulesQuery = "DELETE FROM schedule WHERE booking_id = :delete_id";
+        $deleteSchedulesStatement = $pdo->prepare($deleteSchedulesQuery);
+        $deleteSchedulesStatement->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+        $deleteSchedulesStatement->execute();
+
+        // Delete the booking itself
+        $deleteBookingsQuery = "DELETE FROM bookings WHERE booking_id = :delete_id";
+        $deleteBookingsStatement = $pdo->prepare($deleteBookingsQuery);
+        $deleteBookingsStatement->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+        $deleteBookingsStatement->execute();
+
+        $pdo->commit();
+        return true;
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Delete customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function scheduleCustomerBooking(PDO $pdo, int $schedule_id): bool
+{
+    
+    $new_status = 'scheduled';
+
+    try {
+        $updateBookingsQuery = "UPDATE bookings SET  status = :booking_status WHERE booking_id = :schedule_id";
+        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :schedule_id";
 
         $pdo->beginTransaction();
 
-        $deleteBookingsStatement = $pdo->prepare($deleteBookingsQuery);
-        $deleteBookingsStatement->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
+        $updateBookingsStatement->bindParam(':schedule_id', $schedule_id, PDO::PARAM_INT);
+        $updateBookingsStatement->bindParam(':booking_status', $new_status, PDO::PARAM_STR);
 
-        $deleteSchedulesStatement = $pdo->prepare($deleteSchedulesQuery);
-        $deleteSchedulesStatement->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+        $updateSchedulesStatement = $pdo->prepare($updateSchedulesQuery);
+        $updateSchedulesStatement->bindParam(':schedule_id', $schedule_id, PDO::PARAM_INT);
+        $updateSchedulesStatement->bindParam(':schedule_status', $new_status, PDO::PARAM_STR);
 
-        $deleteBookingsSuccess = $deleteBookingsStatement->execute();
-        $deleteSchedulesSuccess = $deleteSchedulesStatement->execute();
+        $updateBookingsSuccess = $updateBookingsStatement->execute();
+        $updateSchedulesSuccess = $updateSchedulesStatement->execute();
 
-        if ($deleteBookingsSuccess && $deleteSchedulesSuccess) {
+        if ($updateBookingsSuccess && $updateSchedulesSuccess) {
             $pdo->commit();
             return true;
         } else {
@@ -551,9 +581,44 @@ function deleteCustomerBooking(PDO $pdo, int $delete_id): bool
         }
     } catch (Exception $e) {
         $pdo->rollBack();
-        throw new Exception('Delete customer booking failed. Error: ' . $e->getMessage());
+        throw new Exception('Mark as "Scheduled" Customer booking failed. Error: ' . $e->getMessage());
     }
 }
+
+function unscheduleCustomerBooking(PDO $pdo, int $unschedule_id): bool
+{
+    $new_status = 'unscheduled';
+
+    try {
+        $updateBookingsQuery = "UPDATE bookings SET status = :booking_status WHERE booking_id = :unschedule_id";
+        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :unschedule_id";
+
+        $pdo->beginTransaction();
+
+        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
+        $updateBookingsStatement->bindParam(':unschedule_id', $unschedule_id, PDO::PARAM_INT);
+        $updateBookingsStatement->bindParam(':booking_status', $new_status, PDO::PARAM_STR);
+
+        $updateSchedulesStatement = $pdo->prepare($updateSchedulesQuery);
+        $updateSchedulesStatement->bindParam(':unschedule_id', $unschedule_id, PDO::PARAM_INT);
+        $updateSchedulesStatement->bindParam(':schedule_status', $new_status, PDO::PARAM_STR);
+
+        $updateBookingsSuccess = $updateBookingsStatement->execute();
+        $updateSchedulesSuccess = $updateSchedulesStatement->execute();
+
+        if ($updateBookingsSuccess && $updateSchedulesSuccess) {
+            $pdo->commit();
+            return true;
+        } else {
+            $pdo->rollBack();
+            return false;
+        }
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Mark as "unscheduled" Customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
 
 // Function to insert customer notification into the database
 function insertNotification($pdo, $customer_id, $notification_type, $notification_message) {

@@ -101,7 +101,26 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
 
     $eventStart = date("F j, g:i A", strtotime($row['event_started']));
     $eventEnd = date("F j, g:i A", strtotime($row['event_ended']));
-    
+
+    $eventDuration = $row['event_duration'];
+
+    if ($eventDuration == 24) {
+        $durationDisplay = "1 day";
+    } else if ($eventDuration > 24) {
+        $durationInDays = floor($eventDuration / 24);
+        $remainingHours = $eventDuration % 24;
+
+        if ($remainingHours == 0) {
+            $durationDisplay = $durationInDays . " days";
+        } else {
+            $durationDisplay = $durationInDays . " days, " . $remainingHours . " hours";
+        }
+    } else if ($eventDuration == 1) {
+        $durationDisplay = "1 hour";
+    } else {
+        $durationDisplay = $eventDuration . " hours";
+    }
+
     $pdf->Cell(35, 10, '', 0, 0);
     $pdf->Cell(155, 10, '', 0, 1);
     // Content
@@ -117,6 +136,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     <p style=\"line-height: 0.5;\">Schedule Date:</p>
     <p style=\"line-height: 0.5; text-indent: 50px;\">From: <span  style=\"text-decoration: underline;\">{$eventStart}</span></p>
     <p style=\"line-height: 0.5; text-indent: 66px;\">To: <span  style=\"text-decoration: underline;\">{$eventEnd}</span></p>
+    <p style=\"line-height: 0.5; text-indent: 50px;\">Event Duration: <span  style=\"text-decoration: underline;\">{$durationDisplay}</span></p>
 
     <p style=\"line-height: 0.5;\"><STRONG>WITH RENTAL</STRONG></p>
     <p style=\"line-height: 0.5; text-indent: 50px;\">Amount: <span  style=\"text-decoration: underline;\">PHP{$amount}</span></p>
@@ -157,7 +177,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     // ---------------------------------------------------------
 
     //Close and output PDF document
-    $pdf->Output('permit&contract.pdf', 'D');
+    $pdf->Output('permit&contract.pdf', 'I');
 
     //============================================================+
     // END OF FILE

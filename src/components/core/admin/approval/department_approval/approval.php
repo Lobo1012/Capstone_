@@ -21,6 +21,7 @@ function createDepartmentRequest(
     string $event_ended,
     string $serializedEquipments
 ): bool {
+    date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
     $department_request_time = $date_time->format('Y-m-d H:i:s');
 
@@ -37,7 +38,8 @@ function createDepartmentRequest(
                 venue_name,
                 event_started,
                 event_ended,
-                equipments
+                equipments,
+                time_requested
             )
             VALUES (
                 :department_id,
@@ -48,7 +50,8 @@ function createDepartmentRequest(
                 :venue_name,
                 :event_started,
                 :event_ended,
-                :equipments
+                :equipments,
+                :time_requested
             );
         SQL;
 
@@ -68,6 +71,7 @@ function createDepartmentRequest(
         $insert_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
         $insert_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
         $insert_stmt->bindParam(':equipments', $serializedEquipments, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':time_requested', $department_request_time, PDO::PARAM_STR);
         $insert_success = $insert_stmt->execute();
 
         $update_stmt = $pdo->prepare($update_query);

@@ -9,16 +9,20 @@
             <!-- Details -->
             <div class="modal-body">
                 <dl class="row h6">
-                    <dt class="col-sm-3">Reference ID: </dt>
+                    <dt class="col-sm-3">Booking ID: </dt>
                     <dd id="display_referenceID" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Transaction Date: </dt>
-                    <dd id="display_transactionDate" class="col-sm-9 font-weight-normal"></dd>
+                    <!-- <dt class="col-sm-3">Transaction Date: </dt>
+                    <dd id="display_transactionDate" class="col-sm-9 font-weight-normal"></dd> -->
                     <dt class="col-sm-3">Customer Name: </dt>
                     <dd id="display_customerName" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Event Name: </dt>
                     <dd id="display_eventName" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue: </dt>
                     <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Event Start: </dt>
+                    <dd id="display_event_started" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Event End: </dt>
+                    <dd id="display_event_ended" class="col-sm-9 font-weight-normal"></dd>
                     <!--Event Duration -->
                     <dt class="col-sm-3">Event Duration (Hr/s): </dt>
                     <dd id="display_venueDuration" class="col-sm-9 font-weight-normal"></dd>
@@ -149,6 +153,7 @@
                     id="delete-booking-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="delete_id" class="id" >
+                    <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
                 <h5 class="bold description">Do you want to Delete this booking?</h5>
@@ -159,6 +164,66 @@
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
                 <button class="btn btn-danger btn-sm" form="delete-booking-form">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scheduled customer booking-->
+<div class="modal fade" id="customerSchedModal" tabindex="-1" role="dialog" aria-labelledby="Scheduledbooking"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="Scheduledbooking"><b>Schedule Booking</b></h4>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/booking/customer/schedule_booking.php"
+                    id="Scheduled-booking-form" method="POST">
+                    <!-- Hidden Id -->
+                    <input type="hidden" name="schedule_id" class="id" >
+                    <input type="hidden" name="customer_id" class="booker_id">
+                </form>
+
+                <h5 class="bold description">Do you want to mark as 'Scheduled' this booking?</h5>
+            </div>
+
+            <div class="modal-footer">
+                <!-- No button -->
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <!-- Yes Button -->
+                <button class="btn btn-primary btn-sm" form="Scheduled-booking-form">Schedule</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Unschedule customer booking-->
+<div class="modal fade" id="customerUnSchedModal" tabindex="-1" role="dialog" aria-labelledby="Unschedulebooking"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="Unschedulebooking"><b>Unschedule Booking</b></h4>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/booking/customer/unschedule_booking.php"
+                    id="Unschedule-booking-form" method="POST">
+                    <!-- Hidden Id -->
+                    <input type="hidden" name="unschedule_id" class="id" >
+                    <input type="hidden" name="customer_id" class="booker_id">
+                </form>
+
+                <h5 class="bold description">Do you want to mark as 'Unschedule' this booking?</h5>
+            </div>
+
+            <div class="modal-footer">
+                <!-- No button -->
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <!-- Yes Button -->
+                <button class="btn btn-danger btn-sm" form="Unschedule-booking-form">Unschedule</button>
             </div>
         </div>
     </div>

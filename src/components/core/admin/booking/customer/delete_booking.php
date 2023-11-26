@@ -8,10 +8,17 @@ require_once __DIR__ . '/booking.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $delete_id = (int)$_POST['delete_id'];
+    $customer_id = (int)$_POST['customer_id'];
+    $email = getCustomerEmail($pdo, $customer_id);
+    $user = getCustomerName($pdo, $customer_id);
 
     $success = deleteCustomerBooking($pdo, $delete_id);
 
     if ($success === true) {
+
+        $notification_type = "Your Booking has been deleted";
+        $notification_message = "We apologize for any inconvenience this may cause. If you have any questions or concerns, please don't hesitate to contact us.";
+        insertNotification($pdo, $customer_id, $notification_type, $notification_message);
         // include '../../../mail/send_receipt.php';
         redirectWithMessage('data_success', 'Customer Booking has been deleted successfully.', '../../../../../admin/customer_book.php');
     } else {

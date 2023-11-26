@@ -43,26 +43,27 @@
                                             <?php $request_id = $booking['customerRequest_id'];?>
                                             <?php $customer_id = $booking['customer_id'];?>
                                             <?php $status = $booking['status'];?>
+                                            <?php $paymentStatus = $booking['paymentStatus'];?>
 
                                             <?php foreach (getCustomerRequestById( $pdo, $request_id)as $request): ?>
                                                 <td><p class="small">₱<?= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></p></td>
                                                 <td><p class="small">₱<?= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></p></td>
                                             <?php endforeach; ?>
                                             
-                                            <?php if ($booking['paymentStatus'] === 'Partially Paid'): ?>
-                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($booking['paymentStatus'])) ?></span></p></td>
-                                            <?php elseif ($booking['paymentStatus'] === 'Paid'): ?>
-                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($booking['paymentStatus'])) ?></span></p></td>
-                                            <?php elseif ($booking['paymentStatus'] === 'Unpaid'): ?>
-                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($booking['paymentStatus'])) ?></span></p></td>
+                                            <?php if ($paymentStatus === 'Partially Paid'): ?>
+                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                            <?php elseif ($paymentStatus === 'Paid'): ?>
+                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                            <?php elseif ($paymentStatus === 'Unpaid'): ?>
+                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php endif; ?>
                                             
                                             <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
                                             <td>
-                                                <?php if ($status === 'unscheduled'): ?>
+                                                <?php if ($paymentStatus === 'Unpaid'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/payment_slip.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Payment Slip PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
-                                                <?php elseif ($status === 'scheduled'): ?>
+                                                <?php elseif ($paymentStatus === 'Paid'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/transaction_receipt.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Receipt PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php endif; ?>

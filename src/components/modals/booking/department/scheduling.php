@@ -17,6 +17,10 @@
                     <dd id="display_Dept" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Event Name: </dt>
                     <dd id="display_eventName" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Event Start: </dt>
+                    <dd id="display_eventStart" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Event End: </dt>
+                    <dd id="display_eventEnd" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue: </dt>
                     <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Equipments </dt>
@@ -138,6 +142,7 @@
                     id="delete-booking-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="delete_id" class="id" >
+                    <input type="hidden" name="department_id" class="booker_id">
                 </form>
 
                 <h5 class="bold description">Do you want to Delete this booking?</h5>

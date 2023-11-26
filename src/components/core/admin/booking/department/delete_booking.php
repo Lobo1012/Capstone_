@@ -13,9 +13,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($success === true) {
         // include '../../../mail/send_receipt.php';
-        redirectWithMessage('data_success', 'Department Booking has been deleted successfully.', '../../../../../admin/epartment_book.php');
+        redirectWithMessage('data_success', 'Department Booking has been deleted successfully.', '../../../../../admin/department_book.php');
     } else {
-        redirectWithMessage('data_error', 'Delete Department Booking error.', '../../../../../admin/epartment_book.php');
+        redirectWithMessage('data_error', 'Delete Department Booking error.', '../../../../../admin/department_book.php');
     }
 }
 
