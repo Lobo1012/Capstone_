@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $equipmentTotalPrice = $_POST['equipment_price'];
     $eventStartedTime = strtotime($_POST['event_started']);
     $eventEndedTime = strtotime($_POST['event_ended']);
-    $event_duration = (int)calculateVenueRentalDuration($eventStartedTime, $eventEndedTime);
+    $event_duration = calculateVenueRentalDuration($eventStartedTime, $eventEndedTime);
     $venueRentalFee = $event_duration * $venuePrice;
     $totalPayment = $venueRentalFee + $equipmentTotalPrice;
     $customer_id = (int)$_SESSION['customer_id'];

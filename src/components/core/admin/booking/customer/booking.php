@@ -8,10 +8,14 @@ function createBooking(object $pdo, int $customerRequest_id, int $customer_id, i
     $new_paymentStatus = 'pending';
     $role = 'outsider-renter';
 
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $transaction_date = $date_time->format('Y-m-d H:i:s');
+
     try {
         $insert_query = <<<'SQL'
-            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymentFee, paymentStatus, status, role )
-            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee, :payment_status, :status, :role );
+            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymentFee, paymentStatus, status, role, transaction_date )
+            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee, :payment_status, :status, :role, :transaction_date );
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
@@ -21,6 +25,7 @@ function createBooking(object $pdo, int $customerRequest_id, int $customer_id, i
         $stmt->bindParam(':status', $new_status, PDO::PARAM_STR);
         $stmt->bindParam(':totalPaymentFee', $totalPaymentFee, PDO::PARAM_INT);
         $stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $stmt->bindParam(':transaction_date', $transaction_date, PDO::PARAM_STR);
 
         if ($stmt->execute()) {
             return true;
@@ -274,6 +279,37 @@ function createBookingSchedule(
     }
 }
 
+function editCustomerBooking(object $pdo, int $booking_id, int $request_id, string $event_started, string $event_ended, string $event_duration): bool {
+    $updated = false;
+
+    // Update customer_requests table
+    $updateRequestQuery = "UPDATE customer_requests SET event_started = :event_started,
+                        event_ended = :event_ended, event_duration = :event_duration WHERE request_id = :request_id";
+
+    $updateRequestStmt = $pdo->prepare($updateRequestQuery);
+    $updateRequestStmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+    $updateRequestStmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+    $updateRequestStmt->bindParam(':event_duration', $event_duration, PDO::PARAM_STR);
+    $updateRequestStmt->bindParam(':request_id', $request_id, PDO::PARAM_INT);
+    $updateRequestStmt->execute();
+
+    // Update schedule table
+    $updateScheduleQuery = "UPDATE schedule SET event_started = :event_started, event_ended = :event_ended
+                            WHERE booking_id = :booking_id";
+
+    $updateScheduleStmt = $pdo->prepare($updateScheduleQuery);
+    $updateScheduleStmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+    $updateScheduleStmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+    $updateScheduleStmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+    $updateScheduleStmt->execute();
+
+    if ($updateRequestStmt->rowCount() > 0 && $updateScheduleStmt->rowCount() > 0) {
+        $updated = true;
+    }
+
+    return $updated;
+}
+
 // Archive customer deleted booking.
 function archiveDeletedBooking(
     object $pdo,
@@ -322,6 +358,34 @@ function archiveDeletedBooking(
         $pdo->rollBack();
         throw new Exception('Archive customer booking failed. Error: ' . $e->getMessage());
     }
+}
+
+// Gets the venue price by name.
+function getVenuePriceByName(object $pdo, string $venue_name): string {
+    $get_query = 'SELECT price FROM venues WHERE venue_name = :venue_name;';
+
+    $stmt = $pdo->prepare($get_query);
+    $stmt->bindParam(':venue_name', $venue_name);
+    $stmt->execute();
+    $venue_row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($venue_row) {
+        return $venue_row['price'];
+    }
+    return 0.0;
+}
+
+function calculateVenueRentalDuration($eventStartedTime, $eventEndedTime) {
+    // Calculate the duration in seconds
+    $durationInSeconds = $eventEndedTime - $eventStartedTime;
+
+    // Convert seconds to hours
+    $durationInHours = $durationInSeconds / 3600;
+
+    // Format the duration with 2 decimal places
+    $formattedDuration = number_format($durationInHours, 2);
+
+    return $formattedDuration;
 }
 
 // Fetch customer's booking row.

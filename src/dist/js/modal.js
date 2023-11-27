@@ -697,6 +697,7 @@ $(function () {
                 success: function (e) {
                     $(".id").val(e.booking_id),
                         $(".booker_id").val(e.customer_id),
+                        $(".request_id").val(e.customerRequest_id),
                         $("#display_referenceID").text(e.booking_id),
                         $("#display_transactionDate").text(e.transaction_date),
                         $("#display_customerID").text(e.customer_id),
@@ -715,6 +716,7 @@ $(function () {
                         $("#display_event_ended").text(e.event_ended),
                         $("#edit_event_started").val(e.event_started),
                         $("#edit_event_ended").val(e.event_ended),
+                        $(".edit_equipmentTotal").val(e.totalEquipmentFee),
                         $("#display_totalAmount").text("₱" + e.totalPaymentFee);
                 },
             });
@@ -770,6 +772,7 @@ $(function () {
                 success: function (e) {
                     $(".id").val(e.booking_id),
                         $(".booker_id").val(e.department_id),
+                        $(".request_id").val(e.deptRequest_id),
                         $("#display_referenceID").text(e.booking_id),
                         $("#display_transactionDate").text(e.transaction_date),
                         $("#display_departmentID").text(e.department_id),

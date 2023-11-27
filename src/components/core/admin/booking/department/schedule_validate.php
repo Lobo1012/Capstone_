@@ -23,6 +23,21 @@ function bookingScheduleValidate(
     }
     return '';
 }
+
+function scheduleEditValidate(
+    object $pdo,
+    int $booking_id,
+    string $venue_name, 
+    string $event_started, 
+    string $event_ended
+): string {
+    if ($error = checkIfDataChanged($pdo, $booking_id, $venue_name, $event_started, $event_ended)) {
+        return $error;
+    }elseif ($error = validateBookingTime($pdo, $event_started, $event_ended, $venue_name)) {
+        return $error;
+    }
+    return '';
+}
 // Validate input fields.
 function validateBookingFields(
     string $event_name,
@@ -87,3 +102,28 @@ function validateBookingTime($pdo, $event_started, $event_ended, $venue_name): s
     }
     return '';
 }
+
+function checkIfDataChanged(object $pdo, int $booking_id, string $venue_name, string $event_started, string $event_ended): string {
+    try {
+        $get_query = 'SELECT * FROM schedule WHERE booking_id = :booking_id AND venue_name = :venue_name AND event_started = :event_started AND event_ended = :event_ended';
+
+        $currentSchedule = $pdo->prepare($get_query);
+        $currentSchedule->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $currentSchedule->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $currentSchedule->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+        $currentSchedule->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+        $currentSchedule->execute();
+
+        $current_booking_schedule = $currentSchedule->fetchAll();
+
+        if (count($current_booking_schedule) > 0) {
+            return 'No changes made to booking ID number: ' . $booking_id . '.';
+        } else {
+            return '';
+        }
+    } catch (Exception $e) {
+        throw new Exception('Check Booking data failed. Error: ' . $e->getMessage());
+    }
+}
+
+

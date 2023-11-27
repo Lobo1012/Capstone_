@@ -238,9 +238,12 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/approval/customer_approval/create_booking.php" class="form-horizontal" id="editBooking" method="POST" autocomplete="on">
+                <form action="../components/core/admin/booking/customer/edit_booking.php" class="form-horizontal" id="editBooking" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
+                    <input type="hidden" class="request_id" name="request_id">
+                    <input type="hidden" name="customer_id" class="booker_id">
+                    <input type="hidden" name="equipment_price" class="edit_equipmentTotal">
 
                     <!-- Event name input -->
                     <div class="row">
