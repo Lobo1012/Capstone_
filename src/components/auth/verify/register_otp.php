@@ -2,7 +2,7 @@
 <div class="register-otp">
     <div class="card shadow rounded-lg">
         <div class="card-body rounded-lg">
-            <h4 class="text-gray-900 text-center mt-4">Register</h4>
+            <h3 class="text-gray-900 text-center mt-4">Register</h3>
             <p class="small text-center">Enter the OTP sent to your email to register.</p>
             <form action="../components/core/auth/customer/verify_otp.php" method="post" autocomplete="off">
                 <div class="otp mb-4">

@@ -1,45 +1,37 @@
 <!-- Approver login content -->
 <div class="login-box">
     <div class="card shadow rounded-lg">
-        <div class="card-header text-center mt-4">
-            <h3 class="text-gray-900 mt-4">Sign In</h3>
-        </div>
-
         <div class="card-body rounded-lg">
-            <form action="../components/core/auth/approver/approver_login.php" id="login-form" method="post" autocomplete="on">
-                <!-- Email input -->
-                <div class="mb-2">
-                    <label class="h6" for="email">Email</label>
-                    <input type="email" class="form-control" name="login-email" id="email">
-                </div>
+            <h3 class="text-gray-900 text-center mt-2 mb-4">Sign In</h3>
+                <form action="../components/core/auth/approver/approver_login.php" id="login-form" method="post" autocomplete="on">
+                    <!-- Email input -->
+                    <div class="mb-2">
+                        <label class="h6" for="email">Email</label>
+                        <input type="email" class="form-control" name="login-email" id="email">
+                    </div>
 
-                <!-- Password input -->
-                <div class="mb-2">
-                    <label class="h6" for="password">Password</label>
-                    <input type="password" class="form-control" name="login-password" id="password">
-                </div>
+                    <!-- Password input -->
+                    <div class="mb-2">
+                        <label class="h6" for="password">Password</label>
+                        <input type="password" class="form-control" name="login-password" id="password">
+                    </div>
 
-                <!-- Show password checkbox -->
-                <div class="row">
-                    <div class="col-6 d-flex align-items-center">
+                    <!-- Show password checkbox -->
+                    <div class="d-flex justify-content-between">
                         <div class="icheck-primary">
                             <input type="checkbox" id="toggle-password" onclick="togglePassword()">
                             <label class="h6" for="toggle-password">Show password</label>
                         </div>
+                        <div class="forgot" style="margin-top: 5px;">
+                            <small><a href="../approver/find_account.php">Forgot password?</a></small>
+                        </div>
                     </div>
-                </div>
-
-                <!-- Login button -->
-                <div class="text-center mt-2 mb-2">
-                    <button class="btn btn-block btn-primary">Login</button>
-                </div>
-            </form>
-            <hr>
-
-            <!-- Forgot password link -->
-            <p class="text-center small">
-                <a href="../approver/find_account.php">Forgot password?</a>
-            </p>
+                    
+                    <!-- Login button -->
+                    <div class="text-center mt-2 mb-2 h6">
+                        <button class="btn btn-block btn-primary">Login</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
-</div>

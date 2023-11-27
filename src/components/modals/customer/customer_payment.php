@@ -275,7 +275,6 @@
                             <input  name="event_ended" type="datetime-local" id="edit_event_ended" class="form-control" data-td-target="#event_ended" required/>
                         </div>
                     </div>
-
                 </form>
             </div>
             
@@ -283,7 +282,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Request button -->
-                <button class="btn btn-primary btn-sm" form="editBooking">Update Schedule</button>
+                <button class="btn btn-primary btn-sm" form="editBooking">Update</button>
             </div>
         </div>
     </div>
