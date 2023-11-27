@@ -368,15 +368,17 @@ function calculateVenueRentalFee(int $eventStartedTime, int $eventEndedTime, flo
     return $roundedVenueRentalFee;
 }
 
-function calculateVenueRentalDuration(int $eventStartedTime, int $eventEndedTime): int {
-  // Calculate the number of hours between the event start time and end time.
-  $numberOfHours = ($eventEndedTime - $eventStartedTime) / 3600; // 3600 seconds in an hour
+function calculateVenueRentalDuration($eventStartedTime, $eventEndedTime) {
+    // Calculate the duration in seconds
+    $durationInSeconds = $eventEndedTime - $eventStartedTime;
 
-  // Convert the number of hours to an integer.
-  $numberOfHours = intval($numberOfHours);
+    // Convert seconds to hours
+    $durationInHours = $durationInSeconds / 3600;
 
-  // Return the number of hours.
-  return $numberOfHours;
+    // Format the duration with 2 decimal places
+    $formattedDuration = number_format($durationInHours, 2);
+
+    return $formattedDuration;
 }
 
 // Fetch admin row from the database.

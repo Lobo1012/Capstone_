@@ -10,15 +10,21 @@ function serializeSelectedEquipments(array $selected_equipments): string {
 
 // Create approval request.
 function createBooking(object $pdo, int $departmentRequest_id, int $department_id): bool {
+
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $transaction_date = $date_time->format('Y-m-d H:i:s');
+
     try {
         $insert_query = <<<'SQL'
-            INSERT INTO bookings (deptRequest_id, department_id)
-            VALUES (:deptRequest_id, :department_id);
+            INSERT INTO bookings (deptRequest_id, department_id, transaction_date)
+            VALUES (:deptRequest_id, :department_id, :transaction_date);
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':deptRequest_id',  $departmentRequest_id, PDO::PARAM_INT);
         $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $stmt->bindParam(':transaction_date', $transaction_date, PDO::PARAM_STR);
 
         if ($stmt->execute()) {
             return true;
@@ -536,4 +542,34 @@ function insertAdminNotification($pdo, $notif_type, $notif_message) {
     $stmt->bindParam(':notif_type', $notif_type);
     $stmt->bindParam(':notif_message', $notif_message);
     $stmt->execute();
+}
+
+function editDepartmentBooking(object $pdo, int $booking_id, int $request_id, string $event_started, string $event_ended): bool {
+    $updated = false;
+
+    // Update department_requests table
+    $updateRequestQuery = "UPDATE department_requests SET event_started = :event_started,
+                        event_ended = :event_ended WHERE request_id = :request_id";
+
+    $updateRequestStmt = $pdo->prepare($updateRequestQuery);
+    $updateRequestStmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+    $updateRequestStmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+    $updateRequestStmt->bindParam(':request_id', $request_id, PDO::PARAM_INT);
+    $updateRequestStmt->execute();
+
+    // Update schedule table
+    $updateScheduleQuery = "UPDATE schedule SET event_started = :event_started, event_ended = :event_ended
+                            WHERE booking_id = :booking_id";
+
+    $updateScheduleStmt = $pdo->prepare($updateScheduleQuery);
+    $updateScheduleStmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+    $updateScheduleStmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+    $updateScheduleStmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+    $updateScheduleStmt->execute();
+
+    if ($updateRequestStmt->rowCount() > 0 && $updateScheduleStmt->rowCount() > 0) {
+        $updated = true;
+    }
+
+    return $updated;
 }

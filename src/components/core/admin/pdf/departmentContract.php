@@ -100,6 +100,34 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
 
     $eventStart = date("F j, g:i A", strtotime($row['event_started']));
     $eventEnd = date("F j, g:i A", strtotime($row['event_ended']));
+    $eventStartedTime = strtotime($row['event_started']);
+    $eventEndedTime = strtotime($row['event_ended']);
+    // Calculate the duration in seconds
+    $durationInSeconds = $eventEndedTime - $eventStartedTime;
+    // Calculate the number of hours
+    $numberOfHours = floor($durationInSeconds / 3600);
+    // Calculate the remaining minutes
+    $remainingMinutes = ($durationInSeconds % 3600) / 60;
+    // Format the duration as hours and minutes
+    $eventDuration = "$numberOfHours hours, $remainingMinutes minutes";
+
+    // Determine the appropriate duration display
+    if ($eventDuration == "24 hours, 0 minutes") {
+        $durationDisplay = "1 day";
+    } elseif ($numberOfHours > 24) {
+        $durationInDays = floor($numberOfHours / 24);
+        $remainingHours = $numberOfHours % 24;
+    
+        if ($remainingHours == 0) {
+            $durationDisplay = $durationInDays . " days";
+        } else {
+            $durationDisplay = $durationInDays . " days, " . $remainingHours . " hours";
+        }
+    } elseif ($numberOfHours == 1) {
+        $durationDisplay = "1 hour";
+    } else {
+        $durationDisplay = $eventDuration;
+    }
     
     $pdf->Cell(35, 10, '', 0, 0);
     $pdf->Cell(155, 10, '', 0, 1);
@@ -117,6 +145,8 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     <p style=\"line-height: 0.5;\">Schedule Date:</p>
     <p style=\"line-height: 0.5; text-indent: 50px;\">From: <span  style=\"text-decoration: underline;\">{$eventStart}</span></p>
     <p style=\"line-height: 0.5; text-indent: 66px;\">To: <span  style=\"text-decoration: underline;\">{$eventEnd}</span></p>
+    <p style=\"line-height: 0.5; text-indent: 50px;\">Event Duration: <span  style=\"text-decoration: underline;\">{$durationDisplay}</span></p>
+
     <p style=\"line-height: 0.5;\"><STRONG>WITHOUT RENTAL</STRONG></p>
     <p style=\"line-height: 0.5;\">Purpose: <span style=\"text-decoration: underline;\">{$row['description']}</span></p>
     

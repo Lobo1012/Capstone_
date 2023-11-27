@@ -43,7 +43,7 @@
             </h6>
 
             <!-- Register link -->
-            <h6 class="text-center small"><a href="../customer/resend_verification.php">Email not verified? </a></h6>
+            <h6 class="text-center small"><a href="../customer/resend_verification.php">Account not verified? </a></h6>
 
             <!-- Register link -->
             <h6 class="text-center small">Don't have an account? <a href="../customer/register.php">Register.</a></h6>

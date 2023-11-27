@@ -101,26 +101,33 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
 
     $eventStart = date("F j, g:i A", strtotime($row['event_started']));
     $eventEnd = date("F j, g:i A", strtotime($row['event_ended']));
+    $eventStartedTime = strtotime($row['event_started']);
+    $eventEndedTime = strtotime($row['event_ended']);
+    // Calculate the duration in seconds
+    $durationInSeconds = $eventEndedTime - $eventStartedTime;
+    // Calculate the number of hours
+    $numberOfHours = floor($durationInSeconds / 3600);
+    // Calculate the remaining minutes
+    $remainingMinutes = ($durationInSeconds % 3600) / 60;
+    // Format the duration as hours and minutes
+    $eventDuration = "$numberOfHours hours, $remainingMinutes minutes";
 
-    $eventDuration = $row['event_duration'];
-
-    if ($eventDuration == 24) {
+    if ($eventDuration == "24 hours, 0 minutes") {
         $durationDisplay = "1 day";
-    } else if ($eventDuration > 24) {
-        $durationInDays = floor($eventDuration / 24);
-        $remainingHours = $eventDuration % 24;
-
+    } elseif ($numberOfHours > 24) {
+        $durationInDays = floor($numberOfHours / 24);
+        $remainingHours = $numberOfHours % 24;
+    
         if ($remainingHours == 0) {
             $durationDisplay = $durationInDays . " days";
         } else {
             $durationDisplay = $durationInDays . " days, " . $remainingHours . " hours";
         }
-    } else if ($eventDuration == 1) {
+    } elseif ($numberOfHours == 1) {
         $durationDisplay = "1 hour";
     } else {
-        $durationDisplay = $eventDuration . " hours";
+        $durationDisplay = $eventDuration;
     }
-
     $pdf->Cell(35, 10, '', 0, 0);
     $pdf->Cell(155, 10, '', 0, 1);
     // Content
@@ -177,7 +184,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     // ---------------------------------------------------------
 
     //Close and output PDF document
-    $pdf->Output('permit&contract.pdf', 'I');
+    $pdf->Output('permit&contract.pdf', 'D');
 
     //============================================================+
     // END OF FILE

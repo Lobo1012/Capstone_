@@ -168,9 +168,11 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/approval/department_approval/edit_booking.php" class="form-horizontal" id="editBooking" method="POST" autocomplete="on">
+                <form action="../components/core/admin/booking/department/edit_booking.php" class="form-horizontal" id="editBooking" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
+                    <input type="hidden" class="request_id" name="request_id">
+                    <input type="hidden" name="department_id" class="booker_id">
 
                     <!-- Event name input -->
                     <div class="row">
