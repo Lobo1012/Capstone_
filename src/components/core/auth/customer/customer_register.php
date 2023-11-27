@@ -31,6 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             insertAdminNotification($pdo, $notif_type, $notif_message);
             
             include_once '../../mail/register-otp.php';
+            $_SESSION['verify_email'] = $email;
+            $_SESSION['verify_user'] = $first_name . ' ' . $last_name;
             redirectWithMessage('register-success', 'OTP has been Sent to your Email!', '../../../../customer/register-otp.php');
         } else {
             redirectWithMessage('register-error', 'Register failed.', '../../../../customer/register.php');

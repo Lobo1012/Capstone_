@@ -226,6 +226,25 @@ function customerIsVerified(object $pdo, string $email): string {
     }
 }
 
+// Validate verified customer.
+function customerIsNotVerified(object $pdo, string $email): string {
+    try {
+        $get_query = 'SELECT is_verified FROM customers WHERE email = :email';
+
+        $query = $pdo->prepare($get_query);
+        $query->bindParam(':email', $email, PDO::PARAM_STR);
+        $query->execute();
+        $isVerified = $query->fetchColumn();
+        
+        if ($isVerified === 1) {
+            return 'Your email is already verified.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate customer verified failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Customer OTP validator.
 function customerOTPValidator(PDO $pdo, int $entered_otp): string{
     try {
@@ -253,6 +272,15 @@ function customerEmailValidator(object $pdo, string $email): string {
     if ($error = validateLoginEmail($pdo, $email)) {
         return $error;
     } elseif ($error = check_password_reset_temp($pdo, $email)) {
+        return $error;
+    }
+    return '';
+}
+
+function verifyEmailValidator(object $pdo, string $email): string {
+    if ($error = validateLoginEmail($pdo, $email)) {
+        return $error;
+    } elseif ($error = customerIsNotVerified($pdo, $email)) {
         return $error;
     }
     return '';

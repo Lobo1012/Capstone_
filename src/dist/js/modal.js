@@ -424,12 +424,13 @@ $(function () {
                         $("#display_description").text(e.description),
                         $("#display_requestedby").text(e.first_name),
                         $("#display_trequested").text(e.time_requested),
-                        $("#display_tapproved").text(e.time_approved),
-                        $("#display_trejected").text(e.time_rejected),
+                        $("#display_tapproved").text(e.time_approved || "N/A"),
+                        $("#display_trejected").text(e.time_rejected || "N/A"),
                         $("#display_tstarted").text(e.event_started),
                         $("#display_tended").text(e.event_ended),
                         $("#display_equipments").text(e.equipments),
                         $("#display_approver").text(e.approver_id);
+                        
                 },
             });
         }
@@ -466,8 +467,8 @@ $(function () {
                         $("#display_description").text(e.description),
                         $("#display_requestedby").text(e.first_name),
                         $("#display_trequested").text(e.time_requested),
-                        $("#display_tapproved").text(e.time_approved),
-                        $("#display_trejected").text(e.time_rejected),
+                        $("#display_tapproved").text(e.time_approved || "N/A"),
+                        $("#display_trejected").text(e.time_rejected || "N/A"),
                         $("#display_tstarted").text(e.event_started),
                         $("#display_tended").text(e.event_ended),
                         $("#display_equipments").text(e.equipments),
@@ -700,8 +701,10 @@ $(function () {
                         $("#display_transactionDate").text(e.transaction_date),
                         $("#display_customerID").text(e.customer_id),
                         $("#display_eventName").text(e.event_name),
+                        $("#edit_eventName").val(e.event_name),
                         $("#display_customerName").text(e.first_name + " " + e.last_name),
                         $("#display_venue").text(e.venue_name),
+                        $("#edit_venue").val(e.venue_name),
                         $("#display_venueDuration").text(e.event_duration),
                         $("#display_equipments").text(e.equipments),
                         $("#display_venueTotal").text("₱" + e.venueTotal_fee),
@@ -746,6 +749,11 @@ $(function () {
                 var a = $(this).data("id");
                 e(a);
             }),
+            $(document).on("click", ".editCustomerSchedulebtn", function (t) {
+                t.preventDefault(), $("#editCustomerSched").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
             $(document).on("click", ".showCustomerUnscheduleBtn", function (t) {
                 t.preventDefault(), $("#customerUnSchedModal").modal("show");
                 var a = $(this).data("id");
@@ -774,6 +782,8 @@ $(function () {
                         $("#display_eventEnd").text(e.event_ended),
                         $("#edit_event_started").val(e.event_started),
                         $("#edit_event_ended").val(e.event_ended),
+                        $("#edit_venue").val(e.venue_name),
+                        $("#edit_eventName").val(e.event_name),
                         $("#display_booking_status").text(e.status);
                 },
             });
@@ -795,6 +805,11 @@ $(function () {
             }),
             $(document).on("click", ".showUnscheduleBtn", function (t) {
                 t.preventDefault(), $("#DepartmentUnSchedModal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
+            $(document).on("click", ".editDeptSchedulebtn", function (t) {
+                t.preventDefault(), $("#editDeptSched").modal("show");
                 var a = $(this).data("id");
                 e(a);
             }),

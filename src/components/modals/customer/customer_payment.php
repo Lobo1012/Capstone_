@@ -228,3 +228,63 @@
         </div>
     </div>
 </div>
+
+<!-- Customer edit booking form -->
+<div class="modal fade" id="editCustomerSched">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><b>Edit Booking Schedule</b></h4>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/approval/customer_approval/create_booking.php" class="form-horizontal" id="editBooking" method="POST" autocomplete="on">
+                    <!-- Hidden ID -->
+                    <input type="hidden" class="id" name="id">
+
+                    <!-- Event name input -->
+                    <div class="row">
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="edit_eventName">Event Name</label>
+                                <input type="text" name="event_name" class="form-control" id="edit_eventName" readonly>
+                            </div>
+                        </div>
+
+                        <!-- Organization input -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="edit_venue">Venue</label>
+                                <input type="text" name="edit_venue" class="form-control" id="edit_venue" readonly>
+                            </div>
+                        </div>      
+                    </div>
+
+                    <!-- Date started -->
+                    <div class="form-group">
+                        <label class="h6" for="edit_event_started">Event Start</label>
+                        <div class="input-group" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                            <input  name="event_started" type="datetime-local" id="edit_event_started" class="form-control" data-td-target="#event_started" required/>
+                        </div>
+                    </div>
+
+                    <!-- Event ended -->
+                    <div class="form-group">
+                        <label class="h6" for="edit_event_ended">Event End</label>
+                        <div class="input-group" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                            <input  name="event_ended" type="datetime-local" id="edit_event_ended" class="form-control" data-td-target="#event_ended" required/>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <!-- Close button -->
+                <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
+                <!-- Request button -->
+                <button class="btn btn-primary btn-sm" form="editBooking">Update Schedule</button>
+            </div>
+        </div>
+    </div>
+</div>

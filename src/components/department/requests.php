@@ -36,6 +36,7 @@
                                         <th><h6>Description</h6></th>
                                         <th><h6>Status</h6></th>
                                         <th><h6>Time Requested</h6></th>
+                                        <th><h6>Actions</h6></th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -54,6 +55,9 @@
                                             <?php endif; ?>
 
                                             <td><p class="small"><?= htmlspecialchars(date('m/d/Y g:i A', strtotime($approval['time_requested']))) ?></p></td>
+                                            <td>    
+                                            <button class="btn btn-secondary btn-sm department_details" data-id="<?= $approval['request_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                        </td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>

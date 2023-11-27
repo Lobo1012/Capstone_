@@ -39,6 +39,28 @@ function customerRegister(
     }
 }
 
+function resendOTP(
+    object $pdo, 
+    string $email, 
+    int $otp
+): bool {
+    try {
+        
+        $resend_query = 'UPDATE customers SET otp = :otp  WHERE email = :email;';
+
+        $stmt = $pdo->prepare($resend_query);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->bindParam(':otp', $otp, PDO::PARAM_INT);
+
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Resend OTP failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Customer login.
 function customerLogin(object $pdo, string $email, string $password): bool {
     try {
