@@ -1,9 +1,9 @@
 <?php 
 use PHPMailer\PHPMailer\PHPMailer; 
 
-require '../../../../../vendor/phpmailer/phpmailer/src/PHPMailer.php';
-require '../../../../../vendor/phpmailer/phpmailer/src/SMTP.php';
-require '../../../../../vendor/phpmailer/phpmailer/src/Exception.php';
+require '../../../../../../vendor/phpmailer/phpmailer/src/PHPMailer.php';
+require '../../../../../../vendor/phpmailer/phpmailer/src/SMTP.php';
+require '../../../../../../vendor/phpmailer/phpmailer/src/Exception.php';
 
 $developmentMode = false;
 $mail = new PHPMailer($developmentMode);
