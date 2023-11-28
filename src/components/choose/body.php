@@ -19,6 +19,8 @@
                 <div class="text-center mb-3">
                     <a href="department/index.php" class="btn btn-block btn-default"><i class="bi bi-diagram-3-fill mr-2"></i>Department</a></a href="department/index.php">
                 </div>
+                
+                <hr>
                 <!-- Link to forgot password -->
                 <h6 class="text-center small">
                     <a href="../index.php">Back</a>

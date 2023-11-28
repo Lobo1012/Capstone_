@@ -35,11 +35,9 @@
                                 <div class="user-profile">
                                     <div class="user-avatar">
                                         <?php if ($page_photo !== 'N/A'): ?>
-                                            <img src="../../src/uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>"
-                                                class="img-fluid img-thumbnail img-circle" alt="brand">
+                                            <img src="../../src/uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="img-fluid img-thumbnail img-circle" alt="brand" id="logo-image">
                                         <?php else: ?>
-                                            <img src="../assets/image/profile.jpg" class="brand-image img-circle elevation-3"
-                                                style="opacity: .8" alt="brand">
+                                            <img src="../assets/image/profile.jpg" class="brand-image img-circle elevation-3" style="opacity: .8" alt="brand" id="logo-image">
                                         <?php endif; ?>
                                     </div>
                                     <!-- Brand logo file -->
