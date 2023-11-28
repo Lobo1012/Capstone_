@@ -9,31 +9,11 @@ class ComposerStaticInit254c78f5fa051b6495d6ff9e021ca9fb
     public static $prefixLengthsPsr4 = array (
         'P' => 
         array (
-            'Psr\\SimpleCache\\' => 16,
-            'Psr\\Cache\\' => 10,
-            'Phpfastcache\\Tests\\' => 19,
-            'Phpfastcache\\' => 13,
             'PHPMailer\\PHPMailer\\' => 20,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Psr\\SimpleCache\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/psr/simple-cache/src',
-        ),
-        'Psr\\Cache\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/psr/cache/src',
-        ),
-        'Phpfastcache\\Tests\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/phpfastcache/phpfastcache/tests/lib',
-        ),
-        'Phpfastcache\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/phpfastcache/phpfastcache/lib/Phpfastcache',
-        ),
         'PHPMailer\\PHPMailer\\' => 
         array (
             0 => __DIR__ . '/..' . '/phpmailer/phpmailer/src',
