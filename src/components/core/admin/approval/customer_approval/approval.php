@@ -241,7 +241,7 @@ function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id, in
         SQL;
 
         $update_stmt = $pdo->prepare($update_last_request);
-        $update_stmt->bindParam(':last_request', $customer_request_time, PDO::PARAM_STR);
+        $update_stmt->bindParam(':last_request', $last_request, PDO::PARAM_STR);
         $update_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
         $update_stmt->execute();
 
@@ -408,28 +408,46 @@ function getCustomerApprovalRow(object $pdo, int $id): string {
 
 // Function to insert customer notification into the database
 function insertNotification($pdo, $customer_id, $notification_type, $notification_message) {
-    $sql = "INSERT INTO notifications (customer_id, notification_type, notification_message) VALUES (:customer_id, :notification_type, :notification_message)";
+
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $created_at = $date_time->format('Y-m-d H:i:s');
+
+    $sql = "INSERT INTO notifications (customer_id, notification_type, notification_message, created_at) VALUES (:customer_id, :notification_type, :notification_message, :created_at)";
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':customer_id', $customer_id);
     $stmt->bindParam(':notification_type', $notification_type);
     $stmt->bindParam(':notification_message', $notification_message);
+    $stmt->bindParam(':created_at', $created_at);
     $stmt->execute();
 }
 
 // Function to insert approver notification into the database
 function insertApproverNotification($pdo, $notification_type, $notification_message) {
-    $sql = "INSERT INTO approver_notifications (notification_type, notification_message) VALUES (:notification_type, :notification_message)";
+    
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $created_at = $date_time->format('Y-m-d H:i:s');
+
+    $sql = "INSERT INTO approver_notifications (notification_type, notification_message, created_at) VALUES (:notification_type, :notification_message, :created_at)";
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':notification_type', $notification_type);
     $stmt->bindParam(':notification_message', $notification_message);
+    $stmt->bindParam(':created_at', $created_at);
     $stmt->execute();
 };
 
 // Function to insert admin notification into the database
 function insertAdminNotification($pdo, $notif_type, $notif_message) {
-    $sql = "INSERT INTO admin_notifications (notification_type, notification_message) VALUES (:notif_type, :notif_message)";
+        
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $created_at = $date_time->format('Y-m-d H:i:s');
+
+    $sql = "INSERT INTO admin_notifications (notification_type, notification_message, created_at) VALUES (:notif_type, :notif_message, :created_at)";
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':notif_type', $notif_type);
     $stmt->bindParam(':notif_message', $notif_message);
+    $stmt->bindParam(':created_at', $created_at);
     $stmt->execute();
 }
