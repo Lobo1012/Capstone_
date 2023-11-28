@@ -215,7 +215,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Request button -->
-                <button class="btn btn-primary btn-sm" form="editBooking">Update Schedule</button>
+                <button class="btn btn-primary btn-sm" form="editBooking">Update</button>
             </div>
         </div>
     </div>
