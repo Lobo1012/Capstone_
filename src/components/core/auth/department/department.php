@@ -174,9 +174,15 @@ function insertTempEmail(
 
 // Function to insert admin notification into the database
 function insertAdminNotification($pdo, $notif_type, $notif_message) {
-    $sql = "INSERT INTO admin_notifications (notification_type, notification_message) VALUES (:notif_type, :notif_message)";
+        
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $created_at = $date_time->format('Y-m-d H:i:s');
+
+    $sql = "INSERT INTO admin_notifications (notification_type, notification_message, created_at) VALUES (:notif_type, :notif_message, :created_at)";
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':notif_type', $notif_type);
     $stmt->bindParam(':notif_message', $notif_message);
+    $stmt->bindParam(':created_at', $created_at);
     $stmt->execute();
 }
