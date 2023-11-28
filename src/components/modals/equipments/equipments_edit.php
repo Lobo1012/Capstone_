@@ -14,13 +14,13 @@
                     <!-- Equipment name input -->
                     <div class="form-group">
                         <label class="h6" for="name_">Equipment</label>
-                        <input type="text" name="equipment" id="name_" class="form-control" placeholder="Equipment Name">
+                        <input type="text" name="equipment" id="name_" class="form-control">
                     </div>
 
                     <!-- Equipment Price input -->
                     <div class="form-group">
                         <label class="h6" for="price_">Price</label>
-                        <input type="number" name="price" id="price_" class="form-control" placeholder="Enter Price">
+                        <input type="number" name="price" id="price_" class="form-control">
                     </div>
                 </form>
             </div>

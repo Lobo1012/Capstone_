@@ -2,7 +2,7 @@
     <div class="px-4 mt-8 mx-auto max-w-8xl lg:px-4 lg:text-center">
         <a class="div load-hidden inline-flex items-center justify-between px-1 py-1 pr-4 mb-5 text-sm text-gray-700 bg-gray-100 rounded-full dark:bg-gray-800 dark:text-white hover:bg-gray-200" id="div">
             <span class="text-xs bg-blue-700 dark:bg-blue-600 rounded-full text-white px-4 py-1.5 mr-3">New</span>
-            <span class="mr-2 text-sm font-medium">Fixed Visual bugs!</span>
+            <span class="mr-2 text-sm font-medium">Fixed Critical bugs!</span>
             <svg class="w-2.5 h-2.5 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 8 14">
                 <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 13 5.7-5.326a.909.909 0 0 0 0-1.348L1 1" />
             </svg>

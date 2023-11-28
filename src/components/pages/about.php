@@ -12,13 +12,13 @@
             <?php if ($about_photo_a !== 'N/A'): ?>
                 <img src="./src/uploads/about_a/<?= 1 . '/' . htmlspecialchars($about_photo_a) ?>" class="image load-hidden w-full rounded-lg shadow-xl dark:shadow-gray-800" alt="about" id="image"/>
             <?php else: ?>
-                <img src="./src/assets/image/chae-1.jpg" class="image load-hidden w-full rounded-lg shadow-xl dark:shadow-gray-800" alt="about-a" id="image"/>
+                <img src="./src/assets/image/image-1.jpg" class="image load-hidden w-full rounded-lg shadow-xl dark:shadow-gray-800" alt="about-a" id="image"/>
             <?php endif; ?>
             <!-- About photo A display -->
             <?php if ($about_photo_b !== 'N/A'): ?>
                 <img src="./src/uploads/about_b/<?= 1 . '/' . htmlspecialchars($about_photo_b) ?>" class="image2 load-hidden mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" alt="about" id="image2"/>
             <?php else: ?>
-                <img src="./src/assets/image/chae-2.jpg" class="image2 load-hidden mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" alt="about" id="image2"/>
+                <img src="./src/assets/image/image-2.jpg" class="image2 load-hidden mt-4 w-full lg:mt-10 rounded-lg shadow-xl dark:shadow-gray-800" alt="about" id="image2"/>
             <?php endif; ?>
         </div>
     </div>
