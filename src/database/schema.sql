@@ -1,5 +1,5 @@
 -- DATABASE TABLES
-
+SET time_zone = '+08:00';
 -- This table stores information about the customers who use the venue reservation system.
 CREATE TABLE customers (
   customer_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -156,7 +156,7 @@ CREATE TABLE bookings (
   totalPaymentFee DECIMAL(10,2),
   paymentType ENUM('Cash', 'GCash', 'N/A') NOT NULL DEFAULT 'N/A',
   paymentStatus ENUM('Paid', 'Partially Paid', 'Unpaid', 'N/A', 'pending') NOT NULL DEFAULT 'N/A',
-  status ENUM('pending','unscheduled','scheduled','cancelled') NOT NULL DEFAULT 'pending',
+  status ENUM('pending','unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL DEFAULT 'pending',
   payment_date TIMESTAMP NULL,
   -- transaction_id VARCHAR(50) UNIQUE, -- Adjust the length based on your requirements
   role ENUM('department-head', 'outsider-renter') NOT NULL,
@@ -176,7 +176,7 @@ CREATE TABLE schedule (
   event_ended DATETIME NOT NULL,
   bookedBy VARCHAR(100) NOT NULL,
   role ENUM('department-head', 'outsider-renter') NOT NULL,
-  status ENUM('unscheduled','scheduled','cancelled') NOT NULL DEFAULT 'scheduled',
+  status ENUM('unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL DEFAULT 'scheduled',
   date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -278,3 +278,47 @@ VALUES (1, 'admin', 'evsueventvenuereservation@gmail.com', '09596959669', '$2y$1
 -- Insert page default data.
 INSERT INTO `page` (`page_id`, `brand`, `title`, `hero`, `about`, `brand_photo`, `about_photo_a`, `about_photo_b`, `updated_at`)
 VALUES (1, 'EVRS', 'Book a Venue and Schedule efficiently', 'We are making landing page to make user friendly with good UX, This is test landing page only.', 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reiciendis ex doloribus placeat libero excepturi ad quas delectus suscipit iure quasi.', 'N/A', 'N/A', 'N/A', '2023-09-28 12:22:51');
+
+
+-- Events
+
+--Ongoing events
+CREATE EVENT ongoing_events
+ON SCHEDULE EVERY 1 MINUTE
+DO
+UPDATE `schedule` SET status = 'ongoing' WHERE event_started <= CURRENT_TIMESTAMP AND event_ended >= CURRENT_TIMESTAMP;
+
+--Ongoing bookings
+CREATE EVENT ongoing_bookings
+ON SCHEDULE EVERY 1 MINUTE
+DO
+UPDATE `bookings`
+  SET status = 'ongoing'
+  WHERE booking_id IN (
+    SELECT booking_id
+    FROM `schedule`
+    WHERE status = 'ongoing'
+  );
+
+--Ended events
+CREATE EVENT ended_events
+ON SCHEDULE EVERY 1 MINUTE
+DO
+UPDATE schedule
+SET status = 'ended'
+WHERE event_ended < CURRENT_TIMESTAMP;
+
+--Ended bookings
+CREATE EVENT ended_bookings
+ON SCHEDULE EVERY 1 MINUTE
+DO
+UPDATE `bookings`
+  SET status = 'ended'
+  WHERE booking_id IN (
+    SELECT booking_id
+    FROM `schedule`
+    WHERE status = 'ended'
+  );
+
+
+
