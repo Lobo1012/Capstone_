@@ -280,7 +280,7 @@ INSERT INTO `page` (`page_id`, `brand`, `title`, `hero`, `about`, `brand_photo`,
 VALUES (1, 'EVRS', 'Book a Venue and Schedule efficiently', 'We are making landing page to make user friendly with good UX, This is test landing page only.', 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reiciendis ex doloribus placeat libero excepturi ad quas delectus suscipit iure quasi.', 'N/A', 'N/A', 'N/A', '2023-09-28 12:22:51');
 
 
--- Events
+-- Event Scheduler 
 
 --Ongoing events
 CREATE EVENT ongoing_events
