@@ -31,7 +31,7 @@
                                 <tr>
                                     <th><h6>ID</h6></th>
                                     <th><h6>Event Name</h6></th>
-                                    <th><h6>Total Amount</h6></th>
+                                    <th><h6>Venue Name</h6></th>
                                     <th><h6>Booked By</h6></th>
                                     <th><h6>Booking Status</h6></th>
                                     <th><h6>Action</h6></th>
@@ -48,7 +48,7 @@
 
                                             <td><p class="small"><?=$booking['event_name']?></td>
 
-                                            <td><p class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></p></td>
+                                            <td><p class="small"><?=$booking['venue_name']?></p></td>
                                             <td><p class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></p></td>
 
                                             <?php if ($status === 'pending'): ?>
@@ -59,6 +59,10 @@
                                                 <td><p class="small"><span class="badge badge-secondary"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
                                             <?php elseif ($status === 'unscheduled'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
+                                            <?php elseif ($status === 'ongoing'): ?>
+                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
+                                            <?php elseif ($status === 'ended'): ?>
+                                                <td><p class="small"><span class="badge badge-secondary"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
                                             <?php endif; ?>
 
                                             <td>
@@ -86,6 +90,15 @@
                                                     <button class="btn btn-primary btn-sm editCustomerSchedulebtn" data-id="<?= $request_id ?>" title="Edit Schedule"><i class="bi bi-pen-fill"></i></button>
                                                     <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                                     <button class="btn btn-default btn-sm showCancelCustomerBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-lg" title="Cancel Booking"></i></button>
+                                                <?php elseif ($status === 'ongoing'): ?>
+                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                    <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                                <?php elseif ($status === 'ended'): ?>
+                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                    <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                                
                                                 <?php endif; ?>
                                             </td>
                                         </tr>

@@ -57,12 +57,22 @@
                                                 <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($status )) ?></span></p></td>
                                             <?php elseif ($status  === 'unscheduled'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($status )) ?></span></p></td>
+                                            <?php elseif ($status  === 'ongoing'): ?>
+                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($status )) ?></span></p></td>
+                                            <?php elseif ($status  === 'ended'): ?>
+                                                <td><p class="small"><span class="badge badge-secondary"><?= htmlspecialchars(ucfirst($status )) ?></span></p></td>
                                             <?php endif; ?>  
                                             <td>
                                                 <?php if ($status === 'pending'): ?>
                                                     <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-success btn-sm deptbook-confirm" data-id="<?= $request_id ?>" title="Confirm Booking"><i class="bi bi-check-square-fill" ></i></button>
                                                 <?php elseif ($status === 'scheduled'): ?>
+                                                    <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                <?php elseif ($status === 'ongoing'): ?>
+                                                    <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                <?php elseif ($status === 'ended'): ?>
                                                     <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php elseif ($status === 'unscheduled'): ?>

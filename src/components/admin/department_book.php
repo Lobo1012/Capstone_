@@ -61,6 +61,10 @@
                                                 <td><p class="small"><span class="badge badge-secondary"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
                                             <?php elseif ($status === 'unscheduled'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
+                                            <?php elseif ($status === 'ongoing'): ?>
+                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
+                                            <?php elseif ($status === 'ended'): ?>
+                                                <td><p class="small"><span class="badge badge-secondary"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
                                             <?php endif; ?>
                                             <td>
                                                 <?php if ($status === 'pending'): ?>
@@ -87,7 +91,16 @@
                                                     <button class="btn btn-primary btn-sm editDeptSchedulebtn" data-id="<?= $request_id ?>" title="Edit Schedule"><i class="bi bi-pen-fill"></i></button>
                                                     <button class="btn btn-danger btn-sm showDelDeptBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                                     <button class="btn btn-default btn-sm showCancelDeptBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-lg" title="Cancel Booking"></i></button>
-                                                <?php endif; ?>
+                                                <?php elseif ($status === 'ongoing'): ?>
+                                                    <button class="btn btn-secondary btn-sm showDeptBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                    <button class="btn btn-danger btn-sm showDelDeptBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                                <?php elseif ($status === 'ended'): ?>
+                                                    <button class="btn btn-secondary btn-sm showDeptBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                    <button class="btn btn-danger btn-sm showDelDeptBookingBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                                
+                                                    <?php endif; ?>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

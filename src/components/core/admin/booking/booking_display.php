@@ -1,7 +1,7 @@
 <?php
 
 try {
-    $get_query = "SELECT * FROM schedule WHERE status = 'scheduled';";
+    $get_query = "SELECT * FROM schedule WHERE status IN ('ongoing', 'scheduled', 'ended');";
     
     $bookings = $pdo->prepare($get_query);
     $bookings->execute();

@@ -282,13 +282,13 @@ VALUES (1, 'EVRS', 'Book a Venue and Schedule efficiently', 'We are making landi
 
 -- Event Scheduler 
 
---Ongoing events
+-- Ongoing events
 CREATE EVENT ongoing_events
 ON SCHEDULE EVERY 1 MINUTE
 DO
 UPDATE `schedule` SET status = 'ongoing' WHERE event_started <= CURRENT_TIMESTAMP AND event_ended >= CURRENT_TIMESTAMP;
 
---Ongoing bookings
+-- Ongoing bookings
 CREATE EVENT ongoing_bookings
 ON SCHEDULE EVERY 1 MINUTE
 DO
@@ -300,7 +300,7 @@ UPDATE `bookings`
     WHERE status = 'ongoing'
   );
 
---Ended events
+-- Ended events
 CREATE EVENT ended_events
 ON SCHEDULE EVERY 1 MINUTE
 DO
@@ -308,7 +308,7 @@ UPDATE schedule
 SET status = 'ended'
 WHERE event_ended < CURRENT_TIMESTAMP;
 
---Ended bookings
+-- Ended bookings
 CREATE EVENT ended_bookings
 ON SCHEDULE EVERY 1 MINUTE
 DO
