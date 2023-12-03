@@ -19,6 +19,8 @@
                     <dd id="start" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Event End: </dt>
                     <dd id="end" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Status: </dt>
+                    <dd id="status" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
             </div>
 

@@ -1,5 +1,6 @@
 -- DATABASE TABLES
 SET time_zone = '+08:00';
+
 -- This table stores information about the customers who use the venue reservation system.
 CREATE TABLE customers (
   customer_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -281,6 +282,7 @@ VALUES (1, 'EVRS', 'Book a Venue and Schedule efficiently', 'We are making landi
 
 
 -- Event Scheduler 
+SET GLOBAL event_scheduler="ON";
 
 -- Ongoing events
 CREATE EVENT ongoing_events

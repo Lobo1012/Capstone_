@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         t.find("#venue").text(e.venue_name),
                         t.find("#start").text(e.sdate),
                         t.find("#end").text(e.edate),
+                        t.find("#status").text(e.status === "scheduled" ? "Not Started" : e.status.charAt(0).toUpperCase() + e.status.slice(1)),
                         t.find("#edit,#delete").attr("data-id", n),
                         t.modal("show");
                 } else alert("Event is undefined");
