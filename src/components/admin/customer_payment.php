@@ -33,7 +33,6 @@
                                     <th><h6>Event Name</h6></th>
                                     <th><h6>Total Amount</h6></th>
                                     <th><h6>Booked By</h6></th>
-                                    <th><h6>Booking Status</h6></th>
                                     <th><h6>Payment Status</h6></th>
                                     <th><h6>Action</h6></th>
                                 </tr>
@@ -52,22 +51,6 @@
 
                                             <td><p class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></p></td>
                                             <td><p class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></p></td>
-
-                                            <?php if ($status === 'pending'): ?>
-                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
-                                            <?php elseif ($status === 'scheduled'): ?>
-                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
-                                            <?php elseif ($status === 'cancelled'): ?>
-                                                <td><p class="small"><span class="badge badge-secondary"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
-                                            <?php elseif ($status === 'unscheduled'): ?>
-                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
-                                            <?php elseif ($status === 'ongoing'): ?>
-                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
-                                            <?php elseif ($status === 'ended'): ?>
-                                                <td><p class="small"><span class="badge badge-secondary"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
-                                            <?php endif; ?>
-
-
                                             <?php if ($paymentStatus === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'Paid'): ?>

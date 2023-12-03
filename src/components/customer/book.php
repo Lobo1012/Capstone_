@@ -66,9 +66,9 @@
                                             <?php elseif ($status  === 'cancelled'): ?>
                                                 <td><p class="small"><span class="badge badge-secondary"><?= htmlspecialchars(ucfirst($status )) ?></span></p></td>
                                             <?php elseif ($status  === 'ongoing'): ?>
-                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($status )) ?></span></p></td>
+                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($status )) ?></span></p></td>
                                             <?php elseif ($status  === 'ended'): ?>
-                                                <td><p class="small"><span class="badge badge-secondary"><?= htmlspecialchars(ucfirst($status )) ?></span></p></td>
+                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($status )) ?></span></p></td>
                                             <?php endif; ?>     
 
                                             <?php if ($paymentStatus  === 'pending'): ?>
