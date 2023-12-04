@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="../dist/style/index.min.css">
     <link rel="stylesheet" href="../dist/style/check.min.css">
     <link rel="stylesheet" href="../dist/style/otp.min.css">
+    <link rel="stylesheet" href="../dist/style/sweetalert.min.css">
 
     <!-- Pace Js -->
     <link rel="stylesheet" href="https://unpkg.com/placeholder-loading/dist/css/placeholder-loading.min.css">

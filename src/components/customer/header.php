@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="../dist/style/custom_button.min.css">
     <link rel="stylesheet" href="../dist/style/icon.min.css">
     <link rel="stylesheet" href="../dist/style/check.min.css">
+    <link rel="stylesheet" href="../dist/style/sweetalert.min.css">
 
     <!-- Overlay Scrollbar -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.13.3/css/OverlayScrollbars.min.css">
