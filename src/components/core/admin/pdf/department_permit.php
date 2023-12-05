@@ -3,7 +3,7 @@ require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 
-require_once('../../../../../vendor/tcpdf/tcpdf.php');
+require_once('../../../../../vendor/tecnickcom/tcpdf/tcpdf.php');
 
 if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["request_id"])) {
 
