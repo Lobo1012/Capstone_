@@ -45,18 +45,18 @@ $bodyContent .= "<br>";
 $bodyContent .= "Your department account request has been approved.";
 $bodyContent .= "<br>";
 $bodyContent .= "<p>Please login to the system at:</p>";
-$bodyContent .= "<a href='https://everdevthesis.tech/'>everdevthesis.tech</a>";
+$bodyContent .= "<a href='https://impala-relevant-generally.ngrok-free.app/Capstone_'>Click here</a>";
 $bodyContent .= "<p>to start using your department account.</p>";
 $bodyContent .= "<br>";
 $bodyContent .= "<h4>Thank you for your interest in our system.</h4>";
 $bodyContent .= "<br>";
 $bodyContent .= "<p>Regards,</p>";
-$bodyContent .= "<p>EVRS TEAM</p>";
+$bodyContent .= "<p>EverdevTeam</p>";
 $bodyContent .= "</body>";
 $bodyContent .= "</html>";
 
 
-$mail->Subject = "Account Request Approved - Everdevthesis.tech";
+$mail->Subject = "Account Request Approved - EverdevTeam";
 $mail->Body    = $bodyContent;
 $mail->AltBody = "This is the plain text version of the email content";
 

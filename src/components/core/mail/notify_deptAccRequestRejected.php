@@ -51,12 +51,12 @@ $bodyContent .= "<p>We apologize for any inconvenience this may cause.</p>";
 $bodyContent .= "<h4>Thank you for your interest in our system.</h4>";
 $bodyContent .= "<br>";
 $bodyContent .= "<p>Sincerely,</p>";
-$bodyContent .= "<p>EVRS TEAM</p>";
+$bodyContent .= "<p>EverdevTeam</p>";
 $bodyContent .= "</body>";
 $bodyContent .= "</html>";
 
 
-$mail->Subject = "Account Request Rejected - Everdevthesis.tech";
+$mail->Subject = "Account Request Rejected - EverdevTeam";
 $mail->Body    = $bodyContent;
 $mail->AltBody = "This is the plain text version of the email content";
 
