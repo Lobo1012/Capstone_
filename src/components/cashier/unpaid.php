@@ -47,7 +47,7 @@
                                         <td><p class="small">Jhon Lobo</p></td>
                                         <td><p class="small"><span class="badge badge-danger">Unpaid</p></td>
                                         <td>    
-                                            <button class="btn btn-secondary btn-sm unpaid" title="Details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-secondary btn-sm cashierViewUnpaid" title="Details"><i class="bi bi-search"></i></button>
                                         </td>
                                     </tr>
                                 </tbody>

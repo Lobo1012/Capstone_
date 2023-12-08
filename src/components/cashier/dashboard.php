@@ -107,9 +107,9 @@
                                     <p class="small"><span class="badge badge-warning">Pending</p>
                                 </td>
                                 <td>
-                                    <button class="btn btn-secondary btn-sm viewdata" title="Details"><i class="bi bi-search"></i></button>
-                                    <button class="btn btn-success btn-sm markaspaid" title="Paid"><i class="bi bi-check-square-fill"></i></button>
-                                    <button class="btn btn-danger btn-sm markasunpaid" title="Unpaid"><i class="bi bi-x-square-fill"></i></button>
+                                    <button class="btn btn-secondary btn-sm cashierViewPending" title="Details"><i class="bi bi-search"></i></button>
+                                    <button class="btn btn-success btn-sm cashierMarkaspaid" title="Paid"><i class="bi bi-check-square-fill"></i></button>
+                                    <button class="btn btn-danger btn-sm cashierMarkasunpaid" title="Unpaid"><i class="bi bi-x-square-fill"></i></button>
                                 </td>
                             </tr>
                         </tbody>

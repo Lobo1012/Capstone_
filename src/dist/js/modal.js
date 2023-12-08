@@ -847,3 +847,44 @@ $(function () {
                 e(a);
             });
     });
+
+    // Cashier Modal and Ajax //
+    $(function () {
+        function e(e) {
+            $.ajax({
+                type: "POST",
+                url: "",
+                data: { id: e },
+                dataType: "json",
+                success: function (e) {
+                    $(".id").val(e.dept_id), $("#dept-name").val(e.dept_name);
+                },
+            });
+        }
+            $(document).on("click", ".cashierViewPending", function (t) {
+                t.preventDefault(), $("#cashierPending_view").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
+            $(document).on("click", ".cashierMarkaspaid", function (t) {
+                t.preventDefault(), $("#cashierMark_paid").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            });
+            $(document).on("click", ".cashierMarkasunpaid", function (t) {
+                t.preventDefault(), $("#cashierMark_unpaid").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            });
+            $(document).on("click", ".cashierViewPaid", function (t) {
+                t.preventDefault(), $("#cashierPaid_view").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            });
+            $(document).on("click", ".cashierViewUnpaid", function (t) {
+                t.preventDefault(), $("#cashierUnpaid_view").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            });
+    });
+

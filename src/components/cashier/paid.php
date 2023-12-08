@@ -47,7 +47,7 @@
                                         <td><p class="small">Jhon Lobo</p></td>
                                         <td><p class="small"><span class="badge badge-success">Paid</p></td>
                                         <td>    
-                                            <button class="btn btn-secondary btn-sm paid" title="Details"><i class="bi bi-search"></i></button>
+                                            <button class="btn btn-secondary btn-sm cashierViewPaid" title="Details"><i class="bi bi-search"></i></button>
                                         </td>
                                     </tr>
                                 </tbody>
