@@ -1,0 +1,27 @@
+<?php
+
+$title = 'Customer Payments';
+
+require_once __DIR__ . "/../database/conn.php";
+require_once __DIR__ . "/../components/core/functions/cashier_session.php";
+require_once __DIR__ . "/../components/core/auth/cashier/cashier_not_logged_in.php"; 
+require_once __DIR__ . "/../components/core/cashier/booking/customer/booking.php";
+require_once __DIR__ . "/../components/core/cashier/venue/venue.php";
+require_once __DIR__ . "/../components/core/cashier/page/page.php";
+require_once __DIR__ . "/../components/core/cashier/page/page_fetch_data.php";
+require_once __DIR__ . "/../components/core/cashier/profile/profile.php";
+require_once __DIR__ . "/../components/core/cashier/profile/cashier_fetch_data.php";
+require_once __DIR__ . "/../components/cashier/header.php";
+require_once __DIR__ . "/../components/cashier/wrapper_open.php";
+require_once __DIR__ . "/../components/cashier/navbar.php";
+require_once __DIR__ . "/../components/cashier/sidebar.php";
+require_once __DIR__ . "/../components/cashier/paid.php";
+require_once __DIR__ . "/../components/modals/profile/cashier_profile.php";
+require_once __DIR__ . "/../components/modals/change_password/cashier_change_pass.php";
+require_once __DIR__ . "/../components/modals/customer/customer_payment.php";
+require_once __DIR__ . "/../components/modals/cashier/cashier_logout.php";
+require_once __DIR__ . "/../components/footer/footer.php";
+require_once __DIR__ . "/../components/cashier/wrapper_close.php";
+require_once __DIR__ . "/../components/scripts/cashier_scripts.php";
+require_once __DIR__ . "/../components/alerts/alerts.php";
+require_once __DIR__ . "/../components/cashier/foot.php";
