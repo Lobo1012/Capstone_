@@ -14,95 +14,109 @@
                     <input type="hidden" name="role"  value="<?=$_SESSION['customer_role']?>">
                     <input type="hidden" id="description" name="description">
 
-                    <!-- Event Name input -->
-                    <div class="row">
-                        <div class="col">
-                            <div class="mb-2">
-                                <label class="h6" >Event Name</label>
-                                <input type="text" name="event_name" class="form-control" id="bookEventName" readonly>
+                        <div class="row gutters">
+                            <div class="col col-xl-3 col-lg-3 col-md-12 col-sm-12 col-12">
+                                <img src="../assets/image/gcashQR.jpg" class="img-fluid img-thumbnail rounded-sm mx-auto d-block" width="200px" height="200px" alt="GcashQR">
+                                <h6 class="text-center text-primary mt-2 mb-4"><i class="modal-icon bi bi-check-circle"></i> Gcash: 09619602740</h6>
+                            </div>
+                            <!-- Event Name input -->
+                            <div class="col-xl-9">
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="mb-2">
+                                            <label class="h6" >Event Name</label>
+                                            <input type="text" name="event_name" class="form-control" id="bookEventName" readonly>
+                                        </div>
+                                    </div>
+
+                                    <!-- Organization input -->
+                                    <div class="col">
+                                        <div class="mb-2">
+                                            <label class="h6">Organization</label>
+                                            <input type="text" name="organization" class="form-control" id="bookOrg" readonly>
+                                        </div>
+                                    </div>      
+                                </div>
+
+                                <!-- Event type input -->
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="mb-2">
+                                            <label class="h6">Event Type</label>
+                                            <input type="text" name="event_type" class="form-control" id="bookEventType" readonly>
+                                        </div>
+                                    </div>
+                                    <!-- venue input -->
+                                    <div class="col">
+                                        <div class="mb-2">
+                                            <label class="h6">Venue</label>
+                                            <input type="text" name="venue_name" class="form-control" id="bookVenueName" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <!-- Event start datetime -->
+                                    <div class="col">
+                                        <div class="mb-2">
+                                            <label class="h6" >Event Started</label>
+                                            <input  name="event_start" id="bookEventStart" class="form-control" readonly>
+                                        </div>
+                                    </div>
+
+                                    <!-- Event end datetime -->
+                                    <div class="col">
+                                        <div class="mb-2">
+                                            <label class="h6" >Event Ended</label>
+                                            <input  name="event_end" id="bookEventEnd" class="form-control" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Equipments input -->
+                                <div class="form-group">
+                                    <label class="h6" >Equipments</label>
+                                        <input  name="equipment" id="bookEquipments" class="form-control" readonly>
+                                    </div>
+
+                                <!-- Total price input -->
+                                <div class="row">
+                                    <div class="col">
+                                        <div class="mb-2">
+                                            <label class="h6" >Total Payment Price</label>
+                                            <input type="text" name="total_price" class="form-control" id="bookTotal_payment" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Equipments input -->
+                                <div class="form-group">
+                                    <label class="h6" >Reference No (For Gcash Payment)</label>
+                                        <input type="number" name="equipment" id="referenceNo" class="form-control">
+                                    </div>
+                                <hr>
+                                <!-- Payment option select -->
+                                <div class="form-group">
+                                    <label class="h6" for="payment_option">Payment Options</label>
+                                        <div class="mb-2 icheck-primary">
+                                            <input class="form-check-input" type="radio" name="payment_option" id="payment_option1" value = 'Cash'>
+                                            <label class="form-check-label" for="payment_option1">Cash (Walk-in Payment)</label>
+                                        </div>
+                                        <div class="mb-2 icheck-primary">
+                                            <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'GCash' checked>
+                                            <label class="form-check-label" for="payment_option2">GCash (Online Payment)</label>
+                                        </div>
+                                    </div>
+                                </form>
                             </div>
                         </div>
-
-                        <!-- Organization input -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label class="h6">Organization</label>
-                                <input type="text" name="organization" class="form-control" id="bookOrg" readonly>
-                            </div>
-                        </div>      
                     </div>
-
-                    <!-- Event type input -->
-                    <div class="row">
-                        <div class="col">
-                            <div class="mb-2">
-                                <label class="h6">Event Type</label>
-                                <input type="text" name="event_type" class="form-control" id="bookEventType" readonly>
-                            </div>
-                        </div>
-                        <!-- venue input -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label class="h6">Venue</label>
-                                <input type="text" name="venue_name" class="form-control" id="bookVenueName" readonly>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <!-- Event start datetime -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label class="h6" >Event Started</label>
-                                <input  name="event_start" id="bookEventStart" class="form-control" readonly>
-                            </div>
-                        </div>
-
-                        <!-- Event end datetime -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label class="h6" >Event Ended</label>
-                                <input  name="event_end" id="bookEventEnd" class="form-control" readonly>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Equipments input -->
-                    <div class="form-group">
-                        <label class="h6" >Equipments</label>
-                            <input  name="equipment" id="bookEquipments" class="form-control" readonly>
-                    </div>
-
-                    <!-- Total price input -->
-                    <div class="row">
-                        <div class="col">
-                            <div class="mb-2">
-                                <label class="h6" >Total Payment Price</label>
-                                <input type="text" name="total_price" class="form-control" id="bookTotal_payment" readonly>
-                            </div>
-                        </div>
-                    </div>
-                    <hr>
-                    <!-- Payment option select -->
-                    <div class="form-group">
-                        <label class="h6" for="payment_option">Payment Options</label>
-                            <div class="mb-2 icheck-primary">
-                                <input class="form-check-input" type="radio" name="payment_option" id="payment_option1" value = 'Cash'>
-                                <label class="form-check-label" for="payment_option1">Cash (Walk-in Payment)</label>
-                            </div>
-                            <div class="mb-2 icheck-primary">
-                                <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'GCash' checked>
-                                <label class="form-check-label" for="payment_option2">GCash (Online Payment)</label>
-                            </div>
-                        </div>
-                    </form>
-                </div>
 
                 <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- book button -->
-                <button class="btn btn-primary btn-sm" form="bookpayment">Confirm</button>
+                <button class="btn btn-primary btn-sm" form="bookpayment">Submit</button>
             </div>
         </div>
     </div>

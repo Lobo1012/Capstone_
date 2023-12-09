@@ -53,7 +53,7 @@
                 <div class="col-xl-9">
                     <div class="card shadow h-100 rounded-lg">
                         <div class="card-body">
-                            <div class="form-group now">
+                            <div class="form-group row">
                                 <h4 class="text-primary">Customize Page</h4>
                             </div>
                             <hr>
