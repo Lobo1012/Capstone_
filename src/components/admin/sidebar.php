@@ -73,6 +73,12 @@
               </a>
             </li>
             <li class="nav-item">
+              <a href="../admin/cashier-account.php" class="nav-link">
+                <i class="nav-icon bi bi-cash-coin"></i>
+                <p class="ml-2 h6">Cashier</p>
+              </a>
+            </li>
+            <li class="nav-item">
               <a href="../admin/department-account.php" class="nav-link">
                 <i class="nav-icon bi bi-person-fill"></i>
                 <p class="ml-2 h6">Department</p>
