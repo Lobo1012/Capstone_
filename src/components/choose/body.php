@@ -23,7 +23,7 @@
                 <hr>
                 <!-- Link to forgot password -->
                 <h6 class="text-center small">
-                    <a href="../index.php">Back</a>
+                    <a href="../index.php"><i class="bi bi-arrow-left"></i> Back to Homepage</a>
                 </h6>
             </div>
         </div>
