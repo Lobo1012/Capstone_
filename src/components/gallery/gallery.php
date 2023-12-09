@@ -1,4 +1,5 @@
-<div id="gallery" class="relative w-full" data-carousel="slide">
+<section class="bg-white dark:bg-gray-900">
+<div id="default-carousel" class="gallery load-hidden gap-16 items-center py-4 px-4 mx-auto max-w-screen-xl relative w-full" data-carousel="slide" id="gallery">
     <!-- Carousel wrapper -->
     <div class="relative h-56 overflow-hidden rounded-lg md:h-96">
         <!-- Item 1 -->
@@ -40,3 +41,4 @@
         </span>
     </button>
 </div>
+</section>
