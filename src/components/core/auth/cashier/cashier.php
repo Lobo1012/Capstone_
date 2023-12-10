@@ -79,7 +79,7 @@ function cashierLogout(): void {
 
 
 // Get cashier by email.
-function getcashierByEmail(object $pdo, string $email): array {
+function getCashierByEmail(object $pdo, string $email): array {
     try {
         $get_query = 'SELECT * FROM cashiers WHERE email = :email';
 
