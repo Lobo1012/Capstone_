@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// cashier register.
+// Cashier register.
 function cashierRegister(
     object $pdo, 
     string $first_name,
@@ -35,7 +35,7 @@ function cashierRegister(
     }
 }
 
-// cashier login.
+// Cashier login.
 function cashierLogin(object $pdo, string $email, string $password): bool {
     try {        
         $stmt = $pdo->prepare('SELECT * FROM cashiers WHERE email = :email;');
@@ -56,7 +56,7 @@ function cashierLogin(object $pdo, string $email, string $password): bool {
     }
 }
 
-// cashier logout.
+// Cashier logout.
 function cashierLogout(): void {
     // Clear all session variables
     $_SESSION = [];
@@ -103,7 +103,7 @@ function generateOTP(): int {
     return $otp;
 }
 
-// cashier reset password
+// Cashier reset password
 function insertTempEmail(
     object $pdo, 
     string $email, 
@@ -132,7 +132,6 @@ function insertTempEmail(
 
 // Function to insert admin notification into the database
 function insertAdminNotification($pdo, $notif_type, $notif_message) {
-        
     date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
     $created_at = $date_time->format('Y-m-d H:i:s');

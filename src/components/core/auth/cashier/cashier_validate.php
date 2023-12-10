@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// cashier register validator
+// Cashier register validator
 function cashierRegisterValidator(
     object $pdo,
     string $first_name,
@@ -190,7 +190,7 @@ function validateLoginPassword(object $pdo, string $email, string $password): st
     }
 }
 
-// cashier Email validator.
+// Cashier Email validator.
 function cashierEmailValidator(object $pdo, string $email): string {
     if ($error = validateLoginEmail($pdo, $email)) {
         return $error;
@@ -218,6 +218,7 @@ function check_password_reset_temp(object $pdo, string $email): string {
     }
 }
 
+// Cashier reset password validator.
 function cashierResetValidator(object $pdo, string $otp, string $email, string $curDate): string {
     try {
         // Check if the OTP and email exist in the password_reset_temp table
