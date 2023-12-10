@@ -103,6 +103,30 @@ function approverProfileValidator(
     return '';
 }
 
+// Validates the cashier profile information.
+function cashierProfileValidator(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone,
+    array $photo,
+    int $id
+): string {
+    if ($error = validateCashierNoChanges($pdo, $firstname, $lastname, $email, $phone, $photo, $id)) {
+        return $error;
+    } elseif ($error = validateFullName($firstname, $lastname)) {
+        return $error;
+    } elseif ($error = validateCashierEmail($pdo, $email, $id)) {
+        return $error;
+    } elseif ($error = validateCashierPhone($pdo, $phone, $id)) {
+        return $error;
+    } elseif ($error = validatePhoto($photo)) {
+        return $error;
+    }
+    return '';
+}
+
 // Validates a username.
 function validateUsername(string $username): string {
     if (strlen($username) < 2) {
@@ -229,6 +253,31 @@ function validateApproverEmail(object $pdo, string $email, int $id): string {
     }
 }
 
+// Validate the Cashier email address input.
+function validateCashierEmail(object $pdo, string $email, int $id): string {
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        return 'Please enter a valid email.';
+    } elseif (strpos($email, 'evsu.edu.ph') === false) {
+        return 'Use EVSU email only.';
+    } else {
+        try {
+            $fetch_query = 'SELECT * FROM cashiers WHERE email = :email AND cashier_id != :id;';
+
+            $stmt = $pdo->prepare($fetch_query);
+            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+
+            if ($stmt->rowCount() > 0) {
+                return 'Update failed email already in use.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Cashier email validate failed. Error: ' . $e->getMessage());
+        }
+    }
+}
+
 // Validate the Admin phone input.
 function validateAdminPhone(object $pdo, string $phone, int $id): string {
     if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
@@ -328,6 +377,32 @@ function validateApproverPhone(object $pdo, string $phone, int $id): string {
             return '';
         } catch (Exception $e) {
             throw new Exception('Approver phone validate failed. Error: ' . $e->getMessage());
+        }
+    }
+    return '';
+}
+
+// Validate the Cashier phone input.
+function validateCashierPhone(object $pdo, string $phone, int $id): string {
+    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
+        return 'Phone number must be 11 digits.';
+    } elseif (!preg_match('@^\d+$@', $phone)) {
+        return 'Phone number can only contain digits.';
+    } else {
+        try {
+            $fetch_query = 'SELECT * FROM cashiers WHERE phone = :phone AND cashier_id != :id;';
+
+            $stmt = $pdo->prepare($fetch_query);
+            $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+
+            if ($stmt->rowCount() > 0) {
+                return 'Update failed phone is already in use.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Cashier phone validate failed. Error: ' . $e->getMessage());
         }
     }
     return '';
@@ -499,5 +574,38 @@ function validateApproverNoChanges(
         return '';
     } catch (Exception $e) {
         throw new Exception('Validate approver data changes failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Validate cashier profile input changes.
+function validateCashierNoChanges(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone,
+    array $photo,
+    int $id
+): string {
+    try {
+        $get_query = 'SELECT * FROM cashiers WHERE cashier_id = :id;';
+        
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT );
+        $stmt->execute();
+        $cashier = $stmt->fetch();
+
+        if (
+            $cashier['first_name'] === $firstname &&
+            $cashier['last_name'] === $lastname &&
+            $cashier['email'] === $email &&
+            $cashier['phone'] === $phone &&
+            empty($photo['name'])
+        ) {
+            return 'No changes were made.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate cashier data changes failed. Error: ' . $e->getMessage());
     }
 }

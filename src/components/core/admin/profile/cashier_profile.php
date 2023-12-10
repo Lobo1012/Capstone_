@@ -1,0 +1,36 @@
+<?php
+
+require_once __DIR__ . '/../../functions/session.php';
+require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/profile_validate.php';
+require_once __DIR__ . '/profile.php';
+
+// Cashier profile update handler
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $id = (int)$_POST['id'];
+    $firstname = $_POST['firstname'];
+    $lastname = $_POST['lastname'];
+    $email = $_POST['email'];
+    $phone = $_POST['phone'];
+    $photo = $_FILES['photo'];
+
+    // Validate update inputs
+    $error = cashierProfileValidator($pdo, $firstname, $lastname, $email, $phone, $photo, $id);
+
+    if ($error > 0) {
+        redirectWithMessage('data_error', strval($error), '../../../../cashier/home.php');
+    } else {
+        // Update cashier profile
+        $success = cashierProfileUpdate($pdo, $firstname, $lastname, $email, $phone, $photo, $id);
+    
+        if ($success === true) {
+            redirectWithMessage('data_success', 'Profile updated successfully!', '../../../../cashier/home.php');
+        } else {
+            redirectWithMessage('data_error', 'Profile update failed.', '../../../../cashier/home.php');
+        }
+    }
+}
+
+// Close the database connection.
+$pdo = null;

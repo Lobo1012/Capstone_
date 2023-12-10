@@ -272,6 +272,73 @@ function approverProfileUpdate(
     }
 }
 
+// Update cashier's profile information in the database.
+function cashierProfileUpdate(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone, 
+    array $photo,
+    int $id
+): bool {
+    try {
+        $pdo->beginTransaction();
+
+        // Update the cashier's information
+        $update_query = <<<'SQL'
+            UPDATE cashiers
+            SET first_name = :firstname, last_name = :lastname, email = :email, phone = :phone
+            WHERE cashier_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($update_query);
+        $stmt->bindParam(':firstname', $firstname, PDO::PARAM_STR);
+        $stmt->bindParam(':lastname', $lastname, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        // Check if the photo was uploaded successfully
+        if (!empty($photo['tmp_name']) && is_uploaded_file($photo['tmp_name'])) {
+            $upload_folder = '../../../../uploads/cashier';
+            $cashier_folder = $upload_folder . '/' . $id;
+
+            if (!file_exists($cashier_folder)) {
+                mkdir($cashier_folder, 0755, true);
+            }
+
+            $file_extension = pathinfo($photo['name'], PATHINFO_EXTENSION);
+            $unique_name = uniqid() . '.' . $file_extension;
+            $image_path = $cashier_folder . '/' . $unique_name;
+
+            if (move_uploaded_file($photo['tmp_name'], $image_path)) {
+                // Update the cashier's photo file name in the database
+                $update_photo_query = <<<'SQL'
+                    UPDATE cashiers
+                    SET photo = :photo
+                    WHERE cashier_id = :id;
+                SQL;
+
+                $stmt = $pdo->prepare($update_photo_query);
+                $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+                $stmt->bindValue(':photo', $unique_name, PDO::PARAM_STR);
+                $stmt->execute();
+            } else {
+                $pdo->rollBack();
+                return false; // Photo upload failed
+            }
+        }
+
+        $pdo->commit();
+        return true; // Successful update
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Update cashier profile failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Admin fetch data.
 function fetchAdminData(object $pdo): array {
     try {
@@ -340,6 +407,23 @@ function fetchApproverData(object $pdo): array {
     }
 }
 
+// Cashier fetch data.
+function fetchCashierData(object $pdo): array {
+    try {
+        $get_query = 'SELECT * FROM cashiers;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch cashier data failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Customer fetch Notification.
 function fetchCustomerNotification(object $pdo, int $customer_notif_id): array
 {
@@ -377,6 +461,3 @@ function fetchDeptNotification(object $pdo, int $dept_notif_id): array
         throw new Exception('Fetch department Notification failed. Error: ' . $e->getMessage());
     }
 }
-
-
-
