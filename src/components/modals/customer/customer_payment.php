@@ -36,6 +36,8 @@
                     <dd id="display_booking_status" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Payment Status: </dt>
                     <dd id="display_payment_status" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Payment Type: </dt>
+                    <dd id="display_payment_type" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Total Amount: </dt>
                     <dd id="display_totalAmount" class="col-sm-9 font-weight-normal"></dd>
                 </dl>

@@ -774,6 +774,7 @@ $(function () {
                         $("#display_equipmentTotal").text("₱" + e.totalEquipmentFee),
                         $("#display_booking_status").text(e.status),
                         $("#display_payment_status").text(e.paymentStatus),
+                        $("#display_payment_type").text("Cash"===e.paymentType?"Cash (Walk-in)":e.paymentType),
                         $("#display_event_started").text(e.event_started),
                         $("#display_event_ended").text(e.event_ended),
                         $("#edit_event_started").val(e.event_started),
@@ -783,13 +784,42 @@ $(function () {
                 },
             });
         }
+        function f(f){
+            $.ajax({
+                type: "POST",
+                url: "../components/core/admin/booking/customer/reference_number.php",
+                data: { id: f },
+                dataType: "json",
+                success: function (f) {
+                    $(".id").val(f.booking_id),
+                        $("#reference_number").text(f.reference_number)
+                },
+            });
+        }
         $(document).on("click", ".showBookingDetails", function (t) {
             t.preventDefault(), $("#displayCustomerBookingSchedule").modal("show");
             var a = $(this).data("id");
             e(a);
+            f(a);
         }),
             $(document).on("click", ".showPaidBtn", function (t) {
                 t.preventDefault(), $("#CustomerPaidModal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
+            $(document).on("click", ".UndoPaidBtn", function (t) {
+                t.preventDefault(), $("#UndoGcashPaidModal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
+            $(document).on("click", ".GcashConfirmBtn", function (t) {
+                t.preventDefault(), $("#GcashConfirmModal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+                f(a);
+            }),
+            $(document).on("click", ".notifyCustomerBtn", function (t) {
+                t.preventDefault(), $("#notifyCustomerModal").modal("show");
                 var a = $(this).data("id");
                 e(a);
             }),
@@ -911,43 +941,4 @@ $(function () {
             });
     });
 
-    // Cashier Modal and Ajax //
-    $(function () {
-        function e(e) {
-            $.ajax({
-                type: "POST",
-                url: "",
-                data: { id: e },
-                dataType: "json",
-                success: function (e) {
-                    $(".id").val(e.dept_id), $("#dept-name").val(e.dept_name);
-                },
-            });
-        }
-            $(document).on("click", ".cashierViewPending", function (t) {
-                t.preventDefault(), $("#cashierPending_view").modal("show");
-                var a = $(this).data("id");
-                e(a);
-            }),
-            $(document).on("click", ".cashierMarkaspaid", function (t) {
-                t.preventDefault(), $("#cashierMark_paid").modal("show");
-                var a = $(this).data("id");
-                e(a);
-            });
-            $(document).on("click", ".cashierMarkasunpaid", function (t) {
-                t.preventDefault(), $("#cashierMark_unpaid").modal("show");
-                var a = $(this).data("id");
-                e(a);
-            });
-            $(document).on("click", ".cashierViewPaid", function (t) {
-                t.preventDefault(), $("#cashierPaid_view").modal("show");
-                var a = $(this).data("id");
-                e(a);
-            });
-            $(document).on("click", ".cashierViewUnpaid", function (t) {
-                t.preventDefault(), $("#cashierUnpaid_view").modal("show");
-                var a = $(this).data("id");
-                e(a);
-            });
-    });
 

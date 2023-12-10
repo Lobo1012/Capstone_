@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $notification_message = "Please download and print the Contract PDF in 'My Bookings' page.";
         insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
-        redirectWithMessage('data_success', 'Customer Booking has been mark as paid.', '../../../../../cashier/walk-in.php');
+        redirectWithMessage('data_success', 'Customer Booking Payment Status has been mark as paid.', '../../../../../cashier/walk-in.php');
     } else {
         redirectWithMessage('data_error', 'Paid Customer Booking error.', '../../../../../cashier/walk-in.php');
     }

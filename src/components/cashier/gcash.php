@@ -68,10 +68,11 @@
                                                     <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt" title="Paid Booking"></i></button>
                                                 <?php elseif ($paymentStatus === 'Paid'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-warning btn-sm UndoPaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-arrow-counterclockwise" title="Undo"></i></button>
                                                 <?php elseif ($paymentStatus === 'processing'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-success btn-sm GcashConfirmBtn" data-id="<?= $request_id  ?> "><i class="bi bi-check-lg" title="Confirm Payment"></i></button>
-                                                    <button class="btn btn-danger btn-sm GcashRejectBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-lg" title="Reject Payment"></i></button>
+                                                    <button class="btn btn-danger btn-sm notifyCustomerBtn" data-id="<?= $request_id  ?> "><i class="bi bi-send-fill" title="Notify Customer"></i></button>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>

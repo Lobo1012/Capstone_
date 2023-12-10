@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $notification_message = "We apologize for any inconvenience this may cause. If you have any questions or concerns, please don't hesitate to contact us.";
         insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
-        redirectWithMessage('data_success', 'Customer Booking has been mark as unpaid.', '../../../../../cashier/walk-in.php');
+        redirectWithMessage('data_success', 'Customer Booking Payment Status has been mark as unpaid.', '../../../../../cashier/walk-in.php');
     } else {
         redirectWithMessage('data_error', 'Unpaid Customer Booking error.', '../../../../../cashier/walk-in.php');
     }
