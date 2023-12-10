@@ -2,7 +2,7 @@
     <div class="card shadow rounded-lg">
         <div class="card-body rounded-lg">
             <h3 class="text-gray-900 text-center mt-2 mb-4">Reset Your Password</h3>
-                <form action="../components/core/admin/change_password/cashier_reset_pass.php" class="form-horizontal"
+                <form action="../components/core/admin/change_password/approver_reset_pass.php" class="form-horizontal"
                     id="reset-password-form" method="POST" autocomplete="off">
                     <!-- Hidden Email -->
                     <input type="hidden" name="email" value="<?= $_SESSION['reset_email'] ?>" />

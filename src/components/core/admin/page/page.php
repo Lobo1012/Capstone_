@@ -144,21 +144,15 @@ function fetchPageData(object $pdo): array {
 
 // Fetch schedules data.
 function fetchScheduleData(object $pdo): array {
-
-    date_default_timezone_set('Asia/Manila');
-    $date_time = new DateTime();
-    $currentTime = $date_time->format('Y-m-d H:i:s');
-
     try {
         $get_query = <<<'SQL'
             SELECT * FROM schedule
-            WHERE status IN ('ongoing', 'scheduled') AND event_started >= :currentTime
+            WHERE status = 'scheduled' AND event_started >= CURRENT_TIMESTAMP
             ORDER BY event_started ASC
             LIMIT 10;
         SQL;
 
         $stmt = $pdo->prepare($get_query);
-        $stmt->bindParam(':currentTime', $currentTime);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
@@ -186,16 +180,10 @@ function isVenueEmpty(object $pdo): bool {
 
 // Fetch the count schedules data.
 function isScheduleEmpty(object $pdo): bool {
-
-    date_default_timezone_set('Asia/Manila');
-    $date_time = new DateTime();
-    $currentTime = $date_time->format('Y-m-d H:i:s');
-
     try {
-        $get_query = 'SELECT * FROM schedule WHERE event_started >= :currentTime;';
+        $get_query = 'SELECT * FROM schedule;';
 
         $stmt = $pdo->prepare($get_query);
-        $stmt->bindParam(':currentTime', $currentTime);
         $stmt->execute();
 
         return $stmt->rowCount() === 0;

@@ -92,7 +92,7 @@
                                 <!-- Equipments input -->
                                 <div class="form-group">
                                     <label class="h6" >Reference No (For Gcash Payment)</label>
-                                        <input type="number" name="reference_number" id="referenceNo" class="form-control">
+                                        <input type="number" name="equipment" id="referenceNo" class="form-control">
                                     </div>
                                 <hr>
                                 <!-- Payment option select -->

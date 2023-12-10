@@ -57,8 +57,6 @@
                                                 <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'Unpaid'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php elseif ($paymentStatus === 'processing'): ?>
-                                                <td><p class="small"><span class="badge badge-primary"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php endif; ?>
 
                                             <td>
@@ -70,8 +68,6 @@
                                                 <?php elseif ($paymentStatus === 'Paid'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-warning btn-sm showUnpaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt-cutoff" title="Unpaid Booking"></i></button>
-                                                <?php elseif ($paymentStatus === 'processing'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>

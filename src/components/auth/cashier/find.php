@@ -3,7 +3,7 @@
         <div class="card-body rounded-lg">
             <h3 class="text-gray-900 text-center mt-2">Find your account</h3>
             <p class="small text-center mb-4">Please enter your email to search up your account. </p>
-                <form action="../components/core/auth/cashier/cashier_find.php" method="post">
+                <form action="../components/core/auth/approver/approver_find.php" method="post">
 
                     <!-- Email input -->
                     <div class="mb-2">
@@ -20,7 +20,7 @@
                 <hr>
                 <!-- forgot password link -->
                 <h6 class="text-center small">
-                    <a href="../cashier/index.php"><i class="bi bi-arrow-left"></i> Back to Login</a>
+                    <a href="../approver/index.php"><i class="bi bi-arrow-left"></i> Back to Login</a>
                 </h6>
             </div>
         </div>

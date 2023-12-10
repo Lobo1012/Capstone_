@@ -23,30 +23,6 @@ function bookingScheduleValidate(
     }
     return '';
 }
-
-function bookingOnlineValidate(
-    object $pdo,
-    string $event_name, 
-    string $organization, 
-    string $description, 
-    string $venue_name, 
-    string $event_started, 
-    string $event_ended,
-    string $reference_number
-): string {
-    if ($error = validateBookingFields($event_name, $organization, $description, $venue_name, $event_started, $event_ended)) {
-        return $error;
-    } elseif ($error = validateBookingOrganization($organization)) {
-        return $error;
-    } elseif ($error = validateBookingDescription($description)) {
-        return $error;
-    } elseif ($error = validateBookingTime($pdo, $event_started, $event_ended, $venue_name)) {
-        return $error;
-    } elseif ($error = validateReferenceNumber($pdo, $reference_number)) {
-        return $error;
-    }
-    return '';
-}
 // Validate input fields.
 function validateBookingFields(
     string $event_name,
@@ -67,27 +43,6 @@ function validateBookingFields(
     }
     return '';
 }
-
-function validateReferenceNumber(PDO $pdo, string $reference_number): string
-{   
-    if (empty($reference_number) 
-    ) {
-        return 'Reference number field is required when you selected GCash payment.';
-    }
-
-    $sql = "SELECT COUNT(*) FROM gcashPayment WHERE reference_number = ?";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([$reference_number]);
-
-    $exists = (int)$stmt->fetchColumn();
-
-    if ($exists > 0) {
-        return "Reference Number is already used";
-    }
-
-    return '';
-}
-
 
 function scheduleEditValidate(
     object $pdo,

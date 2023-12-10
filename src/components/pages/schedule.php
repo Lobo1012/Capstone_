@@ -6,7 +6,7 @@
         </div>
         <!-- Display Schedules -->
         <?php if (isScheduleEmpty($pdo) === true): ?>
-            <p class="paragraph load-hidden mb-10 text-lg font-normal text-gray-500 dark:text-gray-400 lg:text-center md:text-center sm:text-center lg:text-xl xl:px-60" id="paragraph">No upcoming schedules at the moment. Book your event now!</p>
+            <p class="paragraph load-hidden mb-10 text-lg font-normal text-gray-500 dark:text-gray-400 lg:text-center md:text-center sm:text-center lg:text-xl xl:px-60" id="paragraph">No available schedules at the moment. Book your event now!</p>
         <?php else: ?>
             <div class="flow-root max-w-3xl mx-auto mt-8 sm:mt-12 lg:mt-16">
                 <?php foreach (fetchScheduleData($pdo) as $schedule): ?>
