@@ -77,11 +77,15 @@
                                                 <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($paymentStatus )) ?></span></p></td>
                                             <?php elseif ($paymentStatus  === 'Unpaid'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus )) ?></span></p></td>
+                                            <?php elseif ($paymentStatus  === 'processing'): ?>
+                                                <td><p class="small"><span class="badge badge-primary"><?= htmlspecialchars(ucfirst($paymentStatus )) ?></span></p></td>
                                             <?php endif; ?>      
                                             <td>
                                                 <?php if ($paymentStatus === 'pending'): ?>
                                                     <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-success btn-sm booking-pay" data-id="<?= $request_id ?>" title="Proceed Payment"><i class="bi bi-check-lg"></i></button>
+                                                <?php elseif ($paymentStatus === 'processing'): ?>
+                                                    <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php elseif ($paymentStatus === 'Unpaid' ): ?>
                                                     <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/payment_slip.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Payment Slip PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>

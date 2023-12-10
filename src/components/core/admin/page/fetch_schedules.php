@@ -3,7 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 
 // Fetch schedules where status is 'scheduled'
-$sql = "SELECT event_name, event_started, event_ended FROM schedule WHERE status = 'scheduled'";
+$sql = "SELECT event_name, event_started, event_ended FROM schedule WHERE status IN ('ongoing', 'scheduled')";
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $schedules = $stmt->fetchAll(PDO::FETCH_ASSOC);

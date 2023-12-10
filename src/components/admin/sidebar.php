@@ -178,7 +178,7 @@
           </ul>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a href="#" class="nav-link">
+              <a href="../components/core/admin/backup/backup.php" class="nav-link">
                 <i class="nav-icon bi bi-arrow-repeat"></i>
                 <p class="ml-2 h6">Backup</p>
               </a>

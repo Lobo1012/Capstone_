@@ -1,9 +1,9 @@
-<!-- Approver login content -->
+<!-- cashier login content -->
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-body rounded-lg">
             <h3 class="text-gray-900 text-center mt-2 mb-4">Sign In</h3>
-                <form action="../components/core/auth/approver/approver_login.php" id="login-form" method="post" autocomplete="on">
+                <form action="../components/core/auth/cashier/cashier_login.php" id="login-form" method="post" autocomplete="on">
                     <!-- Email input -->
                     <div class="mb-2">
                         <label class="h6" for="email">Email</label>
@@ -23,7 +23,7 @@
                             <label class="h6" for="toggle-password">Show password</label>
                         </div>
                         <div class="forgot" style="margin-top: 5px;">
-                            <small><a href="../approver/find_account.php">Forgot password?</a></small>
+                            <small><a href="../cashier/find_account.php">Forgot password?</a></small>
                         </div>
                     </div>
                     

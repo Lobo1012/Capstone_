@@ -28,10 +28,11 @@
                                 <thead>
                                     <tr>
                                         <th><h6>Transaction Date</h6></th>
-                                        <th><h6>Venue Total</h6></th>
-                                        <th><h6>Equipment Total</h6></th>
-                                        <th><h6>Status</h6></th>
+                                        <th><h6>Venue Fee</h6></th>
+                                        <th><h6>Equipment Fee</h6></th>
                                         <th><h6>Total Amount</h6></th>
+                                        <th><h6>Payment Method</h6></th>
+                                        <th><h6>Status</h6></th>
                                         <th><h6>Action</h6></th>
                                     </tr>
                                 </thead>
@@ -49,16 +50,17 @@
                                                 <td><p class="small">₱<?= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></p></td>
                                                 <td><p class="small">₱<?= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></p></td>
                                             <?php endforeach; ?>
-                                            
+                                            <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
+                                            <td><p class="small"><?= htmlspecialchars($booking['paymentType']) ?></p></td>
                                             <?php if ($paymentStatus === 'Partially Paid'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'Paid'): ?>
                                                 <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'Unpaid'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php endif; ?>
-                                            
-                                            <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
+                                            <?php elseif ($paymentStatus  === 'processing'): ?>
+                                                <td><p class="small"><span class="badge badge-primary"><?= htmlspecialchars(ucfirst($paymentStatus )) ?></span></p></td>
+                                            <?php endif; ?>   
                                             <td>
                                                 <?php if ($paymentStatus === 'Unpaid'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
@@ -66,6 +68,8 @@
                                                 <?php elseif ($paymentStatus === 'Paid'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/transaction_receipt.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Receipt PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                <?php elseif ($paymentStatus === 'processing'): ?>
+                                                    <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>
