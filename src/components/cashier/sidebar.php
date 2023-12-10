@@ -17,10 +17,13 @@
             <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
                 <li class="nav-header"><p class="h6">Monitor</p></li>
                 <li class="nav-item"><a href="home.php" class="nav-link"><i class="nav-icon bi bi-tv-fill"></i><p class="ml-2 h6">Dashboard</p></a></li>
-                <li class="nav-item"><a href="request.php" class="nav-link"><i class="nav-icon bi bi-clipboard-check-fill"></i><p class="ml-2 h6">Paid list</p></a></li>
-                <li class="nav-item"><a href="booking.php" class="nav-link"><i class="nav-icon bi bi-book-fill"></i><p class="ml-2 h6">Unpaid list</p></a></li>
+                <!-- Bookings -->
+                <li class="nav-header"><p class="h6">Customer Payments</p></li>
+                <li class="nav-item"><a href="pending.php" class="nav-link"><i class="nav-icon bi bi-hourglass-split"></i><p class="ml-2 h6">Pending Payments</p></a></li>
+                <li class="nav-item"><a href="gcash.php" class="nav-link"><i class="nav-icon bi bi-credit-card-2-front-fill"></i><p class="ml-2 h6">GCash Payments</p></a></li>
+                <li class="nav-item"><a href="walk-in.php" class="nav-link"><i class="nav-icon bi bi-cash"></i><p class="ml-2 h6">Walk-in Payments</p></a></li>
                 <li class="nav-header"><p class="h6">Schedule</p></li>
-                <li class="nav-item"><a href="home.php" class="nav-link"><i class="nav-icon bi bi-calendar-date-fill"></i><p class="ml-2 h6">Calendar</p></a></li>
+                <li class="nav-item"><a href="calendar.php" class="nav-link"><i class="nav-icon bi bi-calendar-date-fill"></i><p class="ml-2 h6">Calendar</p></a></li>
             </ul>
         </nav>
     </div>

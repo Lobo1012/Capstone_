@@ -136,6 +136,87 @@ function getCustomerBookings(object $pdo): array {
         throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
     }
 }
+
+function getCustomerWalkinPayments(object $pdo): array {
+    $role = 'outsider-renter';
+    $paymentType = 'Cash';
+    
+    try {
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
+        customer_requests.organization, customer_requests.description, customer_requests.event_type,
+        customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended,
+        customer_requests.equipments,  customer_requests.time_requested,  customer_requests.approver_id    
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role AND bookings.paymentType = :paymentType;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':paymentType', $paymentType, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getCustomerGCashPayments(object $pdo): array {
+    $role = 'outsider-renter';
+    $paymentType = 'GCash';
+    
+    try {
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
+        customer_requests.organization, customer_requests.description, customer_requests.event_type,
+        customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended,
+        customer_requests.equipments,  customer_requests.time_requested,  customer_requests.approver_id    
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role AND bookings.paymentType = :paymentType;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':paymentType', $paymentType, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getCustomerPendingPayments(object $pdo): array {
+    $role = 'outsider-renter';
+    $paymentStatus = 'pending';
+    
+    try {
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
+        customer_requests.organization, customer_requests.description, customer_requests.event_type,
+        customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended,
+        customer_requests.equipments,  customer_requests.time_requested,  customer_requests.approver_id    
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role AND bookings.paymentStatus = :paymentStatus;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
 // Fetch customer bookings with id.
 function getCustomerTransactionById(object $pdo): array {
     $customer_id = $_SESSION['customer_id'];
@@ -479,7 +560,24 @@ function archiveDeletedBooking(
     }
 }
 
-// Gets the venue price by name.
+function getReferenceNumber(object $pdo, string $booking_id): string|null {
+    $get_query = 'SELECT reference_number FROM gcashpayment WHERE booking_id = :booking_id;';
+
+    $stmt = $pdo->prepare($get_query);
+    $stmt->bindParam(':booking_id', $booking_id);
+    $stmt->execute();
+
+    // Check if a row was found
+    if ($stmt->rowCount() > 0) {
+        $reference = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $reference['reference_number'];
+    } else {
+        // Return null if no booking found
+        return null;
+    }
+}
+
+
 function getVenuePriceByName(object $pdo, string $venue_name): string {
     $get_query = 'SELECT price FROM venues WHERE venue_name = :venue_name;';
 
