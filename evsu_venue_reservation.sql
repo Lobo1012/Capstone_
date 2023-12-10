@@ -84,6 +84,19 @@ CREATE TABLE approvers (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE cashiers ( 
+  cashier_id INT AUTO_INCREMENT PRIMARY KEY, 
+  first_name VARCHAR(60) NOT NULL, 
+  last_name VARCHAR(60) NOT NULL, 
+  email VARCHAR(100) UNIQUE NOT NULL, 
+  phone VARCHAR(30) UNIQUE NOT NULL,
+  photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
+  password VARCHAR(255) NOT NULL, 
+  role ENUM('admin', 'approver', 'cashier', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'cashier', 
+  status ENUM('active', 'inactive', 'pending', 'rejected') NOT NULL DEFAULT 'active', 
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE admin (
   admin_id INT AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(60) UNIQUE NOT NULL,
@@ -91,7 +104,7 @@ CREATE TABLE admin (
   phone VARCHAR(30) UNIQUE NOT NULL,
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   password VARCHAR(255) NOT NULL,
-  role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'admin',
+  role ENUM('admin', 'approver', 'cashier', 'department-head', 'operator') NOT NULL DEFAULT 'admin',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -147,10 +160,18 @@ CREATE TABLE bookings (
   department_id INT  NULL,
   totalPaymentFee DECIMAL(10,2),
   paymentType ENUM('Cash', 'GCash', 'N/A') NOT NULL DEFAULT 'N/A',
-  paymentStatus ENUM('Paid', 'Partially Paid', 'Unpaid', 'N/A', 'pending') NOT NULL DEFAULT 'N/A',
+  paymentStatus ENUM('Paid', 'Partially Paid', 'Unpaid', 'N/A', 'pending', 'processing') NOT NULL DEFAULT 'N/A',
   status ENUM('pending','unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL DEFAULT 'pending',
   payment_date TIMESTAMP NULL,
   role ENUM('department-head', 'outsider-renter') NOT NULL,
+  transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE gcashPayment (
+  payment_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  booking_id INT NOT NULL,
+  customer_id INT NOT NULL,
+  reference_number VARCHAR(255) NOT NULL UNIQUE,
   transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
 );
 

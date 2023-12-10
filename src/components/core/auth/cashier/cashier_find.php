@@ -1,0 +1,37 @@
+<?php
+
+require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/../../functions/session.php';
+require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/cashier_validate.php';
+require_once __DIR__ . '/cashier.php';
+
+// Password reset form handler
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $email = $_POST['find-email'];
+
+    $error = cashierEmailValidator($pdo, $email);
+
+    if ($error > 0) {
+        redirectWithMessage('login-error', strval($error), '../../../../cashier/find_account.php');
+    } else {
+        $cashier = getCashierByEmail($pdo, $email);
+        $user = $cashier['first_name'] . ' ' . $cashier['last_name'];
+        $expFormat = mktime(date("H"), date("i"), date("s"), date("m")  , date("d")+1, date("Y"));
+        $expDate = date("Y-m-d H:i:s",$expFormat);
+        // Generate an OTP and send a password reset email
+        $otp = generateOTP();
+
+        $success = insertTempEmail($pdo, $email, $otp, $expDate);
+
+        if ($success === true) {
+            include_once '../../mail/cashier-forgot-otp.php';
+            redirectWithMessage('login-success', 'An email has been sent to you with instructions on how to reset your password.', '../../../../cashier/find_account.php');
+        } else {
+            redirectWithMessage('login-error', 'Email Find Error.', '../../../../cashier/index.php');
+        }
+    }
+}
+
+// Close the database connection.
+$pdo = null;

@@ -1,0 +1,249 @@
+<?php
+
+declare(strict_types=1);
+
+// cashier register validator
+function cashierRegisterValidator(
+    object $pdo,
+    string $first_name,
+    string $last_name,
+    string $email, 
+    string $phone, 
+    string $password
+): string {
+    if ($error = validateRegisterInputs($first_name, $last_name, $email, $phone, $password)) {
+        return $error;
+    } elseif ($error = validateRegisterFullname($first_name, $last_name)) {
+        return $error;
+    } elseif ($error = validateRegisterEmail($pdo, $email)) {
+        return $error;
+    } elseif ($error = validateRegisterPhone($pdo, $phone)) {
+        return $error;
+    } elseif ($error = validateRegisterPassword($password)) {
+        return $error;
+    }
+    return '';
+}
+
+// Validate register inputs.
+function validateRegisterInputs(
+    string $first_name,
+    string $last_name,
+    string $email,
+    string $phone,
+    string $password
+): string {
+    if (
+        empty($first_name) || 
+        empty($last_name) ||   
+        empty($email) || 
+        empty($phone) || 
+        empty($password)
+    ) {
+        return 'All fields are required.';
+    }
+    return '';
+}
+
+// Validate register full name.
+function validateRegisterFullname(string $first_name,string $last_name): string {
+    if (strlen($first_name) < 2) {
+        return 'First name is too short.';
+    } elseif (strlen($first_name) > 50) {
+        return 'First name is too long.';
+    } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $first_name)) {
+        return 'Please enter a valid first name.';
+    } elseif (strlen($last_name) < 2) {
+        return 'Last name is too short.';
+    } elseif (strlen($last_name) > 50) {
+        return 'Last name is too long.';
+    } elseif (!preg_match('@^[a-zA-Z\s]+$@i', $last_name)) {
+        return 'Please enter a valid last name.';
+    }
+    return '';
+}
+
+// Validate register email.
+function validateRegisterEmail(object $pdo, string $email): string {
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        return 'Please enter a valid email.';
+    } elseif (strpos($email, 'evsu.edu.ph') === false) {
+        return 'Use EVSU email only.';
+    } else {
+        try {
+            $get_query = 'SELECT * FROM cashiers WHERE email = :email;';
+            
+            $stmt = $pdo->prepare($get_query);
+            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->execute();
+
+            if ($stmt->rowCount() > 0) {
+                return 'Email is already exists.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Validate cashier email failed. Error: ' . $e->getMessage());
+        }
+    }
+}
+
+// Validate register phone.
+function validateRegisterPhone(object $pdo, string $phone): string {
+    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
+        return 'Phone number must be 11 digits.';
+    } elseif (!preg_match('@^\d+$@', $phone)) {
+        return 'Phone number can only contain digits.';
+    } else {
+        try {
+            $get_query = 'SELECT * FROM cashiers WHERE phone = :phone;';
+
+            $stmt = $pdo->prepare($get_query);
+            $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+            $stmt->execute();
+
+            if ($stmt->rowCount() > 0) {
+                return 'Phone is already exist.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Validate cashier phone failed. Error: ' . $e->getMessage());
+        }
+    }
+}
+
+// Validate register password.
+function validateRegisterPassword(string $password): string {
+    if (strlen($password) < 8) {
+        return 'Password must be at least 8 characters long.';
+    } elseif (strlen($password) > 255) {
+        return 'Password is too long.';
+    } elseif (!preg_match('@[A-Z]@', $password)) {
+        return 'Password must contain an uppercase letter.';
+    } elseif (!preg_match('@[a-z]@', $password)) {
+        return 'Password must contain a lowercase letter.';
+    } elseif (!preg_match('@[^\w]@', $password)) {
+        return 'Password must contain a symbol.';
+    } elseif (!preg_match('@[0-9]@', $password)) {
+        return 'Password must contain a number.';
+    }
+    return '';
+}
+
+// cashier login validator.
+function approvalLoginValidator(object $pdo, string $email, string $password): string {
+    if ($error = validateLoginInputs($email, $password)) {
+        return $error;
+    } elseif ($error = validateLoginEmail($pdo, $email)) {
+        return $error;
+    } elseif ($error = validateLoginPassword($pdo, $email, $password)) {
+        return $error;
+    }
+    return '';
+}
+
+// Validate login inputs.
+function validateLoginInputs(string $email, string $password): string {
+    if (empty($email) || empty($password)) {
+        return 'All fields are required.';
+    }
+    return '';
+}
+
+// Validate login email.
+function validateLoginEmail(object $pdo, string $email): string {
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        return 'Please enter a valid email.';
+    } else {
+        try {
+            $get_query = 'SELECT * FROM cashiers WHERE email = :email;';
+
+            $stmt = $pdo->prepare($get_query);
+            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->execute();
+
+            if ($stmt->rowCount() === 0) {
+                return 'Email is not found.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Validate cashier email failed. Error: ' . $e->getMessage());
+        }
+    }
+}
+
+// Validate login password.
+function validateLoginPassword(object $pdo, string $email, string $password): string {
+    try {
+        $get_query = 'SELECT password FROM cashiers WHERE email = :email;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+        $hashed_password = (string)$stmt->fetchColumn();
+
+        if (!password_verify($password, $hashed_password)) {
+            return 'Incorrect password.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate cashier password failed. Error: ' . $e->getMessage());
+    }
+}
+
+// cashier Email validator.
+function cashierEmailValidator(object $pdo, string $email): string {
+    if ($error = validateLoginEmail($pdo, $email)) {
+        return $error;
+    } elseif ($error = check_password_reset_temp($pdo, $email)) {
+        return $error;
+    }
+    return '';
+}
+
+// Validate check password.
+function check_password_reset_temp(object $pdo, string $email): string {
+    try {
+        $get_query = 'SELECT * FROM `password_reset_temp` WHERE email = :email;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 1) {
+            return 'An email has already been sent to you on how to reset your password. Please Check your email.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate check_password_reset_temp failed. Error: ' . $e->getMessage());
+    }
+}
+
+function cashierResetValidator(object $pdo, string $otp, string $email, string $curDate): string {
+    try {
+        // Check if the OTP and email exist in the password_reset_temp table
+        $check_query = "SELECT * FROM `password_reset_temp` WHERE `otp` = :otp AND `email` = :email";
+
+        $stmt = $pdo->prepare($check_query);
+        $stmt->bindParam(':otp', $otp, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 0) {
+            return 'The link is invalid/expired.';
+        }
+
+        // Fetch the expiration date (expDate) from the retrieved record
+        $row = $stmt->fetch();
+        $expDate = $row['expDate'];
+
+        // Check if the current date is less than or equal to the expiration date
+        if (strtotime($curDate) > strtotime($expDate)) {
+            return 'The link is expired.';
+        }
+
+        // If all conditions are met, return an empty string indicating the OTP and email are valid
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('cashier reset validation failed. Error: ' . $e->getMessage());
+    }
+}
