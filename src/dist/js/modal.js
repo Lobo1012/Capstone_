@@ -259,6 +259,69 @@ $(function () {
             });
     }),
     $(function () {
+        function e(e) {
+            $.ajax({
+                type: "POST",
+                url: "../components/core/admin/cashier/cashier_row.php",
+                data: { id: e },
+                dataType: "json",
+                success: function (e) {
+                    $(".id").val(e.cashier_id),
+                        $("#fname").val(e.first_name),
+                        $("#lname").val(e.last_name),
+                        $("#email").val(e.email),
+                        $("#phone").val(e.phone),
+                        $("#_email_").val(e.email),
+                        $("#_phone_").val(e.phone),
+                        $("#image").val(e.profile),
+                        $("#role").val(e.role),
+                        $("#status").val(e.status),
+                        $("#display_fname").text(e.first_name),
+                        $("#display_lname").text(e.last_name),
+                        $("#display_fname_").text(e.first_name),
+                        $("#display_lname_").text(e.last_name),
+                        $("#display_email").text(e.email),
+                        $("#display_contact").text(e.phone),
+                        $("#display_image").text(e.profile),
+                        $("#display_role").text(e.role),
+                        $("#display_status").text(e.status),
+                        $("#firstname-profile").val(e.first_name),
+                        $("#lastname-profile").val(e.last_name),
+                        $("#email-profile").val(e.email),
+                        $("#phone-profile").val(e.phone);
+                },
+            });
+        }
+        $(document).on("click", ".addCashierbtn", function (e) {
+            e.preventDefault(), $("#addCashier").modal("show");
+        }),
+            $(document).on("click", ".editCashierbtn", function (t) {
+                t.preventDefault(), $("#editCashier").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
+            $(document).on("click", ".cashier_details", function (t) {
+                t.preventDefault(), $("#displayCashier").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
+            $(document).on("click", ".deleteCashier_acc", function (t) {
+                t.preventDefault(), $("#deleteCashiermodal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
+            $(document).on("click", ".cashier", function (t) {
+                t.preventDefault(), $("#cashier").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
+            $(document).on("click", ".cashierChangePass", function (t) {
+                t.preventDefault(), $("#cashierChangePass").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            });
+    }),
+    $(function () {
         $("#request_venue").change(function () {
             const e = $("#request_venue option:selected"),
                 t = e.attr("data-price");
