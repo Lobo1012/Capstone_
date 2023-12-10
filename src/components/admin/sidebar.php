@@ -69,7 +69,7 @@
             <li class="nav-item">
               <a href="../admin/approver-account.php" class="nav-link">
                 <i class="nav-icon bi bi-person-check-fill"></i>
-                <p class="ml-2 h6">Approvers</p>
+                <p class="ml-2 h6">Approver</p>
               </a>
             </li>
             <li class="nav-item">
@@ -81,7 +81,7 @@
             <li class="nav-item">
               <a href="../admin/department-account.php" class="nav-link">
                 <i class="nav-icon bi bi-person-fill"></i>
-                <p class="ml-2 h6">Department</p>
+                <p class="ml-2 h6">Departments</p>
               </a>
             </li>
             <li class="nav-item">
