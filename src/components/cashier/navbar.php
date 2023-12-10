@@ -23,24 +23,24 @@
         <!-- Profile Dropdown Menu -->
         <li class="nav-item dropdown user-menu">
             <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-                <?php if ($department_photo !== 'N/A'): ?>
-                    <img src="../../src/uploads/department/<?= htmlspecialchars(strval($department_id)) . '/' . htmlspecialchars($department_photo) ?>"
-                        class="user-image rounded-circle shadow" alt="Department profile" title="Profile">
+                <?php if ($cashier_photo !== 'N/A'): ?>
+                    <img src="../../src/uploads/cashier/<?= htmlspecialchars(strval($cashier_id)) . '/' . htmlspecialchars($cashier_photo) ?>"
+                        class="user-image rounded-circle shadow" alt="Cashier profile" title="Profile">
                 <?php else: ?>
-                    <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Department profile"
+                    <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Cashier profile"
                         title="Profile">
                 <?php endif; ?>
 
                 <span class="d-none d-md-inline ml-1 h6">
-                    <?= htmlspecialchars($department_firstname) . ' ' . htmlspecialchars($department_lastname) ?>
+                    <?= htmlspecialchars($cashier_firstname) . ' ' . htmlspecialchars($cashier_lastname) ?>
                 </span>
             </a>
 
             <div class="dropdown-menu">
-                <a class="dropdown-item mt-1 department" data-id="<?= $_SESSION['department_id'] ?>">
+                <a class="dropdown-item mt-1 cashier" data-id="<?= $_SESSION['cashier_id'] ?>">
                     <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
                 </a>
-                <a class="dropdown-item mt-1 departmentChangePass" data-id="<?= $_SESSION['department_id'] ?>">
+                <a class="dropdown-item mt-1 cashierChangePass" data-id="<?= $_SESSION['cashier_id'] ?>">
                     <i class="drop-icon bi bi-key-fill mr-2"></i>Password
                 </a>
                 <a class="dropdown-item mt-1 mb-1 logout">
