@@ -766,6 +766,7 @@ $(function () {
                         $("#display_eventName").text(e.event_name),
                         $("#edit_eventName").val(e.event_name),
                         $("#display_customerName").text(e.first_name + " " + e.last_name),
+                        $("#sender").text(e.first_name + " " + e.last_name),
                         $("#display_venue").text(e.venue_name),
                         $("#edit_venue").val(e.venue_name),
                         $("#display_venueDuration").text(e.event_duration),
@@ -823,6 +824,21 @@ $(function () {
                 var a = $(this).data("id");
                 e(a);
             }),
+            $(document).ready(function () {
+                $("input[name='reason']:not('#other_reason')").change(function () {
+                    $("#message").prop("disabled", true);
+                    $("#message").val("");
+                });
+                $("#other_reason").change(function () {
+                    if ($(this).is(":checked")) {
+                        $("#message").prop("disabled", false);
+                        $("#message").attr("placeholder", "Please specify the reason for Unverified.");
+                    } else {
+                        $("#message").prop("disabled", true);
+                        $("#message").val("");
+                    }
+                });
+            }),             
             $(document).on("click", ".showDeleteBookingBtn", function (t) {
                 t.preventDefault(), $("#CustomerDeleteBookingModal").modal("show");
                 var a = $(this).data("id");

@@ -56,7 +56,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
         <div class="modal-header">
-            <h4 class="modal-title" id="Paidbooking"><b>Confirm Gcash Payment</b></h4>
+            <h4 class="modal-title" id="Paidbooking"><b>Confirm GCash Payment</b></h4>
         </div>
 
         <div class="modal-body">
@@ -71,6 +71,9 @@
             </h5>
             <p>
             Reference number: <span id="reference_number" class="font-weight-bold text-primary"></span>
+            </p>
+            <p>
+            Sender: <span id="sender" class="font-weight-bold text-default"></span>
             </p>
             <p>
             Are you sure you want to confirm this Gcash payment and mark the booking as 'Paid'?
@@ -114,4 +117,46 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="notifyCustomerModal" tabindex="-1" role="dialog" aria-labelledby="DisapproveRequest"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title" id="DisapproveRequest">Unverify GCash Payment</h4>
+        </div>
+        <div class="modal-body">
+            <h5 class="bold description">Do you want to mark as 'unverified' this GCash payment?</h5>
+            <br>
+            <form action="../components/core/admin/booking/customer/notifyCustomer.php"
+            id="notify-form" method="POST">
+            <div class="form-group">
+                <label class="h6" for="reason">Reason:</label>
+                <br>
+                <div class="custom-control custom-radio">
+                <input type="radio" id="gcash_not_found" name="reason" value="Your Sent via GCash reference number is not found in our GCash transaction history. Please check if the reference number is correct and update it if there is any typo." class="custom-control-input" required>
+                <label class="custom-control-label" for="gcash_not_found">GCash reference number is not found in the transaction history.<span class="text-muted">
+                    The customer will be advised to check if their reference number is correct and update it if there is a typo.
+                </span></label>
+                </div>
+                <div class="custom-radio custom-control">
+                <input type="radio" id="other_reason" name="reason" value="other" class="custom-control-input" required>
+                <label class="custom-control-label" for="other_reason">Other reason (please specify):</label>
+                <br>
+                <textarea type="text" name="message" class="form-control" id="message" placeholder="Please specify the reason for Unverified." disabled></textarea>
+                </div>
+            </div>
+            <input type="hidden" name="reject_id" class="id">
+            <input type="hidden" name="customer_id" class="booker_id">
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+            <button class="btn btn-danger btn-sm" form="notify-form">Send</button>
+        </div>
+        </div>
+    </div>
+</div>
+
+
 
