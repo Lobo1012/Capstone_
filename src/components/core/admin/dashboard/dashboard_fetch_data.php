@@ -97,3 +97,122 @@ function getTotalEvents(PDO $pdo): int {
         throw new Exception('Retrieving total events failed. Error: ' . $e->getMessage());
     }
 }
+
+// Total paid dashboard display.
+function getTotalpaid(PDO $pdo): int {
+    try {
+        $totalpaidQuery = <<<SQL
+            SELECT
+                (SELECT COUNT(*) FROM bookings WHERE paymentStatus = 'Paid') 
+                AS total_paid
+        SQL;
+
+        $stmt = $pdo->prepare($totalpaidQuery);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            $row = $stmt->fetch();
+            return $row['total_paid'];
+        }
+
+        return 0;
+    } catch (PDOException $e) {
+        throw new Exception('Retrieving total paid requests failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Total approved dashboard display.
+function getTotalpendingPayment(PDO $pdo): int {
+    try {
+        $totalpendingQuery = <<<SQL
+            SELECT
+                (SELECT COUNT(*) FROM bookings WHERE paymentStatus = 'pending') 
+                AS total_pending
+        SQL;
+
+        $stmt = $pdo->prepare($totalpendingQuery);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            $row = $stmt->fetch();
+            return $row['total_pending'];
+        }
+
+        return 0;
+    } catch (PDOException $e) {
+        throw new Exception('Retrieving total pending payment failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Total gcash dashboard display.
+function getTotalGCashPayment(PDO $pdo): int {
+    try {
+        $totalGcashQuery = <<<SQL
+            SELECT
+                (SELECT COUNT(*) FROM bookings WHERE paymentType = 'GCash') 
+                AS total_Gcash
+        SQL;
+
+        $stmt = $pdo->prepare($totalGcashQuery);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            $row = $stmt->fetch();
+            return $row['total_Gcash'];
+        }
+
+        return 0;
+    } catch (PDOException $e) {
+        throw new Exception('Retrieving total gcash payment failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Total gcash dashboard display.
+function getTotalWalkinPayment(PDO $pdo): int {
+    try {
+        $totalCashQuery = <<<SQL
+            SELECT
+                (SELECT COUNT(*) FROM bookings WHERE paymentType = 'Cash') 
+                AS total_Cash
+        SQL;
+
+        $stmt = $pdo->prepare($totalCashQuery);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            $row = $stmt->fetch();
+            return $row['total_Cash'];
+        }
+
+        return 0;
+    } catch (PDOException $e) {
+        throw new Exception('Retrieving total Cash payment failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getCustomerPaidPayments(object $pdo): array {
+    $role = 'outsider-renter';
+    $paymentStatus = 'Paid';
+    
+    try {
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
+        customer_requests.organization, customer_requests.description, customer_requests.event_type,
+        customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended,
+        customer_requests.equipments,  customer_requests.time_requested,  customer_requests.approver_id    
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role AND bookings.paymentStatus = :paymentStatus;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
