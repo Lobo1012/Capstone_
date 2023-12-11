@@ -23,7 +23,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
 
 <!-- Load sweetalert -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.all.min.js"></script>
 
 <!-- Bootstrap file-->
 <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
@@ -33,7 +33,6 @@
 
 <!-- Load Custom Minified JS -->
 <script src="../dist/js/modal.js"></script>
-<script src="../dist/js/image.min.js"></script>
 <script src="../dist/js/app.min.js"></script>
 <script src="../dist/js/index.min.js"></script>
 <script src="../dist/js/fileinput.min.js"></script>

@@ -96,13 +96,6 @@
             <div class="col-sm-6">
                 <h3>Customer Paid Bookings</h3>
             </div>
-            <div class="col-sm-6">
-                <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="../cashier/home.php"><p class="small">Home</p></a></li>
-                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
-                    <li class="breadcrumb-item active"><p class="small">Paid Bookings</p></li>
-                </ol>
-            </div>
         </div>
     </div>
 </section>
