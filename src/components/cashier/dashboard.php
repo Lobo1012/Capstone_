@@ -68,7 +68,7 @@
                         <p class="small">Walk-in Payments</p>
                     </div>
                     <div class="icon">
-                        <i class="bi bi-cash"></i>
+                        <i class="bi bi-person-walking"></i>
                     </div>
                     <a href="../cashier/walk-in.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
