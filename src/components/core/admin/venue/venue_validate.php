@@ -3,39 +3,71 @@
 declare(strict_types=1);
 
 // Create venue validator.
-function venueCreateValidator(string $venue, int $price, string $description, array $photo): string {
-    if ($error = validateInputFields($venue, $price, $photo)) {
+function venueCreateValidator(
+    string $venue, 
+    string $address, 
+    string $phone, 
+    int $price, 
+    string $description, 
+    array $main_photo, 
+    array $photo_1, 
+    array $photo_2, 
+    array $photo_3
+): string {
+    if ($error = validateInputFields($venue, $price, $main_photo)) {
         return $error;
     } elseif ($error = validateVenueName($venue)) {
         return $error;
-    } elseif ($error = validateVenueDescription($description)) {
+    } elseif ($error = validateVenueAddress($address)) {
+        return $error;
+    } elseif ($error = validateVenuePhone($phone)) {
         return $error;
     } elseif ($error = validatePrice($price)) {
         return $error;
-    } elseif ($error = validatePhoto($photo)) {
+    } elseif ($error = validateVenueDescription($description)) {
+        return $error;
+    } elseif ($error = validatePhoto($main_photo, $photo_1, $photo_2, $photo_3)) {
         return $error;
     }
     return '';
 }
 
 // Edit venue validator.
-function venueEditValidator(object $pdo, string $venue, int $price, string $description, array $photo, int $id): string {
-    if ($error = validateNoChanges($pdo, $venue, $price, $description, $photo, $id)) {
+function venueEditValidator(
+    object $pdo, 
+    string $venue, 
+    string $address, 
+    string $phone, 
+    int $price, 
+    string $description, 
+    array $main_photo, 
+    array $photo_1, 
+    array $photo_2, 
+    array $photo_3, 
+    int $id
+): string {
+    if ($error = validateNoChanges($pdo, $venue, $address, $phone, $price, $description, $main_photo, $photo_1, $photo_2, $photo_3, $id)) {
         return $error;
     } elseif ($error = validateVenueName($venue)) {
         return $error;
-    } elseif ($error = validateVenueDescription($description)) {
+    } elseif ($error = validateVenueAddress($address)) {
+        return $error;
+    } elseif ($error = validateVenuePhone($phone)) {
         return $error;
     } elseif ($error = validatePrice($price)) {
+        return $error;
+    } elseif ($error = validateVenueDescription($description)) {
+        return $error;
+    } elseif ($error = validatePhoto($main_photo, $photo_1, $photo_2, $photo_3)) {
         return $error;
     }
     return '';
 }
 
 // Validate input fields.
-function validateInputFields(string $venue, int $price, array $photo): string {
-    if (empty($venue) || $price === 0 || empty($photo['name'])) {
-        return 'All fields are required.';
+function validateInputFields(string $venue, int $price, array $main_photo): string {
+    if (empty($venue) || $price === 0 || empty($main_photo['name'])) {
+        return 'All fields are required, except additional photos.';
     }
     return '';
 }
@@ -46,6 +78,26 @@ function validateVenueName(string $venue): string {
         return 'Venue name is too short.';
     } elseif (strlen($venue) > 50) {
         return 'venue name is too long.';
+    }
+    return '';
+}
+
+// Validate address.
+function validateVenueAddress(string $address): string {
+    if (strlen($address) < 2) {
+        return 'Address is too short.';
+    } elseif (strlen($address) > 255) {
+        return 'Address is too long.';
+    }
+    return '';
+}
+
+// Validate phone.
+function validateVenuePhone(string $phone): string {
+    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
+        return 'Phone number must be 11 digits.';
+    } elseif (!preg_match('@^\d+$@', $phone)) {
+        return 'Phone number can only contain digits.';
     }
     return '';
 }
@@ -71,24 +123,49 @@ function validatePrice(int $price): string {
 }
 
 // Validates a photo.
-function validatePhoto(array $photo): string {
+function validatePhoto($main_photo, $photo_1, $photo_2, $photo_3): string {
     $allowed_types = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF'];
-    $max_size = 5 * 1024 * 1024; // 5MB
+    $max_size = 10 * 1024 * 1024; // 10MB
 
-    $image_type = strtolower(pathinfo($photo['name'], PATHINFO_EXTENSION));
+    $image_type_1 = strtolower(pathinfo($main_photo['name'], PATHINFO_EXTENSION));
+    $image_type_2 = strtolower(pathinfo($photo_1['name'], PATHINFO_EXTENSION));
+    $image_type_3 = strtolower(pathinfo($photo_2['name'], PATHINFO_EXTENSION));
+    $image_type_4 = strtolower(pathinfo($photo_3['name'], PATHINFO_EXTENSION));
 
-    if (empty($photo['tmp_name'])) {
+    if (
+        empty($main_photo['tmp_name']) || 
+        empty($photo_1['tmp_name']) || 
+        empty($photo_2['tmp_name']) || 
+        empty($photo_3['tmp_name'])
+    ) {
         return '';
-    } elseif (!in_array($image_type, $allowed_types)) {
+    } elseif (
+        !in_array($image_type_1, $allowed_types) ||
+        !in_array($image_type_2, $allowed_types) ||
+        !in_array($image_type_3, $allowed_types) ||
+        !in_array($image_type_4, $allowed_types)
+    ) {
         return 'Invalid image type. Allowed: jpg, jpeg, png, gif.';
-    } elseif ($photo['size'] > $max_size) {
-        return 'Image is too large. Maximum 5MB.';
+    } elseif ($main_photo['size'] > $max_size) {
+        return 'Image is too large. Maximum 10MB.';
     }
     return '';
 }
 
 // Validate venue input changes.
-function validateNoChanges(object $pdo, string $venue, int $price, string $description, array $photo, int $id): string {
+function validateNoChanges(
+    object $pdo, 
+    string $venue, 
+    string $address,
+    string $phone,
+    int $price, 
+    string $description, 
+    array $main_photo, 
+    array $photo_1, 
+    array $photo_2, 
+    array $photo_3, 
+    int $id
+): string {
     try {
         $get_query = 'SELECT * FROM venues WHERE venue_id = :id;';
         
@@ -99,9 +176,14 @@ function validateNoChanges(object $pdo, string $venue, int $price, string $descr
 
         if (
             $venue_['venue_name'] === $venue && 
+            $venue_['address'] === $address && 
+            $venue_['phone'] === $phone && 
             (int)$venue_['price'] === $price &&
             $venue_['description'] === $description &&
-            empty($photo['name'])
+            empty($main_photo['name']) &&
+            empty($photo_1['name']) &&
+            empty($photo_2['name']) &&
+            empty($photo_3['name'])
         ) {
             return 'No changes made to venue ID ' . $id . '.';
         }

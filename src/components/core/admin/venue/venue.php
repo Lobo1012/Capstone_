@@ -3,15 +3,31 @@
 declare(strict_types=1);
 
 // Create venue.
-function createVenue(object $pdo, string $venue, int $price, string $description, array $photo): bool {
+function createVenue(
+    object $pdo, 
+    string $venue, 
+    string $address, 
+    string $phone, 
+    int $price, 
+    string $description, 
+    array $main_photo, 
+    array $photo_1, 
+    array $photo_2, 
+    array $photo_3 
+): bool {
     try {
         $pdo->beginTransaction();
         
         // Create new venue.
-        $insert_venue_query = 'INSERT INTO venues (venue_name, price, description) VALUES (:venue_name, :price, :desc);';
+        $insert_venue_query = <<<'SQL'
+            INSERT INTO venues (venue_name, address, phone, price, description) 
+            VALUES (:venue_name, :address, :phone, :price, :desc);
+        SQL;
 
         $stmt = $pdo->prepare($insert_venue_query);
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
+        $stmt->bindParam(':address', $address, PDO::PARAM_STR);
+        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_INT);
         $stmt->bindParam(':desc', $description, PDO::PARAM_STR);
         $stmt->execute();
@@ -19,8 +35,8 @@ function createVenue(object $pdo, string $venue, int $price, string $description
         // Get the last inserted ID
         $last_inserted_id = $pdo->lastInsertId();
 
-        // Check if the photo was uploaded successfully
-        if (!empty($photo['tmp_name']) && is_uploaded_file($photo['tmp_name'])) {
+        // Check if the main photo was uploaded successfully
+        if (!empty($main_photo['tmp_name']) && is_uploaded_file($main_photo['tmp_name'])) {
             $upload_folder = '../../../../uploads/venue';
             $venue_folder = $upload_folder . '/' . $last_inserted_id;
 
@@ -28,24 +44,96 @@ function createVenue(object $pdo, string $venue, int $price, string $description
                 mkdir($venue_folder, 0755, true);
             }
 
-            $file_extension = pathinfo($photo['name'], PATHINFO_EXTENSION);
-            $unique_name = uniqid() . '.' . $file_extension;
-            $image_path = $venue_folder . '/' . $unique_name;
+            $file_extension_main = pathinfo($main_photo['name'], PATHINFO_EXTENSION);
+            $unique_name_main = uniqid() . '.' . $file_extension_main;
+            $image_path_main = $venue_folder . '/' . $unique_name_main;
 
-            if (move_uploaded_file($photo['tmp_name'], $image_path)) {
-                // Update the venue's photo file name in the database
-                $insert_photo_query = 'UPDATE venues SET photo = :photo WHERE venue_id = :id;';
+            if (move_uploaded_file($main_photo['tmp_name'], $image_path_main)) {
+                // Update the venue's main photo file name in the database
+                $update_photo_query = <<<'SQL'
+                    UPDATE venues 
+                    SET main_photo = :main_photo 
+                    WHERE venue_id = :id;
+                SQL;
 
-                $stmt = $pdo->prepare($insert_photo_query);
-                $stmt->bindValue(':id', $last_inserted_id, PDO::PARAM_INT);
-                $stmt->bindValue(':photo', $unique_name, PDO::PARAM_STR);
-                $stmt->execute();
+                $stmt_photo = $pdo->prepare($update_photo_query);
+                $stmt_photo->bindValue(':id', $last_inserted_id, PDO::PARAM_INT);
+                $stmt_photo->bindValue(':main_photo', $unique_name_main, PDO::PARAM_STR);
+                $stmt_photo->execute();
             } else {
-                $pdo->rollBack();
-                return false; // Photo upload failed
+                return false;
             }
         }
         
+        // Check and update photo_1 if provided
+        if (!empty($photo_1['tmp_name']) && is_uploaded_file($photo_1['tmp_name'])) {
+            $file_extension_1 = pathinfo($photo_1['name'], PATHINFO_EXTENSION);
+            $unique_name_1 = uniqid() . '.' . $file_extension_1;
+            $image_path_1 = $venue_folder . '/' . $unique_name_1;
+
+            if (move_uploaded_file($photo_1['tmp_name'], $image_path_1)) {
+                // Update the venue's photo_1 file name in the database
+                $update_photo_query = <<<'SQL'
+                    UPDATE venues 
+                    SET photo_1 = :photo_1 
+                    WHERE venue_id = :id;
+                SQL;
+
+                $stmt_photo = $pdo->prepare($update_photo_query);
+                $stmt_photo->bindValue(':id', $last_inserted_id, PDO::PARAM_INT);
+                $stmt_photo->bindValue(':photo_1', $unique_name_1, PDO::PARAM_STR);
+                $stmt_photo->execute();
+            } else {
+                return false;
+            }
+        }
+
+        // Check and update photo_2 if provided
+        if (!empty($photo_2['tmp_name']) && is_uploaded_file($photo_2['tmp_name'])) {
+            $file_extension_2 = pathinfo($photo_2['name'], PATHINFO_EXTENSION);
+            $unique_name_2 = uniqid() . '.' . $file_extension_2;
+            $image_path_2 = $venue_folder . '/' . $unique_name_2;
+
+            if (move_uploaded_file($photo_2['tmp_name'], $image_path_2)) {
+                // Update the venue's photo_2 file name in the database
+                $update_photo_query = <<<'SQL'
+                    UPDATE venues 
+                    SET photo_2 = :photo_2 
+                    WHERE venue_id = :id;
+                SQL;
+
+                $stmt_photo = $pdo->prepare($update_photo_query);
+                $stmt_photo->bindValue(':id', $last_inserted_id, PDO::PARAM_INT);
+                $stmt_photo->bindValue(':photo_2', $unique_name_2, PDO::PARAM_STR);
+                $stmt_photo->execute();
+            } else {
+                return false;
+            }
+        }
+
+        // Check and update photo_3 if provided
+        if (!empty($photo_3['tmp_name']) && is_uploaded_file($photo_3['tmp_name'])) {
+            $file_extension_3 = pathinfo($photo_3['name'], PATHINFO_EXTENSION);
+            $unique_name_3 = uniqid() . '.' . $file_extension_3;
+            $image_path_3 = $venue_folder . '/' . $unique_name_3;
+
+            if (move_uploaded_file($photo_3['tmp_name'], $image_path_3)) {
+                // Update the venue's photo_3 file name in the database
+                $update_photo_query = <<<'SQL'
+                    UPDATE venues 
+                    SET photo_3 = :photo_3 
+                    WHERE venue_id = :id;
+                SQL;
+
+                $stmt_photo = $pdo->prepare($update_photo_query);
+                $stmt_photo->bindValue(':id', $last_inserted_id, PDO::PARAM_INT);
+                $stmt_photo->bindValue(':photo_3', $unique_name_3, PDO::PARAM_STR);
+                $stmt_photo->execute();
+            } else {
+                return false;
+            }
+        }
+
         $pdo->commit();
         return true;
     } catch (Exception $e) {
@@ -55,48 +143,139 @@ function createVenue(object $pdo, string $venue, int $price, string $description
 }
 
 // Update venue.
-function updateVenue(object $pdo, int $id, string $venue, int $price, string $description, array $photo): bool {
+function updateVenue(
+    object $pdo, 
+    string $venue, 
+    string $address, 
+    string $phone, 
+    int $price, 
+    string $description, 
+    array $main_photo, 
+    array $photo_1, 
+    array $photo_2, 
+    array $photo_3, 
+    int $id
+): bool {
     try {
         $pdo->beginTransaction();
-        
+
         // Update venue information.
         $update_venue_query = <<<'SQL'
             UPDATE venues
-            SET venue_name = :venue_name, price = :price, description = :desc
+            SET venue_name = :venue_name, address = :address, phone = :phone, price = :price, description = :desc
             WHERE venue_id = :id;
         SQL;
-        
+
         $stmt = $pdo->prepare($update_venue_query);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
+        $stmt->bindParam(':address', $address, PDO::PARAM_STR);
+        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_INT);
         $stmt->bindParam(':desc', $description, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
-        // Check if the photo was uploaded successfully
-        if (!empty($photo['tmp_name']) && is_uploaded_file($photo['tmp_name'])) {
+        // Update main photo if provided
+        if (!empty($main_photo['tmp_name']) && is_uploaded_file($main_photo['tmp_name'])) {
             $upload_folder = '../../../../uploads/venue';
-            $venue_folder = $upload_folder . '/' . $id;
+            $venue_folder = $upload_folder . '/' . $id; // Use the existing venue ID
 
-            if (!file_exists($venue_folder)) {
-                mkdir($venue_folder, 0755, true);
-            }
+            $file_extension_main = pathinfo($main_photo['name'], PATHINFO_EXTENSION);
+            $unique_name_main = uniqid() . '.' . $file_extension_main;
+            $image_path_main = $venue_folder . '/' . $unique_name_main;
 
-            $file_extension = pathinfo($photo['name'], PATHINFO_EXTENSION);
-            $unique_name = uniqid() . '.' . $file_extension;
-            $image_path = $venue_folder . '/' . $unique_name;
+            if (move_uploaded_file($main_photo['tmp_name'], $image_path_main)) {
+                // Update the venue's main photo file name in the database
+                $update_photo_query = <<<'SQL'
+                    UPDATE venues 
+                    SET main_photo = :main_photo 
+                    WHERE venue_id = :id;
+                SQL;
 
-            if (move_uploaded_file($photo['tmp_name'], $image_path)) {
-                // Update the venue's photo file name in the database
-                $update_photo_query = 'UPDATE venues SET photo = :photo WHERE venue_id = :id;';
-
-                $stmt = $pdo->prepare($update_photo_query);
-                $stmt->bindValue(':id', $id, PDO::PARAM_INT);
-                $stmt->bindValue(':photo', $unique_name, PDO::PARAM_STR);
-                $stmt->execute();
+                $stmt_photo = $pdo->prepare($update_photo_query);
+                $stmt_photo->bindValue(':id', $id, PDO::PARAM_INT);
+                $stmt_photo->bindValue(':main_photo', $unique_name_main, PDO::PARAM_STR);
+                $stmt_photo->execute();
             } else {
-                $pdo->rollBack();
-                return false; // Photo upload failed
+                return false;
+            }
+        }
+
+        // Update photo_1 if provided
+        if (!empty($photo_1['tmp_name']) && is_uploaded_file($photo_1['tmp_name'])) {
+            $upload_folder = '../../../../uploads/venue';
+            $venue_folder = $upload_folder . '/' . $id; // Use the existing venue ID
+
+            $file_extension_main = pathinfo($photo_1['name'], PATHINFO_EXTENSION);
+            $unique_name_main = uniqid() . '.' . $file_extension_main;
+            $image_path_main = $venue_folder . '/' . $unique_name_main;
+
+            if (move_uploaded_file($photo_1['tmp_name'], $image_path_main)) {
+                // Update the venue's main photo file name in the database
+                $update_photo_query = <<<'SQL'
+                    UPDATE venues 
+                    SET photo_1 = :photo_1 
+                    WHERE venue_id = :id;
+                SQL;
+
+                $stmt_photo = $pdo->prepare($update_photo_query);
+                $stmt_photo->bindValue(':id', $id, PDO::PARAM_INT);
+                $stmt_photo->bindValue(':photo_1', $unique_name_main, PDO::PARAM_STR);
+                $stmt_photo->execute();
+            } else {
+                return false;
+            }
+        }
+        
+        // Update photo_2 if provided
+        if (!empty($photo_2['tmp_name']) && is_uploaded_file($photo_2['tmp_name'])) {
+            $upload_folder = '../../../../uploads/venue';
+            $venue_folder = $upload_folder . '/' . $id; // Use the existing venue ID
+
+            $file_extension_main = pathinfo($photo_2['name'], PATHINFO_EXTENSION);
+            $unique_name_main = uniqid() . '.' . $file_extension_main;
+            $image_path_main = $venue_folder . '/' . $unique_name_main;
+
+            if (move_uploaded_file($photo_2['tmp_name'], $image_path_main)) {
+                // Update the venue's main photo file name in the database
+                $update_photo_query = <<<'SQL'
+                    UPDATE venues 
+                    SET photo_2 = :photo_2 
+                    WHERE venue_id = :id;
+                SQL;
+
+                $stmt_photo = $pdo->prepare($update_photo_query);
+                $stmt_photo->bindValue(':id', $id, PDO::PARAM_INT);
+                $stmt_photo->bindValue(':photo_2', $unique_name_main, PDO::PARAM_STR);
+                $stmt_photo->execute();
+            } else {
+                return false;
+            }
+        }
+
+        // Update photo_3 if provided
+        if (!empty($photo_3['tmp_name']) && is_uploaded_file($photo_3['tmp_name'])) {
+            $upload_folder = '../../../../uploads/venue';
+            $venue_folder = $upload_folder . '/' . $id; // Use the existing venue ID
+
+            $file_extension_main = pathinfo($photo_3['name'], PATHINFO_EXTENSION);
+            $unique_name_main = uniqid() . '.' . $file_extension_main;
+            $image_path_main = $venue_folder . '/' . $unique_name_main;
+
+            if (move_uploaded_file($photo_3['tmp_name'], $image_path_main)) {
+                // Update the venue's main photo file name in the database
+                $update_photo_query = <<<'SQL'
+                    UPDATE venues 
+                    SET photo_3 = :photo_3 
+                    WHERE venue_id = :id;
+                SQL;
+
+                $stmt_photo = $pdo->prepare($update_photo_query);
+                $stmt_photo->bindValue(':id', $id, PDO::PARAM_INT);
+                $stmt_photo->bindValue(':photo_3', $unique_name_main, PDO::PARAM_STR);
+                $stmt_photo->execute();
+            } else {
+                return false;
             }
         }
         

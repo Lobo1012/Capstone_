@@ -9,16 +9,21 @@ require_once __DIR__ . '/venue.php';
 // Create venue handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $venue = $_POST['venue_name'];
+    $address = $_POST['address'];
+    $phone = $_POST['phone'];
     $price = (int)$_POST['price'];
     $description = $_POST['description'];
-    $photo = $_FILES['photo'];
+    $main_photo = $_FILES['main-photo'];
+    $photo_1 = $_FILES['photo-1'];
+    $photo_2 = $_FILES['photo-2'];
+    $photo_3 = $_FILES['photo-3'];
 
-    $error = venueCreateValidator($venue, $price, $description, $photo);
+    $error = venueCreateValidator($venue, $address, $phone, $price, $description, $main_photo, $photo_1, $photo_2, $photo_3);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/manage_venue.php');
     } else {
-        $success = createVenue($pdo, $venue, $price, $description, $photo);
+        $success = createVenue($pdo, $venue, $address, $phone, $price, $description, $main_photo, $photo_1, $photo_2, $photo_3);
             
         if ($success === true) {
             redirectWithMessage('data_success', 'New venue created successfully!', '../../../../admin/manage_venue.php');

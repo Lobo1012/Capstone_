@@ -118,10 +118,8 @@ function validateRegisterPhone(object $pdo, string $phone): string {
 function validateRegisterAddress(string $address): string {
     if (strlen($address) < 2) {
         return 'Address is too short.';
-    } elseif (strlen($address) > 100) {
+    } elseif (strlen($address) > 255) {
         return 'Address is too long.';
-    } elseif (!preg_match('/^[a-zA-Z0-9\s\,\-]+$/', $address)) {
-        return 'Address is invalid.';
     }
     return '';
 }

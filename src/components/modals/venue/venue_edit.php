@@ -17,6 +17,18 @@
                         <input type="text" name="venue_name" id="venueName" class="form-control">
                     </div>
 
+                    <!-- Address input-->
+                    <div class="form-group">
+                        <label class="h6" for="venueAddress">Address</label>
+                        <input type="text" name="address" class="form-control" id="venueAddress" required>
+                    </div>
+
+                    <!-- Phone number input-->
+                    <div class="form-group">
+                        <label class="h6" for="venuePhone">Phone Number</label>
+                        <input type="tel" name="phone" class="form-control" id="venuePhone" required>
+                    </div>
+
                     <!-- Price/hour input -->
                     <div class="form-group">
                         <label class="h6" for="venuePrice">Price Per Hour</label>
@@ -29,13 +41,44 @@
                         <textarea type="text" name="description" class="form-control" id="venueDescription"></textarea>
                     </div>
 
-                    <!-- Venue photo file -->
+                    <!-- Venue main photo -->
                     <div class="form-group">
-                        <label class="h6" for="venue-photo">Venue Photo</label>
+                        <label class="h6" for="main-photo">Main Photo (required)</label>
                         <div class="custom-file">
-                            <input type="file" name="photo" class="custom-file-input" id="venue-photo">
-                            <label class="custom-file-label" for="Photo">Select a venue</label>
+                            <input type="file" name="edit-main-photo" class="custom-file-input" id="edit-main-photo">
+                            <label class="custom-file-label" for="edit-main-photo">Choose Main Photo</label>
                         </div>
+                        <div id="edit-preview-container-1" class="preview-container"></div>
+                    </div>
+
+                    <!-- Venue photo 1 -->
+                    <div class="form-group">
+                        <label class="h6" for="edit-photo-1">Photo 1</label>
+                        <div class="custom-file">
+                            <input type="file" name="edit-photo-1" class="custom-file-input" id="edit-photo-1">
+                            <label class="custom-file-label" for="edit-photo-1">Choose Photo 1</label>
+                        </div>
+                        <div id="edit-preview-container-2" class="preview-container"></div>
+                    </div>
+
+                    <!-- Venue photo 2 -->
+                    <div class="form-group">
+                        <label class="h6" for="edit-photo-2">Photo 2</label>
+                        <div class="custom-file">
+                            <input type="file" name="edit-photo-2" class="custom-file-input" id="edit-photo-2">
+                            <label class="custom-file-label" for="edit-photo-2">Choose Photo 2</label>
+                        </div>
+                        <div id="edit-preview-container-3" class="preview-container"></div>
+                    </div>
+
+                    <!-- Venue photo 3 -->
+                    <div class="form-group">
+                        <label class="h6" for="edit-photo-3">Photo 3</label>
+                        <div class="custom-file">
+                            <input type="file" name="edit-photo-3" class="custom-file-input" id="edit-photo-3">
+                            <label class="custom-file-label" for="edit-photo-3">Choose Photo 3</label>
+                        </div>
+                        <div id="edit-preview-container-4" class="preview-container"></div>
                     </div>
                 </form>
             </div>

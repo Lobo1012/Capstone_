@@ -48,37 +48,64 @@
                                             <button class="btn btn-danger btn-sm deleteVenuebtn" data-id="<?= $venue['venue_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
                                     </tr>
+
                                     <!-- Venue photo modal -->
                                     <div class="modal fade" id="detailsModal<?= $venue['venue_id'] ?>">
                                         <div class="modal-dialog modal-dialog">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <h4 class="modal-title"><b>Venue Photo</b></h4>
-                                                        </div>
+                                                    <h4 class="modal-title"><b>Venue Details</b></h4>
+                                                </div>
 
-                                                        <div class="modal-body text-center">
-                                                            <?php if ($venue['photo'] !== 'N/A'): ?>
-                                                                <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo']) ?>" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Venue">
-                                                            <?php else: ?>
-                                                                <img src="../assets/image/basketball-court.jpeg" class="img-fluid mt-3 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Venue">
-                                                            <?php endif; ?>
+                                                <div class="modal-body text-center">
+                                                    <h5 class="mt-2">Main Photo</h5>
+                                                    <?php if ($venue['main_photo'] !== 'N/A'): ?>
+                                                        <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['main_photo']) ?>" class="img-fluid mt-1 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Venue">
+                                                    <?php else: ?>
+                                                        <?= 'empty' ?>
+                                                    <?php endif; ?>
 
-                                                            <p class="pt-3"><?= htmlspecialchars($venue['description']) ?></p>
-                                                        </div>
+                                                    <h5 class="mt-2">Photo 1</h5>
+                                                    <?php if ($venue['photo_1'] !== 'N/A'): ?>
+                                                        <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo_1']) ?>" class="img-fluid mt-1 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Venue">
+                                                    <?php else: ?>
+                                                        <?= 'empty' ?>
+                                                    <?php endif; ?>
 
-                                                        <div class="modal-footer">
-                                                            <!-- Close button -->
-                                                            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                                                        </div>
-                                                    </div>
+                                                    <h5 class="mt-2">Photo 2</h5>
+                                                    <?php if ($venue['photo_2'] !== 'N/A'): ?>
+                                                        <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo_2']) ?>" class="img-fluid mt-1 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Venue">
+                                                    <?php else: ?>
+                                                        <?= 'empty' ?>
+                                                    <?php endif; ?>
+
+                                                    <h5 class="mt-2">Photo 3</h5>
+                                                    <?php if ($venue['photo_3'] !== 'N/A'): ?>
+                                                        <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo_3']) ?>" class="img-fluid mt-1 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Venue">
+                                                    <?php else: ?>
+                                                        <?= 'empty' ?>
+                                                    <?php endif; ?>
+
+                                                    <p class="pt-3"><b>Venue Name: </b><?= htmlspecialchars($venue['venue_name']) ?></p>
+                                                    <p class="pt-3"><b>Address: </b><?= htmlspecialchars($venue['address']) ?></p>
+                                                    <p class="pt-3"><b>Phone Number: </b><?= htmlspecialchars($venue['phone']) ?></p>
+                                                    <p class="pt-3"><b>Price Per Hour: </b><?= htmlspecialchars($venue['price']) ?></p>
+                                                    <p class="pt-3"><b>Description: </b><?= htmlspecialchars($venue['description']) ?></p>
+                                                </div>
+
+                                                <div class="modal-footer">
+                                                    <!-- Close button -->
+                                                    <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                                                 </div>
                                             </div>
-                                        <?php endforeach; ?>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </div>
+</section>

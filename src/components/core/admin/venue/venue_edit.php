@@ -10,16 +10,21 @@ require_once __DIR__ . '/venue.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)$_POST['venue_id'];
     $venue = $_POST['venue_name'];
+    $address = $_POST['address'];
+    $phone = $_POST['phone'];
     $price = (int)$_POST['price'];
     $description = $_POST['description'];
-    $photo = $_FILES['photo'];
+    $main_photo = $_FILES['edit-main-photo'];
+    $photo_1 = $_FILES['edit-photo-1'];
+    $photo_2 = $_FILES['edit-photo-2'];
+    $photo_3 = $_FILES['edit-photo-3'];
     
-    $error = venueEditValidator($pdo, $venue, $price, $description, $photo, $id);
+    $error = venueEditValidator($pdo, $venue, $address, $phone, $price, $description, $main_photo, $photo_1, $photo_2, $photo_3, $id);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/manage_venue.php');    
     } else {
-        $success =  updateVenue($pdo, $id, $venue, $price, $description, $photo);
+        $success =  updateVenue($pdo, $venue, $address, $phone, $price, $description, $main_photo, $photo_1, $photo_2, $photo_3, $id);
 
         if ($success === true) {
             redirectWithMessage('data_success', 'Venue ID ' . $id . ' updated successfully!', '../../../../admin/manage_venue.php');
