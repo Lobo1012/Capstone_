@@ -7,7 +7,7 @@
                 <?php $venueDetails = getVenueDetails($pdo, $venueId); ?>
                 <?php if ($venueDetails) { ?>
                     <div class="font-normal text-gray-500 sm:text-lg dark:text-gray-400">
-                    <h3 class="details load-hidden mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white" id="details"><?= $venueDetails[1]['venue_name'] ?></h3>
+                        <h3 class="details load-hidden mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white" id="details"><?= $venueDetails['venue_name'] ?></h3>
                         <!-- List -->
                         <ul role="list" class="mb-8 space-y-4 text-left">
                             <li class="flex items-center space-x-3">
@@ -26,16 +26,17 @@
                             </li>
                         </ul>
                     </div>
-                    <div class="col-span-1">
-                        <div class="font-normal text-gray-500 sm:text-lg dark:text-gray-400">
-                        <h3 class="details load-hidden mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white" id="details">Description</h3>
-                            <p class="mb-3 text-gray-500 dark:text-gray-400">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reiciendis ex doloribus placeat libero excepturi ad quas delectus suscipit iure quasi</p>
-                        </div>
-                        <div class="font-normal text-gray-500 sm:text-lg dark:text-gray-400">
-                        <h3 class="details load-hidden mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white" id="details">Test 2</h3>
-                            <p class="mb-3 text-gray-500 dark:text-gray-400">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reiciendis ex doloribus placeat libero excepturi ad quas delectus suscipit iure quasi</p>
-                        </div>
+                </div> <!-- Closing div added here -->
+                <div class="col-span-1">
+                    <div class="font-normal text-gray-500 sm:text-lg dark:text-gray-400">
+                        <h3 class="details load-hidden mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white" id="details2">Description</h3>
+                        <p class="mb-3 text-gray-500 dark:text-gray-400">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reiciendis ex doloribus placeat libero excepturi ad quas delectus suscipit iure quasi</p>
                     </div>
+                    <div class="font-normal text-gray-500 sm:text-lg dark:text-gray-400">
+                        <h3 class="details load-hidden mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white" id="details3">Test 2</h3>
+                        <p class="mb-3 text-gray-500 dark:text-gray-400">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reiciendis ex doloribus placeat libero excepturi ad quas delectus suscipit iure quasi</p>
+                    </div>
+                </div>
         <?php }}} ?>
     </div>
 </section>
