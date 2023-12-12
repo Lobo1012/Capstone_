@@ -11,12 +11,12 @@
         <div class="space-y-8 lg:grid lg:grid-cols-3 sm:gap-6 xl:gap-10 lg:space-y-0">
             <?php foreach (displayVenueNames($pdo) as $venue): ?>
                 <div class="item container mx-auto flex flex-col max-w-lg bg-white border border-gray-200 rounded-lg shadow dark:bg-gray-800 dark:border-gray-700" id="item">
-                    <a href="#"><img src="./src/uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['photo']) ?>" class="rounded-t-lg max-w-xl" style="width: 100%; height: 240px" alt="Venue"></a>
+                    <a href="./src/gallery/index.php?venue_id=<?= htmlspecialchars($venue['venue_id']) ?>"><img src="./src/uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['main_photo']) ?>" class="rounded-t-lg max-w-xl" style="width: 100%; height: 240px" alt="Venue"></a>
                         <div class="p-5">
-                            <a href="#"><h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"><?= htmlspecialchars($venue['venue_name']) ?></h5></a>
-                            <p class="mb-3 font-normal text-gray-700 dark:text-gray-300">₱<?= htmlspecialchars($venue['price']) ?> per Hour</p>
-                            <p class="mb-3 font-normal text-gray-700 dark:text-gray-400"><?= htmlspecialchars($venue['description']) ?></p>
-                            <a href="./src/gallery/index.php?venue_id= <?= htmlspecialchars($venue['venue_id']) ?>" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"> More details
+                            <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white"><?= htmlspecialchars($venue['venue_name']) ?></h5>
+                            <p class="mb-3 font-normal text-gray-700 dark:text-gray-300">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?> per hour</p>
+                            <a href="./src/gallery/index.php?venue_id=<?= htmlspecialchars($venue['venue_id']) ?>" class="inline-flex items-center px-3 py-2 text-sm font-medium text-center text-white bg-blue-700 rounded-lg hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+                                More details
                                 <svg class="rtl:rotate-180 w-3.5 h-3.5 ms-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
                                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
                                 </svg>

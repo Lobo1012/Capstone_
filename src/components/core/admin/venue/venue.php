@@ -321,6 +321,24 @@ function deleteVenueName(object $pdo, int $id): bool {
     }
 }
 
+// Fetch venue details.
+function getVenueDetails(object $pdo, int $id): array {
+    try {
+        $get_query = 'SELECT * FROM venues WHERE venue_id = :id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+
+        if ($stmt->execute()) {
+            return $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+        }
+
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get venue details failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Fetch venue price row from the database.
 function getVenuePriceRow(object $pdo, string $venue_name): string {
     try {

@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.css" />
     <link href="../dist/style/landing.min.css" rel="stylesheet" />
     <link href="../dist/style/scroll.min.css" rel="stylesheet" />
-    <link rel="icon" href="src/assets/image/evsu-2.png" type="image/x-icon">
+    <link rel="icon" href="../assets/image/evsu-2.png" type="image/x-icon">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
     tailwind.config = {
