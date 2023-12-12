@@ -51,46 +51,80 @@
 
                                     <!-- Venue photo modal -->
                                     <div class="modal fade" id="detailsModal<?= $venue['venue_id'] ?>">
-                                        <div class="modal-dialog modal-dialog">
+                                        <div class="modal-dialog">
                                             <div class="modal-content">
                                                 <div class="modal-header">
                                                     <h4 class="modal-title"><b>Venue Details</b></h4>
                                                 </div>
 
-                                                <div class="modal-body text-center">
-                                                    <h5 class="mt-2">Main Photo</h5>
-                                                    <?php if ($venue['main_photo'] !== 'N/A'): ?>
-                                                        <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['main_photo']) ?>" class="img-fluid mt-1 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Venue">
-                                                    <?php else: ?>
-                                                        <?= 'empty' ?>
-                                                    <?php endif; ?>
-
-                                                    <h5 class="mt-2">Photo 1</h5>
-                                                    <?php if ($venue['photo_1'] !== 'N/A'): ?>
-                                                        <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo_1']) ?>" class="img-fluid mt-1 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Venue">
-                                                    <?php else: ?>
-                                                        <?= 'empty' ?>
-                                                    <?php endif; ?>
-
-                                                    <h5 class="mt-2">Photo 2</h5>
-                                                    <?php if ($venue['photo_2'] !== 'N/A'): ?>
-                                                        <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo_2']) ?>" class="img-fluid mt-1 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Venue">
-                                                    <?php else: ?>
-                                                        <?= 'empty' ?>
-                                                    <?php endif; ?>
-
-                                                    <h5 class="mt-2">Photo 3</h5>
-                                                    <?php if ($venue['photo_3'] !== 'N/A'): ?>
-                                                        <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo_3']) ?>" class="img-fluid mt-1 rounded-sm" style="cursor:pointer" width="150px" height="150px" alt="Venue">
-                                                    <?php else: ?>
-                                                        <?= 'empty' ?>
-                                                    <?php endif; ?>
-
-                                                    <p class="pt-3"><b>Venue Name: </b><?= htmlspecialchars($venue['venue_name']) ?></p>
-                                                    <p class="pt-3"><b>Address: </b><?= htmlspecialchars($venue['address']) ?></p>
-                                                    <p class="pt-3"><b>Phone Number: </b><?= htmlspecialchars($venue['phone']) ?></p>
-                                                    <p class="pt-3"><b>Price Per Hour: </b><?= htmlspecialchars($venue['price']) ?></p>
-                                                    <p class="pt-3"><b>Description: </b><?= htmlspecialchars($venue['description']) ?></p>
+                                                <div class="modal-body">
+                                                    <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+                                                        <ol class="carousel-indicators">
+                                                            <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+                                                            <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+                                                            <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+                                                            <li data-target="#carouselExampleIndicators" data-slide-to="3"></li>
+                                                        </ol>
+                                                        <div class="carousel-inner">
+                                                            <div class="carousel-item active">
+                                                            <?php if ($venue['main_photo'] !== 'N/A'): ?>
+                                                                <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['main_photo']) ?>" class="img-fluid mt-1 rounded-lg" style="cursor:pointer" width="500px" height="500px" alt="Venue">
+                                                            <?php else: ?>
+                                                                <?= 'empty' ?>
+                                                            <?php endif; ?>
+                                                                <div class="carousel-caption d-none d-md-block">
+                                                                    <h5>Main</h5>
+                                                                    <p>Some representative placeholder content for the first slide.</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="carousel-item">
+                                                            <?php if ($venue['photo_1'] !== 'N/A'): ?>
+                                                                <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo_1']) ?>" class="img-fluid mt-1 rounded-lg" style="cursor:pointer" width="500px" height="500px" alt="Venue">
+                                                            <?php else: ?>
+                                                                <?= 'empty' ?>
+                                                            <?php endif; ?>
+                                                                <div class="carousel-caption d-none d-md-block">
+                                                                    <h5>Secondary</h5>
+                                                                    <p>Some representative placeholder content for the first slide.</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="carousel-item">
+                                                            <?php if ($venue['photo_2'] !== 'N/A'): ?>
+                                                                <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo_2']) ?>" class="img-fluid mt-1 rounded-lg" style="cursor:pointer" width="500px" height="500px" alt="Venue">
+                                                            <?php else: ?>
+                                                                <?= 'empty' ?>
+                                                            <?php endif; ?>
+                                                                <div class="carousel-caption d-none d-md-block">
+                                                                    <h5>Tertiary</h5>
+                                                                    <p>Some representative placeholder content for the first slide.</p>
+                                                                </div>
+                                                            </div>
+                                                            <div class="carousel-item">
+                                                            <?php if ($venue['photo_3'] !== 'N/A'): ?>
+                                                                <img src="../../src/uploads/venue/<?= htmlspecialchars(strval($venue['venue_id'])) . '/' . htmlspecialchars($venue['photo_3']) ?>" class="img-fluid mt-1 rounded-lg" style="cursor:pointer" width="500px" height="500px" alt="Venue">
+                                                            <?php else: ?>
+                                                                <?= 'empty' ?>
+                                                            <?php endif; ?>
+                                                                <div class="carousel-caption d-none d-md-block">
+                                                                    <h5>Main</h5>
+                                                                    <p>Some representative placeholder content for the first slide.</p>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <button class="carousel-control-prev" type="button" data-target="#carouselExampleIndicators" data-slide="prev">
+                                                            <span aria-hidden="true"><i class="bi bi-chevron-left"></i></span>
+                                                            <span class="sr-only">Previous</span>
+                                                        </button>
+                                                        <button class="carousel-control-next" type="button" data-target="#carouselExampleIndicators" data-slide="next">
+                                                            <span aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
+                                                            <span class="sr-only">Next</span>
+                                                        </button>
+                                                        </div>
+                                                    <p class="h6 mt-4"><b>Venue Name: </b><?= htmlspecialchars($venue['venue_name']) ?></p>
+                                                    <p class="h6 mt-2"><b>Address: </b><?= htmlspecialchars($venue['address']) ?></p>
+                                                    <p class="h6 mt-2"><b>Phone Number: </b><?= htmlspecialchars($venue['phone']) ?></p>
+                                                    <p class="h6 mt-2"><b>Price Per Hour: </b><?= htmlspecialchars($venue['price']) ?></p>
+                                                    <p class="h6 mt-2"><b>Description: </b><?= htmlspecialchars($venue['description']) ?></p>
                                                 </div>
 
                                                 <div class="modal-footer">
