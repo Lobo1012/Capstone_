@@ -16,7 +16,7 @@
 
             <!-- Cashier login -->
             <div class="text-center mb-3">
-                <a href="./cashier/index.php" class="btn btn-block btn-default"><i class="bi bi-cash mr-2"></i>Cashier</a>
+                <a href="./cashier/index.php" class="btn btn-block btn-default"><i class="bi bi-cash-coin mr-2"></i>Cashier</a>
             </div>
 
             <!-- Department login -->

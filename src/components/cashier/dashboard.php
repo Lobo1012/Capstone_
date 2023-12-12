@@ -22,6 +22,19 @@
     <div class="container-fluid">
         <!-- Events -->
         <div class="row">
+            <!-- User accounts -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-gradient-primary shadow">
+                    <div class="inner">
+                        <h3><?=getTotalGCashPayment($pdo)?></h3>
+                        <p class="small">GCash Payments</p>
+                    </div>
+                    <div class="icon">  
+                        <i class="bi bi-credit-card-2-front-fill"></i>
+                    </div>
+                    <a href="../cashier/gcash.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                </div>
+            </div>
             <!-- Schedules -->
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-success shadow">
@@ -45,19 +58,6 @@
                         <i class="nav-icon bi bi-hourglass-split"></i>
                     </div>
                     <a href="../cashier/pending.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
-                </div>
-            </div>
-            <!-- User accounts -->
-            <div class="col-lg-3 col-6">
-                <div class="small-box bg-gradient-primary shadow">
-                    <div class="inner">
-                        <h3><?=getTotalGCashPayment($pdo)?></h3>
-                        <p class="small">GCash Payments</p>
-                    </div>
-                    <div class="icon">  
-                        <i class="bi bi-credit-card-2-front-fill"></i>
-                    </div>
-                    <a href="../cashier/gcash.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- Approved -->
