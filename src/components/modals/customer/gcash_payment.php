@@ -11,8 +11,8 @@
                 <dl class="row h6">
                     <dt class="col-sm-3">Booking ID: </dt>
                     <dd id="display_referenceID" class="col-sm-9 font-weight-normal"></dd>
-                    <!-- <dt class="col-sm-3">Transaction Date: </dt>
-                    <dd id="display_transactionDate" class="col-sm-9 font-weight-normal"></dd> -->
+                    <dt class="col-sm-3">Transaction Date: </dt>
+                    <dd id="display_transactionDate" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Customer Name: </dt>
                     <dd id="display_customerName" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Event Name: </dt>
@@ -137,6 +137,39 @@
         <div class="modal-footer">
             <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
             <button class="btn btn-danger btn-sm" form="notify-form">Send</button>
+        </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="markFailedModal" tabindex="-1" role="dialog" aria-labelledby="MarkFailed" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title" id="MarkFailed">Failed GCash Payment</h4>
+        </div>
+        <div class="modal-body">
+            <h5 class="bold description">Do you want to mark as 'Failed' this GCash payment?</h5>
+                <form action="../components/core/admin/booking/customer/failed_payment.php" id="failed-form" method="POST">
+                <div class="form-group">
+                    <label class="h6" for="reason2">Reason:</label>
+                    <div class="mb-2 icheck-primary">
+                        <input class="form-check-input" type="radio" id="gcashPaymentFailed" name="reason2" value="gcashPaymentFailed" required>
+                        <label class="form-check-label" for="gcashPaymentFailed">Customers GCash payment failed.<span class="text-muted">There is no valid proff that the customer pay via GCash and his/her entered reference number is not valid.</span></label>
+                    </div>
+                    <div class="mb-2 icheck-primary">
+                        <input class="form-check-input" type="radio" id="other_reason2" name="reason2" value="other" required>
+                        <label class="form-check-label" for="other_reason2">Other reason (Please specify):</label>
+                        <textarea type="text" name="message2" class="form-control mt-2" id="message2" placeholder="Please specify the reason for Failure." disabled></textarea>
+                    </div>
+                </div>
+                <input type="hidden" name="failed_id" class="id">
+                <input type="hidden" name="customer_id" class="booker_id">
+                </form>
+            </div>
+        <div class="modal-footer">
+            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+            <button class="btn btn-danger btn-sm" form="failed-form">Send</button>
         </div>
         </div>
     </div>

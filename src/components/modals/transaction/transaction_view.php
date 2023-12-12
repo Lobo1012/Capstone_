@@ -9,7 +9,7 @@
             <!-- Details -->
             <div class="modal-body">
                 <dl class="row h6">
-                    <dt class="col-sm-3">Reference ID: </dt>
+                    <dt class="col-sm-3">Booking ID: </dt>
                     <dd id="display_referenceID" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Transaction Date: </dt>
                     <dd id="display_transactionDate" class="col-sm-9 font-weight-normal"></dd>
@@ -26,8 +26,12 @@
                     <dd id="display_venueTotal" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Equipments Total: </dt>
                     <dd id="display_equipmentTotal" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Status: </dt>
+                    <dt class="col-sm-3">Booking Status: </dt>
                     <dd id="display_status" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Payment Type: </dt>
+                    <dd id="display_Type" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Reference Number </dt>
+                    <dd id="displayRefNumber" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Total Amount: </dt>
                     <dd id="display_totalAmount" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
@@ -40,3 +44,34 @@
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="updateReferenceModal" tabindex="-1" role="dialog" aria-labelledby="UpdateRefNumber"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title" id="UpdateRefNumber"><b>Update GCash Reference Number</b></h4>
+        </div>
+
+        <div class="modal-body">
+            <h5 class="bold description mt-4 text-warning">Please double-check the reference number you entered!</h5>
+
+            <form action="../components/core/admin/booking/customer/gcash_payment.php" id="update-booking-form" method="POST">
+                <!-- Hidden Id -->
+                <input type="hidden" name="update_id" class="id" >
+                <input type="hidden" name="customer_id" class="booker_id">
+
+                <div class="form-group">
+                    <label class="h6" >Reference Number:</label>
+                    <input type="number" name="reference_number" id="refNumInput" class="form-control">
+                </div>
+            </form>
+        </div>
+            <div class="modal-footer">
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <button class="btn btn-primary btn-sm" form="update-booking-form">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+

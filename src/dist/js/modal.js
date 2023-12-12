@@ -492,11 +492,11 @@ $(function () {
                         $("#display_venue").text(e.venue_name),
                         $("#display_description").text(e.description),
                         $("#display_requestedby").text(e.first_name),
-                        $("#display_trequested").text(e.time_requested),
-                        $("#display_tapproved").text(e.time_approved || "N/A"),
-                        $("#display_trejected").text(e.time_rejected || "N/A"),
-                        $("#display_tstarted").text(e.event_started),
-                        $("#display_tended").text(e.event_ended),
+                        $("#display_trequested").text(new Date(e.time_requested).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true}));
+                        $("#display_tapproved").text(e.time_approved ? new Date(e.time_approved).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true}) : "N/A");
+                        $("#display_trejected").text(e.time_rejected ? new Date(e.time_rejected).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true}) : "N/A");
+                        $("#display_tstarted").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true}));
+                        $("#display_tended").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true}));
                         $("#display_equipments").text(e.equipments),
                         $("#display_approver").text(e.approver_id);
                 },
@@ -537,8 +537,8 @@ $(function () {
                         $("#display_trequested").text(e.time_requested),
                         $("#display_tapproved").text(e.time_approved || "N/A"),
                         $("#display_trejected").text(e.time_rejected || "N/A"),
-                        $("#display_tstarted").text(e.event_started),
-                        $("#display_tended").text(e.event_ended),
+                        $("#display_tstarted").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
+                        $("#display_tended").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
                         $("#display_equipments").text(e.equipments),
                         $("#display_approver").text(e.approver_id);
                 },
@@ -574,8 +574,8 @@ $(function () {
                         $("#display_organization").text(e.organization),
                         $("#display_discription").text(e.description),
                         $("#display_venue_name").text(e.venue_name),
-                        $("#display_event_started").text(e.event_started),
-                        $("#display_event_ended").text(e.event_ended),
+                        $("#display_event_started").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
+                        $("#display_event_ended").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
                         $("#display_booked_by").text(e.bookedBy),
                         $("#display_role").text(e.role);
                 },
@@ -602,7 +602,7 @@ $(function () {
                 success: function (e) {
                     $(".id").val(e.booking_id),
                         $("#display_referenceID").text(e.booking_id),
-                        $("#display_transactionDate").text(e.transaction_date),
+                        $("#display_transactionDate").text(new Date(e.transaction_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
                         $("#display_customerID").text(e.customer_id),
                         $("#display_eventName").text(e.event_name),
                         $("#display_venue").text(e.venue_name),
@@ -611,7 +611,20 @@ $(function () {
                         $("#display_venueTotal").text("₱" + e.venueTotal_fee),
                         $("#display_equipmentTotal").text("₱" + e.totalEquipmentFee),
                         $("#display_status").text(e.paymentStatus),
+                        $("#display_Type").text(e.paymentType),
                         $("#display_totalAmount").text("₱" + e.totalPaymentFee);
+                },
+            });
+        }
+        function f(f){
+            $.ajax({
+                type: "POST",
+                url: "../components/core/admin/booking/customer/reference_number.php",
+                data: { id: f },
+                dataType: "json",
+                success: function (f) {
+                    $(".id").val(f.booking_id),
+                    $("#displayRefNumber").text(f.reference_number ? f.reference_number : "N/A");
                 },
             });
         }
@@ -619,6 +632,7 @@ $(function () {
             t.preventDefault(), $("#displayTransaction").modal("show");
             var a = $(this).data("id");
             e(a);
+            f(a);
         });
     }),
     $(function () {
@@ -647,8 +661,8 @@ $(function () {
                         $("#display_discription").text(e.description),
                         $("#display_venue_name").text(e.venue_name),
                         $("#display_equipments").text(e.equipments),
-                        $("#display_event_started").text(e.event_started),
-                        $("#display_event_ended").text(e.event_ended);
+                        $("#display_event_started").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
+                        $("#display_event_ended").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
                 },
             });
         }
@@ -693,8 +707,8 @@ $(function () {
                         $("#display_discription").text(e.description),
                         $("#display_venue_name").text(e.venue_name),
                         $("#display_equipments").text(e.equipments),
-                        $("#display_event_started").text(e.event_started),
-                        $("#display_event_ended").text(e.event_ended);
+                        $("#display_event_started").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
+                        $("#display_event_ended").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
                 },
             });
         }
@@ -739,8 +753,8 @@ $(function () {
                         $("#display_discription").text(e.description),
                         $("#display_venue_name").text(e.venue_name),
                         $("#display_equipments").text(e.equipments),
-                        $("#display_event_started").text(e.event_started),
-                        $("#display_event_ended").text(e.event_ended);
+                        $("#display_event_started").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true })),
+                        $("#display_event_ended").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
                 },
             });
         }
@@ -767,7 +781,7 @@ $(function () {
                         $(".booker_id").val(e.customer_id),
                         $(".request_id").val(e.customerRequest_id),
                         $("#display_referenceID").text(e.booking_id),
-                        $("#display_transactionDate").text(e.transaction_date),
+                        $("#display_transactionDate").text(new Date(e.transaction_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
                         $("#display_customerID").text(e.customer_id),
                         $("#display_eventName").text(e.event_name),
                         $("#edit_eventName").val(e.event_name),
@@ -781,9 +795,9 @@ $(function () {
                         $("#display_equipmentTotal").text("₱" + e.totalEquipmentFee),
                         $("#display_booking_status").text(e.status),
                         $("#display_payment_status").text(e.paymentStatus),
-                        $("#display_payment_type").text("Cash"===e.paymentType?"Cash (Walk-in)":e.paymentType),
-                        $("#display_event_started").text(e.event_started),
-                        $("#display_event_ended").text(e.event_ended),
+                        $("#display_payment_type").text("Cash"=== e.paymentType ? "Cash (Walk-in)":e.paymentType),
+                        $("#display_event_started").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
+                        $("#display_event_ended").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
                         $("#edit_event_started").val(e.event_started),
                         $("#edit_event_ended").val(e.event_ended),
                         $(".edit_equipmentTotal").val(e.totalEquipmentFee),
@@ -799,7 +813,8 @@ $(function () {
                 dataType: "json",
                 success: function (f) {
                     $(".id").val(f.booking_id),
-                        $("#reference_number").text(f.reference_number)
+                        $("#reference_number").text(f.reference_number),
+                        $("#refNumInput").val(f.reference_number);
                 },
             });
         }
@@ -825,8 +840,19 @@ $(function () {
                 e(a);
                 f(a);
             }),
+            $(document).on("click", ".updateReferenceBtn", function (t) {
+                t.preventDefault(), $("#updateReferenceModal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+                f(a);
+            }),
             $(document).on("click", ".notifyCustomerBtn", function (t) {
                 t.preventDefault(), $("#notifyCustomerModal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
+            $(document).on("click", ".markFailedBtn", function (t) {
+                t.preventDefault(), $("#markFailedModal").modal("show");
                 var a = $(this).data("id");
                 e(a);
             }),
@@ -842,6 +868,21 @@ $(function () {
                     } else {
                         $("#message").prop("disabled", true);
                         $("#message").val("");
+                    }
+                });
+            }), 
+            $(document).ready(function () {
+                $("input[name='reason2']:not('#other_reason2')").change(function () {
+                    $("#message2").prop("disabled", true);
+                    $("#message2").val("");
+                });
+                $("#other_reason2").change(function () {
+                    if ($(this).is(":checked")) {
+                        $("#message2").prop("disabled", false);
+                        $("#message2").attr("placeholder", "Please specify the reason for Failure.");
+                    } else {
+                        $("#message2").prop("disabled", true);
+                        $("#message2").val("");
                     }
                 });
             }),             
@@ -888,15 +929,15 @@ $(function () {
                         $(".booker_id").val(e.department_id),
                         $(".request_id").val(e.deptRequest_id),
                         $("#display_referenceID").text(e.booking_id),
-                        $("#display_transactionDate").text(e.transaction_date),
+                        $("#display_transactionDate").text(new Date(e.transaction_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true })),
                         $("#display_departmentID").text(e.department_id),
                         $("#display_eventName").text(e.event_name),
                         $("#display_departmentName").text(e.first_name + " " + e.last_name),
                         $("#display_Dept").text(e.department_name),
                         $("#display_equipments").text(e.equipments),
                         $("#display_venue").text(e.venue_name),
-                        $("#display_eventStart").text(e.event_started),
-                        $("#display_eventEnd").text(e.event_ended),
+                        $("#display_eventStart").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true })),
+                        $("#display_eventEnd").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true })),
                         $("#edit_event_started").val(e.event_started),
                         $("#edit_event_ended").val(e.event_ended),
                         $("#edit_venue").val(e.venue_name),

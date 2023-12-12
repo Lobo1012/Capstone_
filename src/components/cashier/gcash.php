@@ -74,9 +74,10 @@
                                                 <?php elseif ($paymentStatus === 'processing'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-success btn-sm GcashConfirmBtn" data-id="<?= $request_id  ?> "><i class="bi bi-check-lg" title="Confirm Payment"></i></button>
-                                                    <button class="btn btn-danger btn-sm notifyCustomerBtn" data-id="<?= $request_id  ?> "><i class="bi bi-send-fill" title="Notify Customer"></i></button>
+                                                    <button class="btn btn-warning btn-sm notifyCustomerBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-circle-fill" title="Unverify Payment"></i></button>
                                                 <?php elseif ($paymentStatus === 'unverified'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-danger btn-sm markFailedBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-lg" title="Mark as Failed"></i></button>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>

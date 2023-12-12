@@ -32,7 +32,7 @@
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
 <!-- Load Custom Minified JS -->
-<script src="../dist/js/modal.min.js"></script>
+<script src="../dist/js/modal.js"></script>
 <script src="../dist/js/carousel.min.js"></script>
 <script src="../dist/js/image.min.js"></script>
 <script src="../dist/js/app.min.js"></script>

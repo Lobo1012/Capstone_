@@ -32,6 +32,7 @@
                                         <th><h6>Equipment Fee</h6></th>
                                         <th><h6>Total Amount</h6></th>
                                         <th><h6>Payment Method</h6></th>
+                                        <th><h6>Reference Number</h6></th>
                                         <th><h6>Status</h6></th>
                                         <th><h6>Action</h6></th>
                                     </tr>
@@ -39,7 +40,8 @@
                                 <tbody>
                                     <?php foreach (getCustomerTransactionById($pdo) as $booking): ?>
                                         <tr>
-                                            <td><p class="small"><?= htmlspecialchars($booking['transaction_date']) ?></p></td>
+                                            <td><p class="small"><?= date('M, d Y h:i A', strtotime($booking['transaction_date'])) ?></p></td>
+
                                             <?php $booking_id = $booking['booking_id'];?>
                                             <?php $request_id = $booking['customerRequest_id'];?>
                                             <?php $customer_id = $booking['customer_id'];?>
@@ -53,6 +55,7 @@
                                             <?php endforeach; ?>
                                             <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
                                             <td><p class="small"><?= $paymentText ?></p></td>
+                                            <td><p class="small"><?= getReferenceNumber($pdo, $booking_id) ?: 'N/A'; ?></td>
                                             <?php if ($paymentStatus === 'Partially Paid'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'Paid'): ?>
@@ -75,6 +78,7 @@
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php elseif ($paymentStatus === 'unverified'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-primary btn-sm updateReferenceBtn" data-id="<?= $request_id ?> "><i class="bi bi-pen-fill" title="Update Reference Number"></i></button>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>
