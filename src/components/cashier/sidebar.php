@@ -21,7 +21,7 @@
                 <li class="nav-header"><p class="h6">Customer Payments</p></li>
                 <li class="nav-item"><a href="pending.php" class="nav-link"><i class="nav-icon bi bi-hourglass-split"></i><p class="ml-2 h6">Pending Payments</p></a></li>
                 <li class="nav-item"><a href="gcash.php" class="nav-link"><i class="nav-icon bi bi-credit-card-2-front-fill"></i><p class="ml-2 h6">GCash Payments</p></a></li>
-                <li class="nav-item"><a href="walk-in.php" class="nav-link"><i class="nav-icon bi bi-cash"></i><p class="ml-2 h6">Walk-in Payments</p></a></li>
+                <li class="nav-item"><a href="walk-in.php" class="nav-link"><i class="nav-icon bi bi-person-walking"></i><p class="ml-2 h6">Walk-in Payments</p></a></li>
                 <li class="nav-header"><p class="h6">Schedule</p></li>
                 <li class="nav-item"><a href="calendar.php" class="nav-link"><i class="nav-icon bi bi-calendar-date-fill"></i><p class="ml-2 h6">Calendar</p></a></li>
             </ul>
