@@ -117,11 +117,11 @@
         </div>
         <div class="modal-body">
             <h5 class="bold description">Do you want to mark as 'unverified' this GCash payment?</h5>
-                <form action="../components/core/admin/booking/customer/notifyCustomer.php" id="notify-form" method="POST">
+                <form action="../components/core/admin/booking/customer/unverify_payment.php" id="notify-form" method="POST">
                 <div class="form-group">
                     <label class="h6" for="reason">Reason:</label>
                     <div class="mb-2 icheck-primary">
-                        <input class="form-check-input" type="radio" id="gcash_not_found" name="reason" value="Your Sent via GCash reference number is not found in our GCash transaction history. Please check if the reference number is correct and update it if there is any typo." required>
+                        <input class="form-check-input" type="radio" id="gcash_not_found" name="reason" value="gcash_not_found" required>
                         <label class="form-check-label" for="gcash_not_found">GCash reference number is not found in the transaction history.<span class="text-muted">The customer will be advised to check if their reference number is correct and update it if there is a typo.</span></label>
                     </div>
                     <div class="mb-2 icheck-primary">
@@ -130,7 +130,7 @@
                         <textarea type="text" name="message" class="form-control mt-2" id="message" placeholder="Please specify the reason for Unverified." disabled></textarea>
                     </div>
                 </div>
-                <input type="hidden" name="reject_id" class="id">
+                <input type="hidden" name="unverify_id" class="id">
                 <input type="hidden" name="customer_id" class="booker_id">
                 </form>
             </div>

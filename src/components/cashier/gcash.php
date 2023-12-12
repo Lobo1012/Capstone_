@@ -59,6 +59,8 @@
                                             <?php elseif ($paymentStatus === 'Unpaid'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'processing'): ?>
+                                                <td><p class="small"><span class="badge badge-primary"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                            <?php elseif ($paymentStatus === 'unverified'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php endif; ?>
 
@@ -73,6 +75,8 @@
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-success btn-sm GcashConfirmBtn" data-id="<?= $request_id  ?> "><i class="bi bi-check-lg" title="Confirm Payment"></i></button>
                                                     <button class="btn btn-danger btn-sm notifyCustomerBtn" data-id="<?= $request_id  ?> "><i class="bi bi-send-fill" title="Notify Customer"></i></button>
+                                                <?php elseif ($paymentStatus === 'unverified'): ?>
+                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>
