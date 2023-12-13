@@ -184,7 +184,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     // ---------------------------------------------------------
 
     //Close and output PDF document
-    $pdf->Output('permit&contract.pdf', 'I');
+    $pdf->Output('permit&contract.pdf', 'D');
 
     //============================================================+
     // END OF FILE

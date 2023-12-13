@@ -31,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($success === true) {
         // Include mail function if needed
+        include '../../../mail/invalidGcashRefNumber-msg.php';
         // ...
         $notification_type = "GCash Reference Number Invalid.";
         $notification_message = $message;
