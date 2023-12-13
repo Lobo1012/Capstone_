@@ -96,9 +96,10 @@
                                         <label class="h6" for="about-photo-a">About Photo A:</label>
                                         <div class="custom-file">
                                             <input type="file" name="about-photo-a" class="custom-file-input"
-                                                id="about-photo-a">
+                                                id="main-photo">
                                             <label class="custom-file-label" for="Photo">Select a photo</label>
                                         </div>
+                                        <div id="preview-container-1" class="preview-container"></div>
                                     </div>
                                 </div>
 
@@ -108,9 +109,10 @@
                                         <label class="h6" for="about-photo-b">About Photo B:</label>
                                         <div class="custom-file">
                                             <input type="file" name="about-photo-b" class="custom-file-input"
-                                                id="about-photo-b">
+                                                id="photo-1">
                                             <label class="custom-file-label" for="Photo">Select a photo</label>
                                         </div>
+                                        <div id="preview-container-2" class="preview-container"></div>
                                     </div>
                                 </div>
                             </div>

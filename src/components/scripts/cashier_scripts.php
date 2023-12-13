@@ -44,3 +44,4 @@
 <script src="../dist/js/show_pass.min.js"></script>
 <script src="../dist/js/apexchart.min.js"></script>
 <script src="../dist/js/notifications/cashier_notifications.js"></script>
+<script src="../dist/js/fileupload_preview.min.js"></script>
