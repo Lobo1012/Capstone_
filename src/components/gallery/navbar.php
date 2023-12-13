@@ -1,7 +1,7 @@
 <header class="w-full bg-white dark:bg-gray-900" id="navbar">
     <nav class="nav load-hidden lg:px-6 py-2.5" id="nav">
         <div class="px-4 flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
-            <a href="/" class="flex items-center">
+            <div class="flex items-center">
                 <!-- Logo display -->
                 <?php if ($page_photo !== 'N/A'): ?>
                     <img src="../uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
@@ -12,7 +12,7 @@
                 <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">
                     <?= htmlspecialchars($page_brand) ?>
                 </span>
-            </a>
+            </div>
             <div class="flex items-center lg:order-2">
                 <!-- Dark and Light toggle -->
                 <button id="theme-toggle" class="text-gray-500 inline-flex items-center justify-center dark:text-gray-400 hover:bg-gray-100 w-10 h-10 dark:hover:bg-gray-700 rounded-lg text-sm p-2.5" type="button">
@@ -24,7 +24,7 @@
                     </svg>
                     <span class="sr-only">Toggle dark mode</span>
                 </button>
-                <a href="./src/index.php">
+                <a href="../index.php">
                     <button type="button" class="text-white bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-blue-300 dark:focus:ring-blue-800 shadow-lg shadow-blue-500/50 dark:shadow-lg dark:shadow-blue-800/80 font-medium rounded-lg text-sm px-5 py-2.5 text-center inline-flex items-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800 ml-1"> Sign in
                         <svg class="w-3.5 h-3.5 ml-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
                             <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9" />
