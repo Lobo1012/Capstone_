@@ -47,6 +47,17 @@ function bookingOnlineValidate(
     }
     return '';
 }
+
+function referenceNumberValidate(
+    object $pdo,
+    string $reference_number
+): string {
+    if ($error = validateReferenceNumber($pdo, $reference_number)) {
+        return $error;
+    }
+    return '';
+}
+
 // Validate input fields.
 function validateBookingFields(
     string $event_name,

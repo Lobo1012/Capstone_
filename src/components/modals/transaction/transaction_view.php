@@ -26,7 +26,7 @@
                     <dd id="display_venueTotal" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Equipments Total: </dt>
                     <dd id="display_equipmentTotal" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Booking Status: </dt>
+                    <dt class="col-sm-3">Payment Status: </dt>
                     <dd id="display_status" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Payment Type: </dt>
                     <dd id="display_Type" class="col-sm-9 font-weight-normal"></dd>
@@ -56,7 +56,7 @@
         <div class="modal-body">
             <h5 class="bold description mt-4 text-warning">Please double-check the reference number you entered!</h5>
 
-            <form action="../components/core/admin/booking/customer/gcash_payment.php" id="update-booking-form" method="POST">
+            <form action="../components/core/admin/booking/customer/update_gcashrefno.php" id="update-booking-form" method="POST">
                 <!-- Hidden Id -->
                 <input type="hidden" name="update_id" class="id" >
                 <input type="hidden" name="customer_id" class="booker_id">

@@ -760,6 +760,29 @@ function paidCustomerBooking(PDO $pdo, int $paid_id): bool
     }
 }
 
+function updateGcashReference(PDO $pdo, int $update_id, string $reference_number): bool
+{
+    try {
+        // Update the reference number in the gcashPayment table
+        $updateGcashPaymentQuery = "UPDATE gcashPayment SET reference_number = :reference_number WHERE booking_id = :update_id";
+        $updateGcashPaymentStatement = $pdo->prepare($updateGcashPaymentQuery);
+        $updateGcashPaymentStatement->bindParam(':reference_number', $reference_number, PDO::PARAM_STR);
+        $updateGcashPaymentStatement->bindParam(':update_id', $update_id, PDO::PARAM_INT);
+        $updateGcashPaymentSuccess = $updateGcashPaymentStatement->execute();
+
+        // Update the payment status in the bookings table
+        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = 'processing' WHERE booking_id = :update_id";
+        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
+        $updateBookingsStatement->bindParam(':update_id', $update_id, PDO::PARAM_INT);
+        $updateBookingsSuccess = $updateBookingsStatement->execute();
+
+        return $updateGcashPaymentSuccess && $updateBookingsSuccess;
+    } catch (Exception $e) {
+        throw new Exception('Updating GCash reference number and booking payment status failed. Error: ' . $e->getMessage());
+    }
+}
+
+
 function unverifyGcashPayment(PDO $pdo, int $unverify_id): bool
 {
     $payment_status = 'unverified';
