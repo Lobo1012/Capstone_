@@ -445,6 +445,14 @@ $(function () {
             });
     }),
     $(function () {
+        function formatCurrency(value) {
+            // Use locale to format with comma separators
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'PHP', // Replace with your desired currency code
+                minimumFractionDigits: 2,
+            }).format(value);
+        }
         function e(e) {
             $.ajax({
                 type: "POST",
@@ -457,7 +465,7 @@ $(function () {
                         $("#price_").val(e.price),
                         $("#equipment_id_").text(e.equipment_id),
                         $("#equipment_name_").text(e.name),
-                        $("#equipment_price_").text(e.price),
+                        $("#equipment_price_").text(formatCurrency(e.price)),
                         $("#display_equipment_name").text(e.name);
                 },
             });
@@ -593,6 +601,14 @@ $(function () {
             });
     }),
     $(function () {
+        function formatCurrency(value) {
+            // Use locale to format with comma separators
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'PHP', // Replace with your desired currency code
+                minimumFractionDigits: 2,
+            }).format(value);
+        }
         function e(e) {
             $.ajax({
                 type: "POST",
@@ -608,11 +624,11 @@ $(function () {
                         $("#display_venue").text(e.venue_name),
                         $("#display_venueDuration").text(e.event_duration),
                         $("#display_equipments").text(e.equipments),
-                        $("#display_venueTotal").text("₱" + e.venueTotal_fee),
-                        $("#display_equipmentTotal").text("₱" + e.totalEquipmentFee),
+                        $("#display_venueTotal").text(formatCurrency(e.venueTotal_fee)),
+                        $("#display_equipmentTotal").text(formatCurrency(e.totalEquipmentFee)),
                         $("#display_status").text(e.paymentStatus.charAt(0).toUpperCase() + e.paymentStatus.slice(1));
                         $("#display_Type").text(e.paymentType),
-                        $("#display_totalAmount").text("₱" + e.totalPaymentFee);
+                        $("#display_totalAmount").text(formatCurrency(e.totalPaymentFee));
                 },
             });
         }
@@ -683,6 +699,14 @@ $(function () {
             });
     }),
     $(function () {
+        function formatCurrency(value) {
+            // Use locale to format with comma separators
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'PHP', // Replace with your desired currency code
+                minimumFractionDigits: 2,
+            }).format(value);
+        }
         function e(e) {
             $.ajax({
                 type: "POST",
@@ -700,7 +724,7 @@ $(function () {
                         $("#description").val(e.description),
                         $("#bookEventStart").val(e.event_started),
                         $("#bookEventEnd").val(e.event_ended),
-                        $("#bookTotal_payment").val(e.totalPaymentFee),
+                        $("#bookTotal_payment").val(formatCurrency(e.totalPaymentFee)),
                         $("#display_event_name").text(e.event_name),
                         $("#display_event_type").text(e.event_type),
                         $("#display_organization").text(e.organization),
@@ -770,6 +794,14 @@ $(function () {
             });
     }),
     $(function () {
+        function formatCurrency(value) {
+            // Use locale to format with comma separators
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'PHP', // Replace with your desired currency code
+                minimumFractionDigits: 2,
+            }).format(value);
+        }
         function e(e) {
             $.ajax({
                 type: "POST",
@@ -791,8 +823,8 @@ $(function () {
                         $("#edit_venue").val(e.venue_name),
                         $("#display_venueDuration").text(e.event_duration),
                         $("#display_equipments").text(e.equipments),
-                        $("#display_venueTotal").text("₱" + e.venueTotal_fee),
-                        $("#display_equipmentTotal").text("₱" + e.totalEquipmentFee),
+                        $("#display_venueTotal").text(formatCurrency(e.venueTotal_fee)),
+                        $("#display_equipmentTotal").text(formatCurrency(e.totalEquipmentFee)),
                         $("#display_booking_status").text(e.status.charAt(0).toUpperCase() + e.status.slice(1)),
                         $("#display_payment_status").text(e.paymentStatus.charAt(0).toUpperCase() + e.paymentStatus.slice(1)),
                         $("#display_payment_type").text("Cash"=== e.paymentType ? "Cash (Walk-in)":e.paymentType),
@@ -801,10 +833,12 @@ $(function () {
                         $("#edit_event_started").val(e.event_started),
                         $("#edit_event_ended").val(e.event_ended),
                         $(".edit_equipmentTotal").val(e.totalEquipmentFee),
-                        $("#display_totalAmount").text("₱" + e.totalPaymentFee);
+                        $("#display_totalAmount").text(formatCurrency(e.totalPaymentFee));
                 },
             });
+
         }
+        
         function f(f){
             $.ajax({
                 type: "POST",
