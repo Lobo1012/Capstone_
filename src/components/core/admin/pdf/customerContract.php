@@ -160,17 +160,17 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     <br>
 
     <p style=\"line-height: 1;\">Requested by:</p>
-    <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 50px;\"><strong>$firstname $lastname</strong></p>
+    <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 70px;\"><strong>$firstname $lastname</strong></p>
     <p style=\"line-height: 0.5;\">Position: <span style=\"text-decoration: underline;\">$role</span></p>
     <p style=\"line-height: 0.5;\">Contact No.: <span style=\"text-decoration: underline;\">{$row['phone']}</span></p>
 
     
-    <p style=\"line-height: 1; text-indent: 360px;\">Booked by:</p>
-    <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 400px;\"><strong>ROGELIO D. BASAS</strong></p>
+    <p style=\"line-height: 1; text-indent: 350px;\">Booked by:</p>
+    <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 350px;\"><strong>Engr. JUDE ALEXES M. RAMAS, Ph.D.</strong></p>
     <p style=\"line-height: 0.5; text-indent: 370px;\">Head, Income Generating Project</p>
 
     <p style=\"line-height: 1;\">Recommending Approval:</p>
-    <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 70px;\"><strong>RUSTICO B. BADILLA, MAEd</strong></p>
+    <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 70px;\"><strong>DR. RUSTICO B. BADILLA, MAEd</strong></p>
     <p style=\"line-height: 0.5;\">Head, Administrative and Finance Services Department</p>
     <br>
     <p style=\"line-height: 1;\">Approved:</p>
@@ -184,7 +184,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     // ---------------------------------------------------------
 
     //Close and output PDF document
-    $pdf->Output('permit&contract.pdf', 'D');
+    $pdf->Output('permit&contract.pdf', 'I');
 
     //============================================================+
     // END OF FILE
