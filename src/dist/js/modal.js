@@ -610,7 +610,7 @@ $(function () {
                         $("#display_equipments").text(e.equipments),
                         $("#display_venueTotal").text("₱" + e.venueTotal_fee),
                         $("#display_equipmentTotal").text("₱" + e.totalEquipmentFee),
-                        $("#display_status").text(e.paymentStatus),
+                        $("#display_status").text(e.paymentStatus.charAt(0).toUpperCase() + e.paymentStatus.slice(1));
                         $("#display_Type").text(e.paymentType),
                         $("#display_totalAmount").text("₱" + e.totalPaymentFee);
                 },
@@ -793,8 +793,8 @@ $(function () {
                         $("#display_equipments").text(e.equipments),
                         $("#display_venueTotal").text("₱" + e.venueTotal_fee),
                         $("#display_equipmentTotal").text("₱" + e.totalEquipmentFee),
-                        $("#display_booking_status").text(e.status),
-                        $("#display_payment_status").text(e.paymentStatus),
+                        $("#display_booking_status").text(e.status.charAt(0).toUpperCase() + e.status.slice(1)),
+                        $("#display_payment_status").text(e.paymentStatus.charAt(0).toUpperCase() + e.paymentStatus.slice(1)),
                         $("#display_payment_type").text("Cash"=== e.paymentType ? "Cash (Walk-in)":e.paymentType),
                         $("#display_event_started").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
                         $("#display_event_ended").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: true }));
@@ -947,7 +947,7 @@ $(function () {
                         $("#edit_event_ended").val(e.event_ended),
                         $("#edit_venue").val(e.venue_name),
                         $("#edit_eventName").val(e.event_name),
-                        $("#display_booking_status").text(e.status);
+                        $("#display_booking_status").text(e.status.charAt(0).toUpperCase() + e.status.slice(1));
                 },
             });
         }
