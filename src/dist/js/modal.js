@@ -856,6 +856,11 @@ $(function () {
                 var a = $(this).data("id");
                 e(a);
             }),
+            $(document).on("click", ".UndoFailedBtn", function (t) {
+                t.preventDefault(), $("#UndoFailedModal").modal("show");
+                var a = $(this).data("id");
+                e(a);
+            }),
             $(document).ready(function () {
                 $("input[name='reason']:not('#other_reason')").change(function () {
                     $("#message").prop("disabled", true);

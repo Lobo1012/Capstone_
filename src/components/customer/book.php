@@ -81,7 +81,9 @@
                                                 <td><p class="small"><span class="badge badge-primary"><?= htmlspecialchars(ucfirst($paymentStatus )) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'unverified'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php endif; ?>     
+                                            <?php elseif ($paymentStatus === 'failed'): ?>
+                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                            <?php endif; ?>   
                                             <td>
                                                 <?php if ($paymentStatus === 'pending'): ?>
                                                     <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
@@ -94,10 +96,9 @@
                                                 <?php elseif ($paymentStatus === 'Paid'): ?>
                                                     <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
-                                                <?php elseif ($paymentStatus === 'Paid'): ?>
-                                                    <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & request_id= <?= $request_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php elseif ($paymentStatus === 'unverified'): ?>
+                                                    <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <?php elseif ($paymentStatus === 'failed'): ?>
                                                     <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
                                             </td>

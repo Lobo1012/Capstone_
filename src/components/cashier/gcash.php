@@ -62,6 +62,8 @@
                                                 <td><p class="small"><span class="badge badge-primary"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'unverified'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                            <?php elseif ($paymentStatus === 'failed'): ?>
+                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php endif; ?>
 
                                             <td>
@@ -78,6 +80,9 @@
                                                 <?php elseif ($paymentStatus === 'unverified'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-danger btn-sm markFailedBtn" data-id="<?= $request_id  ?> "><i class="bi bi-x-lg" title="Mark as Failed"></i></button>
+                                                <?php elseif ($paymentStatus === 'failed'): ?>
+                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-warning btn-sm UndoFailedBtn" data-id="<?= $request_id  ?> "><i class="bi bi-arrow-counterclockwise" title="Undo"></i></button>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>

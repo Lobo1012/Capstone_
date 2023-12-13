@@ -66,7 +66,9 @@
                                                 <td><p class="small"><span class="badge badge-primary"><?= htmlspecialchars(ucfirst($paymentStatus )) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'unverified'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php endif; ?>    
+                                            <?php elseif ($paymentStatus === 'failed'): ?>
+                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                            <?php endif; ?>      
                                             <td>
                                                 <?php if ($paymentStatus === 'Unpaid'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
@@ -79,6 +81,8 @@
                                                 <?php elseif ($paymentStatus === 'unverified'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-primary btn-sm updateReferenceBtn" data-id="<?= $request_id ?> "><i class="bi bi-pen-fill" title="Update Reference Number"></i></button>
+                                                <?php elseif ($paymentStatus === 'failed'): ?>
+                                                    <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>

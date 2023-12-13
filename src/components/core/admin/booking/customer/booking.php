@@ -807,6 +807,30 @@ function unverifyGcashPayment(PDO $pdo, int $unverify_id): bool
     }
 }
 
+function failedGcashPayment(PDO $pdo, int $failed_id): bool
+{
+    $payment_status = 'failed';
+
+    try {
+        $pdo->beginTransaction();
+
+        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status WHERE booking_id = :failed_id";
+
+        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
+        $updateBookingsStatement->bindParam(':failed_id', $failed_id, PDO::PARAM_INT);
+        $updateBookingsStatement->bindParam(':payment_status', $payment_status, PDO::PARAM_STR);
+
+
+        $updateBookingsStatement->execute();
+
+        $pdo->commit();
+
+        return true;
+    } catch (Exception $e) {
+        throw new Exception('Mark as processing customer booking payment status failed. Error: ' . $e->getMessage());
+    }
+}
+
 function unpaidCustomerBooking(PDO $pdo, int $unpaid_id): bool
 {
     $payment_status = 'Unpaid';

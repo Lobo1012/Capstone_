@@ -65,7 +65,7 @@
                 <input type="hidden" name="paid_id" class="id" >
                 <input type="hidden" name="customer_id" class="booker_id">
             </form>
-            <h5 class="bold description">Are you sure you want to confirm this Gcash payment and Mark the booking as 'Paid'?</h5>
+            <h5 class="bold description">Are you sure you want to confirm this Gcash payment and Set the status of this GCash Payment as 'Paid'?</h5>
             <h6 class="bold description mt-4">Please double-check the reference number below.</h6>
             <h6>Reference number: <span id="reference_number" class="font-weight-bold text-primary"></span></h6>
             <h6>Sender: <span id="sender" class="font-weight-bold text-default"></span></h6>
@@ -85,7 +85,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Unpaidbooking"><b>Undo Paid Booking</b></h4>
+                <h4 class="modal-title" id="Unpaidbooking"><b>Undo Paid GCash Payment</b></h4>
             </div>
 
             <div class="modal-body">
@@ -96,7 +96,7 @@
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
-                <h5 class="bold description">Do you want to mark as 'processing' this booking?</h5>
+                <h5 class="bold description">Do you want to undo status 'Paid' in this GCash Payment?</h5>
             </div>
 
             <div class="modal-footer">
@@ -116,7 +116,7 @@
             <h4 class="modal-title" id="DisapproveRequest">Unverify GCash Payment</h4>
         </div>
         <div class="modal-body">
-            <h5 class="bold description">Do you want to mark as 'unverified' this GCash payment?</h5>
+            <h5 class="bold description">Do you want to set the status 'Unverified' of this GCash payment?</h5>
                 <form action="../components/core/admin/booking/customer/unverify_payment.php" id="notify-form" method="POST">
                 <div class="form-group">
                     <label class="h6" for="reason">Reason:</label>
@@ -149,7 +149,7 @@
             <h4 class="modal-title" id="MarkFailed">Failed GCash Payment</h4>
         </div>
         <div class="modal-body">
-            <h5 class="bold description">Do you want to mark as 'Failed' this GCash payment?</h5>
+            <h5 class="bold description">Do you want to set the status 'Failed' of this GCash payment?</h5>
                 <form action="../components/core/admin/booking/customer/failed_payment.php" id="failed-form" method="POST">
                 <div class="form-group">
                     <label class="h6" for="reason2">Reason:</label>
@@ -158,7 +158,7 @@
                         <label class="form-check-label" for="gcashPaymentFailed">Customers GCash payment failed.<span class="text-muted">There is no valid proff that the customer pay via GCash and his/her entered reference number is not valid.</span></label>
                     </div>
                     <div class="mb-2 icheck-primary">
-                        <input class="form-check-input" type="radio" id="other_reason2" name="reason2" value="other" required>
+                        <input class="form-check-input" type="radio" id="other_reason2" name="reason2" value="other2" required>
                         <label class="form-check-label" for="other_reason2">Other reason (Please specify):</label>
                         <textarea type="text" name="message2" class="form-control mt-2" id="message2" placeholder="Please specify the reason for Failure." disabled></textarea>
                     </div>
@@ -171,6 +171,36 @@
             <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
             <button class="btn btn-danger btn-sm" form="failed-form">Send</button>
         </div>
+        </div>
+    </div>
+</div>
+
+<!-- Unpaid customer booking-->
+<div class="modal fade" id="UndoFailedModal" tabindex="-1" role="dialog" aria-labelledby="UndoFailed"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="UndoFailed"><b>Undo Failed Payment</b></h4>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/booking/customer/undo_failed.php"
+                    id="undoFailed-form" method="POST">
+                    <!-- Hidden Id -->
+                    <input type="hidden" name="undo_id" class="id" >
+                    <input type="hidden" name="customer_id" class="booker_id">
+                </form>
+
+                <h5 class="bold description">Do you want to undo the status 'Failed' in this GCash Payment?</h5>
+            </div>
+
+            <div class="modal-footer">
+                <!-- No button -->
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <!-- Yes Button -->
+                <button class="btn btn-danger btn-sm" form="undoFailed-form">Undo</button>
+            </div>
         </div>
     </div>
 </div>
