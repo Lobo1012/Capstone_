@@ -1060,6 +1060,21 @@ function insertApproverNotification($pdo, $notification_type, $notification_mess
     $stmt->execute();
 };
 
+// Function to insert approver notification into the database
+function insertCashierNotification($pdo, $notification_type, $notification_message) {
+    
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $created_at = $date_time->format('Y-m-d H:i:s');
+
+    $sql = "INSERT INTO cashier_notifications (notification_type, notification_message, created_at) VALUES (:notification_type, :notification_message, :created_at)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':notification_type', $notification_type);
+    $stmt->bindParam(':notification_message', $notification_message);
+    $stmt->bindParam(':created_at', $created_at);
+    $stmt->execute();
+};
+
 // Function to insert admin notification into the database
 function insertAdminNotification($pdo, $notif_type, $notif_message) {
         

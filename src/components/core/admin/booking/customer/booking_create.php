@@ -30,6 +30,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // Delete the approve token column value of the customer request
                     deleteApproveToken($pdo, $customerRequest_id);
                     $user = getCustomerName($pdo, $customer_id);
+
+                    $notification_type = "customer payment";
+                    $notification_message = "New booking pending payment from". ' ' .$user. ".";
+                    insertCashierNotification($pdo, $notification_type, $notification_message);
                      // Insert admin notification into the database
                     $notif_type = "customer booking";
                     $notif_message = "New booking has been added from". ' ' .$user. ".";

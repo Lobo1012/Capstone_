@@ -65,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $notification_type = "customer request";
             $notification_message = "New event reservation request from". ' ' .$user. ".";
             insertApproverNotification($pdo, $notification_type, $notification_message);
-
+            insertCashierNotification($pdo, $notification_type, $notification_message);
             $notif_type = $notification_type;
             $notif_message = $notification_message;
             insertAdminNotification($pdo, $notif_type, $notif_message);

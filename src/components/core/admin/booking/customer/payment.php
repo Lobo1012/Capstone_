@@ -44,6 +44,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $notif_message = $user. ' ' . "Selected GCash payment for his/her booking.";
                 insertAdminNotification($pdo, $notif_type, $notif_message);
                 
+                $notification_type = "customer payment";
+                $notification_message = $user. ' ' . "Selected GCash payment for his/her booking.";
+                insertCashierNotification($pdo, $notification_type, $notification_message);
                 redirectWithMessage('data_success', 'Your GCash payment is now proccessing. Please wait for confirmation.', '../../../../../customer/booking.php');
             }else{
                 redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../customer/booking.php');
@@ -68,6 +71,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $notif_type = "customer booking";
                 $notif_message = $user. ' ' . "Selected walk-in payment for his/her booking.";
                 insertAdminNotification($pdo, $notif_type, $notif_message);
+
+                $notification_type = "customer payment";
+                $notification_message = $user. ' ' . "Selected walk-in payment for his/her booking.";
+                insertCashierNotification($pdo, $notification_type, $notification_message);
                 
                 redirectWithMessage('data_success', 'You selected walk-in payment. Please download the payment slip and go to the cashier and pay the exact amount.', '../../../../../customer/booking.php');
             }else{

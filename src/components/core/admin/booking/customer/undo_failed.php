@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($success === true) {
         // include '../../../mail/send_receipt.php';
-        $notification_type = "Booking payment status set to Unverified";
+        $notification_type = "Booking Payment Status Unverified";
         $notification_message = "We apologize for any inconvenience this may cause. If you have any questions or concerns, please don't hesitate to contact us.";
         insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 

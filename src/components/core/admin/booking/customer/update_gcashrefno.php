@@ -22,9 +22,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
             // include '../../../mail/send_receipt.php';
-            $notification_type = "Your Gcash Reference No. Updated";
+            $notification_type = "Gcash Reference Number Updated";
             $notification_message = "Please wait for the confirmation from the cashier. The payment status of you booking will be updated after the cashier's response.";
             insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+            
+            $notification_type = "customer payment";
+            $notification_message = $user. ' ' . "Updated his/her GCash Reference Number.";
+            insertCashierNotification($pdo, $notification_type, $notification_message);
 
             redirectWithMessage('data_success', 'Your GCash Reference number has been updated successfully.', '../../../../../customer/transaction.php');
         } else {
