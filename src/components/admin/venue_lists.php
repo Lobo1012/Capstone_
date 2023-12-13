@@ -73,8 +73,7 @@
                                                                 <?= 'empty' ?>
                                                             <?php endif; ?>
                                                                 <div class="carousel-caption d-none d-md-block">
-                                                                    <h5>Main</h5>
-                                                                    <p>Some representative placeholder content for the first slide.</p>
+                                                                    <h5>Main Photo</h5>
                                                                 </div>
                                                             </div>
                                                             <div class="carousel-item">
@@ -84,8 +83,7 @@
                                                                 <?= 'empty' ?>
                                                             <?php endif; ?>
                                                                 <div class="carousel-caption d-none d-md-block">
-                                                                    <h5>Secondary</h5>
-                                                                    <p>Some representative placeholder content for the first slide.</p>
+                                                                    <h5>Photo 1</h5>
                                                                 </div>
                                                             </div>
                                                             <div class="carousel-item">
@@ -95,8 +93,7 @@
                                                                 <?= 'empty' ?>
                                                             <?php endif; ?>
                                                                 <div class="carousel-caption d-none d-md-block">
-                                                                    <h5>Tertiary</h5>
-                                                                    <p>Some representative placeholder content for the first slide.</p>
+                                                                    <h5>Photo 2</h5>
                                                                 </div>
                                                             </div>
                                                             <div class="carousel-item">
@@ -106,8 +103,7 @@
                                                                 <?= 'empty' ?>
                                                             <?php endif; ?>
                                                                 <div class="carousel-caption d-none d-md-block">
-                                                                    <h5>Main</h5>
-                                                                    <p>Some representative placeholder content for the first slide.</p>
+                                                                    <h5>Photo 3</h5>
                                                                 </div>
                                                             </div>
                                                         </div>

@@ -125,7 +125,7 @@ function validatePrice(int $price): string {
 // Validates a photo.
 function validatePhoto($main_photo, $photo_1, $photo_2, $photo_3): string {
     $allowed_types = ['jpg', 'jpeg', 'png', 'gif', 'JPG', 'JPEG', 'PNG', 'GIF'];
-    $max_size = 10 * 1024 * 1024; // 10MB
+    $max_size = 5 * 1024 * 1024; // 5MB
 
     $image_type_1 = strtolower(pathinfo($main_photo['name'], PATHINFO_EXTENSION));
     $image_type_2 = strtolower(pathinfo($photo_1['name'], PATHINFO_EXTENSION));
@@ -147,7 +147,7 @@ function validatePhoto($main_photo, $photo_1, $photo_2, $photo_3): string {
     ) {
         return 'Invalid image type. Allowed: jpg, jpeg, png, gif.';
     } elseif ($main_photo['size'] > $max_size) {
-        return 'Image is too large. Maximum 10MB.';
+        return 'Image is too large. Maximum 5MB.';
     }
     return '';
 }
