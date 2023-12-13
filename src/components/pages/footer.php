@@ -1,6 +1,6 @@
 <footer class="p-4 bg-white md:p-8 lg:p-10 dark:bg-gray-900" id="footer">
     <div class="nav mx-auto max-w-screen-xl text-center" id="nav">
-        <a href="#" class="flex justify-center items-center text-2xl font-semibold text-gray-900 dark:text-white">
+        <a href="#home" class="flex justify-center items-center text-2xl font-semibold text-gray-900 dark:text-white">
             <!-- Logo display -->
             <?php if ($page_photo !== 'N/A'): ?>
                 <img src="./src/uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />

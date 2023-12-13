@@ -1,7 +1,7 @@
 <header class="w-full bg-white dark:bg-gray-900" id="navbar">
     <nav class="nav load-hidden lg:px-6 py-2.5" id="nav">
         <div class="px-4 flex flex-wrap justify-between items-center mx-auto max-w-screen-xl">
-            <div class="flex items-center">
+            <a href="../../index.php #home" class="flex items-center">
                 <!-- Logo display -->
                 <?php if ($page_photo !== 'N/A'): ?>
                     <img src="../uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="mr-3 h-9 sm:h-9 rounded-full" alt="logo" />
@@ -12,7 +12,7 @@
                 <span class="self-center text-xl font-semibold whitespace-nowrap dark:text-white">
                     <?= htmlspecialchars($page_brand) ?>
                 </span>
-            </div>
+            </a>
             <div class="flex items-center lg:order-2">
                 <!-- Dark and Light toggle -->
                 <button id="theme-toggle" class="text-gray-500 inline-flex items-center justify-center dark:text-gray-400 hover:bg-gray-100 w-10 h-10 dark:hover:bg-gray-700 rounded-lg text-sm p-2.5" type="button">
