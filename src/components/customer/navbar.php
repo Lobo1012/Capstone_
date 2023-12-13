@@ -38,15 +38,15 @@
             </a>
 
             <div class="dropdown-menu">
-                <a class="dropdown-item mt-1 customer" data-id="<?= $_SESSION['customer_id'] ?>">
-                    <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
-                </a>
-                <a class="dropdown-item mt-1 customerChangePass" data-id="<?= $_SESSION['customer_id'] ?>">
-                    <i class="drop-icon bi bi-key-fill mr-2"></i>Password
-                </a>
-                <a class="dropdown-item mt-1 mb-1 logout">
+                <button class="dropdown-item mt-1 customer profile-btn-hover" data-id="<?= $_SESSION['customer_id'] ?>">
+                    <i class="drop-icon bi bi-person-fill mr-2"></i>Edit profile
+                </button>
+                <button class="dropdown-item mt-1 customerChangePass profile-btn-hover" data-id="<?= $_SESSION['customer_id'] ?>">
+                    <i class="drop-icon bi bi-key-fill mr-2"></i>Change password
+                </button>
+                <button class="dropdown-item mt-1 mb-1 logout profile-logout-hover">
                     <i class="drop-icon bi bi-power mr-2"></i>Logout
-                </a>
+                </button>
             </div>
         </li>
     </ul>

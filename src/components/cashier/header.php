@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="../dist/style/check.min.css">
     <link rel="stylesheet" href="../dist/style/profile.min.css">
     <link rel="stylesheet" href="../dist/style/sweetalert.min.css">
+    <link rel="stylesheet" href="../dist/style/img_preview.min.css">
 
     <!-- Overlay Scrollbar -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.13.3/css/OverlayScrollbars.min.css">

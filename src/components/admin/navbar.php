@@ -12,12 +12,11 @@
   <ul class="navbar-nav ml-auto">
     <!-- Notifications Dropdown Menu -->
     <li class="nav-item dropdown">
-            <div class="nav-link" data-toggle="dropdown">
-                <i class="bi bi-bell-fill" id='notification_bell'></i>
-                <span id="adminNotificationisViewedCount" class="badge badge-danger navbar-badge" ></span>
-            </div>
-            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" style=" max-height: 350px; overflow-x: hidden; overflow-y: scroll;" id="adminNotificationList">
-            </div>
+      <div class="nav-link" data-toggle="dropdown">
+          <i class="bi bi-bell-fill" id='notification_bell'></i>
+          <span id="adminNotificationisViewedCount" class="badge badge-danger navbar-badge" ></span>
+      </div>
+      <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" style=" max-height: 350px; overflow-x: hidden; overflow-y: scroll;" id="adminNotificationList"></div>
     </li>
     <!-- Profile Dropdown Menu -->
     <li class="nav-item dropdown user-menu">
@@ -33,13 +32,13 @@
         </span>
       </a>
       <div class="dropdown-menu" id="profile-btns">
-        <a class="dropdown-item mt-1 admin" data-id="<?= $_SESSION['admin_id'] ?>">
-          <i class="drop-icon bi bi-person-fill mr-2"></i>Profile Settings
-        </a>
-        <a class="dropdown-item mt-1 adminChangePass" data-id="<?= $_SESSION['admin_id'] ?>">
-          <i class="drop-icon bi bi-key-fill mr-2"></i>Password
-        </a>
-        <button class="dropdown-item mt-1 mb-1 logout">
+        <button class="dropdown-item mt-2 admin profile-btn-hover" data-id="<?= $_SESSION['admin_id'] ?>">
+          <i class="drop-icon bi bi-person-fill mr-2"></i>Edit profile
+        </button>
+        <button class="dropdown-item mt-2 adminChangePass profile-btn-hover" data-id="<?= $_SESSION['admin_id'] ?>">
+          <i class="drop-icon bi bi-key-fill mr-2"></i>Change password
+        </button>
+        <button class="dropdown-item mt-2 mb-1 logout profile-logout-hover">
           <i class="drop-icon bi bi-power mr-2"></i>Logout
         </button>
       </div>
