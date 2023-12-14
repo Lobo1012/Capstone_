@@ -45,7 +45,7 @@ if ($stmt->rowCount() > 0) {
 
     fclose($output);
 } else {
-    echo "No booking records found.";
+    echo "No records found.";
     
 }
 
