@@ -136,7 +136,7 @@
             </div>
         <div class="modal-footer">
             <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-            <button class="btn btn-danger btn-sm" form="notify-form">Send</button>
+            <button class="btn btn-primary btn-sm" form="notify-form">Send</button>
         </div>
         </div>
     </div>
@@ -169,7 +169,7 @@
             </div>
         <div class="modal-footer">
             <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-            <button class="btn btn-danger btn-sm" form="failed-form">Send</button>
+            <button class="btn btn-danger btn-sm" form="failed-form">Confirm</button>
         </div>
         </div>
     </div>
