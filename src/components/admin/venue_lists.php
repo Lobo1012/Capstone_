@@ -116,11 +116,18 @@
                                                             <span class="sr-only">Next</span>
                                                         </button>
                                                         </div>
-                                                    <p class="h6 mt-4"><b>Venue Name: </b><?= htmlspecialchars($venue['venue_name']) ?></p>
-                                                    <p class="h6 mt-2"><b>Address: </b><?= htmlspecialchars($venue['address']) ?></p>
-                                                    <p class="h6 mt-2"><b>Phone Number: </b><?= htmlspecialchars($venue['phone']) ?></p>
-                                                    <p class="h6 mt-2"><b>Price Per Hour: </b><?= htmlspecialchars($venue['price']) ?></p>
-                                                    <p class="h6 mt-2"><b>Description: </b><?= htmlspecialchars($venue['description']) ?></p>
+                                                        <dl class="row h6 mt-4">
+                                                            <dt class="col-sm-3">Venue name: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['venue_name']) ?></dd>
+                                                            <dt class="col-sm-3">Location: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['address']) ?></dd>
+                                                            <dt class="col-sm-3">Phone Number: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['phone']) ?></dd>
+                                                            <dt class="col-sm-3">Price Per Hour: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['price']) ?></dd>
+                                                            <dt class="col-sm-3">Description: </dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['description']) ?></dd>
+                                                        </dl>
                                                 </div>
 
                                                 <div class="modal-footer">

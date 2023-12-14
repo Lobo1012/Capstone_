@@ -54,7 +54,7 @@
         </div>
 
         <div class="modal-body">
-            <h5 class="bold description mt-4 text-warning">Please double-check the reference number you entered!</h5>
+            <h5 class="bold description text-warning">Please double-check the reference number you entered!</h5>
 
             <form action="../components/core/admin/booking/customer/update_gcashrefno.php" id="update-booking-form" method="POST">
                 <!-- Hidden Id -->

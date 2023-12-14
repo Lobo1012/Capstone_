@@ -20,7 +20,7 @@
                     <!-- Address input-->
                     <div class="col">
                         <div class="mb-2">
-                            <label class="h6" for="venue_address">Address</label>
+                            <label class="h6" for="venue_address">Location</label>
                                 <input type="text" name="address" class="form-control" id="venue_address" required>
                             </div>
                         </div>
