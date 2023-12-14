@@ -41,7 +41,7 @@ $bodyContent .= "<p>Dear $user,</p>";
 $bodyContent .= "You have requested to reset your password for your account.";
 $bodyContent .= "Please click on the following link to reset your password:";
 $bodyContent .= "<p>-------------------------------------------------------------</p>";
-$bodyContent .= '<p><a href="https://impala-relevant-generally.ngrok-free.app/Capstone_/src/components/core/auth/customer/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset" target="_blank">https://impala-relevant-generally.ngrok-free.app/Capstone_/src/components/core/auth/customer/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset</a></p>';
+$bodyContent .= '<p><a href="https://evsuoc.org/reservation/src/components/core/auth/customer/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset" target="_blank">https://evsuoc.org/reservation/src/components/core/auth/customer/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset</a></p>';
 $bodyContent.='<br>';
 $bodyContent.='<p>If you did not request to reset your password, please disregard this email.</p>';
 $bodyContent .='<p>Thanks,</p>';

@@ -45,7 +45,7 @@ $bodyContent .= "<br>";
 $bodyContent .= "Your department account request has been approved.";
 $bodyContent .= "<br>";
 $bodyContent .= "<p>Please login to the system at:</p>";
-$bodyContent .= "<a href='https://impala-relevant-generally.ngrok-free.app/Capstone_'>Click here</a>";
+$bodyContent .= "<a href='https://evsuoc.org/reservation/'>Click here</a>";
 $bodyContent .= "<p>to start using your department account.</p>";
 $bodyContent .= "<br>";
 $bodyContent .= "<h4>Thank you for your interest in our system.</h4>";
