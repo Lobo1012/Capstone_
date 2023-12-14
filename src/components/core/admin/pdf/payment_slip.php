@@ -159,7 +159,7 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     $pdf->Cell(50, 10, 'Total Payment:', 0, 0);
     $pdf->Cell(50, 10, 'PHP' . ' ' .  number_format($row['totalPaymentFee'], 2), 1, 0);
 
-    $pdf->Output('payment_slip' . $row['booking_id'] . '.pdf', 'I');
+    $pdf->Output('payment_slip' . $row['booking_id'] . '.pdf', 'D');
     exit;  // Ensure no further output after download
 }
 ?>
