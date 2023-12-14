@@ -192,7 +192,7 @@ function isScheduleEmpty(object $pdo): bool {
     $currentTime = $date_time->format('Y-m-d H:i:s');
 
     try {
-        $get_query = 'SELECT * FROM schedule WHERE event_started >= :currentTime;';
+        $get_query = "SELECT * FROM schedule WHERE event_started >= :currentTime AND status IN ('ongoing', 'scheduled');";
 
         $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':currentTime', $currentTime);

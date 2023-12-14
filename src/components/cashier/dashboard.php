@@ -107,7 +107,7 @@
             <div class="col-12">
                 <div class="card card-outline card-dark shadow">
                     <div class="card-header">
-                        <a href="../components/core/cashier/excel_reports/customer_bookings.php" title="Customer Bookings Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
+                    <a href="../components/core/admin/excel_reports/paid_bookings.php" title="Paid Bookings Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
                     </div>
                     <div class="card-body">
                     <table id="example" class="table">
