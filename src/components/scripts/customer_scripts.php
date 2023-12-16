@@ -41,4 +41,4 @@
 <script src="../dist/js/form.min.js"></script>
 <script src="../dist/js/show_pass.min.js"></script>
 <script src="../dist/js/notifications/customer_notifications.min.js"></script>
-<script src="../dist/js/fileupload_preview.min.js"></script>
+<script src="../dist/js/customer_imagepreview.min.js"></script>

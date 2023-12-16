@@ -40,4 +40,4 @@
 <script src="../dist/js/form.min.js"></script>
 <script src="../dist/js/show_pass.min.js"></script>
 <script src="../dist/js/notifications/department_notifications.min.js"></script>
-<script src="../dist/js/fileupload_preview.min.js"></script>
+<script src="../dist/js/department_imagepreview.min.js"></script>

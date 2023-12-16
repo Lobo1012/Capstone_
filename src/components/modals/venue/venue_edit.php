@@ -57,7 +57,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="main-photo">Main Photo (required)</label>
+                                <label class="h6" for="edit-main-photo">Main Photo (required)</label>
                                     <div class="custom-file">
                                         <input type="file" name="edit-main-photo" class="custom-file-input" id="edit-main-photo">
                                             <label class="custom-file-label" for="edit-main-photo">Choose Main Photo</label>

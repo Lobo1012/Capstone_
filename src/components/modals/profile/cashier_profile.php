@@ -51,10 +51,10 @@
                     <div class="form-group">
                         <label class="h6" for="photo-profile">Profile Photo</label>
                         <div class="custom-file">
-                            <input type="file" name="photo" class="custom-file-input" id="main-.photo">
+                            <input type="file" name="photo" class="custom-file-input" id="cashier-photo">
                             <label class="custom-file-label" for="photo">Select a photo</label>
                         </div>
-                        <div id="preview-container-1" class="preview-container"></div>
+                        <div id="preview-container-cashier" class="preview-container"></div>
                     </div>
                 </form>
             </div>
