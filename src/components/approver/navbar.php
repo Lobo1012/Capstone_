@@ -12,12 +12,11 @@
     <ul class="navbar-nav ml-auto">
         <!-- Notifications Dropdown Menu -->
         <li class="nav-item dropdown">
-            <div class="nav-link" data-toggle="dropdown">
+            <a href="#" class="nav-link" data-toggle="dropdown" title="Notifications">
                 <i class="bi bi-bell-fill" id='notification_bell'></i>
-                <span id="approverNotificationisViewedCount" class="badge badge-danger navbar-badge" >0</span>
-            </div>
-                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" style=" max-height: 350px; overflow-x: hidden; overflow-y: scroll;" id="approverNotificationList">
-            </div>
+                <span id="approverNotificationisViewedCount" class="badge badge-danger navbar-badge"></span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right" style=" max-height: 350px; overflow-x: hidden; overflow-y: scroll;" id="approverNotificationList"></div>
         </li>
         <!-- Profile Dropdown Menu -->
         <li class="nav-item dropdown user-menu">
