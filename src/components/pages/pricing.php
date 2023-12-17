@@ -1,4 +1,4 @@
-<section class="bg-white dark:bg-gray-900" id="pricing">
+<section class="bg-white dark:bg-gray-900" id="pricingSection">
     <div class="py-8 px-4 mx-auto max-w-screen-xl lg:py-16 lg:px-6">
         <div class="mx-auto max-w-screen-md text-center mb-8 lg:mb-12">
             <h2 class="headline load-hidden mb-4 text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white" id="headline">Venue Pricing</h2>
