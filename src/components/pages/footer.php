@@ -13,7 +13,7 @@
             <li><a href="javascript:void(0);" id="footerHomeLink" class="mr-4 hover:underline md:mr-6 ">Home</a></li>
             <li><a href="javascript:void(0);" id="footerAboutLink" class="mr-4 hover:underline md:mr-6 ">About</a></li>
             <li><a href="javascript:void(0);" id="footerPricingLink" class="mr-4 hover:underline md:mr-6 ">Pricing</a></li>
-            <li><a href="javascript:void(0);" id="footerScheduleLink" class="mr-4 hover:underline md:mr-6">Schedule</a></li>
+            <li><a href="javascript:void(0);" id="footerScheduleLink" class="mr-4 hover:underline md:mr-6">Events</a></li>
             <!-- <li><a href="#" class="mr-4 hover:underline md:mr-6">FAQs</a></li>
             <li><a href="#" class="mr-4 hover:underline md:mr-6">Contact</a></li> -->
         </ul>

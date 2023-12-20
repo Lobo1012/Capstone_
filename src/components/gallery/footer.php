@@ -11,9 +11,9 @@
         <p class="my-6 text-gray-500 dark:text-gray-400">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
         <ul class="flex flex-wrap justify-center items-center mb-6 text-gray-900 dark:text-white">
             <li><a href="../../index.php" class="mr-4 hover:underline md:mr-6 ">Home</a></li>
-            <li><a href="../../index.php#aboutSection" id="galleryFooterAboutLink" class="mr-4 hover:underline md:mr-6 ">About</a></li>
-            <li><a href="../../index.php#pricingSection" id="galleryFooterPricingLink" class="mr-4 hover:underline md:mr-6 ">Pricing</a></li>
-            <li><a href="../../index.php#scheduleSection" id="galleryFooterScheduleLink" class="mr-4 hover:underline md:mr-6">Schedule</a></li>
+            <li><a href="../../index.php#about" id="galleryFooterAboutLink" class="mr-4 hover:underline md:mr-6 ">About</a></li>
+            <li><a href="../../index.php#pricing" id="galleryFooterPricingLink" class="mr-4 hover:underline md:mr-6 ">Pricing</a></li>
+            <li><a href="../../index.php#schedule" id="galleryFooterScheduleLink" class="mr-4 hover:underline md:mr-6">Events</a></li>
             <!-- <li><a href="#" class="mr-4 hover:underline md:mr-6">FAQs</a></li>
             <li><a href="#" class="mr-4 hover:underline md:mr-6">Contact</a></li> -->
         </ul>

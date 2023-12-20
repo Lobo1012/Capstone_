@@ -1,16 +1,21 @@
 // Nav About link
 document.getElementById("aboutLink").addEventListener("click", function() {
-    document.getElementById("aboutSection").scrollIntoView({behavior: "smooth"});
+    document.getElementById("about").scrollIntoView({behavior: "smooth"});
 });
 
 // Nav Pricing link
 document.getElementById("pricingLink").addEventListener("click", function() {
-    document.getElementById("pricingSection").scrollIntoView({behavior: "smooth"});
+    document.getElementById("pricing").scrollIntoView({behavior: "smooth"});
 });
 
 // Nav Events link
 document.getElementById("eventsLink").addEventListener("click", function() {
-    document.getElementById("scheduleSection").scrollIntoView({behavior: "smooth"});
+    document.getElementById("schedule").scrollIntoView({behavior: "smooth"});
+});
+
+// Explore Schedules link
+document.getElementById("exploreScheduleLink").addEventListener("click", function() {
+    document.getElementById("schedule").scrollIntoView({behavior: "smooth"});
 });
 
 // Footer logo link
@@ -25,17 +30,17 @@ document.getElementById("footerHomeLink").addEventListener("click", function() {
 
 // Footer about link
 document.getElementById("footerAboutLink").addEventListener("click", function() {
-    document.getElementById("aboutSection").scrollIntoView({behavior: "smooth"});
+    document.getElementById("about").scrollIntoView({behavior: "smooth"});
 });
 
 // Footer pricing link
 document.getElementById("footerPricingLink").addEventListener("click", function() {
-    document.getElementById("pricingSection").scrollIntoView({behavior: "smooth"});
+    document.getElementById("pricing").scrollIntoView({behavior: "smooth"});
 });
 
 // Footer logo link
 document.getElementById("footerScheduleLink").addEventListener("click", function() {
-    document.getElementById("scheduleSection").scrollIntoView({behavior: "smooth"});
+    document.getElementById("schedule").scrollIntoView({behavior: "smooth"});
 });
 
 // Footer logo link
