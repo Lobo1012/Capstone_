@@ -43,7 +43,7 @@ function validateBrand(string $brand): string {
 function validateTitle(string $title): string {
     if (strlen($title) < 4) {
         return 'Title is too short.';
-    } elseif (strlen($title) > 50) {
+    } elseif (strlen($title) > 200) {
         return 'Title is too long.';
     }
     return '';
@@ -53,7 +53,7 @@ function validateTitle(string $title): string {
 function validateHero(string $hero): string {
     if (strlen($hero) < 4) {
         return 'Hero is too short.';
-    } elseif (strlen($hero) > 100) {
+    } elseif (strlen($hero) > 500) {
         return 'Hero is too long.';
     }
     return '';
@@ -63,7 +63,7 @@ function validateHero(string $hero): string {
 function validateAbout(string $about): string {
     if (strlen($about) < 4) {
         return 'About is too short.';
-    } elseif (strlen($about) > 1500) {
+    } elseif (strlen($about) > 2000) {
         return 'About is too long.';
     }
     return '';

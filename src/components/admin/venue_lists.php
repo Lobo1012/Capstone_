@@ -124,7 +124,7 @@
                                                             <dt class="col-sm-3">Phone Number: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['phone']) ?></dd>
                                                             <dt class="col-sm-3">Price Per Hour: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal">₱<?= htmlspecialchars($venue['price']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?></dd>
                                                             <dt class="col-sm-3">Description: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['description']) ?></dd>
                                                         </dl>
