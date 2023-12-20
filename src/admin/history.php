@@ -1,6 +1,6 @@
 <?php
 
-$title = 'Department';
+$title = 'History';
 
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/functions/admin_session.php";
