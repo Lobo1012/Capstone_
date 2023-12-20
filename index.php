@@ -13,11 +13,3 @@ require_once __DIR__ . "/src/components/pages/pricing.php";
 require_once __DIR__ . "/src/components/pages/schedule.php";
 require_once __DIR__ . "/src/components/pages/footer.php";
 require_once __DIR__ . "/src/components/scripts/landing_scripts.php";
-?>
-
-<style>
-    body {
-        width: 100%;
-        overflow-x: hidden;
-    }
-</style>

@@ -11,6 +11,12 @@
     <link href="src/dist/style/landing.min.css" rel="stylesheet" />
     <link href="src/dist/style/scroll.min.css" rel="stylesheet" />
     <link rel="icon" href="src/assets/image/evsu-2.png" type="image/x-icon">
+    <style>
+        body {
+            width: 100%;
+            overflow-x: hidden;
+        }
+    </style>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
     tailwind.config = {
