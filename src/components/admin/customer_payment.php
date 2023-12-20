@@ -23,7 +23,7 @@
             <div class="col-12">
                 <div class="card card-outline card-dark shadow">
                     <div class="card-header">
-                    <a href="../components/core/admin/excel_reports/customer_payments.php" title="Customer Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
+                    <a href="../components/core/admin/excel_reports/customer_payments.php" class="btn btn-default btn-sm"><i class="bi bi-filetype-csv"></i> Download CSV</a>
                     </div>
                     <div class="card-body">
                     <table id="example" class="table">

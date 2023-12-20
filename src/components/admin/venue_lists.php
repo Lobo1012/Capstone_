@@ -43,7 +43,7 @@
                                         <td><p class="small"><?= htmlspecialchars($venue['venue_name']) ?></p></td>
                                         <td><p class="small">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?></p></td>
                                         <td>
-                                            <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $venue['venue_id'] ?>" title="View Photo"><i class="bi bi-image"></i></button>
+                                            <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $venue['venue_id'] ?>" title="View Venue"><i class="bi bi-image"></i></button>
                                             <button class="btn btn-primary btn-sm editVenuebtn" data-id="<?= $venue['venue_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
                                             <button class="btn btn-danger btn-sm deleteVenuebtn" data-id="<?= $venue['venue_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
@@ -124,7 +124,7 @@
                                                             <dt class="col-sm-3">Phone Number: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['phone']) ?></dd>
                                                             <dt class="col-sm-3">Price Per Hour: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['price']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal">₱<?= htmlspecialchars($venue['price']) ?></dd>
                                                             <dt class="col-sm-3">Description: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['description']) ?></dd>
                                                         </dl>

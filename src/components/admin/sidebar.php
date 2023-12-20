@@ -138,7 +138,7 @@
         <li class="nav-item">
           <a href="../admin/department.php" class="nav-link">
             <i class="nav-icon bi bi-diagram-3-fill"></i>
-            <p class="ml-2 h6">Department</p>
+            <p class="ml-2 h6">Departments</p>
           </a>
         </li>
         <li class="nav-item">
@@ -181,6 +181,14 @@
               <a href="../components/core/admin/backup/backup.php" class="nav-link">
                 <i class="nav-icon bi bi-arrow-repeat"></i>
                 <p class="ml-2 h6">Backup</p>
+              </a>
+            </li>
+          </ul>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a href="../admin/history.php" class="nav-link">
+                <i class="nav-icon bi bi-clock-history"></i>
+                <p class="ml-2 h6">History</p>
               </a>
             </li>
           </ul>
