@@ -170,7 +170,9 @@ function getDepartmentRequests(object $pdo): array {
 // Approve department request.
 function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id, string $approval_token): bool {
     $new_status = 'approved';
-    $time_approved = date('Y-m-d H:i:s');
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $time_approved = $date_time->format('Y-m-d H:i:s');
     
     try {    
         $update_query = <<<'SQL'
@@ -199,7 +201,9 @@ function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id
 // Dissapprove department request.
 function rejectDepartmentRequest(object $pdo, int $reject_id, int $approver_id): bool {
     $new_status = 'rejected';
-    $time_rejected = date('Y-m-d H:i:s');
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $time_rejected = $date_time->format('Y-m-d H:i:s');
 
     try {    
         $update_query = <<<'SQL'

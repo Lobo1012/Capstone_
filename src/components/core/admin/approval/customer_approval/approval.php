@@ -186,7 +186,9 @@ function getCustomerRequests(object $pdo): array {
 // Approve customer request.
 function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id, string $approval_token): bool {
     $new_status = 'approved';
-    $time_approved = date('Y-m-d H:i:s');
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $time_approved = $date_time->format('Y-m-d H:i:s');
     
     try {    
         $update_query = <<<'SQL'
@@ -219,7 +221,9 @@ function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id, in
 
         $last_request = NULL;
         $new_status = 'rejected';
-        $time_rejected = date('Y-m-d H:i:s');
+        date_default_timezone_set('Asia/Manila');
+        $date_time = new DateTime();
+        $time_rejected = $date_time->format('Y-m-d H:i:s');
 
         $update_query = <<<'SQL'
             UPDATE customer_requests
