@@ -22,7 +22,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = adminRegister($pdo, $username, $email, $phone, $password);
 
         if ($success === true) {
-
             // Notification
             $notif_type = "admin account";
             $notif_message = "New admin account has been registered.";

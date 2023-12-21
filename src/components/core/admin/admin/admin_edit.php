@@ -21,12 +21,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $success = updateAdmin($pdo, $username, $email, $phone, $admin_id);
 
-        // History
-        $role = 'Admin';
-        $message = 'Admin account has been updated.';
-        insertHistory($pdo, $role, $message);
-
         if ($success === true) {
+            // History
+            $role = 'Admin';
+            $message = 'Admin account has been updated.';
+            insertHistory($pdo, $role, $message);
+            
             redirectWithMessage('data_success', 'Admin account ID "' . $admin_id . '" updated successfully!', '../../../../admin/admin-account.php');
         } else {
             redirectWithMessage('data_error', 'Admin account ID "' . $admin_id . '" update failed', '../../../../admin/admin-account.php');

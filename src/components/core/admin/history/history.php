@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-// Fetch history data.
+// Fetch history.
 function getHistory(object $pdo): array {
     try {
         $get_query = 'SELECT * FROM history;';
@@ -18,7 +18,7 @@ function getHistory(object $pdo): array {
     }
 }
 
-// Create new History.
+// Create history.
 function insertHistory(object $pdo, string $role, string $message): bool {
     try {
         $insert_query = <<<'SQL'
@@ -35,6 +35,24 @@ function insertHistory(object $pdo, string $role, string $message): bool {
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('New history failed. Error: ' . $e->getMessage());
+        throw new Exception('Create history failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Delete history.
+function deleteHistory(object $pdo, int $history_id): bool {    
+    try {
+        $delete_query = 'DELETE FROM history WHERE history_id = :id;';
+        
+        $stmt = $pdo->prepare($delete_query);
+        $stmt->bindParam(':id', $history_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 1) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Delete history failed. Error: ' . $e->getMessage());
     }
 }
