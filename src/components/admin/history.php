@@ -15,12 +15,6 @@
                         <div><?= htmlspecialchars($history['role']) ?></div>
                         <div data-toggle="modal" data-target="#detailsModal<?= $history['history_id'] ?>" style="font-size: 1.1rem; cursor: pointer">
                             <i class="bi bi-x-lg"></i>
-                            <!-- <form action="../components/core/admin/history/history_delete.php" method="post">
-                                <input type="hidden" name="delete-id" value="<?php htmlspecialchars($history['history_id']) ?>">
-                                <button style="background: none; border: none; padding: 0; cursor: pointer; font-size: 1.1rem;">
-                                    <i class="bi bi-x-lg"></i>
-                                </button>
-                            </form> -->
                         </div>
                     </div>
                     <div style="font-size: 1.1rem; margin: 0.4rem 0">
