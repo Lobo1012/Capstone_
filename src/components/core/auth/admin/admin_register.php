@@ -1,8 +1,9 @@
 <?php
 
+require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/admin_session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
-require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/../../functions/history.php';
 require_once __DIR__ . '/admin_validate.php';
 require_once __DIR__ . '/admin.php';
 
@@ -22,9 +23,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
 
+            // Notification
             $notif_type = "admin account";
             $notif_message = "New admin account has been registered.";
             insertAdminNotification($pdo, $notif_type, $notif_message);
+
+            // History
+            $role = 'Admin';
+            $message = 'New admin account has been registered.';
+            insertHistory($pdo, $role, $message);
 
             // Redirect to the admin acounts page after successful registration.
             redirectWithMessage('data_success', 'Admin account created successfully!', '../../../../admin/admin-account.php');

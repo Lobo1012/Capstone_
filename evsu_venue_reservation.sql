@@ -252,6 +252,13 @@ CREATE TABLE page (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+CREATE TABLE history (
+  history_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  role ENUM('Admin', 'Approver', 'Cashier' ,'Department', 'Customer') NOT NULL,
+  message VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
 ALTER TABLE `customer_requests`
 ADD CONSTRAINT FK_CustomerRequests
 FOREIGN KEY (`customer_id`) REFERENCES `customers`(`customer_id`);

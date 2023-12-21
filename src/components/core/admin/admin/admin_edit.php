@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/admin_session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../functions/history.php';
 require_once __DIR__ . '/admin_validate.php';
 require_once __DIR__ . '/admin.php';
 
@@ -19,6 +20,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         redirectWithMessage('data_error', strval($error), '../../../../admin/admin-account.php');
     } else {
         $success = updateAdmin($pdo, $username, $email, $phone, $admin_id);
+
+        // History
+        $role = 'Admin';
+        $message = 'Admin account has been updated.';
+        insertHistory($pdo, $role, $message);
 
         if ($success === true) {
             redirectWithMessage('data_success', 'Admin account ID "' . $admin_id . '" updated successfully!', '../../../../admin/admin-account.php');

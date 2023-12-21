@@ -7,6 +7,7 @@ require_once __DIR__ . "/../components/core/functions/admin_session.php";
 require_once __DIR__ . "/../components/core/auth/admin/admin_not_logged_in.php";
 require_once __DIR__ . "/../components/core/admin/page/page.php";
 require_once __DIR__ . "/../components/core/admin/page/page_fetch_data.php";
+require_once __DIR__ . "/../components/core/functions/history.php";
 require_once __DIR__ . "/../components/admin/header.php";
 require_once __DIR__ . "/../components/admin/wrapper_open.php";
 require_once __DIR__ . "/../components/admin/sidebar.php";
