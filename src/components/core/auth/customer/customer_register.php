@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // History
             $role = 'Customer';
-            $message = 'New customer account has been registered.';
+            $message = 'New customer account by '. $first_name .' '. $last_name .' has been registered.';
             insertHistory($pdo, $role, $message);
             
             include_once '../../mail/register-otp.php';

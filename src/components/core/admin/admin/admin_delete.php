@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($success === true) {
             // History
             $role = 'Admin';
-            $message = 'Admin account has been deleted .';
+            $message = 'Admin account ID '. $admin_id .' has been deleted by '. $_SESSION['username'] .'.';
             insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Admin account ID "' . $admin_id . '" deleted successfully!', '../../../../admin/admin-account.php');

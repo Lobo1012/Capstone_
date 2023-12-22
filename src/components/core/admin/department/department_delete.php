@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($success === true) {
         // History
         $role = 'Admin';
-        $message = 'Department account has been deleted.';
+        $message = 'Department account ID '. $dept_id .' has been deleted by '. $_SESSION['username'] .'.';
         insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Department account ID "' . $dept_id . '" deleted successfully!', '../../../../admin/department-account.php');

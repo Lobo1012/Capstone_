@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // History
             $role = 'Admin';
-            $message = 'New approver account has been registered.';
+            $message = 'New approver account '. $first_name .' '. $last_name .' has been registered by '. $_SESSION['username'] .'.';
             insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Approver account created successfully!', '../../../../admin/approver-account.php');

@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($success === true) {
         // History
         $role = 'Admin';
-        $message = 'Department account request has been rejected.';
+        $message = 'Department account request from '. $user .' has been rejected by '. $_SESSION['username'] .'. Reason: '. $message;
         insertHistory($pdo, $role, $message);
 
         include '../../mail/notify_deptAccRequestRejected.php';

@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($success === true) {
         // History
         $role = 'Admin';
-        $message = 'Approver account has been deleted.';
+        $message = 'Approver account ID '. $approver_id .' has been deleted by '. $_SESSION['username'] .'.';
         insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Approver account ID "' . $approver_id . '" deleted successfully!', '../../../../admin/approver-account.php');

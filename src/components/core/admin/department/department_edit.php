@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($success === true) {
             // History
             $role = 'Admin';
-            $message = 'Department account has been updated.';
+            $message = 'Department account ID '. $dept_id .' has been updated by '. $_SESSION['username'] .'.';
             insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Department account ID "' . $dept_id . '" updated successfully!', '../../../../admin/department-account.php');

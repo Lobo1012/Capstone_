@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // History
             $role = 'Admin';
-            $message = 'New admin account has been registered.';
+            $message = 'New admin account '. $username .' has been registered by '. $_SESSION['username'] .'.';
             insertHistory($pdo, $role, $message);
 
             // Redirect to the admin acounts page after successful registration.

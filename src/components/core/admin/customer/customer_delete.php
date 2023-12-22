@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($success === true) {
         // History
         $role = 'Admin';
-        $message = 'Customer account has been deleted.';
+        $message = 'Customer account ID '. $customer_id .' has been deleted by '. $_SESSION['username'] .'.';
         insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Customer account ID "' . $user_id . '" deleted successfully!', '../../../../admin/customer-account.php');

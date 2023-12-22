@@ -46,6 +46,7 @@ function adminLogin(object $pdo, string $username, string $password): bool {
         if ($admin && password_verify($password, $admin['password'])) {
             session_regenerate_id();
             $_SESSION['admin_id'] = $admin['admin_id'];
+            $_SESSION['username'] = $admin['username'];
             $_SESSION['admin_last_regeneration'] = time();
             return true;
         }

@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($success === true) {
             // History
             $role = 'Admin';
-            $message = 'Approver account has been updated.';
+            $message = 'Approver account ID '. $approver_id .' has been updated by '. $_SESSION['username'] .'.';
             insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Approver account ID "' . $approver_id . '" updated successfully!', '../../../../admin/approver-account.php');

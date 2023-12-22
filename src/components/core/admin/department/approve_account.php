@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($success === true) {
         // History
         $role = 'Admin';
-        $message = 'Department account request has been approved.';
+        $message = 'Department account request from '. $user .' has been approved by '. $_SESSION['username'] .'.';
         insertHistory($pdo, $role, $message);
 
         include '../../mail/notify_deptAccRequestApproved.php';

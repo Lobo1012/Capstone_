@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // History
             $role = 'Department';
-            $message = 'Department requested an account.';
+            $message = 'New department account request from '. $first_name .' '. $last_name .'.';
             insertHistory($pdo, $role, $message);
 
             redirectWithMessage('login-success', 'Your account request has been submitted. We will review and notify you once your account is approved.', '../../../../department/index.php');

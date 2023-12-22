@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($success === true) {
             // History
             $role = 'Admin';
-            $message = 'Cashier account has been updated.';
+            $message = 'Cashier account ID '. $cashier_id .' has been updated by '. $_SESSION['username'] .'.';
             insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Cashier account ID "' . $cashier_id . '" updated successfully!', '../../../../admin/cashier-account.php');
