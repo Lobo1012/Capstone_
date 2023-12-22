@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/department_validate.php';
 require_once __DIR__ . '/department.php';
 
@@ -23,10 +24,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = departmentRegister($pdo, $first_name, $last_name, $email, $phone, $password, $dept_name);
 
         if ($success === true) {
-
+            // Notification.
             $notif_type = "department account";
             $notif_message = "New department account request has been registered.";
             insertAdminNotification($pdo, $notif_type, $notif_message);
+
+            // History
+            $role = 'Admin';
+            $message = 'New department account has been registered.';
+            insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Department account created successfully!', '../../../../admin/department-account.php');
         } else {

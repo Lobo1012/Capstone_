@@ -5,7 +5,7 @@ declare(strict_types=1);
 // Fetch history.
 function getHistory(object $pdo): array {
     try {
-        $get_query = 'SELECT * FROM history;';
+        $get_query = 'SELECT * FROM history ORDER BY history_id DESC;';
 
         $stmt = $pdo->prepare($get_query);
         

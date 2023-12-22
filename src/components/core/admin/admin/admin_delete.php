@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/admin_session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../history/history.php';
 require_once __DIR__ . '/admin_validate.php';
 require_once __DIR__ . '/admin.php';
 
@@ -18,6 +19,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = deleteAdmin($pdo, $admin_id);
     
         if ($success === true) {
+            // History
+            $role = 'Admin';
+            $message = 'Admin account has been deleted .';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('data_success', 'Admin account ID "' . $admin_id . '" deleted successfully!', '../../../../admin/admin-account.php');
         } else {
             redirectWithMessage('data_error', 'Admin account ID "' . $admin_id . '" delete failed.', '../../../../admin/admin-account.php');

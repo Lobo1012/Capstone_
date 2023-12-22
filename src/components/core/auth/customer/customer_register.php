@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/customer_validate.php';
 require_once __DIR__ . '/customer.php';
 
@@ -25,14 +26,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = customerRegister($pdo, $first_name, $last_name, $email, $phone, $address, $password, $otp);
 
         if ($success === true) {
-
+            // Notification.
             $notif_type = "customer account";
             $notif_message = "New customer account has been registered.";
             insertAdminNotification($pdo, $notif_type, $notif_message);
+
+            // History
+            $role = 'Customer';
+            $message = 'New customer account has been registered.';
+            insertHistory($pdo, $role, $message);
             
             include_once '../../mail/register-otp.php';
             $_SESSION['verify_email'] = $email;
             $_SESSION['verify_user'] = $first_name . ' ' . $last_name;
+
             redirectWithMessage('register-success', 'OTP has been Sent to your Email!', '../../../../customer/register-otp.php');
         } else {
             redirectWithMessage('register-error', 'Register failed.', '../../../../customer/register.php');

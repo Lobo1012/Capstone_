@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/department_validate.php';
 require_once __DIR__ . '/department.php';
 
@@ -23,9 +24,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = departmentRequestAccount($pdo, $first_name, $last_name, $email, $phone, $password, $dept_name);
 
         if ($success === true) {
+            // Notification
             $notif_type = "department account";
             $notif_message = "New department account request has been added.";
             insertAdminNotification($pdo, $notif_type, $notif_message);
+
+            // History
+            $role = 'Department';
+            $message = 'Department requested an account.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('login-success', 'Your account request has been submitted. We will review and notify you once your account is approved.', '../../../../department/index.php');
         } else {
             redirectWithMessage('login-error', 'Department account request failed.', '../../../../department/request_account.php');

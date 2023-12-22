@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/admin_session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../history/history.php';
 require_once __DIR__ . '/approver.php';
 require_once __DIR__ . '/approver_validate.php';
 
@@ -22,6 +23,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = updateApprover($pdo, $firstname, $lastname, $email, $phone, $approver_id);
         
         if ($success === true) {
+            // History
+            $role = 'Admin';
+            $message = 'Approver account has been updated.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('data_success', 'Approver account ID "' . $approver_id . '" updated successfully!', '../../../../admin/approver-account.php');
         } else {
             redirectWithMessage('data_error', 'Approver account ID "' . $approver_id . '" update failed.', '../../../../admin/approver-account.php');

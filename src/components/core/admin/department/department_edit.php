@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/admin_session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../history/history.php';
 require_once __DIR__ . '/department_validate.php';
 require_once __DIR__ . '/department.php';
 
@@ -23,6 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = updateDepartmentUser($pdo, $firstname, $lastname, $email, $phone, $dept_name, $dept_id);
 
         if ($success === true) {
+            // History
+            $role = 'Admin';
+            $message = 'Department account has been updated.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('data_success', 'Department account ID "' . $dept_id . '" updated successfully!', '../../../../admin/department-account.php');
         } else {
             redirectWithMessage('data_error', 'Department account ID "' . $dept_id . '" update failed.', '../../../../admin/department-account.php');

@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/cashier_validate.php';
 require_once __DIR__ . '/cashier.php';
 
@@ -21,11 +22,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $success = cashierRegister($pdo, $first_name, $last_name, $email, $phone, $password);
 
-        $notif_type = "cashier account";
-        $notif_message = "New cashier account has been registered.";
-        insertAdminNotification($pdo, $notif_type, $notif_message);
-
         if ($success === true) {
+            // Notification.
+            $notif_type = "cashier account";
+            $notif_message = "New cashier account has been registered.";
+            insertAdminNotification($pdo, $notif_type, $notif_message);
+
+            // History.
+            $role = 'Admin';
+            $message = 'New cashier account has been registered.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('data_success', 'cashier account created successfully!', '../../../../admin/cashier-account.php');
         } else {
             redirectWithMessage('data_error', 'cashier account create failed.', '../../../../admin/cashier-account.php');

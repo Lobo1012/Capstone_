@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/admin_session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../history/history.php';
 require_once __DIR__ . '/customer_validate.php';
 require_once __DIR__ . '/customer.php';
 
@@ -23,6 +24,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = updateCustomer($pdo, $firstname, $lastname, $email, $phone, $address, $customer_id);
 
         if ($success === true) {
+            // History
+            $role = 'Admin';
+            $message = 'Customer account has been updated.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('data_success', 'Customer account ID "' .  $customer_id . '" updated successfully!', '../../../../admin/customer-account.php');
         } else {
             redirectWithMessage('data_error', 'Customer account ID "' .  $customer_id . '" update failed.', '../../../../admin/customer-account.php');
