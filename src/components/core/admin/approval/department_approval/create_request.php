@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/approval_validate.php';
 require_once __DIR__ . '/approval.php';
 
@@ -47,7 +48,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($success === true) {
-
             $user = getDepartmentName($pdo, $department_id);
             $department = getDepartmentType($pdo, $department_id);
             // Insert notification into approver the database
@@ -55,10 +55,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $notification_message = "New event reservation request by". ' ' .$user. ' ' ."from". ' ' .$department. '.';
             insertApproverNotification($pdo, $notification_type, $notification_message);
 
-             // Insert admin notification into the database
+            // Insert admin notification into the database
             $notif_type = $notification_type;
             $notif_message = $notification_message;
             insertAdminNotification($pdo, $notif_type, $notif_message);
+
+            // History
+            $role = 'Department';
+            $message = 'New department booking request made by ' . $user .'.';
+            insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Request Sent!', '../../../../../department/request.php');
         } else {

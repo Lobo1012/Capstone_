@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/approval_validate.php';
 require_once __DIR__ . '/approval.php';
 
@@ -59,7 +60,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($success === true) {
-
             $user = getCustomerName($pdo, $customer_id);
             // Insert notification into approver the database
             $notification_type = "customer request";
@@ -69,6 +69,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $notif_type = $notification_type;
             $notif_message = $notification_message;
             insertAdminNotification($pdo, $notif_type, $notif_message);
+
+            // History
+            $role = 'Customer';
+            $message = 'New customer booking request made by ' . $user .'.';
+            insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Request sent!', '../../../../../customer/request.php');
         } else {
