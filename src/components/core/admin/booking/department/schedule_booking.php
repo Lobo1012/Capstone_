@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/admin_session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 // require_once __DIR__ . '/schedule_validate.php';
 require_once __DIR__ . '/booking.php';
 
@@ -17,9 +18,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($success === true) {
         // include '../../../mail/send_receipt.php';
 
+        // Notification
         $notification_type = "Your Booking has been scheduled!";
         $notification_message = "Please download and print the Contract PDF in 'My Bookings' page.";
         insertNotification($pdo, $department_id, $notification_type, $notification_message);
+
+        // History
+        $role = 'Admin';
+        $message = 'Department booking ID '. $schedule_id .' has been scheduled by ' . $_SESSION['username'] .'.';
+        insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Department Booking has been mark as scheduled.', '../../../../../admin/department_book.php');
     } else {

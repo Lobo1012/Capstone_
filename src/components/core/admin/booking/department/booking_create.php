@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     // History
                     $role = 'Department';
-                    $message = 'Department head '. $user .' has created a booking.';
+                    $message = 'A new booking has been created by department head '. $user.'.';
                     insertHistory($pdo, $role, $message);
 
                     // Redirect to the booking page after successful book a schedule.

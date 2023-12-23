@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($success === true) {
         // History
         // $role = 'Admin';
-        // $message = 'Customer booking '. $event_name .' has been store archived.';
+        // $message = 'Customer booking '. $event_name .' has been archived.';
         // insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Booking ID "' . $booking_id . '" deleted successfully!', '../../../../admin/booking-list.php');

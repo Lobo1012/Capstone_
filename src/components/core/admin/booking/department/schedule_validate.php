@@ -125,5 +125,3 @@ function checkIfDataChanged(object $pdo, int $booking_id, string $venue_name, st
         throw new Exception('Check Booking data failed. Error: ' . $e->getMessage());
     }
 }
-
-
