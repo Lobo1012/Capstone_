@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // History
             $role = 'Department';
-            $message = 'New department booking request made by ' . $user .'.';
+            $message = 'Department booking request for '. $venue_name .' made by ' . $user .'.';
             insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Request Sent!', '../../../../../department/request.php');

@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/booking_validate.php';
 require_once __DIR__ . '/booking.php';
 
@@ -34,10 +35,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $notification_type = "customer payment";
                     $notification_message = "New booking pending payment from". ' ' .$user. ".";
                     insertCashierNotification($pdo, $notification_type, $notification_message);
-                     // Insert admin notification into the database
+
+                    // Insert admin notification into the database
                     $notif_type = "customer booking";
                     $notif_message = "New booking has been added from". ' ' .$user. ".";
                     insertAdminNotification($pdo, $notif_type, $notif_message);
+
+                    // History
+                    $role = 'Customer';
+                    $message = 'A new booking has been created by customer '. $user.'.';
+                    insertHistory($pdo, $role, $message);
                     
                     // Redirect to the booking page after successful book a schedule.
                     redirectWithMessage('data_success', 'New Booking Added Successfully!', "../../../../../customer/booking.php");

@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/admin_session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/schedule_validate.php';
 require_once __DIR__ . '/booking.php';
 
@@ -22,13 +23,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($success === true) {
             // include '../../../mail/send_receipt.php';
+
+            // Notification
             $notification_type = "Gcash Reference Number Updated";
             $notification_message = "Please wait for the confirmation from the cashier. The payment status of you booking will be updated after the cashier's response.";
             insertNotification($pdo, $customer_id, $notification_type, $notification_message);
             
+            // Cashier Notification
             $notification_type = "customer payment";
             $notification_message = $user. ' ' . "Updated his/her GCash Reference Number.";
             insertCashierNotification($pdo, $notification_type, $notification_message);
+
+            // History
+            $role = 'Customer';
+            $message = 'Customer '. $user .' updated their GCash reference number.';
+            insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Your GCash Reference number has been updated successfully.', '../../../../../customer/transaction.php');
         } else {

@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // History.
             $role = 'Admin';
-            $message = 'New cashier account '. $first_name .' '. $last_name .' has been registered by '. $_SESSION['username'] .'.';
+            $message = 'Cashier account '. $first_name .' '. $last_name .' has been registered by '. $_SESSION['username'] .'.';
             insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'cashier account created successfully!', '../../../../admin/cashier-account.php');

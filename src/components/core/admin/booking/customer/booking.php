@@ -724,8 +724,7 @@ function getCustomerEmail(object $pdo, int $customer_id): string {
     }
 }
 
-function paidCustomerBooking(PDO $pdo, int $paid_id): bool
-{
+function paidCustomerBooking(PDO $pdo, int $paid_id): bool {
     $payment_status = 'Paid';
     $new_status = 'scheduled';
 
@@ -760,8 +759,7 @@ function paidCustomerBooking(PDO $pdo, int $paid_id): bool
     }
 }
 
-function updateGcashReference(PDO $pdo, int $update_id, string $reference_number): bool
-{
+function updateGcashReference(PDO $pdo, int $update_id, string $reference_number): bool {
     try {
         // Update the reference number in the gcashPayment table
         $updateGcashPaymentQuery = "UPDATE gcashPayment SET reference_number = :reference_number WHERE booking_id = :update_id";
@@ -783,8 +781,7 @@ function updateGcashReference(PDO $pdo, int $update_id, string $reference_number
 }
 
 
-function unverifyGcashPayment(PDO $pdo, int $unverify_id): bool
-{
+function unverifyGcashPayment(PDO $pdo, int $unverify_id): bool {
     $payment_status = 'unverified';
 
     try {
@@ -807,8 +804,7 @@ function unverifyGcashPayment(PDO $pdo, int $unverify_id): bool
     }
 }
 
-function failedGcashPayment(PDO $pdo, int $failed_id): bool
-{
+function failedGcashPayment(PDO $pdo, int $failed_id): bool {
     $payment_status = 'failed';
 
     try {
@@ -831,8 +827,7 @@ function failedGcashPayment(PDO $pdo, int $failed_id): bool
     }
 }
 
-function unpaidCustomerBooking(PDO $pdo, int $unpaid_id): bool
-{
+function unpaidCustomerBooking(PDO $pdo, int $unpaid_id): bool {
     $payment_status = 'Unpaid';
     $new_status = 'unscheduled';
 
@@ -867,8 +862,7 @@ function unpaidCustomerBooking(PDO $pdo, int $unpaid_id): bool
     }
 }
 
-function undoCustomerBooking(PDO $pdo, int $processing_id): bool
-{
+function undoCustomerBooking(PDO $pdo, int $processing_id): bool {
     $payment_status = 'processing';
     $new_status = 'unscheduled';
 
@@ -900,8 +894,7 @@ function undoCustomerBooking(PDO $pdo, int $processing_id): bool
 }
 
 
-function cancelledCustomerBooking(PDO $pdo, int $cancelled_id): bool
-{
+function cancelledCustomerBooking(PDO $pdo, int $cancelled_id): bool {
     $new_status = 'cancelled';
 
     try {
@@ -934,8 +927,7 @@ function cancelledCustomerBooking(PDO $pdo, int $cancelled_id): bool
     }
 }
 
-function deleteCustomerBooking(PDO $pdo, int $delete_id): bool
-{
+function deleteCustomerBooking(PDO $pdo, int $delete_id): bool {
     try {
         $pdo->beginTransaction();
 
@@ -959,9 +951,7 @@ function deleteCustomerBooking(PDO $pdo, int $delete_id): bool
     }
 }
 
-function scheduleCustomerBooking(PDO $pdo, int $schedule_id): bool
-{
-    
+function scheduleCustomerBooking(PDO $pdo, int $schedule_id): bool {
     $new_status = 'scheduled';
 
     try {
@@ -994,8 +984,7 @@ function scheduleCustomerBooking(PDO $pdo, int $schedule_id): bool
     }
 }
 
-function unscheduleCustomerBooking(PDO $pdo, int $unschedule_id): bool
-{
+function unscheduleCustomerBooking(PDO $pdo, int $unschedule_id): bool {
     $new_status = 'unscheduled';
 
     try {
@@ -1031,7 +1020,6 @@ function unscheduleCustomerBooking(PDO $pdo, int $unschedule_id): bool
 
 // Function to insert customer notification into the database
 function insertNotification($pdo, $customer_id, $notification_type, $notification_message) {
-
     date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
     $created_at = $date_time->format('Y-m-d H:i:s');
@@ -1047,7 +1035,6 @@ function insertNotification($pdo, $customer_id, $notification_type, $notificatio
 
 // Function to insert approver notification into the database
 function insertApproverNotification($pdo, $notification_type, $notification_message) {
-    
     date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
     $created_at = $date_time->format('Y-m-d H:i:s');
@@ -1061,8 +1048,7 @@ function insertApproverNotification($pdo, $notification_type, $notification_mess
 };
 
 // Function to insert approver notification into the database
-function insertCashierNotification($pdo, $notification_type, $notification_message) {
-    
+function insertCashierNotification($pdo, $notification_type, $notification_message) {    
     date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
     $created_at = $date_time->format('Y-m-d H:i:s');
@@ -1077,7 +1063,6 @@ function insertCashierNotification($pdo, $notification_type, $notification_messa
 
 // Function to insert admin notification into the database
 function insertAdminNotification($pdo, $notif_type, $notif_message) {
-        
     date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
     $created_at = $date_time->format('Y-m-d H:i:s');
@@ -1090,33 +1075,41 @@ function insertAdminNotification($pdo, $notif_type, $notif_message) {
     $stmt->execute();
 }
 
-function generate_tracking_code($pdo): string
-{
+// Function to generate a unique tracking code in a specific format and handle potential database errors.
+function generate_tracking_code($pdo) {
     try {
-        // Generate a random string for the tracking code
+        // Generate a random 16-byte string as the base for the tracking code
         $random_string = bin2hex(random_bytes(16));
-        // Define the format of the tracking code
+
+        // Define the desired format of the tracking code (e.g., "01234-56789-ABCD-01234-EFGH-IJKLMN")
         $format = "%05d-%05d-%4s-%05d-%5s-%6s";
-        // Extract parts from the random string
+
+        // Extract specific parts from the random string to match the format
         $part1 = substr($random_string, 0, 5);
         $part2 = substr($random_string, 5, 5);
         $part3 = strtoupper(substr($random_string, 10, 4));
         $part4 = substr($random_string, 14, 5);
         $part5 = strtoupper(substr($random_string, 19, 5));
         $part6 = strtoupper(substr($random_string, 24));
-        // Combine the parts into the tracking code
+
+        // Construct the tracking code using the format and extracted parts
         $tracking_code = sprintf($format, $part1, $part2, $part3, $part4, $part5, $part6);
-        // Check if the tracking code already exists in the database
+
+        // Check if the generated tracking code already exists in the database
         $sql = "SELECT COUNT(*) FROM customer_booking_payment WHERE tracking_code = ?";
-        $stmt = $db->prepare($sql);
+        $stmt = $pdo->prepare($sql);  // Use the provided $pdo object for database interaction
         $stmt->execute([$tracking_code]);
         $exists = (int)$stmt->fetchColumn();
-        // If it exists, generate a new one
+
+        // If the code already exists, recursively call this function to generate a new one
         if ($exists > 0) {
-        return generate_tracking_code();
+            return generate_tracking_code($pdo);
         }
-        return $tracking_code;
+
+        return $tracking_code;  // Return the unique tracking code
     } catch (PDOException $e) {
+        // Handle potential database errors gracefully
         echo "Error: " . $e->getMessage();
+        return "";  // Return an empty string to indicate an error
     }
 }

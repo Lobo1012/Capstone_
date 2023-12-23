@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/booking_validate.php';
 require_once __DIR__ . '/booking.php';
 
@@ -31,10 +32,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     deleteApproveToken($pdo, $departmentRequest_id);
                     $department = getDepartmentType($pdo, $department_id);
                     $user = getDepartmentName($pdo, $department_id);
-                     // Insert admin notification into the database
+
+                    // Insert admin notification into the database
                     $notif_type = "department booking";
                     $notif_message = "New booking has been added by". ' ' .$user. ' ' ."from". ' ' .$department. '.';
                     insertAdminNotification($pdo, $notif_type, $notif_message);
+
+                    // History
+                    $role = 'Department';
+                    $message = 'Department head '. $user .' has created a booking.';
+                    insertHistory($pdo, $role, $message);
+
                     // Redirect to the booking page after successful book a schedule.
                     redirectWithMessage('data_success', 'Booking Added Successfully!', "../../../../../department/booking.php");
                 } else {

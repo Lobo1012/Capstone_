@@ -49,17 +49,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($success === true) {
+            $department = getDepartmentType($pdo, $department_id);
+            $user = getDepartmentName($pdo, $department_id);
 
+            // Notification
             $notification_type = "Your Booking has been scheduled!";
             $notification_message = "Please download and print the Contract PDF in 'My Bookings' page.";
             insertNotification($pdo, $department_id, $notification_type, $notification_message);
             
-            $department = getDepartmentType($pdo, $department_id);
-            $user = getDepartmentName($pdo, $department_id);
             // Insert admin notification into the database
             $notif_type = "department booking";
             $notif_message = $user. ' ' . 'from'. ' ' .$department. ' ' . "confirmed his/her booking.";
-            insertAdminNotification($pdo, $notif_type, $notif_message);        
+            insertAdminNotification($pdo, $notif_type, $notif_message);
+            
+            // History
+            $role = 'Department';
+            $message = 'Department head '. $user .'s booking was confirmed and marked as scheduled.';
+            insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Your booking is succesfully scheduled. You can wait until it starts.', '../../../../../department/booking.php');
         } else {

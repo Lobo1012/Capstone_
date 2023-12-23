@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/admin_session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 // require_once __DIR__ . '/schedule_validate.php';
 require_once __DIR__ . '/booking.php';
 
@@ -32,10 +33,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($success === true) {
         // Include mail function if needed
         include '../../../mail/invalidGcashRefNumber-msg.php';
-        // ...
+
+        // Notification
         $notification_type = "GCash Reference Number Invalid.";
         $notification_message = $message;
         insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+
+        // History
+        $role = 'Cashier';
+        $message = 'Customer '. $user .'s GGcash payment is marked unverified due to an invalid reference number. Marked by ' . $_SESSION['cashier_name'] .'.';
+        insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Customer Booking Payment Status has been mark as Unverified.', '../../../../../cashier/gcash.php');
     } else {
@@ -45,4 +52,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Close the database connection.
 $pdo = null;
-

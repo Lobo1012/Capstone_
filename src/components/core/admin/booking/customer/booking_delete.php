@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/admin_session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/booking.php';
 
 // Booking delete handler.
@@ -34,6 +35,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     );
 
     if ($success === true) {
+        // History
+        // $role = 'Admin';
+        // $message = 'Customer booking '. $event_name .' has been store archived.';
+        // insertHistory($pdo, $role, $message);
+
         redirectWithMessage('data_success', 'Booking ID "' . $booking_id . '" deleted successfully!', '../../../../admin/booking-list.php');
     } else {
         redirectWithMessage('data_error', 'Booking ID "' . $booking_id . '" failed.', '../../../../admin/booking-list.php');

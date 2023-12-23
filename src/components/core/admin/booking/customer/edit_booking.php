@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/schedule_validate.php';
 require_once __DIR__ . '/booking.php';
 
@@ -38,13 +39,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($success === true) {
-
             $user = getCustomerName($pdo, $customer_id);
             
+            // Notification
             $notification_type = "Your booking schedule has changed.";
             $notification_message = "We apologize for any inconvenience this may cause. Please review your updated schedule details on 'My Bookings' page.";
             insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
+            // History
+            $role = 'Admin';
+            $message = 'The schedule for customer booking ID '. $booking_id .' has been moved by ' . $_SESSION['username'] .'.';
+            insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Booking No.'. '.' . $booking_id . ' ' . 'schedule has been updated.', '../../../../../admin/customer_book.php');
         } else {

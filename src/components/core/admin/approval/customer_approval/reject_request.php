@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/approval.php';
 
 // Dissapproving request handler.
@@ -28,6 +29,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $notif_type = "customer request";
         $notif_message = "A reservation request from".' '. $user . ' '. 'has been rejected by'. ' ' . $approver . '.' ;
         insertAdminNotification($pdo, $notif_type, $notif_message);
+
+        // History
+        $role = 'Approver';
+        $message = 'Customer booking request from '. $user .' has been rejected by '. $approver .'. Reason: ' . $message;
+        insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Customer ID ' . $reject_id . ' request rejected!', '../../../../../approver/customer_requests.php');
     }else{

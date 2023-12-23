@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // History
             $role = 'Customer';
-            $message = 'New customer booking request made by ' . $user .'.';
+            $message = 'Customer booking request for '. $venue_name .' made by ' . $user .'.';
             insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Request sent!', '../../../../../customer/request.php');

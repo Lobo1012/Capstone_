@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/approval.php';
 
 // Approving department request handler
@@ -28,6 +29,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $notif_type = "department request";
         $notif_message = "A reservation request from".' '. $user . ' '. 'has been approved by'. ' ' . $approver . '.' ;
         insertAdminNotification($pdo, $notif_type, $notif_message);
+
+        // History
+        $role = 'Approver';
+        $message = 'Department booking request from '. $user .' has been approved by '. $approver .'.';
+        insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Department request approved! Approval token has been sent to Department user ID ' . $approve_id . '.', '../../../../../approver/department_requests.php');
     } else {

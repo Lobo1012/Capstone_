@@ -3,10 +3,11 @@
 require_once __DIR__ . '/../../../../../database/conn.php';
 require_once __DIR__ . '/../../../functions/session.php';
 require_once __DIR__ . '/../../../functions/redirect.php';
+require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/schedule_validate.php';
 require_once __DIR__ . '/booking.php';
 
-// Create schedule handler
+// Customer payment menthod handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $customer_id = (int)$_SESSION['customer_id'];
     $booking_id = (int)$_POST['booking_id'];
@@ -22,7 +23,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $payment_option = $_POST['payment_option'];
     $reference_number = $_POST['reference_number'];
     
-    
     if ($payment_option === 'GCash') {
         $error = bookingOnlineValidate($pdo, $event_name, $organization, $description, $venue_name, $event_started, $event_ended, $reference_number);
 
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $success = createBookingOnline($pdo, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $booked_by, $role, $payment_option);
             $paymentGCash = insertGCashPayment($pdo, $customer_id, $booking_id, $reference_number);
             
-            if (($success === true)&&($paymentGCash === true)) {
+            if (($success === true) && ($paymentGCash === true)) {
 
                 $notification_type = "You've selected GCash payment.";
                 $notification_message = "Your GCash payment is now proccessing. Please wait for confirmation.";
@@ -47,8 +47,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $notification_type = "customer payment";
                 $notification_message = $user. ' ' . "Selected GCash payment for his/her booking.";
                 insertCashierNotification($pdo, $notification_type, $notification_message);
+
+                // History
+                $role = 'Customer';
+                $message = 'Customer '. $user .' selected GCash payment for their booking.';
+                insertHistory($pdo, $role, $message);
+
                 redirectWithMessage('data_success', 'Your GCash payment is now proccessing. Please wait for confirmation.', '../../../../../customer/booking.php');
-            }else{
+            } else {
                 redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../customer/booking.php');
             }
         }
@@ -61,7 +67,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $success = createBookingSchedule($pdo, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $booked_by, $role, $payment_option );
             
             if ($success === true) {
-
                 $notification_type = "You've selected walk-in payment.";
                 $notification_message = "Please download the payment slip located on the 'My Bookings' page and proceed to the cashier to pay the exact amount.";
                 insertNotification($pdo, $customer_id, $notification_type, $notification_message);
@@ -75,14 +80,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $notification_type = "customer payment";
                 $notification_message = $user. ' ' . "Selected walk-in payment for his/her booking.";
                 insertCashierNotification($pdo, $notification_type, $notification_message);
+
+                // History
+                $role = 'Customer';
+                $message = 'Customer '. $user .' has selected walk-in payment for their booking.';
+                insertHistory($pdo, $role, $message);
                 
                 redirectWithMessage('data_success', 'You selected walk-in payment. Please download the payment slip and go to the cashier and pay the exact amount.', '../../../../../customer/booking.php');
-            }else{
+            } else {
                 redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../customer/booking.php');
             }
         }
     }
-
 }
 
 // Close the database connection.

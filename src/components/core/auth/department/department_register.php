@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // History
             $role = 'Admin';
-            $message = 'New department account '. $first_name .' '. $last_name .' has been registered by '. $_SESSION['username'] .'.';
+            $message = 'Department account for '. $first_name .' '. $last_name .' has been registered by '. $_SESSION['username'] .'.';
             insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Department account created successfully!', '../../../../admin/department-account.php');
