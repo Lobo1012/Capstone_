@@ -1,8 +1,9 @@
 <?php
 
+require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/admin_session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
-require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/profile_validate.php';
 require_once __DIR__ . '/profile.php';
 
@@ -24,6 +25,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = adminProfileUpdate($pdo, $username, $email, $phone, $photo, $id);
     
         if ($success === true) {
+            // History
+            $role = 'Admin';
+            $message = ucfirst($username) .' updated their profile.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('data_success', 'Admin updated successfully!', '../../../../admin/home.php');
         } else {
             redirectWithMessage('data_error', 'Admin update failed.', '../../../../admin/home.php');

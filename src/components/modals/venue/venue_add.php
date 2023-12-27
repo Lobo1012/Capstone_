@@ -66,7 +66,7 @@
                         <div class="mb-2">
                             <label class="h6" for="photo-1">Photo 1</label>
                                 <div class="custom-file">
-                                    <input type="file" name="photo-1" class="custom-file-input" id="photo-1" required>
+                                    <input type="file" name="photo-1" class="custom-file-input" id="photo-1">
                                         <label class="custom-file-label" for="photo-1">Choose Photo 1</label>
                                     </div>
                                 <div id="preview-container-2" class="preview-container"></div>
@@ -80,7 +80,7 @@
                             <div class="mb-2">
                                 <label class="h6" for="photo-2">Photo 2</label>
                                     <div class="custom-file">
-                                        <input type="file" name="photo-2" class="custom-file-input" id="photo-2" required>
+                                        <input type="file" name="photo-2" class="custom-file-input" id="photo-2">
                                             <label class="custom-file-label" for="photo-2">Choose Photo 2</label>
                                         </div>
                                     <div id="preview-container-3" class="preview-container"></div>
@@ -92,7 +92,7 @@
                         <div class="mb-2">
                             <label class="h6" for="photo-3">Photo 3</label>
                                 <div class="custom-file">
-                                    <input type="file" name="photo-3" class="custom-file-input" id="photo-3" required>
+                                    <input type="file" name="photo-3" class="custom-file-input" id="photo-3">
                                         <label class="custom-file-label" for="photo-3">Choose Photo 3</label>
                                     </div>
                                 <div id="preview-container-4" class="preview-container"></div>

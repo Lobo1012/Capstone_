@@ -1,8 +1,9 @@
 <?php
 
+require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
-require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/profile_validate.php';
 require_once __DIR__ . '/profile.php';
 
@@ -25,6 +26,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = cashierProfileUpdate($pdo, $firstname, $lastname, $email, $phone, $photo, $id);
     
         if ($success === true) {
+            // History
+            $role = 'Cashier';
+            $message = ucfirst($firstname) .' '. ucfirst($lastname) .' updated their profile.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('data_success', 'Profile updated successfully!', '../../../../cashier/home.php');
         } else {
             redirectWithMessage('data_error', 'Profile update failed.', '../../../../cashier/home.php');

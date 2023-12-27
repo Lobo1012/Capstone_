@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/change_pass_validate.php';
 require_once __DIR__ . '/change_pass.php';
 
@@ -24,6 +25,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($success === true) {
             // Password reset successful, remove reset email from session
             unset($_SESSION['reset_email']);
+
+            // History
+            $role = 'Approver';
+            $message = ucfirst($_SESSION['approver_name']) .' reset their password.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('register-success', 'Password Reset successfully!', '../../../../approver/index.php');
         } else {
             redirectWithMessage('login-error', 'Passsword Reset failed.', '../../../../approver/index.php');

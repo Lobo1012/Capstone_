@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/admin_session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/page_validate.php';
 require_once __DIR__ . '/page.php';
 
@@ -24,6 +25,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = updatePage($pdo, $brand, $title, $hero, $about, $photo, $photo_a, $photo_b);
 
         if ($success === true) {
+            // History
+            $role = 'Admin';
+            $message = 'System display has been updated by '. $_SESSION['username'] .'.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('data_success', 'Page updated successfully!', '../../../../admin/pages.php');
         } else {
             redirectWithMessage('data_error', 'Page update failed', '../../../../admin/pages.php');

@@ -1,8 +1,9 @@
 <?php
 
+require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
-require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/profile_validate.php';
 require_once __DIR__ . '/profile.php';
 
@@ -26,6 +27,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = departmentProfileUpdate($pdo, $firstname, $lastname, $email, $phone, $department, $photo, $id);
     
         if ($success === true) {
+            // History
+            $role = 'Department';
+            $message = ucfirst($firstname) .' '. ucfirst($lastname) .' updated their profile.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('data_success', 'Profile updated successfully!', '../../../../department/home.php');
         } else {
             redirectWithMessage('data_error', 'Profile update failed.', '../../../../department/home.php');

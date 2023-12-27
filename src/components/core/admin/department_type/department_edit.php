@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/admin_session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/department_validate.php';
 require_once __DIR__ . '/department.php';
 
@@ -19,6 +20,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = updateDepartmentType($pdo, $dept_name, $id);
 
         if ($success === true) {
+            // History
+            $role = 'Admin';
+            $message = 'Department ID '. $id .' has been updated by '. $_SESSION['username'] .'.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('data_success', 'Department ID ' . $id . ' updated successfully!', '../../../../admin/department.php');
         } else {
             redirectWithMessage('data_error', 'Department ' . $id . ' update failed!', '../../../../admin/department.php');
