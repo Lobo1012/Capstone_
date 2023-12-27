@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 // Create customer approval request.
-function createBooking(object $pdo, int $customerRequest_id, int $customer_id, int $totalPaymentFee): bool {
+function createBooking(object $pdo, int $customerRequest_id, int $customer_id, int $totalPaymentFee, string $reference_number): bool {
     $new_status = 'pending';
     $new_paymentStatus = 'pending';
     $role = 'outsider-renter';
@@ -14,8 +14,8 @@ function createBooking(object $pdo, int $customerRequest_id, int $customer_id, i
 
     try {
         $insert_query = <<<'SQL'
-            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymentFee, paymentStatus, status, role, transaction_date )
-            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee, :payment_status, :status, :role, :transaction_date );
+            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymentFee, paymentStatus, status, role, book_ref_number, transaction_date )
+            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee, :payment_status, :status, :role, :book_ref_number, :transaction_date );
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
@@ -25,6 +25,7 @@ function createBooking(object $pdo, int $customerRequest_id, int $customer_id, i
         $stmt->bindParam(':status', $new_status, PDO::PARAM_STR);
         $stmt->bindParam(':totalPaymentFee', $totalPaymentFee, PDO::PARAM_INT);
         $stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
         $stmt->bindParam(':transaction_date', $transaction_date, PDO::PARAM_STR);
 
         if ($stmt->execute()) {
@@ -1075,41 +1076,26 @@ function insertAdminNotification($pdo, $notif_type, $notif_message) {
     $stmt->execute();
 }
 
-// Function to generate a unique tracking code in a specific format and handle potential database errors.
-function generate_tracking_code($pdo) {
+function generate_reference_number($pdo) {
     try {
-        // Generate a random 16-byte string as the base for the tracking code
-        $random_string = bin2hex(random_bytes(16));
-
-        // Define the desired format of the tracking code (e.g., "01234-56789-ABCD-01234-EFGH-IJKLMN")
-        $format = "%05d-%05d-%4s-%05d-%5s-%6s";
-
-        // Extract specific parts from the random string to match the format
-        $part1 = substr($random_string, 0, 5);
-        $part2 = substr($random_string, 5, 5);
-        $part3 = strtoupper(substr($random_string, 10, 4));
-        $part4 = substr($random_string, 14, 5);
-        $part5 = strtoupper(substr($random_string, 19, 5));
-        $part6 = strtoupper(substr($random_string, 24));
-
-        // Construct the tracking code using the format and extracted parts
-        $tracking_code = sprintf($format, $part1, $part2, $part3, $part4, $part5, $part6);
-
-        // Check if the generated tracking code already exists in the database
-        $sql = "SELECT COUNT(*) FROM customer_booking_payment WHERE tracking_code = ?";
-        $stmt = $pdo->prepare($sql);  // Use the provided $pdo object for database interaction
-        $stmt->execute([$tracking_code]);
-        $exists = (int)$stmt->fetchColumn();
-
-        // If the code already exists, recursively call this function to generate a new one
-        if ($exists > 0) {
-            return generate_tracking_code($pdo);
+        // Generate a random 10-digit number as the reference number
+        $random_number = str_pad(mt_rand(1, 9999999999), 10, '0', STR_PAD_LEFT);
+    
+            // Check if the generated reference number already exists in the database
+            $sql = "SELECT COUNT(*) FROM bookings WHERE book_ref_number = ?";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$random_number]);
+            $exists = (int)$stmt->fetchColumn();
+    
+            // If the number already exists, recursively call this function to generate a new one
+            if ($exists > 0) {
+                return generate_reference_number($pdo);
+            }
+    
+            return $random_number;  // Return the unique reference number
+        } catch (PDOException $e) {
+            // Handle potential database errors gracefully
+            echo "Error: " . $e->getMessage();
+            return "";  // Return an empty string to indicate an error
         }
-
-        return $tracking_code;  // Return the unique tracking code
-    } catch (PDOException $e) {
-        // Handle potential database errors gracefully
-        echo "Error: " . $e->getMessage();
-        return "";  // Return an empty string to indicate an error
     }
-}

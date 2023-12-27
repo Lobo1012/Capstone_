@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../../../database/conn.php';
 require_once __DIR__ . '/../../functions/admin_session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
+require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/venue_validate.php';
 require_once __DIR__ . '/venue.php';
 
@@ -26,6 +27,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = createVenue($pdo, $venue, $address, $phone, $price, $description, $main_photo, $photo_1, $photo_2, $photo_3);
             
         if ($success === true) {
+            // History
+            $role = 'Admin';
+            $message = 'Venue '. $venue .' has been created by '. $_SESSION['username'] .'.';
+            insertHistory($pdo, $role, $message);
+
             redirectWithMessage('data_success', 'New venue created successfully!', '../../../../admin/manage_venue.php');
         } else {
             redirectWithMessage('data_error', 'Create venue failed.', '../../../../admin/manage_venue.php');

@@ -9,7 +9,7 @@ function serializeSelectedEquipments(array $selected_equipments): string {
 }
 
 // Create approval request.
-function createBooking(object $pdo, int $departmentRequest_id, int $department_id): bool {
+function createBooking(object $pdo, int $departmentRequest_id, int $department_id, string $reference_number): bool {
 
     date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
@@ -17,13 +17,14 @@ function createBooking(object $pdo, int $departmentRequest_id, int $department_i
 
     try {
         $insert_query = <<<'SQL'
-            INSERT INTO bookings (deptRequest_id, department_id, transaction_date)
-            VALUES (:deptRequest_id, :department_id, :transaction_date);
+            INSERT INTO bookings (deptRequest_id, department_id, book_ref_number, transaction_date)
+            VALUES (:deptRequest_id, :department_id, :book_ref_number, :transaction_date);
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':deptRequest_id',  $departmentRequest_id, PDO::PARAM_INT);
         $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
         $stmt->bindParam(':transaction_date', $transaction_date, PDO::PARAM_STR);
 
         if ($stmt->execute()) {
@@ -601,3 +602,27 @@ function editDepartmentBooking(object $pdo, int $booking_id, int $request_id, st
 
     return $updated;
 }
+
+function generate_reference_number($pdo) {
+    try {
+        // Generate a random 10-digit number as the reference number
+        $random_number = str_pad(mt_rand(1, 9999999999), 10, '0', STR_PAD_LEFT);
+    
+            // Check if the generated reference number already exists in the database
+            $sql = "SELECT COUNT(*) FROM bookings WHERE book_ref_number = ?";
+            $stmt = $pdo->prepare($sql);
+            $stmt->execute([$random_number]);
+            $exists = (int)$stmt->fetchColumn();
+    
+            // If the number already exists, recursively call this function to generate a new one
+            if ($exists > 0) {
+                return generate_reference_number($pdo);
+            }
+    
+            return $random_number;  // Return the unique reference number
+        } catch (PDOException $e) {
+            // Handle potential database errors gracefully
+            echo "Error: " . $e->getMessage();
+            return "";  // Return an empty string to indicate an error
+        }
+    }

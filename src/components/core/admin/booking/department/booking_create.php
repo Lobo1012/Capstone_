@@ -23,9 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($departmentRequest as $departmentRequest) {
                 $departmentRequest_id = (int)$departmentRequest['request_id'];
                 $department_id = (int)$departmentRequest['department_id'];
+                $reference_number = generate_reference_number($pdo);
             
                 // Create a booking for the department request
-                $success = createBooking($pdo, $departmentRequest_id, $department_id);
+                $success = createBooking($pdo, $departmentRequest_id, $department_id, $reference_number);
             
                 if ($success === true) {
                     // Delete the approve token column value of the department request

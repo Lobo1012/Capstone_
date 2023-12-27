@@ -172,6 +172,7 @@ CREATE TABLE bookings (
   status ENUM('pending','unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL DEFAULT 'pending',
   payment_date TIMESTAMP NULL,
   role ENUM('department-head', 'outsider-renter') NOT NULL,
+  book_ref_number VARCHAR(10) NOT NULL UNIQUE,
   transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
 );
 
