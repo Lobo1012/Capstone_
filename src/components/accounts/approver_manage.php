@@ -30,7 +30,7 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th><h6>Id</h6></th>
+                                    <th><h6>ID</h6></th>
                                     <th><h6>Name</h6></th>
                                     <th><h6>Email</h6></th>
                                     <th><h6>Status</h6></th>
