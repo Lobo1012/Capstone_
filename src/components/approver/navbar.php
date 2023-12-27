@@ -20,19 +20,49 @@
         </li>
         <!-- Profile Dropdown Menu -->
         <li class="nav-item dropdown user-menu">
-            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-                <?php if ($approver_photo !== 'N/A'): ?>
-                    <img src="../../src/uploads/approver/<?= htmlspecialchars(strval($approver_id)) . '/' . htmlspecialchars($approver_photo) ?>"
-                        class="user-image rounded-circle shadow" alt="Approver profile" title="Profile">
-                <?php else: ?>
-                    <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Approver profile"
-                        title="Profile">
-                <?php endif; ?>
+            <?php
+                // Check if approver data exists
+                if ($approver) {
+                    $approverId = $approver['approver_id'];
+                    $approverFullName = $approver['first_name'] .' '. $approver['last_name'];
+                    $approverPhoto = $approver['photo'];
+                    $approverCreated = $approver['created_at'];
 
-                <span class="d-none d-md-inline ml-1 h6">
-                    <?= htmlspecialchars($approver_firstname) . ' ' . htmlspecialchars($approver_lastname) ?>
-                </span>
-            </a>
+                    // Output HTML with approver data
+                    echo '<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">';
+                    if ($approverPhoto !== 'N/A') {
+                        echo '<img src="../../src/uploads/approver/' . htmlspecialchars(strval($approverId)) . '/' . htmlspecialchars($approverPhoto) . '" class="user-image rounded-circle shadow" alt="Approver profile" title="Profile">';
+                    } else {
+                        echo '<img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="approver profile" title="Profile">';
+                    }
+                    echo '<span class="d-none d-md-inline ml-1 h6">' . htmlspecialchars($approverFullName) . '</span>';
+                    echo '</a>';
+                } else {
+                    // Clear all session variables
+                    $_SESSION = [];
+
+                    // Destroy the session cookie
+                    if (ini_get("session.use_cookies")) {
+                        $params = session_get_cookie_params();
+                        setcookie(
+                            session_name(),
+                            '',
+                            time() - 3600, // 30 minutes
+                            $params["path"],
+                            $params["domain"],
+                            $params["secure"],
+                            $params["httponly"]
+                        );
+                    }
+
+                    // Destroy the session
+                    session_destroy();
+
+                    // Redirect to login page after destroying the session
+                    header("Location: ./index.php");
+                    exit();
+                }
+            ?>
 
             <div class="dropdown-menu">
                 <button class="dropdown-item mt-1 approver profile-btn-hover" data-id="<?= $_SESSION['approver_id'] ?>">

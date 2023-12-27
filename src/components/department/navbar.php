@@ -21,19 +21,49 @@
     
         <!-- Profile Dropdown Menu -->
         <li class="nav-item dropdown user-menu">
-            <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-                <?php if ($department_photo !== 'N/A'): ?>
-                    <img src="../../src/uploads/department/<?= htmlspecialchars(strval($department_id)) . '/' . htmlspecialchars($department_photo) ?>"
-                        class="user-image rounded-circle shadow" alt="Department profile" title="Profile">
-                <?php else: ?>
-                    <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Department profile"
-                        title="Profile">
-                <?php endif; ?>
+            <?php
+                // Check if department data exists
+                if ($department) {
+                    $departmentId = $department['department_id'];
+                    $departmentFullName = $department['first_name'] .' '. $department['last_name'];
+                    $departmentPhoto = $department['photo'];
+                    $departmentCreated = $department['created_at'];
 
-                <span class="d-none d-md-inline ml-1 h6">
-                    <?= htmlspecialchars($department_firstname) . ' ' . htmlspecialchars($department_lastname) ?>
-                </span>
-            </a>
+                    // Output HTML with department data
+                    echo '<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">';
+                    if ($departmentPhoto !== 'N/A') {
+                        echo '<img src="../../src/uploads/department/' . htmlspecialchars(strval($departmentId)) . '/' . htmlspecialchars($departmentPhoto) . '" class="user-image rounded-circle shadow" alt="Department profile" title="Profile">';
+                    } else {
+                        echo '<img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Department profile" title="Profile">';
+                    }
+                    echo '<span class="d-none d-md-inline ml-1 h6">' . htmlspecialchars($departmentFullName) . '</span>';
+                    echo '</a>';
+                } else {
+                    // Clear all session variables
+                    $_SESSION = [];
+
+                    // Destroy the session cookie
+                    if (ini_get("session.use_cookies")) {
+                        $params = session_get_cookie_params();
+                        setcookie(
+                            session_name(),
+                            '',
+                            time() - 3600, // 30 minutes
+                            $params["path"],
+                            $params["domain"],
+                            $params["secure"],
+                            $params["httponly"]
+                        );
+                    }
+
+                    // Destroy the session
+                    session_destroy();
+
+                    // Redirect to login page after destroying the session
+                    header("Location: ./index.php");
+                    exit();
+                }
+            ?>
 
             <div class="dropdown-menu">
                 <button class="dropdown-item mt-1 department profile-btn-hover" data-id="<?= $_SESSION['department_id'] ?>">

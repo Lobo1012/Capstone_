@@ -20,17 +20,50 @@
     </li>
     <!-- Profile Dropdown Menu -->
     <li class="nav-item dropdown user-menu">
-      <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-        <?php if ($admin_photo !== 'N/A'): ?>
-          <img src="../../src/uploads/admin/<?= htmlspecialchars(strval($admin_id)) . '/' . htmlspecialchars($admin_photo) ?>" class="user-image rounded-circle shadow" alt="Admin profile" title="Profile">
-        <?php else: ?>
-          <img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Admin profile" title="Profile">
-        <?php endif; ?>
+      <?php
+        // Check if admin data exists
+        if ($admin) {
+          $adminId = $admin['admin_id'];
+          $adminUsername = $admin['username'];
+          $adminPhoto = $admin['photo'];
+          $adminCreated = $admin['created_at'];
 
-        <span class="d-none d-md-inline ml-1 h6">
-          <?= htmlspecialchars($admin_username) ?>
-        </span>
-      </a>
+          // Output HTML with admin data
+          echo '<a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">';
+          if ($adminPhoto !== 'N/A') {
+              echo '<img src="../../src/uploads/admin/' . htmlspecialchars(strval($adminId)) . '/' . htmlspecialchars($adminPhoto) . '" class="user-image rounded-circle shadow" alt="Admin profile" title="Profile">';
+          } else {
+              echo '<img src="../assets/image/profile.jpg" class="user-image rounded-circle shadow" alt="Admin profile" title="Profile">';
+          }
+          echo '<span class="d-none d-md-inline ml-1 h6">' . htmlspecialchars($adminUsername) . '</span>';
+          echo '</a>';
+        } else {
+          // Clear all session variables
+          $_SESSION = [];
+
+          // Destroy the session cookie
+          if (ini_get("session.use_cookies")) {
+              $params = session_get_cookie_params();
+              setcookie(
+                  session_name(),
+                  '',
+                  time() - 3600, // 30 minutes
+                  $params["path"],
+                  $params["domain"],
+                  $params["secure"],
+                  $params["httponly"]
+              );
+          }
+
+          // Destroy the session
+          session_destroy();
+
+          // Redirect to login page after destroying the session
+          header("Location: ./index.php");
+          exit();
+        }
+      ?>
+
       <div class="dropdown-menu" id="profile-btns">
         <button class="dropdown-item mt-2 admin profile-btn-hover" data-id="<?= $_SESSION['admin_id'] ?>">
           <i class="drop-icon bi bi-person-fill mr-2"></i>Edit profile

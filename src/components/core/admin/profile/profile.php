@@ -339,86 +339,101 @@ function cashierProfileUpdate(
     }
 }
 
-// Admin fetch data.
+// Function to return an associative array with admin IDs as keys
 function fetchAdminData(object $pdo): array {
     try {
         $get_query = 'SELECT * FROM admin;';
-
+        
         $stmt = $pdo->prepare($get_query);
         $stmt->execute();
 
-        if ($stmt->rowCount() > 0) {
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $adminData = [];
+
+        while ($admin = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $adminData[$admin['admin_id']] = $admin;
         }
-        return [];
+
+        return $adminData;
     } catch (Exception $e) {
         throw new Exception('Fetch admin data failed. Error: ' . $e->getMessage());
     }
 }
 
-// Customer fetch data.
+// Function to return an associative array with customer IDs as keys
 function fetchCustomerData(object $pdo): array {
     try {
         $get_query = 'SELECT * FROM customers;';
-
+        
         $stmt = $pdo->prepare($get_query);
         $stmt->execute();
 
-        if ($stmt->rowCount() > 0) {
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $customerData = [];
+
+        while ($customer = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $customerData[$customer['customer_id']] = $customer;
         }
-        return [];
+
+        return $customerData;
     } catch (Exception $e) {
         throw new Exception('Fetch customer data failed. Error: ' . $e->getMessage());
     }
 }
 
-// Department fetch data.
+// Function to return an associative array with department IDs as keys
 function fetchDepartmentData(object $pdo): array {
     try {
         $get_query = 'SELECT * FROM department_users;';
-
+        
         $stmt = $pdo->prepare($get_query);
         $stmt->execute();
 
-        if ($stmt->rowCount() > 0) {
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $departmentData = [];
+
+        while ($department = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $departmentData[$department['department_id']] = $department;
         }
-        return [];
+
+        return $departmentData;
     } catch (Exception $e) {
         throw new Exception('Fetch department data failed. Error: ' . $e->getMessage());
     }
 }
 
-// Approver fetch data.
+// Function to return an associative array with approver IDs as keys
 function fetchApproverData(object $pdo): array {
     try {
         $get_query = 'SELECT * FROM approvers;';
-
+        
         $stmt = $pdo->prepare($get_query);
         $stmt->execute();
 
-        if ($stmt->rowCount() > 0) {
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $approverData = [];
+
+        while ($approver = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $approverData[$approver['approver_id']] = $approver;
         }
-        return [];
+
+        return $approverData;
     } catch (Exception $e) {
         throw new Exception('Fetch approver data failed. Error: ' . $e->getMessage());
     }
 }
 
-// Cashier fetch data.
+// Function to return an associative array with cashier IDs as keys
 function fetchCashierData(object $pdo): array {
     try {
         $get_query = 'SELECT * FROM cashiers;';
-
+        
         $stmt = $pdo->prepare($get_query);
         $stmt->execute();
 
-        if ($stmt->rowCount() > 0) {
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        $cashierData = [];
+
+        while ($cashier = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $cashierData[$cashier['cashier_id']] = $cashier;
         }
-        return [];
+
+        return $cashierData;
     } catch (Exception $e) {
         throw new Exception('Fetch cashier data failed. Error: ' . $e->getMessage());
     }
