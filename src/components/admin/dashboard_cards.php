@@ -98,7 +98,20 @@
                         </div>
                     </div>
                 </div>
-            </div>    
+            </div> 
+            
+            <!-- ApexChart Js Total Book in Specific Venue-->
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header">
+                    </div>
+                    <div class="card-body">
+                        <div class="position-relative mb-4">
+                            <div id="approved"></div>
+                        </div>
+                    </div>
+                </div>
+            </div> 
         </div>
     </div>
 </section>

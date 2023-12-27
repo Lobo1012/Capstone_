@@ -34,7 +34,7 @@
                                 </div>
 
                                 <div class="modal-body">
-                                      <form action="../components/core/admin/history/history_delete.php" id="delete-form" method="post">
+                                    <form action="../components/core/admin/history/history_delete.php" id="delete-form" method="post">
                                         <input type="hidden" name="delete-id" value="<?= htmlspecialchars($history['history_id']) ?>">
                                     </form>
                                     <h5 class="bold description">Are you sure you want to delete this history?</h5>

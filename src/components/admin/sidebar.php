@@ -162,36 +162,39 @@
           </ul>
         </li>
 
-        <!-- Settings -->
+        <!-- Manage -->
+        <li class="nav-header">
+          <p class="h6">Reports and Logs</p>
+        </li>
         <li class="nav-item">
-          <a href="#" class="nav-link">
-            <i class="nav-icon bi bi-gear-fill"></i>
-            <p class="ml-2 h6">Settings<i class="bi bi-chevron-left right"></i></p>
+          <a href="../admin/reports.php" class="nav-link">
+            <i class="nav-icon bi bi-clipboard2-data-fill"></i>
+            <p class="ml-2 h6">Reports</p>
           </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="../admin/pages.php" class="nav-link">
-                <i class="nav-icon bi bi-stack"></i>
-                <p class="ml-2 h6">Customize Pages</p>
-              </a>
-            </li>
-          </ul>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="../components/core/admin/backup/backup.php" class="nav-link">
-                <i class="nav-icon bi bi-arrow-repeat"></i>
-                <p class="ml-2 h6">Backup</p>
-              </a>
-            </li>
-          </ul>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="../admin/history.php" class="nav-link">
-                <i class="nav-icon bi bi-clock-history"></i>
-                <p class="ml-2 h6">History</p>
-              </a>
-            </li>
-          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="../admin/history.php" class="nav-link">
+            <i class="nav-icon bi bi-clock-history"></i>
+            <p class="ml-2 h6">History</p>
+          </a>
+        </li>
+
+        <!-- Settings -->
+        <li class="nav-header">
+          <p class="h6">Settings</p>
+        </li>
+          <li class="nav-item">
+            <a href="../admin/pages.php" class="nav-link">
+              <i class="nav-icon bi bi-stack"></i>
+              <p class="ml-2 h6">Customize Pages</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="../components/core/admin/backup/backup.php" class="nav-link">
+              <i class="nav-icon bi bi-arrow-repeat"></i>
+              <p class="ml-2 h6">Backup</p>
+            </a>
+          </li>
         </li>
       </ul>
     </nav>
