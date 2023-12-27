@@ -24,8 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $customerRequest_id = (int)$customerRequest['request_id'];
                 $customer_id = (int)$customerRequest['customer_id'];
                 $totalPaymentFee = (int)$customerRequest['totalPaymentFee'];
-
-                $success = createBooking($pdo, $customerRequest_id, $customer_id, $totalPaymentFee);
+                $reference_number = generate_reference_number($pdo);
+                $success = createBooking($pdo, $customerRequest_id, $customer_id, $totalPaymentFee, $reference_number);
                 
                 if ($success === true) {
                     // Delete the approve token column value of the customer request
