@@ -605,24 +605,28 @@ function editDepartmentBooking(object $pdo, int $booking_id, int $request_id, st
 
 function generate_reference_number($pdo) {
     try {
-        // Generate a random 10-digit number as the reference number
-        $random_number = str_pad(mt_rand(1, 9999999999), 10, '0', STR_PAD_LEFT);
-    
-            // Check if the generated reference number already exists in the database
-            $sql = "SELECT COUNT(*) FROM bookings WHERE book_ref_number = ?";
-            $stmt = $pdo->prepare($sql);
-            $stmt->execute([$random_number]);
-            $exists = (int)$stmt->fetchColumn();
-    
-            // If the number already exists, recursively call this function to generate a new one
-            if ($exists > 0) {
-                return generate_reference_number($pdo);
-            }
-    
-            return $random_number;  // Return the unique reference number
-        } catch (PDOException $e) {
-            // Handle potential database errors gracefully
-            echo "Error: " . $e->getMessage();
-            return "";  // Return an empty string to indicate an error
+        // Generate a random 10-digit number as a string to ensure compatibility with str_pad
+        $random_number_str = strval(mt_rand(1, 9999999999));
+
+        // Pad the string with leading zeros to guarantee a 10-digit length
+        $random_number = str_pad($random_number_str, 10, '0', STR_PAD_LEFT);
+
+        // Check if the generated reference number already exists in the database
+        $sql = "SELECT COUNT(*) FROM bookings WHERE book_ref_number = ?";
+        $stmt = $pdo->prepare($sql);
+        $stmt->execute([$random_number]);
+        $exists = (int)$stmt->fetchColumn();
+
+        // If the number already exists, recursively call this function to generate a new one
+        if ($exists > 0) {
+            return generate_reference_number($pdo);
         }
+
+        return $random_number;  // Return the unique reference number
+    } catch (PDOException $e) {
+        // Handle potential database errors gracefully
+        echo "Error: " . $e->getMessage();
+        return "";  // Return an empty string to indicate an error
     }
+}
+

@@ -176,6 +176,8 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     <p style=\"line-height: 1;\">Approved:</p>
     <p style=\"line-height: 0.5; text-decoration: underline;  text-indent: 70px;\"><strong>DR. JEFFREY V. OCAY</strong></p>
     <p style=\"line-height: 0.5; text-indent: 75px;\">Director, EVSU-Ormoc</p>
+
+    <p style=\"line-height: 0.5; text-indent: 420px;\">Reference Number: <b>{$row['book_ref_number']}</b></p>
 ";
 
 

@@ -25,9 +25,10 @@ function approvalValidate(
         return $date_time_error;
     }elseif ($schedule_error = validateSchedule($pdo ,$event_started, $event_ended, $venue_name)) {
         return $schedule_error;
-    }elseif ($request_error = hasDepartmentMadeRequestInPast24Hours($pdo, $department_id)) {
-        return $request_error;
     }
+    // elseif ($request_error = hasDepartmentMadeRequestInPast24Hours($pdo, $department_id)) {
+    //     return $request_error;
+    // }
     return '';
 }
 
