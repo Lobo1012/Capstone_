@@ -39,3 +39,68 @@
         </div>
     </div>
 </div>
+
+<!-- Approve department request -->
+<div class="modal fade" id="DepartmentApproveModal" tabindex="-1" role="dialog" aria-labelledby="ApproveRequest"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="ApproveRequest"><b> Approve Request</b></h4>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/approval/admin/department_approval/approve_request.php"
+                    id="approve-request-form" method="POST">
+                    <!-- Hidden Id -->
+                    <input type="hidden" name="approve_id" class="id" >
+                    <input type="hidden" name="department_id" id="user_id">
+                </form>
+
+                <h5 class="bold description">Do you want to approve this request?</h5>
+            </div>
+
+            <div class="modal-footer">
+                <!-- No button -->
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <!-- Yes Button -->
+                <button class="btn btn-primary btn-sm" form="approve-request-form">Approve</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Reject department request -->
+<div class="modal fade" id="DepartmentDisapproveModal" tabindex="-1" role="dialog" aria-labelledby="DisapproveRequest"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="DisapproveRequest"><b> Disapprove Request</b></h4>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/approval/admin/department_approval/reject_request.php"
+                    id="reject-request-form" method="POST">
+                    <h5 class="bold description">Do you want to reject this request?</h5>
+                    <br>
+                    <!-- Hidden Id -->
+                    <input type="hidden" name="reject_id" class="id" >
+                    <input type="hidden" name="department_id" id="deptReject_id">
+                    <div class="form-group">
+                        <label class="h6" for="message">Message</label>
+                        <textarea type="text" name="message" class="form-control" id="message" required></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <!-- No button -->
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <!-- Yes Button -->
+                <button class="btn btn-danger btn-sm" form="reject-request-form">Disapprove</button>
+            </div>
+        </div>
+    </div>
+</div>

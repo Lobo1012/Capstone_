@@ -43,12 +43,12 @@
                                         <td><p class="small"><?= htmlspecialchars($approval['organization']) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($approval['venue_name']) ?></p></td>
                                         <?php    
-                                            $approver_id = $approval['approver_id'];  
+                                            $approver = $approval['approver'];  
                                             
-                                            if ($approver_id === null) {
+                                            if ($approver === null) {
                                                 $approver_name = 'N/A';
                                             } else {
-                                                $approver_name = getApproverName($pdo, $approver_id);
+                                                $approver_name = $approval['approver'];
                                             }
                                         ?>
 
@@ -62,9 +62,19 @@
                                             <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($approval['status'])) ?></span></p></td>
                                         <?php endif; ?>
 
-                                        <td>    
-                                            <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['request_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                        </td>
+                                        
+                                        <td>
+                                                <?php if ($approval['status'] === 'pending'): ?>
+                                                    <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['request_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-primary btn-sm approve CustomerApproveBtn" data-id="<?= $approval['request_id'] ?>" title="Approve"><i class="bi bi-hand-thumbs-up-fill"></i></button>
+                                                    <button class="btn btn-danger btn-sm approve CustomerDisapproveBtn" data-id="<?= $approval['request_id'] ?>" title="Disapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
+                                                <?php elseif ($approval['status'] === 'rejected'): ?>
+                                                    <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['request_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-danger btn-sm showDeleteRequestBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                                <?php elseif ($approval['status'] === 'approved'): ?>
+                                                    <button class="btn btn-secondary btn-sm customer_details" data-id="<?= $approval['request_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <?php endif; ?>
+                                            </td>    
                                     </tr>
                                 <?php endforeach; ?>
                             </tbody>

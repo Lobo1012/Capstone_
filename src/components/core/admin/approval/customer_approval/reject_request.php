@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = getCustomerName($pdo, $customer_id);
     $approver = getApproverName($pdo,$approver_id);
 
-    $success = rejectCustomerRequest($pdo, $reject_id, $approver_id, $customer_id);
+    $success = rejectCustomerRequest($pdo, $reject_id, $approver, $customer_id);
 
     if ($success === true) {
         include '../../../mail/send_reject-msg.php';

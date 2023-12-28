@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = getDepartmentName($pdo, $department_id);
     $approver = getApproverName($pdo, $approver_id);
 
-    $success = approveDepartmentRequest($pdo, $approve_id, $approver_id, $approval_token);
+    $success = approveDepartmentRequest($pdo, $approve_id, $approver, $approval_token);
 
     if ($success === true) {
         include '../../../mail/send_approve-token.php';

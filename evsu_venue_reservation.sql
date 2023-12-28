@@ -138,7 +138,7 @@ CREATE TABLE customer_requests (
   time_approved TIMESTAMP NULL,
   time_rejected TIMESTAMP NULL,
   approve_token VARCHAR(50) NULL,
-  approver_id INT
+  approver VARCHAR(50) NULL
 );
 
 CREATE TABLE department_requests (
@@ -157,7 +157,7 @@ CREATE TABLE department_requests (
   time_approved TIMESTAMP NULL,
   time_rejected TIMESTAMP NULL,
   approve_token VARCHAR(50) NULL,
-  approver_id INT
+  approver VARCHAR(50) NULL
 );
 
 CREATE TABLE bookings (
@@ -264,17 +264,9 @@ ALTER TABLE `customer_requests`
 ADD CONSTRAINT FK_CustomerRequests
 FOREIGN KEY (`customer_id`) REFERENCES `customers`(`customer_id`);
 
-ALTER TABLE `customer_requests`
-ADD CONSTRAINT FK_CustomerApprovers
-FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
-
 ALTER TABLE `department_requests`
 ADD CONSTRAINT FK_DepartmentRequests
 FOREIGN KEY (`department_id`) REFERENCES `department_users`(`department_id`);
-
-ALTER TABLE `department_requests`
-ADD CONSTRAINT FK_DeptApprovers
-FOREIGN KEY (`approver_id`) REFERENCES `approvers`(`approver_id`);
 
 ALTER TABLE `bookings`
 ADD CONSTRAINT FK_CustomerBookingsRequestID

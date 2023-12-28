@@ -184,7 +184,7 @@ function getCustomerRequests(object $pdo): array {
 }
 
 // Approve customer request.
-function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id, string $approval_token): bool {
+function approveCustomerRequest(object $pdo, int $approve_id, string $approver, string $approval_token): bool {
     $new_status = 'approved';
     date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
@@ -193,7 +193,7 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id, 
     try {    
         $update_query = <<<'SQL'
             UPDATE customer_requests
-            SET status = :new_status, time_approved = :time_approved, approve_token = :approval_token, approver_id = :approver_id
+            SET status = :new_status, time_approved = :time_approved, approve_token = :approval_token, approver = :approver
             WHERE request_id = :approve_id;
         SQL;
     
@@ -202,7 +202,7 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id, 
         $stmt->bindParam(':new_status', $new_status, PDO::PARAM_STR);
         $stmt->bindParam(':time_approved', $time_approved, PDO::PARAM_STR);
         $stmt->bindParam(':approval_token', $approval_token, PDO::PARAM_STR);
-        $stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
+        $stmt->bindParam(':approver', $approver, PDO::PARAM_STR);
         $update_success = $stmt->execute();
     
         if ($update_success) {
@@ -215,7 +215,7 @@ function approveCustomerRequest(object $pdo, int $approve_id, int $approver_id, 
 }
     
 // Dissapprove customer request.
-function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id, int $customer_id): bool {
+function rejectCustomerRequest(object $pdo, int $reject_id, string $approver, int $customer_id): bool {
     try {
         $pdo->beginTransaction();
 
@@ -227,7 +227,7 @@ function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id, in
 
         $update_query = <<<'SQL'
             UPDATE customer_requests
-            SET status = :new_status, time_rejected = :time_rejected, approver_id = :approver_id
+            SET status = :new_status, time_rejected = :time_rejected, approver = :approver
             WHERE request_id = :reject_id;
         SQL;
 
@@ -235,7 +235,7 @@ function rejectCustomerRequest(object $pdo, int $reject_id, int $approver_id, in
         $stmt->bindParam(':reject_id', $reject_id, PDO::PARAM_INT);
         $stmt->bindParam(':new_status', $new_status, PDO::PARAM_STR);
         $stmt->bindParam(':time_rejected', $time_rejected, PDO::PARAM_STR);
-        $stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
+        $stmt->bindParam(':approver', $approver, PDO::PARAM_STR);
         $stmt->execute();
 
         $update_last_request = <<<'SQL'

@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
         // Attempt to approve a request.
-        $success = rejectDepartmentRequest($pdo, $reject_id, $approver_id);
+        $success = rejectDepartmentRequest($pdo, $reject_id, $approver);
 
         if ($success === true) {
             include '../../../mail/send_reject-msg.php';

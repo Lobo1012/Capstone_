@@ -168,7 +168,7 @@ function getDepartmentRequests(object $pdo): array {
 }
 
 // Approve department request.
-function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id, string $approval_token): bool {
+function approveDepartmentRequest(object $pdo, int $approve_id, string $approver, string $approval_token): bool {
     $new_status = 'approved';
     date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
@@ -177,7 +177,7 @@ function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id
     try {    
         $update_query = <<<'SQL'
             UPDATE department_requests
-            SET status = :new_status, time_approved = :time_approved, approve_token = :approval_token, approver_id = :approver_id
+            SET status = :new_status, time_approved = :time_approved, approve_token = :approval_token, approver = :approver
             WHERE request_id = :approve_id;
         SQL;
     
@@ -186,7 +186,7 @@ function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id
         $update_stmt->bindParam(':new_status', $new_status, PDO::PARAM_STR);
         $update_stmt->bindParam(':time_approved', $time_approved, PDO::PARAM_STR);
         $update_stmt->bindParam(':approval_token', $approval_token, PDO::PARAM_STR);
-        $update_stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':approver', $approver, PDO::PARAM_STR);
         $update_success = $update_stmt->execute();
     
         if ($update_success) {
@@ -199,7 +199,7 @@ function approveDepartmentRequest(object $pdo, int $approve_id, int $approver_id
 }
 
 // Dissapprove department request.
-function rejectDepartmentRequest(object $pdo, int $reject_id, int $approver_id): bool {
+function rejectDepartmentRequest(object $pdo, int $reject_id, string $approver): bool {
     $new_status = 'rejected';
     date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
@@ -208,7 +208,7 @@ function rejectDepartmentRequest(object $pdo, int $reject_id, int $approver_id):
     try {    
         $update_query = <<<'SQL'
             UPDATE department_requests
-            SET status = :new_status, time_rejected = :time_rejected, approver_id = :approver_id
+            SET status = :new_status, time_rejected = :time_rejected, approver = :approver
             WHERE request_id = :reject_id;
         SQL;
     
@@ -216,7 +216,7 @@ function rejectDepartmentRequest(object $pdo, int $reject_id, int $approver_id):
         $stmt->bindParam(':reject_id', $reject_id, PDO::PARAM_INT);
         $stmt->bindParam(':new_status', $new_status, PDO::PARAM_STR);
         $stmt->bindParam(':time_rejected', $time_rejected, PDO::PARAM_STR);
-        $stmt->bindParam(':approver_id', $approver_id, PDO::PARAM_INT);
+        $stmt->bindParam(':approver', $approver, PDO::PARAM_STR);
         $success = $stmt->execute();
     
         if ($success) {
