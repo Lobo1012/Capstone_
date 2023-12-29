@@ -39,9 +39,8 @@
                 </form>
 
                 <hr>
-                <!-- forgot password link -->
                 <h6 class="text-center small">
-                    <a href="../customer/index.php">Login</a>
+                    <a href="../approver/index.php"><i class="bi bi-arrow-left"></i> Back to Login</a>
                 </h6>
             </div>
         </div>
