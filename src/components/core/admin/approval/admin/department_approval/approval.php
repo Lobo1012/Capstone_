@@ -105,6 +105,26 @@ function getAdminUsername(object $pdo, int $admin_id): string {
     }
 }
 
+// Delete a department request.
+function deleteDepartmentRequest(object $pdo, int $delete_id): bool {
+    try {
+    $delete_query = <<<'SQL'
+        DELETE FROM department_requests
+        WHERE request_id = :delete_id;
+    SQL;
+
+    $stmt = $pdo->prepare($delete_query);
+    $stmt->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+    $delete_success = $stmt->execute();
+
+    if ($delete_success) {
+        return true;
+    }
+    return false;
+    } catch (Exception $e) {
+    throw new Exception('Deleting department request failed. Error: ' . $e->getMessage());
+    }
+}
 
 // Get approver name.
 function getDepartmentName(object $pdo, int $department_id): string {

@@ -70,7 +70,7 @@
                                             <button class="btn btn-danger btn-sm approve DepartmentDisapproveBtn" data-id="<?= $approval['request_id'] ?>" title="Disapprove"><i class="bi bi-hand-thumbs-down-fill"></i></button>
                                                 <?php elseif ($approval['status'] === 'rejected'): ?>
                                                     <button class="btn btn-secondary btn-sm department_details" data-id="<?= $approval['request_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <button class="btn btn-danger btn-sm showDeleteDeptRequestBtn" data-id="<?= $request_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                                    <button class="btn btn-danger btn-sm showDeleteDeptRequestBtn" data-id="<?= $approval['request_id']  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                                 <?php elseif ($approval['status'] === 'approved'): ?>
                                                     <button class="btn btn-secondary btn-sm department_details" data-id="<?= $approval['request_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>

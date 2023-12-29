@@ -213,7 +213,7 @@ function getDepartmentBookings(object $pdo): array {
         $get_query = 'SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name, department_requests.event_name,
         department_requests.organization, department_requests.description, department_requests.event_type,
         department_requests.venue_name, department_requests.event_started, department_requests.event_ended,
-        department_requests.equipments,  department_requests.time_requested,  department_requests.approver_id    
+        department_requests.equipments,  department_requests.time_requested,  department_requests.approver    
         FROM bookings
         INNER JOIN department_users ON bookings.department_id = department_users.department_id
         INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id WHERE bookings.role = :role;';
@@ -315,7 +315,7 @@ function getDepartmentTransactionRow(object $pdo, int $id): string {
             SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name, 
             department_requests.event_name, department_requests.organization, department_requests.description, department_requests.equipments,
             department_requests.event_type, department_requests.venue_name, department_requests.event_started, 
-            department_requests.event_ended, department_requests.time_requested, department_requests.approver_id    
+            department_requests.event_ended, department_requests.time_requested, department_requests.approver    
             FROM bookings
             INNER JOIN department_users ON bookings.department_id = department_users.department_id
             INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id 

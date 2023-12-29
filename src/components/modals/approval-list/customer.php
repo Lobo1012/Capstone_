@@ -103,3 +103,34 @@
         </div>
     </div>
 </div>
+
+<!-- delete customer request -->
+<div class="modal fade" id="CustomerDeleteRequestModal" tabindex="-1" role="dialog" aria-labelledby="DeleteRequest"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="DeleteRequest">Delete Request</h4>
+            </div>
+            <div class="modal-body">
+                
+                <form action="../components/core/admin/approval/admin/customer_approval/delete_request.php"
+                    id="delete-request-form" method="POST">
+                    <h5 class="bold description">Do you want to delete this request?</h5>
+                    <br>
+                    <!-- Hidden Id -->
+                    <input type="hidden" name="delete_id" class="id" >
+                    <input type="hidden" name="customer_id" id="custDelete_id">
+                </form>
+
+            </div>
+
+            <div class="modal-footer">
+                <!-- No button -->
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <!-- Yes Button -->
+                <button class="btn btn-danger btn-sm" form="delete-request-form">Delete</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -110,10 +110,15 @@
           </a>
         </li>
         <li class="nav-item">
-          <a href="../admin/customer_payments.php" class="nav-link">
+          <a href="#" class="nav-link">
             <i class="nav-icon bi bi-wallet-fill"></i>
-            <p class="ml-2 h6">Customer Payments</p>
+            <p class="ml-2 h6">Customer Payments<i class="bi bi-chevron-left right"></i></p>
           </a>
+          <ul class="nav nav-treeview">
+                <li class="nav-item"><a href="customer_payments.php" class="nav-link"><i class="nav-icon bi bi-hourglass-split"></i><p class="ml-2 h6">Pending Payments</p></a></li>
+                <li class="nav-item"><a href="gcash.php" class="nav-link"><i class="nav-icon bi bi-credit-card-2-front-fill"></i><p class="ml-2 h6">GCash Payments</p></a></li>
+                <li class="nav-item"><a href="walk-in.php" class="nav-link"><i class="nav-icon bi bi-person-walking"></i><p class="ml-2 h6">Walk-in Payments</p></a></li>
+          </ul>
         </li>
         <li class="nav-header">
           <p class="h6">Schedule</p>

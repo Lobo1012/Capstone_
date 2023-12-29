@@ -77,6 +77,28 @@ function rejectCustomerRequest(object $pdo, int $reject_id, string $approver, in
     }
 }
 
+// Delete a customer request.
+function deleteCustomerRequest(object $pdo, int $delete_id): bool {
+        try {
+        $delete_query = <<<'SQL'
+            DELETE FROM customer_requests
+            WHERE request_id = :delete_id;
+        SQL;
+    
+        $stmt = $pdo->prepare($delete_query);
+        $stmt->bindParam(':delete_id', $delete_id, PDO::PARAM_INT);
+        $delete_success = $stmt->execute();
+    
+        if ($delete_success) {
+            return true;
+        }
+        return false;
+        } catch (Exception $e) {
+        throw new Exception('Deleting customer request failed. Error: ' . $e->getMessage());
+        }
+    }
+    
+
 
 // Get customer request by Id.
 function getCustomerRequestById(object $pdo): array {
