@@ -7,7 +7,7 @@
             </div>
 
             <div class="modal-body">
-                <h5 class="bold description">Are you sure you want backup this data?</h5>
+                <h5 class="bold description">Are you sure to backup this data?</h5>
             </div>
             
             <div class="modal-footer">

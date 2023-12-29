@@ -1012,3 +1012,26 @@ $(function () {
                 e(n);
             });
     });
+
+
+// Modal Backup File //
+
+$(function () {
+    $(document).on("click", ".backupBtn", function () {
+        $("#backupmodal").modal("show");
+    });
+});
+
+// Modal Payment Info //
+$(function () {
+    $(document).on("click", ".paymentInfoBtn", function () {
+        $("#paymentInfomodal").modal("show");
+    });
+});
+
+// Modal Officials //
+$(function () {
+    $(document).on("click", ".officialsBtn", function () {
+        $("#officialsmodal").modal("show");
+    });
+});
