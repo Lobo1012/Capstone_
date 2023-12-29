@@ -164,13 +164,7 @@
 
         <!-- Manage -->
         <li class="nav-header">
-          <p class="h6">Reports and Logs</p>
-        </li>
-        <li class="nav-item">
-          <a href="../admin/reports.php" class="nav-link">
-            <i class="nav-icon bi bi-clipboard2-data-fill"></i>
-            <p class="ml-2 h6">Reports</p>
-          </a>
+          <p class="h6">Activity Logs</p>
         </li>
         <li class="nav-item">
           <a href="../admin/history.php" class="nav-link">
@@ -190,7 +184,19 @@
             </a>
           </li>
           <li class="nav-item">
-            <a href="../components/core/admin/backup/backup.php" class="nav-link">
+            <a type="button" class="nav-link paymentInfoBtn">
+              <i class="nav-icon bi bi-credit-card-2-front-fill"></i>
+              <p class="ml-2 h6">Payment Info</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a type="button" class="nav-link officialsBtn">
+            <i class="nav-icon bi bi-person-bounding-box"></i>
+              <p class="ml-2 h6">Officials</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a type="button" class="nav-link backupBtn">
               <i class="nav-icon bi bi-arrow-repeat"></i>
               <p class="ml-2 h6">Backup</p>
             </a>

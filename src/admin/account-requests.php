@@ -22,6 +22,9 @@ require_once __DIR__ . "/../components/modals/department/department_register.php
 require_once __DIR__ . "/../components/modals/department/department_edit.php";
 require_once __DIR__ . "/../components/modals/department/department_delete.php";
 require_once __DIR__ . "/../components/modals/department/department_approval.php";
+require_once __DIR__ . "/../components/modals/payment_info/payment_info.php";
+require_once __DIR__ . "/../components/modals/officials/officials.php";
+require_once __DIR__ . "/../components/modals/backup/backup.php";
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/admin/wrapper_close.php";
