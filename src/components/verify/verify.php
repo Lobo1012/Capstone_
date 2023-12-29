@@ -3,7 +3,7 @@
     <div class="card shadow rounded-lg">
         <div class="card-body rounded-lg">
             <h3 class="text-gray-900 text-center mt-2">Verify Booking</h3>
-            <p class="small text-center text-danger"><strong>Check your reference no at the bottom of the printed contract!</strong></p>
+            <p class="small text-center text-danger"><strong>Check your reference number at the bottom of the Printed contract!</strong></p>
                 <form action="#" method="post" autocomplete="off">
                     <!-- Reference No input -->
                     <div class="mb-3">
