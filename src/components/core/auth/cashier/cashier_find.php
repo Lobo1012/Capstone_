@@ -17,6 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $cashier = getCashierByEmail($pdo, $email);
         $user = $cashier['first_name'] . ' ' . $cashier['last_name'];
+        date_default_timezone_set('Asia/Manila');
         $expFormat = mktime(date("H"), date("i"), date("s"), date("m")  , date("d")+1, date("Y"));
         $expDate = date("Y-m-d H:i:s",$expFormat);
         // Generate an OTP and send a password reset email

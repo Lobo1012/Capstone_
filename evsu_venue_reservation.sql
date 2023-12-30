@@ -67,6 +67,7 @@ CREATE TABLE admin_notifications (
 );
 
 CREATE TABLE IF NOT EXISTS `password_reset_temp` (
+  id INT AUTO_INCREMENT PRIMARY KEY,
   email varchar(250) NOT NULL,
   otp varchar(250) NOT NULL,
   expDate datetime NOT NULL

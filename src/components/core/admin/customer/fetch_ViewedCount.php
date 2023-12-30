@@ -8,6 +8,11 @@ function getIsViewedCount() {
     global $pdo;
     $customer_id = $_SESSION['customer_id'];
 
+    // Check for null customer ID and return 0 if necessary
+    if ($customer_id === null) {
+        return 0;
+    }
+
     $query = "SELECT COUNT(*) AS count FROM notifications WHERE is_viewed = 0 AND customer_id = :customer_id";
 
     try {
@@ -20,6 +25,7 @@ function getIsViewedCount() {
         return 0;
     }
 }
+
 
 // Handle the AJAX request
 if (isset($_GET['action']) && $_GET['action'] === 'getIsViewedCount') {

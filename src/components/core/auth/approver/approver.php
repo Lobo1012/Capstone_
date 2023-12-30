@@ -144,3 +144,26 @@ function insertAdminNotification($pdo, $notif_type, $notif_message) {
     $stmt->bindParam(':created_at', $created_at);
     $stmt->execute();
 }
+
+function deleteTempEmail($pdo, $email)
+{
+    try {
+        // Prepare the deletion query
+        $delete_query = "DELETE FROM password_reset_temp WHERE email = :email";
+        $stmt = $pdo->prepare($delete_query);
+
+        // Bind the email parameter
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+
+        // Execute the query
+        $stmt->execute();
+
+        // Return True on successful deletion
+        return true;
+
+    } catch (PDOException $e) {
+        // Handle database errors
+        error_log("Failed to delete temp email: " . $e->getMessage());
+        return false;
+    }
+}

@@ -8,6 +8,11 @@ function getIsViewedCount() {
     global $pdo;
     $department_id = $_SESSION['department_id'];
 
+    // Check for null department ID and return 0 if necessary
+    if ($department_id === null) {
+        return 0;
+    }
+
     $query = "SELECT COUNT(*) AS count FROM notifications WHERE is_viewed = 0 AND department_id = :department_id";
 
     try {

@@ -44,6 +44,8 @@ $bodyContent .= "Please click on the following link to reset your password:";
 $bodyContent .= "<p>-------------------------------------------------------------</p>";
 $bodyContent .= '<p><a href="https://evsuoc.org/reservation/src/components/core/auth/department/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset" target="_blank">https://evsuoc.org/reservation/src/components/core/auth/department/reset_link.php?otp='.$otp.'&email='.$email.'&action=reset</a></p>';
 $bodyContent.='<br>';
+$bodyContent.='<p><b>Note:</b>The link will be expired in 24 hours.</p>';
+$bodyContent.='<br>';
 $bodyContent.='<p>If you did not request to reset your password, please disregard this email.</p>';
 $bodyContent .='<p>Thanks,</p>';
 $bodyContent .='<p>EverdevTeam</p>';

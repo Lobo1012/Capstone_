@@ -233,3 +233,61 @@ function approverPasswordReset($pdo, $new_pass, $email): bool {
         throw new Exception('Reset approver password failed. Error: ' . $e->getMessage());
     }
 }
+
+// Update cashier password.
+function cashierPasswordUpdate($pdo, $new_pass, $id): bool {
+    try {
+        $update_query = <<<'SQL'
+            UPDATE cashiers
+            SET password = :password
+            WHERE cashier_id = :id;
+        SQL;
+        
+        $hash = password_hash($new_pass, PASSWORD_BCRYPT, ['cost' => 12]);
+
+        $stmt = $pdo->prepare($update_query);
+        $stmt->bindParam(':password', $hash, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Update cashier password failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Reset cashier password.
+function cashierPasswordReset($pdo, $new_pass, $email): bool {
+    try {
+        $update_query = <<<'SQL'
+            UPDATE cashiers
+            SET password = :password
+            WHERE email = :email;
+        SQL;
+        
+        $hash = password_hash($new_pass, PASSWORD_BCRYPT, ['cost' => 12]);
+
+        $stmt = $pdo->prepare($update_query);
+        $stmt->bindParam(':password', $hash, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->execute();
+
+        // Check if password update was successful
+        if ($stmt->rowCount() > 0) {
+            // Delete row from password_reset_temp table
+            $delete_query = "DELETE FROM password_reset_temp WHERE email = :email";
+            $stmt = $pdo->prepare($delete_query);
+            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->execute();
+
+            return true;
+        }
+
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Reset cashier password failed. Error: ' . $e->getMessage());
+    }
+}
