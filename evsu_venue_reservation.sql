@@ -262,6 +262,16 @@ CREATE TABLE history (
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE gcash (
+  gcash_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  gcash_number VARCHAR(30) UNIQUE NOT NULL,
+  gcash_qr VARCHAR(255) NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO `gcash` (gcash_id, gcash_number, gcash_qr)
+VALUES (1, '09619602740', '65901c053e86c.jpg');
+
 ALTER TABLE `customer_requests`
 ADD CONSTRAINT FK_CustomerRequests
 FOREIGN KEY (`customer_id`) REFERENCES `customers`(`customer_id`);

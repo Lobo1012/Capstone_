@@ -7,7 +7,7 @@
             </div>
 
             <div class="modal-body">
-            <form action="../components/core/admin/booking/customer/payment.php" class="form-horizontal" id="bookpayment" method="POST" autocomplete="on">
+                <form action="../components/core/admin/booking/customer/payment.php" class="form-horizontal" id="bookpayment" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="booking_id">
                     <input type="hidden" name="book_by"  value="<?=$_SESSION['customer_name']?>">
@@ -15,16 +15,33 @@
                     <input type="hidden" id="description" name="description">
 
                         <div class="row gutters">
+                            <!-- GCash records -->
                             <div class="col col-xl-3 col-lg-3 col-md-12 col-sm-12 col-12">
-                                <img src="../assets/image/gcashQR.jpg" class="img-fluid img-thumbnail rounded-sm mx-auto d-block" width="200px" height="200px" alt="GcashQR">
-                                <h6 class="text-center text-primary mt-2 mb-4"><i class="modal-icon bi bi-check-circle"></i> Gcash: 09619602740</h6>
+                                <?php
+                                    // Check if GCash data exists
+                                    if ($gcash) {
+                                        $gcash_id = $gcash['gcash_id'];
+                                        $gcash_number = $gcash['gcash_number'];
+                                        $gcash_qr = $gcash['gcash_qr'];
+                            
+                                        // Output HTML with GCash data
+                                        if ($gcash_qr) {
+                                            echo '<img src="../../src/uploads/gcash/' . htmlspecialchars(strval($gcash_id)) . '/' . htmlspecialchars($gcash_qr) . '" class="img-fluid img-thumbnail rounded-sm mx-auto d-block" width="200px" height="200px" alt="GCash QR">';
+                                            echo '<h6 class="text-center text-primary mt-2 mb-4"><i class="modal-icon bi bi-check-circle"></i> GCash:'. htmlspecialchars($gcash_number) .'</h6>';
+                                        } else {
+                                            echo '<img src="../assets/image/gcashQR.jpg" class="img-fluid img-thumbnail rounded-sm mx-auto d-block" width="200px" height="200px" alt="GCash QR">';
+                                            echo '<h6 class="text-center text-primary mt-2 mb-4"><i class="modal-icon bi bi-check-circle"></i> GCash: 09619602740</h6>';
+                                        }
+                                    } 
+                                ?>
                             </div>
+
                             <!-- Event Name input -->
                             <div class="col-xl-9">
                                 <div class="row">
                                     <div class="col">
                                         <div class="mb-2">
-                                            <label class="h6" >Event Name</label>
+                                            <label class="h6">Event Name</label>
                                             <input type="text" name="event_name" class="form-control" id="bookEventName" readonly>
                                         </div>
                                     </div>
@@ -59,7 +76,7 @@
                                     <!-- Event start datetime -->
                                     <div class="col">
                                         <div class="mb-2">
-                                            <label class="h6" >Event Started</label>
+                                            <label class="h6">Event Started</label>
                                             <input  name="event_start" id="bookEventStart" class="form-control" readonly>
                                         </div>
                                     </div>
@@ -67,7 +84,7 @@
                                     <!-- Event end datetime -->
                                     <div class="col">
                                         <div class="mb-2">
-                                            <label class="h6" >Event Ended</label>
+                                            <label class="h6">Event Ended</label>
                                             <input  name="event_end" id="bookEventEnd" class="form-control" readonly>
                                         </div>
                                     </div>
@@ -75,7 +92,7 @@
 
                                 <!-- Equipments input -->
                                 <div class="form-group">
-                                    <label class="h6" >Equipments</label>
+                                    <label class="h6">Equipments</label>
                                         <input  name="equipment" id="bookEquipments" class="form-control" readonly>
                                     </div>
 
@@ -91,7 +108,7 @@
 
                                 <!-- Equipments input -->
                                 <div class="form-group">
-                                    <label class="h6" >Reference No (For Gcash Payment)</label>
+                                    <label class="h6">Reference No (For Gcash Payment)</label>
                                         <input type="number" name="reference_number" id="referenceNo" class="form-control">
                                     </div>
                                 <div class="form-group">

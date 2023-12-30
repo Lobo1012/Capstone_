@@ -100,7 +100,7 @@
         <li class="nav-item">
           <a href="../admin/department_book.php" class="nav-link">
             <i class="nav-icon bi bi-person-fill"></i>
-            <p class="ml-2 h6">Department Head</p>
+            <p class="ml-2 h6">Department Heads</p>
           </a>
         </li>
         <li class="nav-item">
@@ -121,7 +121,7 @@
           </ul>
         </li>
         <li class="nav-header">
-          <p class="h6">Schedule</p>
+          <p class="h6">Schedules</p>
         </li>
         <li class="nav-item">
           <a href="../admin/calendar.php" class="nav-link">
@@ -155,7 +155,7 @@
             <li class="nav-item">
               <a href="../admin/manage_venue.php" class="nav-link">
                 <i class="nav-icon bi bi-map-fill"></i>
-                <p class="ml-2 h6">Manage Venue</p>
+                <p class="ml-2 h6">Manage Venues</p>
               </a>
             </li>
             <li class="nav-item">
@@ -191,13 +191,13 @@
           <li class="nav-item">
             <a type="button" class="nav-link paymentInfoBtn">
               <i class="nav-icon bi bi-credit-card-2-front-fill"></i>
-              <p class="ml-2 h6">Payment Info</p>
+              <p class="ml-2 h6">Update GCash</p>
             </a>
           </li>
           <li class="nav-item">
             <a type="button" class="nav-link officialsBtn">
             <i class="nav-icon bi bi-person-bounding-box"></i>
-              <p class="ml-2 h6">Officials</p>
+              <p class="ml-2 h6">Update Officials</p>
             </a>
           </li>
           <li class="nav-item">

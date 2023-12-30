@@ -9,6 +9,7 @@ require_once __DIR__ . "/../components/core/admin/page/page.php";
 require_once __DIR__ . "/../components/core/admin/page/page_fetch_data.php";
 require_once __DIR__ . "/../components/core/admin/profile/profile.php";
 require_once __DIR__ . "/../components/core/admin/profile/admin_fetch_data.php";
+require_once __DIR__ . "/../components/core/admin/payment_info/gcash_fetch.php";
 require_once __DIR__ . "/../components/core/admin/history/history.php";
 require_once __DIR__ . "/../components/admin/header.php";
 require_once __DIR__ . "/../components/admin/wrapper_open.php";
