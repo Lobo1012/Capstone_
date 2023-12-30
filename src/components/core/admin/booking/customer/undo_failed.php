@@ -24,10 +24,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // History
         $role = 'Cashier';
-        $message = 'Customer '. $user .'s booking payment has been marked as unverified by ' . $_SESSION['cashier_name'] .'.';
+        $message = 'Customer '. $user ."'s booking payment has been marked as unverified by " . $_SESSION['cashier_name'] .'.';
         insertHistory($pdo, $role, $message);
 
-        redirectWithMessage('data_success', 'Customer Booking Payment Status has been mark as unverify.', '../../../../../cashier/gcash.php');
+        redirectWithMessage('data_success', 'Customer Booking Payment Status has been mark as unverified.', '../../../../../cashier/gcash.php');
     } else {
         redirectWithMessage('data_error', 'Undo Customer Booking error.', '../../../../../cashier/gcash.php');
     }

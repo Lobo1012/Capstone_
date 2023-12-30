@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // History
             $role = 'Customer';
-            $message = 'Customer '. $user .' updated their GCash reference number.';
+            $message = 'Customer '. $user .' updated his/her GCash reference number.';
             insertHistory($pdo, $role, $message);
 
             redirectWithMessage('data_success', 'Your GCash Reference number has been updated successfully.', '../../../../../customer/transaction.php');

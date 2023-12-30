@@ -180,6 +180,7 @@ CREATE TABLE gcashPayment (
   payment_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   booking_id INT NOT NULL,
   customer_id INT NOT NULL,
+  screenshot VARCHAR(255) NOT NULL DEFAULT 'N/A',
   reference_number VARCHAR(255) NOT NULL UNIQUE,
   transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
 );

@@ -94,6 +94,13 @@
                                     <label class="h6" >Reference No (For Gcash Payment)</label>
                                         <input type="number" name="reference_number" id="referenceNo" class="form-control">
                                     </div>
+                                <div class="form-group">
+                                    <label class="h6" for="sshot">Payment Screenshot (For Gcash Payment)</label>
+                                        <div class="custom-file">
+                                            <input type="file" name="sshot" class="custom-file-input" id="sshot">
+                                                <label class="custom-file-label" for="sshot">Choose Photo</label>
+                                        </div>
+                                </div>
                                 <hr>
                                 <!-- Payment option select -->
                                 <div class="form-group">

@@ -593,6 +593,27 @@ function getVenuePriceByName(object $pdo, string $venue_name): string {
     return 0.0;
 }
 
+// Get admin full name.
+function getAdminUsername(object $pdo, int $admin_id): string {
+    try {
+        $get_query = 'SELECT username FROM admin WHERE admin_id = :admin_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':admin_id', $admin_id);
+
+        if ($stmt->execute()) {
+            $admin = $stmt->fetch(PDO::FETCH_ASSOC);
+            
+            if ($admin) {
+                return $admin['username'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get admin name failed. Error: ' . $e->getMessage());
+    }
+}
+
 function calculateVenueRentalDuration($eventStartedTime, $eventEndedTime) {
     // Calculate the duration in seconds
     $durationInSeconds = $eventEndedTime - $eventStartedTime;
@@ -701,6 +722,27 @@ function getCustomerName(object $pdo, int $customer_id): string {
         return '';
     } catch (Exception $e) {
         throw new Exception('Get customer name failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Get cashier full name.
+function getCashierName(object $pdo, int $cashier_id): string {
+    try {
+        $get_query = 'SELECT first_name, last_name FROM cashiers WHERE cashier_id = :cashier_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':cashier_id', $cashier_id);
+
+        if ($stmt->execute()) {
+            $cashier = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($cashier) {
+                return $cashier['first_name'] . ' ' . $cashier['last_name'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get cashier name failed. Error: ' . $e->getMessage());
     }
 }
 

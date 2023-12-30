@@ -20,12 +20,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         
         // Insert notification into the database
         $notification_type = "Your Booking has been scheduled!";
-        $notification_message = "Please download and print the Contract PDF in 'My Bookings' page.";
+        $notification_message = "Your GCash payment is confirmed. Please download and print the Contract PDF in 'My Bookings' page.";
         insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
         // History
         $role = 'Cashier';
-        $message = 'Customer booking ID '. $paid_id .' has been paid via GCash by ' . $_SESSION['cashier_name'] .'.';
+        $message = 'Customer booking ID '. $paid_id .' GCash payment has been confirmed by' . $_SESSION['cashier_name'] .'.';
         insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Customer Booking Payment Status has been mark as paid.', '../../../../../cashier/gcash.php');

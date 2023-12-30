@@ -10,8 +10,10 @@ require_once __DIR__ . '/booking.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $failed_id = (int)$_POST['failed_id'];
     $customer_id = (int)$_POST['customer_id'];
+    $cashier_id = (int)$_SESSION['cashier_id'];
     $email = getCustomerEmail($pdo, $customer_id);
     $user = getCustomerName($pdo, $customer_id);
+    $cashier = getCashierName($pdo, $cashier_id);
     $reason = $_POST['reason2']; // Access the selected radio button value
     $message = ""; // Initialize the message variable
 
@@ -40,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // History
         $role = 'Cashier';
-        $message = 'Customer '. $user .'s GCash payment has failed.';
+        $message = 'Customer '. $user ."'s GCash payment status has been mark as failed by". ' ' . $cashier . '.' ;
         insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Customer Booking Payment Status has been mark as Unverified.', '../../../../../cashier/gcash.php');

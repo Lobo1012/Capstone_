@@ -25,10 +25,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // History
         $role = 'Cashier';
-        $message = 'Customer booking ID '. $paid_id .' has been paid via walk-in and scheduled by ' . $_SESSION['cashier_name'] .'.';
+        $message = 'Customer booking ID '. $paid_id .' Walk-in payment has been mark as paid and scheduled by ' . $_SESSION['cashier_name'] .'.';
         insertHistory($pdo, $role, $message);
 
-        redirectWithMessage('data_success', 'Customer Booking Payment Status has been mark as paid.', '../../../../../cashier/walk-in.php');
+        redirectWithMessage('data_success', 'Customer Booking Payment Status has been mark as paid and scheduled.', '../../../../../cashier/walk-in.php');
     } else {
         redirectWithMessage('data_error', 'Paid Customer Booking error.', '../../../../../cashier/walk-in.php');
     }

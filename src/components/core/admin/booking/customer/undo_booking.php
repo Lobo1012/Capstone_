@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // History
         $role = 'Cashier';
-        $message = 'Customer '. $user .'s booking payment marked as processing by ' . $_SESSION['cashier_name'] .'.';
+        $message = 'Customer '. $user ."'s booking payment marked as processing by " . $_SESSION['cashier_name'] .'.';
         insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Customer Booking Payment Status has been mark as processing.', '../../../../../cashier/gcash.php');

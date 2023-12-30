@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // History
         $role = 'Cashier';
-        $message = 'Customer '. $user .'s GGcash payment is marked unverified due to an invalid reference number. Marked by ' . $_SESSION['cashier_name'] .'.';
+        $message = 'Customer '. $user ."'s GGcash payment is marked unverified due to an invalid reference number. Marked by " . $_SESSION['cashier_name'] .'.';
         insertHistory($pdo, $role, $message);
 
         redirectWithMessage('data_success', 'Customer Booking Payment Status has been mark as Unverified.', '../../../../../cashier/gcash.php');
