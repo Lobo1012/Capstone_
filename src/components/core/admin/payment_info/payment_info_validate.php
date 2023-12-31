@@ -52,7 +52,7 @@ function validateNoChanges(object $pdo, string $gcash_number, array $gcash_qr_co
         $gcash_ = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($gcash_['gcash_number'] === $gcash_number && empty($gcash_qr_code['name'])) {
-            return 'No changes made to GCash';
+            return 'No changes made to GCash Info';
         }
         return '';
     } catch (Exception $e) {
