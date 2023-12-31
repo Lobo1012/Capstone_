@@ -9,6 +9,8 @@
             <!-- Details -->
             <div class="modal-body">
                 <dl class="row h6">
+                    <dt class="col-sm-3">Event Name: </dt>
+                    <dd id="display_eventname" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Organization: </dt>
                     <dd id="display_organization" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue: </dt>

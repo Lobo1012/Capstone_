@@ -30,8 +30,8 @@
                     <dd id="display_status" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Payment Type: </dt>
                     <dd id="display_Type" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Reference Number </dt>
-                    <dd id="displayRefNumber" class="col-sm-9 font-weight-normal"></dd>
+                    <!-- <dt class="col-sm-3">Reference Number </dt>
+                    <dd id="displayRefNumber" class="col-sm-9 font-weight-normal"></dd> -->
                     <dt class="col-sm-3">Total Amount: </dt>
                     <dd id="display_totalAmount" class="col-sm-9 font-weight-normal"></dd>
                 </dl>

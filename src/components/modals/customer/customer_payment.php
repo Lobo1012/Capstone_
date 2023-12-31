@@ -155,6 +155,7 @@
                     id="delete-booking-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="delete_id" class="id" >
+                    <input type="hidden" name="req_id" class="request_id" >
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 

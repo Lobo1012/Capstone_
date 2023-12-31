@@ -6,12 +6,11 @@ require_once __DIR__ . '/../../functions/admin_session.php';
 // Function to get the count of is_viewed notifications
 function getIsViewedCount() {
     global $pdo;
-    $department_id = $_SESSION['department_id'];
 
-    // Check for null department ID and return 0 if necessary
-    if ($department_id === null) {
-        return 0;
-    }
+    // Get department_id from session, or use 0 if not set
+    $department_id = isset($_SESSION['department_id']) ? $_SESSION['department_id'] : 0;
+
+    // No need to explicitly check for null, as 0 will handle both cases
 
     $query = "SELECT COUNT(*) AS count FROM notifications WHERE is_viewed = 0 AND department_id = :department_id";
 
@@ -25,6 +24,7 @@ function getIsViewedCount() {
         return 0;
     }
 }
+
 
 // Handle the AJAX request
 if (isset($_GET['action']) && $_GET['action'] === 'getIsViewedCount') {
