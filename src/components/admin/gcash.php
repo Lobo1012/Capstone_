@@ -23,7 +23,7 @@
             <div class="col-12">
                 <div class="card card-outline card-dark shadow">
                     <div class="card-header">
-                        <a href="../components/core/admin/excel_reports/gcash_payments.php" title="GCash Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
+                        <a href="../components/core/admin/excel_reports/gcash_payments.php" title="GCash Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export</a>
                     </div>
                     <div class="card-body">
                     <table id="example" class="table">
