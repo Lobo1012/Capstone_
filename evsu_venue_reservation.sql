@@ -269,8 +269,13 @@ CREATE TABLE gcash (
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
-INSERT INTO `gcash` (gcash_id, gcash_number, gcash_qr)
-VALUES (1, '09619602740', '65901c053e86c.jpg');
+CREATE TABLE officials (
+  official_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  igp VARCHAR(100) NOT NULL,
+  campus_director VARCHAR(100) NOT NULL,
+  recommending_approval VARCHAR(100) NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
 
 ALTER TABLE `customer_requests`
 ADD CONSTRAINT FK_CustomerRequests
@@ -297,6 +302,12 @@ VALUES (1, 'admin', 'evsueventvenuereservation@gmail.com', '09596959669', '$2y$1
 
 INSERT INTO `page` (`page_id`, `brand`, `title`, `hero`, `about`, `brand_photo`, `about_photo_a`, `about_photo_b`, `updated_at`)
 VALUES (1, 'EVRS', 'Book a Venue and Schedule efficiently', 'We are making landing page to make user friendly with good UX, This is test landing page only.', 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reiciendis ex doloribus placeat libero excepturi ad quas delectus suscipit iure quasi.', 'N/A', 'N/A', 'N/A', '2023-09-28 12:22:51');
+
+INSERT INTO `gcash` (gcash_id, gcash_number, gcash_qr)
+VALUES (1, '09619602740', '65901c053e86c.jpg');
+
+INSERT INTO `officials` (official_id, igp, campus_director, recommending_approval)
+VALUES (1, 'Engr. JUDE ALEXES M. RAMAS, Ph.D.', 'DR. JEFFREY V. OCAY', 'DR. RUSTICO B. BADILLA, MAEd');
 
 SET GLOBAL event_scheduler="ON";
 
