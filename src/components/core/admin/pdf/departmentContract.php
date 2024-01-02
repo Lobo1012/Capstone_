@@ -11,10 +11,12 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     $department_id = $_GET['department_id'];
     $request_id = $_GET['request_id'];
 
-    $sql = "SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.email, department_users.phone, department_users.department_name, department_users.role, department_requests.*
+    $sql = "SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.email, 
+            department_users.phone, department_users.department_name, department_users.role, department_requests.*, officials.*
             FROM bookings
             INNER JOIN department_users ON bookings.department_id = department_users.department_id
             INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id
+            INNER JOIN officials ON bookings.official_id = officials.official_id 
             WHERE bookings.booking_id = :booking_id and bookings.department_id = :department_id and bookings.deptRequest_id= :request_id";
 
     $stmt = $pdo->prepare($sql);
@@ -96,6 +98,9 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
     // Format event start and event end values
     $firstname = strtoupper($row['first_name']);
     $lastname = strtoupper($row['last_name']);
+    $igp = strtoupper($row['igp']);
+    $campus_director = strtoupper($row['campus_director']);
+    $recommending_approval = strtoupper($row['recommending_approval']);
     $role = strtoupper($row['role']);
 
     $eventStart = date("F j, g:i A", strtotime($row['event_started']));
@@ -155,8 +160,6 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
         the said scheduled date and subject to CHANGE/CANCELLATION in case there will be an urgent activity of the university. 
         The requesting personnel/officials are hereby responsible for the cleanliness and orderliness after the conduct of the said activity.
     </div>
-    
-    <br>
 
     <p style=\"line-height: 1;\">Requested by:</p>
     <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 70px;\"><strong>$firstname $lastname</strong></p>
@@ -165,15 +168,15 @@ if (isset($_GET["booking_id"]) && isset($_GET["department_id"]) && isset($_GET["
 
     
     <p style=\"line-height: 1; text-indent: 350px;\">Booked by:</p>
-    <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 350px;\"><strong>Engr. JUDE ALEXES M. RAMAS, Ph.D.</strong></p>
+    <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 350px;\"><strong>$igp</strong></p>
     <p style=\"line-height: 0.5; text-indent: 370px;\">Head, Income Generating Project</p>
 
     <p style=\"line-height: 1;\">Recommending Approval:</p>
-    <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 70px;\"><strong>DR. RUSTICO B. BADILLA, MAEd</strong></p>
+    <p style=\"line-height: 0.5; text-decoration: underline; text-indent: 70px;\"><strong>$recommending_approval</strong></p>
     <p style=\"line-height: 0.5;\">Head, Administrative and Finance Services Department</p>
     <br>
     <p style=\"line-height: 1;\">Approved:</p>
-    <p style=\"line-height: 0.5; text-decoration: underline;  text-indent: 70px;\"><strong>DR. JEFFREY V. OCAY</strong></p>
+    <p style=\"line-height: 0.5; text-decoration: underline;  text-indent: 70px;\"><strong>$campus_director</strong></p>
     <p style=\"line-height: 0.5; text-indent: 75px;\">Director, EVSU-Ormoc</p>
     
     <p style=\"line-height: 0.5; text-indent: 420px;\">Reference Number: <b>{$row['book_ref_number']}</b></p>

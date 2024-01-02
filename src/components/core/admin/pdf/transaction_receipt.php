@@ -159,6 +159,16 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     $pdf->Cell(50, 10, 'Total Payment:', 0, 0);
     $pdf->Cell(50, 10, 'PHP' . ' ' .  number_format($row['totalPaymentFee'], 2), 1, 0);
 
+    $pdf->Cell(35, 10, '', 0, 0);
+    $pdf->Cell(155, 10, '', 0, 1);
+
+    
+    $pdf->Cell(50, 10, '', 0, 0);
+    $pdf->Cell(50, 50, '', 0, 1);
+
+    $pdf->Cell(40, 10, 'Reference Number:', 0, 0);
+    $pdf->Cell(50, 10, $row['book_ref_number'], 0, 1);
+
     $pdf->Output('transaction-Report' . $row['booking_id'] . '.pdf', 'D');
     exit;  // Ensure no further output after download
 }

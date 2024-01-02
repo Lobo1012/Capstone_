@@ -174,6 +174,7 @@ CREATE TABLE bookings (
   payment_date TIMESTAMP NULL,
   role ENUM('department-head', 'outsider-renter') NOT NULL,
   book_ref_number VARCHAR(10) NOT NULL UNIQUE,
+  official_id INT NOT NULL DEFAULT 1,
   transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
 );
 
