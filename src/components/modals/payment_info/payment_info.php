@@ -1,9 +1,9 @@
 <!-- Payment Info -->
-<div class="modal fade" id="paymentInfomodal" tabindex="-1" role="dialog" aria-labelledby="AddVenue" aria-hidden="true">
+<div class="modal fade" id="paymentInfomodal" tabindex="-1" role="dialog" aria-labelledby="gcash" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="AddVenue"><b>Update GCash</b></h4>
+                <h4 class="modal-title" id="gcash"><b>Update GCash</b></h4>
             </div>
 
             <?php
@@ -25,7 +25,7 @@
                     <div class="mb-2">
                         <label class="h6" for="qr_code">GCash QR Code</label>
                             <div class="custom-file">
-                                <input type="file" name="gcash_qr_code" class="custom-file-input" id="qr_code">
+                                <input type="file" name="gcash_qr_code" class="custom-file-input" id="qr_code" required>
                                 <label class="custom-file-label" for="qr_code">Choose QR Code</label>
                             </div>
                         <div id="preview-qr" class="preview-container"></div>

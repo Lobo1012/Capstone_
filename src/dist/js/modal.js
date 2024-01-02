@@ -1029,6 +1029,13 @@ $(function () {
     });
 });
 
+// Modal Payment Info for Cashier //
+$(function () {
+    $(document).on("click", ".paymentInfoCashierBtn", function () {
+        $("#paymentInfoCashiermodal").modal("show");
+    });
+});
+
 // Modal Officials //
 $(function () {
     $(document).on("click", ".officialsBtn", function () {
