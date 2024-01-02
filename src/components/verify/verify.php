@@ -11,6 +11,7 @@
                         <input type="text" class="form-control" name="verify_bookings" id="verify_bookings" placeholder="Enter Booking Reference No.">
                     </div>
                     
+                    <!-- if the reference no is unknown or not verified in the database it shows alert modal message, "Booking not Found or Booking not verified" -->
                     <!-- Verify button -->
                     <div class="text-center mt-2 mb-3 h6">
                         <button class="btn btn-block btn-primary">Verify</button>

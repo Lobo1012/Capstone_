@@ -1,5 +1,6 @@
 <!-- Booking Details -->
-<div class="details">
+<!-- Status will be verified if paid in online, unverified if unpaid online or the payment is walk in, verified or unverified / paid or unpaid you can chose the 2 status message -->
+<div class="register-box w-50">
     <div class="card shadow rounded-lg">
         <div class="card-body rounded-lg">
             <h3 class="text-gray-900 text-center mt-2 mb-4">Booking Details</h3>
@@ -19,7 +20,7 @@
             </dl>
             <!-- Link to homepage -->
             <h6 class="text-center small mt-4">
-                <a href="index.php"><i class="bi bi-arrow-left"></i> Back to Homepage</a>
+                <a href="index.php"><i class="bi bi-arrow-left"></i> Back to Verification Page</a>
             </h6>
         </div>
     </div>
