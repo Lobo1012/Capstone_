@@ -7,7 +7,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/booking/customer/payment.php" class="form-horizontal" id="bookpayment" method="POST" autocomplete="on">
+                <form action="../components/core/admin/booking/customer/payment.php" class="form-horizontal" id="bookpayment" method="POST" autocomplete="on" enctype="multipart/form-data">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="booking_id">
                     <input type="hidden" name="book_by"  value="<?=$_SESSION['customer_name']?>">
@@ -112,10 +112,10 @@
                                         <input type="number" name="reference_number" id="referenceNo" class="form-control">
                                     </div>
                                 <div class="form-group">
-                                    <label class="h6" for="sshot">Payment Screenshot (For Gcash Payment)</label>
+                                    <label class="h6" for="screenshot">Payment Screenshot (For Gcash Payment)</label>
                                         <div class="custom-file">
-                                            <input type="file" name="sshot" class="custom-file-input" id="sshot">
-                                                <label class="custom-file-label" for="sshot">Choose Photo</label>
+                                            <input type="file" name="screenshot" class="custom-file-input" id="screenshot">
+                                                <label class="custom-file-label" for="screenshot">Choose Photo</label>
                                         </div>
                                 </div>
                                 <hr>

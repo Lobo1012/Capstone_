@@ -32,6 +32,7 @@
                                     <th><h6>ID</h6></th>
                                     <th><h6>Event Name</h6></th>
                                     <th><h6>Reference No.</h6></th>
+                                    <!-- <th><h6>Screenshot</h6></th> -->
                                     <th><h6>Total Amount</h6></th>
                                     <th><h6>Booked By</h6></th>
                                     <th><h6>Status</h6></th>
@@ -49,6 +50,15 @@
                                             <?php $paymentStatus = $booking['paymentStatus'];?>
                                             <td><p class="small"><?=$booking['event_name']?></td>
                                             <td><p class="small"><?=getReferenceNumber($pdo, $booking_id );?></td>
+
+                                            <!-- <td>
+                                            <?php// $screenshotData = getGPaymentScreenshot($pdo, $booking_id); ?>
+                                            <?php// if ($screenshotData): ?>
+                                                <img src="../../src/uploads/g-screenshot/<?//= $screenshotData ?>" alt="Payment Screenshot" width="25" height="25">
+                                            <?php// else: ?>
+                                                <p class="text-muted">No screenshot available</p>
+                                            <?php// endif; ?>
+                                            </td> -->
 
                                             <td><p class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></p></td>
                                             <td><p class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></p></td>

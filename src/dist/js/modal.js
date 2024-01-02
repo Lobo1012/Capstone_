@@ -835,7 +835,8 @@ $(function () {
                 data: { id: e },
                 dataType: "json",
                 success: function (e) {
-                    $(".id").val(e.booking_id), $("#reference_number").text(e.reference_number), $("#refNumInput").val(e.reference_number);
+                    $(".id").val(e.booking_id), $("#reference_number").text(e.reference_number), $("#refNumInput").val(e.reference_number),
+                    $(".screenshot").html('<img src="../../src/uploads/g-screenshot/' + e.screenshot + '" alt="GCash Payment Screenshot" class="img-fluid">');
                 },
             });
         }

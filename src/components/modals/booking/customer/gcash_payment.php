@@ -69,6 +69,9 @@
             <h6 class="bold description mt-4">Please double-check the reference number below.</h6>
             <h6>Reference number: <span id="reference_number" class="font-weight-bold text-primary"></span></h6>
             <h6>Sender: <span id="sender" class="font-weight-bold text-default"></span></h6>
+            <div class="screenshot text-center"></div>
+            <h6 class="font-weight-bold text-center text-muted">GCash Payment Screenshot</h6>
+
         </div>
             <div class="modal-footer">
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>

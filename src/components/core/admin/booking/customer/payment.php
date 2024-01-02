@@ -22,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $role = $_POST['role'];
     $payment_option = $_POST['payment_option'];
     $reference_number = $_POST['reference_number'];
+    $screenshot = $_FILES['screenshot'];
     
     if ($payment_option === 'GCash') {
         $error = bookingOnlineValidate($pdo, $event_name, $organization, $description, $venue_name, $event_started, $event_ended, $reference_number);
@@ -29,33 +30,74 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($error > 0) {
             redirectWithMessage('data_error', strval($error), '../../../../../customer/booking.php');
         } else {
-            $success = createBookingOnline($pdo, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $booked_by, $role, $payment_option);
-            $paymentGCash = insertGCashPayment($pdo, $customer_id, $booking_id, $reference_number);
-            
-            if (($success === true) && ($paymentGCash === true)) {
 
-                $notification_type = "You've selected GCash payment.";
-                $notification_message = "Your GCash payment is now proccessing. Please wait for confirmation.";
-                insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+            $upload_folder = '../../../../../uploads/g-screenshot';
+            // Check for upload errors:
+            if ($screenshot['error'] !== UPLOAD_ERR_OK) {
+                switch ($screenshot['error']) {
+                    case UPLOAD_ERR_INI_SIZE:
+                        $error_message = 'File size exceeds the maximum allowed size.';
+                        break;
+                    case UPLOAD_ERR_FORM_SIZE:
+                        $error_message = 'File size exceeds the maximum allowed size for the form.';
+                        break;
+                    case UPLOAD_ERR_PARTIAL:
+                        $error_message = 'The file was only partially uploaded.';
+                        break;
+                    case UPLOAD_ERR_NO_FILE:
+                        $error_message = 'No file was uploaded.';
+                        break;
+                    case UPLOAD_ERR_NO_TMP_DIR:
+                        $error_message = 'Missing temporary folder.';
+                        break;
+                    case UPLOAD_ERR_CANT_WRITE:
+                        $error_message = 'Failed to write file to disk.';
+                        break;
+                    case UPLOAD_ERR_EXTENSION:
+                        $error_message = 'File upload stopped by extension.';
+                        break;
+                    default:
+                        $error_message = 'Unknown upload error.';
+                }
+                redirectWithMessage('data_error', $error_message, '../../../../../customer/booking.php');
+            }
+            $uploaded_file = $screenshot['tmp_name']; // Assuming the screenshot is uploaded via a form
+            $screenshot_filename = $screenshot['name'];
+            $screenshot_destination = $upload_folder . '/' . $screenshot_filename;
 
-                $user = getCustomerName($pdo, $customer_id);
-                // Insert admin notification into the database
-                $notif_type = "customer booking";
-                $notif_message = $user. ' ' . "Selected GCash payment for his/her booking.";
-                insertAdminNotification($pdo, $notif_type, $notif_message);
+            if (move_uploaded_file($uploaded_file, $screenshot_destination)) {
+                $success = createBookingOnline($pdo, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $booked_by, $role, $payment_option);
+                $paymentGCash = insertGCashPayment($pdo, $customer_id, $booking_id, $reference_number, $screenshot_filename);
                 
-                $notification_type = "customer payment";
-                $notification_message = $user. ' ' . "Selected GCash payment for his/her booking.";
-                insertCashierNotification($pdo, $notification_type, $notification_message);
+                if (($success === true) && ($paymentGCash === true)) {
 
-                // History
-                $role = 'Customer';
-                $message = 'Customer '. $user .' selected GCash payment for their booking.';
-                insertHistory($pdo, $role, $message);
+                    $notification_type = "You've selected GCash payment.";
+                    $notification_message = "Your GCash payment is now proccessing. Please wait for confirmation.";
+                    insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
-                redirectWithMessage('data_success', 'Your GCash payment is now proccessing. Please wait for confirmation.', '../../../../../customer/booking.php');
+                    $user = getCustomerName($pdo, $customer_id);
+                    // Insert admin notification into the database
+                    $notif_type = "customer booking";
+                    $notif_message = $user. ' ' . "Selected GCash payment for his/her booking.";
+                    insertAdminNotification($pdo, $notif_type, $notif_message);
+                    
+                    $notification_type = "customer payment";
+                    $notification_message = $user. ' ' . "Selected GCash payment for his/her booking.";
+                    insertCashierNotification($pdo, $notification_type, $notification_message);
+
+                    // History
+                    $role = 'Customer';
+                    $message = 'Customer '. $user .' selected GCash payment for their booking.';
+                    insertHistory($pdo, $role, $message);
+
+                    redirectWithMessage('data_success', 'Your GCash payment is now proccessing. Please wait for confirmation.', '../../../../../customer/booking.php');
+                } else {
+                    redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../customer/booking.php');
+                }
             } else {
-                redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../customer/booking.php');
+                // Logging for debugging:
+                error_log("File upload failed: " . $_FILES['screenshot']['error']);
+                redirectWithMessage('data_error', 'Upload invalid. Please try again later or contact us for assistance.', '../../../../../customer/booking.php');
             }
         }
     } else {

@@ -448,19 +448,22 @@ function createBookingOnline(
     }
 }
 
-function insertGCashPayment(PDO $pdo, int $customer_id, int $booking_id, string $reference_number): bool
+function insertGCashPayment(PDO $pdo, int $customer_id, int $booking_id, string $reference_number, string $screenshot_filename): bool
 {
     try {
         $gcash_query = <<<'SQL'
             INSERT INTO gcashPayment (
                 booking_id,
                 customer_id,
-                reference_number
+                reference_number,
+                screenshot
             )
             VALUES (
                 :book_id,
                 :customer_id,
-                :reference_number
+                :reference_number,
+                :screenshot
+
             );
         SQL;
 
@@ -468,6 +471,7 @@ function insertGCashPayment(PDO $pdo, int $customer_id, int $booking_id, string 
         $gcash_stmt->bindParam(':book_id', $booking_id, PDO::PARAM_INT);
         $gcash_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
         $gcash_stmt->bindParam(':reference_number', $reference_number, PDO::PARAM_STR);
+        $gcash_stmt->bindParam(':screenshot', $screenshot_filename, PDO::PARAM_STR);
         $gcash_stmt->execute();
 
         return true; // Return true on successful insertion
@@ -578,6 +582,23 @@ function getReferenceNumber(object $pdo, string $booking_id): string|null {
     }
 }
 
+function getGPaymentScreenshot(object $pdo, string $booking_id): string|null {
+    $get_query = 'SELECT screenshot FROM gcashpayment WHERE booking_id = :booking_id;';
+
+    $stmt = $pdo->prepare($get_query);
+    $stmt->bindParam(':booking_id', $booking_id);
+    $stmt->execute();
+
+    // Check if a row was found
+    if ($stmt->rowCount() > 0) {
+        $reference = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $reference['screenshot'];
+    } else {
+        // Return null if no booking found
+        return null;
+    }
+}
+
 
 function getVenuePriceByName(object $pdo, string $venue_name): string {
     $get_query = 'SELECT price FROM venues WHERE venue_name = :venue_name;';
@@ -682,9 +703,8 @@ function getCustomerTransactionRow(object $pdo, int $id): string {
 function getReference(object $pdo, int $id): string {
     try {
         $get_query = <<<'SQL'
-            SELECT bookings.*, gcashpayment.reference_number   
+            SELECT bookings.*, gcashpayment.reference_number, gcashpayment.screenshot     
             FROM bookings
-            
             INNER JOIN gcashpayment ON bookings.booking_id = gcashpayment.booking_id  
             WHERE customerRequest_id = :id;
         SQL;
