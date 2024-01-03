@@ -332,3 +332,128 @@ function insertCashierNotification($pdo, $notification_type, $notification_messa
     $stmt->bindParam(':created_at', $created_at);
     $stmt->execute();
 };
+
+// Fetch customer request venue name.
+function getCustomerVenueName(object $pdo, int $approve_id): string {
+    try {
+        $get_query = <<<'SQL'
+            SELECT venue_name
+            FROM customer_requests
+            WHERE request_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $approve_id);
+
+        if ($stmt->execute()) {
+            $customer = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($customer) {
+                return $customer['venue_name'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get customer venue name failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Fetch customer request event started.
+function getCustomerEventStarted(object $pdo, int $approve_id): string {
+    try {
+        $get_query = <<<'SQL'
+            SELECT event_started
+            FROM customer_requests
+            WHERE request_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $approve_id);
+
+        if ($stmt->execute()) {
+            $customer = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($customer) {
+                return $customer['event_started'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get customer event started failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Function to reject conflicting department and customer requests based on the first-come, first-served principle.
+function rejectConflictingRequests(object $pdo, string $venue_name, string $event_started, int $approve_id): bool {
+    try {
+        // Get the starting datetime and venue of the approved request for department
+        $department_query = <<<'SQL'
+            SELECT event_started, venue_name
+            FROM department_requests
+            WHERE request_id = :request_id
+            AND status = 'approved';
+        SQL;
+
+        $department_stmt = $pdo->prepare($department_query);
+        $department_stmt->bindParam(':request_id', $approve_id, PDO::PARAM_INT);
+        $department_stmt->execute();
+        $department_result = $department_stmt->fetch(PDO::FETCH_ASSOC);
+        $department_stmt->closeCursor();
+
+        // Get the starting datetime and venue of the approved request for customer
+        $customer_query = <<<'SQL'
+            SELECT event_started, venue_name
+            FROM customer_requests
+            WHERE request_id = :request_id
+            AND status = 'approved';
+        SQL;
+
+        $customer_stmt = $pdo->prepare($customer_query);
+        $customer_stmt->bindParam(':request_id', $approve_id, PDO::PARAM_INT);
+        $customer_stmt->execute();
+        $customer_result = $customer_stmt->fetch(PDO::FETCH_ASSOC);
+        $customer_stmt->closeCursor();
+
+        if ($department_result || $customer_result) {
+            // Reject requests with the same venue and equal or below starting datetime for department
+            $department_update_query = <<<'SQL'
+                UPDATE department_requests
+                SET status = 'rejected', time_rejected = CURRENT_TIMESTAMP
+                WHERE status = 'pending'
+                AND venue_name = :venue_name
+                AND event_started <= :event_started
+                AND request_id != :request_id;
+            SQL;
+
+            $department_update_stmt = $pdo->prepare($department_update_query);
+            $department_update_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+            $department_update_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+            $department_update_stmt->bindParam(':request_id', $approve_id, PDO::PARAM_INT);
+            $department_update_stmt->execute();
+            $department_update_stmt->closeCursor();
+
+            // Reject requests with the same venue and equal or below starting datetime for customer
+            $customer_update_query = <<<'SQL'
+                UPDATE customer_requests
+                SET status = 'rejected', time_rejected = CURRENT_TIMESTAMP
+                WHERE status = 'pending'
+                AND venue_name = :venue_name
+                AND event_started <= :event_started
+                AND request_id != :request_id;
+            SQL;
+
+            $customer_update_stmt = $pdo->prepare($customer_update_query);
+            $customer_update_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+            $customer_update_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+            $customer_update_stmt->bindParam(':request_id', $approve_id, PDO::PARAM_INT);
+            $customer_update_stmt->execute();
+            $customer_update_stmt->closeCursor();
+
+            return true;
+        }
+        
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Update status to reject failed. Error: ' . $e->getMessage());
+    }
+}
