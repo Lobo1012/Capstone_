@@ -185,7 +185,7 @@
           <li class="nav-item">
             <a href="../admin/pages.php" class="nav-link">
               <i class="nav-icon bi bi-stack"></i>
-              <p class="ml-2 h6">Customize Pages</p>
+              <p class="ml-2 h6">Customize Page</p>
             </a>
           </li>
           <li class="nav-item">

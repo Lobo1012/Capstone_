@@ -5,7 +5,7 @@
             <div class="col-lg-9">
                 <div class="card shadow">
                     <div class="card-body">
-                        <h1>Event Calendar</h1>
+                        <h2 class="text-gray-900 text-bold text-center mt-2 mb-4">Event Calendar</h2>
                         <div id="calendar"></div>
                         <!-- Link to homepage -->
                         <h6 class="text-center mt-4 small">
