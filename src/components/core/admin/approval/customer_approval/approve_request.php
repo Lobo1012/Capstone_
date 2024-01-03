@@ -16,13 +16,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = getCustomerName($pdo, $customer_id);
     $venue_name = getCustomerVenueName($pdo, $approve_id);
     $event_sarted = getCustomerEventStarted($pdo, $approve_id);
+    $event_ended = getCustomerEventEnded($pdo, $approve_id);
     $approver = getApproverName($pdo,$approver_id);
 
     $success = approveCustomerRequest($pdo, $approve_id, $approver, $approval_token);
 
     if ($success === true) {
         // Create the function here to reject all equal and below datetime of the starting datetime of the approved request, with the same venue.
-        rejectConflictingRequests($pdo, $venue_name, $event_sarted, $approve_id);
+        rejectConflictingRequests($pdo, $venue_name, $event_sarted, $event_ended, $approve_id);
         
         include '../../../mail/send_approve-token.php';
 

@@ -454,12 +454,37 @@ function getDepartmentEventStarted(object $pdo, int $approve_id): string {
     }
 }
 
-// Function to reject conflicting department and customer requests based on the first-come, first-served principle.
-function rejectConflictingRequests(object $pdo, string $venue_name, string $event_started, int $approve_id): bool {
+// Fetch department request event ended.
+function getDepartmentEventEnded(object $pdo, int $approve_id): string {
+    try {
+        $get_query = <<<'SQL'
+            SELECT event_ended
+            FROM department_requests
+            WHERE request_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $approve_id);
+
+        if ($stmt->execute()) {
+            $department = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($department) {
+                return $department['event_ended'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get department event ended failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Function to reject conflicting department and customer request.
+function rejectConflictingRequests(object $pdo, string $venue_name, string $event_started, string $event_ended, int $approve_id): bool {
     try {
         // Get the starting datetime and venue of the approved request for department
         $department_query = <<<'SQL'
-            SELECT event_started, venue_name
+            SELECT event_started, event_ended, venue_name
             FROM department_requests
             WHERE request_id = :request_id
             AND status = 'approved';
@@ -473,7 +498,7 @@ function rejectConflictingRequests(object $pdo, string $venue_name, string $even
 
         // Get the starting datetime and venue of the approved request for customer
         $customer_query = <<<'SQL'
-            SELECT event_started, venue_name
+            SELECT event_started, event_ended, venue_name
             FROM customer_requests
             WHERE request_id = :request_id
             AND status = 'approved';
@@ -486,43 +511,47 @@ function rejectConflictingRequests(object $pdo, string $venue_name, string $even
         $customer_stmt->closeCursor();
 
         if ($department_result || $customer_result) {
-            // Reject requests with the same venue and equal or below starting datetime for department
+            // Reject requests with the same venue and datetime conflict for department
             $department_update_query = <<<'SQL'
                 UPDATE department_requests
                 SET status = 'rejected', time_rejected = CURRENT_TIMESTAMP
                 WHERE status = 'pending'
                 AND venue_name = :venue_name
-                AND event_started <= :event_started
+                AND event_started <= :event_ended
+                AND event_ended >= :event_started
                 AND request_id != :request_id;
             SQL;
 
             $department_update_stmt = $pdo->prepare($department_update_query);
             $department_update_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
             $department_update_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+            $department_update_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
             $department_update_stmt->bindParam(':request_id', $approve_id, PDO::PARAM_INT);
             $department_update_stmt->execute();
             $department_update_stmt->closeCursor();
 
-            // Reject requests with the same venue and equal or below starting datetime for customer
+            // Reject requests with the same venue and datetime conflict for customer
             $customer_update_query = <<<'SQL'
                 UPDATE customer_requests
                 SET status = 'rejected', time_rejected = CURRENT_TIMESTAMP
                 WHERE status = 'pending'
                 AND venue_name = :venue_name
-                AND event_started <= :event_started
+                AND event_started <= :event_ended
+                AND event_ended >= :event_started
                 AND request_id != :request_id;
             SQL;
 
             $customer_update_stmt = $pdo->prepare($customer_update_query);
             $customer_update_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
             $customer_update_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+            $customer_update_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
             $customer_update_stmt->bindParam(':request_id', $approve_id, PDO::PARAM_INT);
             $customer_update_stmt->execute();
             $customer_update_stmt->closeCursor();
 
             return true;
         }
-        
+
         return false;
     } catch (Exception $e) {
         throw new Exception('Update status to reject failed. Error: ' . $e->getMessage());
