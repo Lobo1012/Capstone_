@@ -1,6 +1,6 @@
 <?php
 
-$title = 'Upcoming Events Lists';
+$title = 'Event Calendar';
 
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/event/header.php";

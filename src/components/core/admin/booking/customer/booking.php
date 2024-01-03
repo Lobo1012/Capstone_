@@ -194,20 +194,20 @@ function getCustomerGCashPayments(object $pdo): array {
 
 function getCustomerPendingPayments(object $pdo): array {
     $role = 'outsider-renter';
-    $paymentStatus = 'pending';
+    // $paymentStatus = 'pending';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
+        $get_query = "SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
         customer_requests.organization, customer_requests.description, customer_requests.event_type,
         customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended,
         customer_requests.equipments,  customer_requests.time_requested,  customer_requests.approver    
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
-        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role AND bookings.paymentStatus = :paymentStatus;';
+        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role AND bookings.paymentStatus IN ('pending', 'To be followed')";
     
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
-        $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
+        // $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
         $get_success = $get_stmt->execute();
 
         if ($get_success) {
@@ -338,6 +338,93 @@ function createBookingSchedule(
         $insert_stmt->execute();
         
         $payment_status = 'Unpaid';
+
+        // Update the status of the booking to scheduled.
+        $update_query = <<<'SQL'
+            UPDATE bookings
+            SET status = :status, paymentType = :paymentType, paymentStatus = :paymentStatus
+            WHERE booking_id = :id;
+        SQL;
+
+        $update_stmt = $pdo->prepare($update_query);
+        $update_stmt->bindParam(':id', $booking_id, PDO::PARAM_INT);
+        $update_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $update_stmt->bindParam(':paymentType', $payment_option, PDO::PARAM_STR);
+        $update_stmt->bindParam(':paymentStatus', $payment_status, PDO::PARAM_STR);
+        $update_stmt->execute();
+
+        $pdo->commit();
+        return true;
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Create booking schedule failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Create customer booking schedule.
+function payLaterBookingSchedule(
+    object $pdo,
+    int $booking_id,
+    string $event_name,
+    string $organization,
+    string $description,
+    string $event_type,
+    string $venue_name,
+    string $event_started,
+    string $event_ended,
+    string $booked_by,
+    string $role,
+    string $payment_option
+): bool {
+    try {
+
+        $pdo->beginTransaction();
+        $status = 'unscheduled';
+        // create booking schedule.
+        $insert_query = <<<'SQL'
+            INSERT INTO schedule (
+                booking_id,
+                event_name,
+                organization,
+                description,
+                event_type,
+                venue_name,
+                event_started,
+                event_ended,
+                bookedBy,
+                status,
+                role
+            )
+            VALUES (
+                :booking_id,
+                :event_name,
+                :organization,
+                :description,
+                :event_type,
+                :venue_name,
+                :event_started,
+                :event_ended,
+                :bookedBy,
+                :schedule_status,
+                :role
+            );
+        SQL;
+
+        $insert_stmt = $pdo->prepare($insert_query);
+        $insert_stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $insert_stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':description', $description, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':bookedBy', $booked_by, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':schedule_status', $status, PDO::PARAM_STR);
+        $insert_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $insert_stmt->execute();
+        
+        $payment_status = 'To be followed';
 
         // Update the status of the booking to scheduled.
         $update_query = <<<'SQL'

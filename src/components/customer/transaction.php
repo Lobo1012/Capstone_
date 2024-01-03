@@ -28,8 +28,8 @@
                                 <thead>
                                     <tr>
                                         <th><h6>Transaction Date</h6></th>
-                                        <th><h6>Venue Fee</h6></th>
-                                        <th><h6>Equipment Fee</h6></th>
+                                        <!-- <th><h6>Venue Fee</h6></th>
+                                        <th><h6>Equipment Fee</h6></th> -->
                                         <th><h6>Total Amount</h6></th>
                                         <th><h6>Payment Method</h6></th>
                                         <th><h6>Reference Number</h6></th>
@@ -50,8 +50,8 @@
                                             <?php $paymentType = $booking['paymentType']; $paymentText = htmlspecialchars(($paymentType === 'Cash') ? 'Cash (Walk-in)' : $paymentType); ?>
 
                                             <?php foreach (getCustomerRequestById( $pdo, $request_id)as $request): ?>
-                                                <td><p class="small">₱<?= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></p></td>
-                                                <td><p class="small">₱<?= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></p></td>
+                                                <!-- <td><p class="small">₱<?//= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></p></td>
+                                                <td><p class="small">₱<?//= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></p></td> -->
                                             <?php endforeach; ?>
                                             <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
                                             <td><p class="small"><?= $paymentText ?></p></td>
@@ -68,7 +68,9 @@
                                                 <td><p class="small"><span class="badge badge-secondary"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'failed'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php endif; ?>      
+                                            <?php elseif ($paymentStatus === 'To be followed'): ?>
+                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                            <?php endif; ?>       
                                             <td>
                                                 <?php if ($paymentStatus === 'Unpaid'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
@@ -82,6 +84,8 @@
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-primary btn-sm updateReferenceBtn" data-id="<?= $request_id ?> "><i class="bi bi-pen-fill" title="Update Reference Number"></i></button>
                                                 <?php elseif ($paymentStatus === 'failed'): ?>
+                                                    <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <?php elseif ($paymentStatus === 'To be followed'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
                                             </td>

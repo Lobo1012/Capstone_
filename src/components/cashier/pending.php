@@ -59,9 +59,16 @@
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'processing'): ?>
                                                 <td><p class="small"><span class="badge badge-primary"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                            <?php elseif ($paymentStatus === 'To be followed'): ?>
+                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php endif; ?>
                                             <td>
-                                                <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <?php if ($paymentStatus === 'To be followed'): ?>
+                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $request_id  ?> "><i class="bi bi-receipt" title="Paid Booking"></i></button>
+                                                <?php elseif ($paymentStatus === 'pending'): ?>
+                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <?php endif; ?>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

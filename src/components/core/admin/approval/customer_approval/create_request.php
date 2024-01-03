@@ -18,14 +18,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $event_started = $_POST['event_started'];
     $event_ended = $_POST['event_ended'];
     $venuePrice = getVenuePriceByName($pdo, $venue_name);
-    $selectedEquipments = $_POST['equipments'];
-    $serializedEquipments = serializeSelectedEquipments($selectedEquipments);
-    $equipmentTotalPrice = $_POST['equipment_price'];
+    $selectedEquipments = $_POST['equipments'] ?? 'N/A';
+    if ($selectedEquipments !== 'N/A') {
+        $serialized_equipments = serializeSelectedEquipments($selectedEquipments);
+    } else {
+        $serializedEquipments = 'N/A';
+    }
+    $equipmentTotalPrice = (float) $_POST['equipment_price'] ?? 0;
     $eventStartedTime = strtotime($_POST['event_started']);
     $eventEndedTime = strtotime($_POST['event_ended']);
     $event_duration = calculateVenueRentalDuration($eventStartedTime, $eventEndedTime);
     $venueRentalFee = $event_duration * $venuePrice;
-    $totalPayment = $venueRentalFee + $equipmentTotalPrice;
+    $totalPayment = $venueRentalFee + (float) $equipmentTotalPrice;
     $customer_id = (int)$_SESSION['customer_id'];
 
     $error = approvalValidate(

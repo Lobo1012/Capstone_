@@ -25,6 +25,7 @@
                     <div class="card card-outline card-dark shadow">
                         <div class="card-header ">
                             <button class='btn btn-primary btn-sm book'><i class="bi bi-plus-lg"></i> Book</button>
+                            <button class='btn btn-default btn-sm paymentMethods' title="Payment Methods Info"><i class="bi bi-info-circle"></i></button>
                         </div>
                         <div class="card-body">
                         <table id="example" class="table">
@@ -83,6 +84,8 @@
                                                 <td><p class="small"><span class="badge badge-secondary"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'failed'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                            <?php elseif ($paymentStatus === 'To be followed'): ?>
+                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php endif; ?>   
                                             <td>
                                                 <?php if ($paymentStatus === 'pending'): ?>
@@ -99,6 +102,8 @@
                                                 <?php elseif ($paymentStatus === 'unverified'): ?>
                                                     <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php elseif ($paymentStatus === 'failed'): ?>
+                                                    <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <?php elseif ($paymentStatus === 'To be followed'): ?>
                                                     <button class="btn btn-secondary btn-sm customerBook-details" data-id="<?= $request_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
                                             </td>

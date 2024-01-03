@@ -100,6 +100,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 redirectWithMessage('data_error', 'Upload invalid. Please try again later or contact us for assistance.', '../../../../../customer/booking.php');
             }
         }
+    } else if ($payment_option === 'Pay Later') {
+        $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $event_started, $event_ended);
+
+        if ($error > 0) {
+            redirectWithMessage('data_error', strval($error), '../../../../../customer/booking.php');
+        } else {
+            $success = payLaterBookingSchedule($pdo, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $event_started, $event_ended, $booked_by, $role, $payment_option );
+            
+            if ($success === true) {
+                $notification_type = "You've selected Pay Later payment."; // Updated notification type
+                $notification_message = "Due to cashier unavailability, please make your payment later directly to IGP Head at the time of your reservation. 
+                                        Please contact & inform IGP Head so we can schedule your booking officially."; // Updated message
+                insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+
+                $user = getCustomerName($pdo, $customer_id);
+                // Insert admin notification into the database
+                $notif_type = "customer booking";
+                $notif_message = $user. ' ' . "Selected Pay Later payment for his/her booking.";
+                insertAdminNotification($pdo, $notif_type, $notif_message);
+
+                $notification_type = "customer payment";
+                $notification_message = $user. ' ' . "Selected Pay Later payment for his/her booking.";
+                insertCashierNotification($pdo, $notification_type, $notification_message);
+
+                // History
+                $role = 'Customer';
+                $message = 'Customer '. $user .' has selected Pay Later payment for their booking.';
+                insertHistory($pdo, $role, $message);
+                
+                redirectWithMessage('data_success', 'You selected Pay Later payment. Please make your payment directly to IGP Head at the time of your reservation. ', '../../../../../customer/booking.php');
+            } else {
+                redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later or contact us for assistance.', '../../../../../customer/booking.php');
+            }
+        }
     } else {
         $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $event_started, $event_ended);
 

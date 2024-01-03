@@ -20,7 +20,7 @@ require_once __DIR__ . "/../components/admin/sidebar.php";
 require_once __DIR__ . "/../components/admin/customer_payment.php";
 require_once __DIR__ . "/../components/modals/profile/admin_profile.php";
 require_once __DIR__ . "/../components/modals/change_password/admin_change_pass.php";
-require_once __DIR__ . "/../components/modals/customer/customer_payment.php";
+require_once __DIR__ . "/../components/modals/booking/customer/customer_payment2.php";
 require_once __DIR__ . "/../components/modals/payment_info/payment_info.php";
 require_once __DIR__ . "/../components/modals/officials/officials.php";
 require_once __DIR__ . "/../components/modals/backup/backup.php";

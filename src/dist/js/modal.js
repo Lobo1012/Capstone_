@@ -1042,4 +1042,9 @@ $(function () {
     $(document).on("click", ".officialsBtn", function () {
         $("#officialsmodal").modal("show");
     });
+    $(document).ready(function() {
+        $('.paymentMethods').click(function() {
+              $('#paymentMethodsInfoModal').modal('show');
+        });
+    });
 });

@@ -17,8 +17,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = $_POST['description'];
     $event_started = $_POST['event_started'];
     $event_ended = $_POST['event_ended'];
-    $selectedEquipments = $_POST['equipments'];
-    $serializedEquipments = serializeSelectedEquipments($selectedEquipments);
+    $selectedEquipments = $_POST['equipments'] ?? 'N/A';
+    if ($selectedEquipments !== 'N/A') {
+        $serialized_equipments = serializeSelectedEquipments($selectedEquipments);
+    } else {
+        $serializedEquipments = 'N/A';
+    }
     $department_id = (int)$_SESSION['department_id'];
 
     $error = approvalValidate(
