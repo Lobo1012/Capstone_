@@ -7,4 +7,4 @@ require_once __DIR__ . '/cashier.php';
 
 // Logout the cashier and redirect to the login page.
 cashierLogout();
-redirect('../../../../cashier/index.php');
+redirect('../../../../index.php');

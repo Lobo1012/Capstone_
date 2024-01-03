@@ -7,4 +7,4 @@ require_once __DIR__ . '/approver.php';
 
 // Logout the approver and redirect to the login page.
 approverLogout();
-redirect('../../../../approver/index.php');
+redirect('../../../../index.php');
