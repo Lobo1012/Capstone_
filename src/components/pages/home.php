@@ -1,4 +1,4 @@
-<section class="py-4 bg-white dark:bg-gray-900 lg:pt-16 lg:pb-16">
+<section class="py-4 bg-white dark:bg-gray-900 lg:pt-16 lg:pb-16" id="home">
     <div class="px-4 mt-8 mx-auto max-w-8xl lg:px-4 lg:text-center">
         <div class="div load-hidden inline-flex items-center justify-between px-1 py-1 pr-4 mb-5 text-sm text-gray-700 bg-gray-100 rounded-full dark:bg-gray-800 dark:text-white" id="div">
             <span class="text-xs bg-blue-700 dark:bg-blue-600 rounded-full text-white px-4 py-1.5 mr-3">New</span>
