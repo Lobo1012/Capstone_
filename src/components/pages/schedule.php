@@ -14,7 +14,7 @@
                         <div class="item flex flex-col mx-auto gap-2 py-4 sm:gap-6 sm:flex-row sm:items-center" id="item">
                             <p class="w-50 text-lg font-normal text-gray-500 sm:text-right dark:text-gray-400 shrink-0 lg:text-center md:text-center sm:text-center"><?= htmlspecialchars(date('F j h:00 A', strtotime($schedule['event_started']))) . ' - ' . htmlspecialchars(date('F j h:00 A', strtotime($schedule['event_ended']))) ?></p>
                                 <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
-                                    <p class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline"><?= htmlspecialchars($schedule['event_name']) ?>,<?= htmlspecialchars($schedule['venue_name']) ?></p>
+                                    <a href="./src/calendar/index.php" class="font-medium text-gray-600 dark:text-gray-400 dark:hover:text-white hover:underline"><?= htmlspecialchars($schedule['event_name']) ?>,<?= htmlspecialchars($schedule['venue_name']) ?></a>
                                 </h3>
                             </div>
                         </div>
