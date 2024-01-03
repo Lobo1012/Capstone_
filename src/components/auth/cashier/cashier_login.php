@@ -34,9 +34,4 @@
                 </form>
             </div>
         </div>
-
-        <!-- Back to sign in options -->
-        <h6 class="text-center small mt-3">
-            <a href="../index.php"><i class="bi bi-arrow-left"></i> Back</a>
-        </h6>
     </div>

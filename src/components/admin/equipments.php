@@ -21,7 +21,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
-                <div class="card card-outline card-dark shadow">
+                <div class="card shadow">
                     <div class="card-header">
                         <h3 class="card-title"></h3>
                         <button type="button" class="btn btn-primary btn-sm" id="addEquipmentBtn"><i class="bi bi-plus-lg"></i> Add Equipment</button>

@@ -21,7 +21,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
-                <div class="card card-outline card-dark shadow">
+                <div class="card shadow">
                     <div class="card-header ">
                         <button class='btn btn-primary btn-sm' id="add-admin-btn"><i class="bi bi-plus-lg"></i> Add Account</button>
                         <a href="../components/core/admin/excel_reports/admin_accounts.php" class="btn btn-default btn-sm"><i class="bi bi-filetype-csv"></i> Export</a>

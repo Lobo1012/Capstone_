@@ -21,7 +21,7 @@
 
         <div class="card-body rounded-lg">
             <h3 class="text-gray-900 text-center mt-2 mb-4">Booking Details</h3>
-            <dl class="row h5">
+            <dl class="row h6">
                 <dt class="col-sm-3 mt-4">Event Name:</dt>
                 <dd id="event-name" class="col-sm-9 mt-4 font-weight-normal"><?= ucfirst($event_name) ?></dd>
                 <dt class="col-sm-3 mt-2">Description:</dt>

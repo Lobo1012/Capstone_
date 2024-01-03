@@ -105,9 +105,9 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
-                <div class="card card-outline card-dark shadow">
+                <div class="card shadow">
                     <div class="card-header">
-                    <a href="../components/core/admin/excel_reports/paid_bookings.php" title="Paid Bookings Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
+                        <a href="../components/core/admin/excel_reports/paid_bookings.php" title="Paid Bookings Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export</a>
                     </div>
                     <div class="card-body">
                     <table id="example" class="table">

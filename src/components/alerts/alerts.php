@@ -99,3 +99,29 @@ if (isset($_SESSION['data_error'])) {
 
   unset($_SESSION['data_error']);
 }
+
+// Success Message
+if (isset($_SESSION['reference_success'])) {
+  echo "<script>
+      Swal.fire({
+        icon: 'success',
+        title: '{$_SESSION['reference_success']}',
+        showConfirmButton: true
+      });
+    </script>";
+
+  unset($_SESSION['reference_success']);
+}
+
+// Error Message
+if (isset($_SESSION['reference_error'])) {
+  echo "<script>
+      Swal.fire({
+        icon: 'error',
+        title: '{$_SESSION['reference_error']}',
+        showConfirmButton: true
+      });
+    </script>";
+
+  unset($_SESSION['reference_error']);
+}

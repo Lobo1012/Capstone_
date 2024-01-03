@@ -36,9 +36,4 @@
                 <h6 class="text-center small">Don't have an account? <a href="../department/request_account.php">Request</a></h6>
             </div>
         </div>
-
-        <!-- Back to sign in options -->
-        <h6 class="text-center small mt-3">
-            <a href="../index.php"><i class="bi bi-arrow-left"></i> Back</a>
-        </h6>
     </div>

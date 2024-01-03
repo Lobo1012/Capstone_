@@ -21,7 +21,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col">
-                <div class="card card-outline card-dark shadow">
+                <div class="card shadow">
                     <div class="card-body p-0">
                         <div id="calendar"></div>
                     </div>

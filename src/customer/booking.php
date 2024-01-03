@@ -25,6 +25,7 @@ require_once __DIR__ . "/../components/modals/customer/approved_token.php";
 require_once __DIR__ . "/../components/modals/booking/customer/booking_display.php";
 require_once __DIR__ . "/../components/modals/booking/customer/booking_edit.php";
 require_once __DIR__ . "/../components/modals/booking/customer/booking_paymentOption.php";
+require_once __DIR__ . "/../components/modals/booking/customer/booking_info.php";
 require_once __DIR__ . "/../components/modals/customer/customer_logout.php";
 require_once __DIR__ . "/../components/footer/footer.php";
 require_once __DIR__ . "/../components/customer/wrapper_close.php";

@@ -21,7 +21,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
-                <div class="card card-outline card-dark shadow">
+                <div class="card shadow">
                     <div class="card-header">
                     <a href="../components/core/admin/excel_reports/walkin_payments.php" title="Walk-in Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export</a>
                     </div>

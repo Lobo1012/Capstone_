@@ -21,7 +21,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
-                <div class="card card-outline card-dark shadow">
+                <div class="card shadow">
                     <div class="card-header">
                         <a href="../components/core/admin/excel_reports/department_bookings.php" class="btn btn-default btn-sm"><i class="bi bi-filetype-csv"></i> Export</a>
                     </div>

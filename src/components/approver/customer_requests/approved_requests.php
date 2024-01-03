@@ -21,7 +21,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="box col-12">
-                <div class="card card-outline card-dark shadow">
+                <div class="card shadow">
                     <div class="card-body">
                         <table id="example" class="table">
                             <thead>

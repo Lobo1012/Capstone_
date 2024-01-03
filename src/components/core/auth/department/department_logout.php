@@ -7,4 +7,4 @@ require_once __DIR__ . '/department.php';
 
 // Logout the department and redirect to the login page.
 departmentLogout();
-redirect('../../../../index.php');
+redirect('../../../../department/index.php');

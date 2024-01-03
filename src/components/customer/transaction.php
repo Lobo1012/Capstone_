@@ -22,7 +22,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="box">
-                    <div class="card card-outline card-dark shadow">                        
+                    <div class="card shadow">                        
                         <div class="card-body">
                             <table id="example" class="table">
                                 <thead>

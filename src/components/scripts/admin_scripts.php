@@ -32,7 +32,7 @@
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
 <!-- Load Custom Minified JS -->
-<script src="../dist/js/modal.js"></script>
+<script src="../dist/js/modal.min.js"></script>
 <script src="../dist/js/carousel.min.js"></script>
 <script src="../dist/js/image.min.js"></script>
 <script src="../dist/js/app.min.js"></script>
@@ -44,7 +44,7 @@
 <script src="../dist/js/select.min.js"></script>
 <script src="../dist/js/form.min.js"></script>
 <script src="../dist/js/show_pass.min.js"></script>
-<script src="../dist/js/apexchart.js"></script>
+<script src="../dist/js/apexchart.min.js"></script>
 <script src="../dist/js/notifications/admin_notifications.min.js"></script>
 <script src="../dist/js/admin_imagepreview.min.js"></script>
 <script src="../dist/js/qr_imagepreview.min.js"></script>

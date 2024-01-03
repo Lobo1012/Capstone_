@@ -6,27 +6,27 @@
 
             <!-- Admin login -->
             <div class="text-center mb-3">
-                <a href="./admin/index.php" class="btn btn-block btn-default"><i class="bi bi-person-fill-lock mr-2"></i>Admin</a>
+                <a href="./admin/index.php" class="btn btn-block btn-default" target="_blank"><i class="bi bi-person-fill-lock mr-2"></i>Admin</a>
             </div>
 
             <!-- Approver login -->
             <div class="text-center mb-3">
-                <a href="./approver/index.php" class="btn btn-block btn-default"><i class="bi bi-person-check-fill mr-2"></i>Approver</a>
+                <a href="./approver/index.php" class="btn btn-block btn-default" target="_blank"><i class="bi bi-person-check-fill mr-2"></i>Approver</a>
             </div>
 
             <!-- Cashier login -->
             <div class="text-center mb-3">
-                <a href="./cashier/index.php" class="btn btn-block btn-default"><i class="bi bi-cash-coin mr-2"></i>Cashier</a>
+                <a href="./cashier/index.php" class="btn btn-block btn-default" target="_blank"><i class="bi bi-cash-coin mr-2"></i>Cashier</a>
             </div>
 
             <!-- Department login -->
             <div class="text-center mb-3">
-                <a href="./department/index.php" class="btn btn-block btn-default"><i class="bi bi-diagram-3-fill mr-2"></i>Department</a>
+                <a href="./department/index.php" class="btn btn-block btn-default" target="_blank"><i class="bi bi-diagram-3-fill mr-2"></i>Department</a>
             </div>
 
             <!-- Customer login -->
             <div class="text-center mb-3">
-                <a href="./customer/index.php" class="btn btn-block btn-default"><i class="bi bi-people-fill mr-2"></i>Customer</a>
+                <a href="./customer/index.php" class="btn btn-block btn-default" target="_blank"><i class="bi bi-people-fill mr-2"></i>Customer</a>
             </div>
             
             <hr>

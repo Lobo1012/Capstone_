@@ -22,7 +22,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="box">
-                    <div class="card card-outline card-dark shadow">
+                    <div class="card shadow">
                         <div class="card-header ">
                             <button class='btn btn-primary btn-sm book'><i class="bi bi-plus-lg"></i> Book</button>
                         </div>
