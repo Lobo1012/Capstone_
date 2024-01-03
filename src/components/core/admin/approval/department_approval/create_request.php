@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $event_ended = $_POST['event_ended'];
     $selectedEquipments = $_POST['equipments'] ?? 'N/A';
     if ($selectedEquipments !== 'N/A') {
-        $serialized_equipments = serializeSelectedEquipments($selectedEquipments);
+        $serializedEquipments = serializeSelectedEquipments($selectedEquipments);
     } else {
         $serializedEquipments = 'N/A';
     }
