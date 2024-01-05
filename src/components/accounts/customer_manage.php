@@ -51,7 +51,6 @@
                                         
                                         <td>
                                             <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $customer['customer_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <button class="btn btn-primary btn-sm editCustomerbtn" data-id="<?= $customer['customer_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
                                             <button class="btn btn-danger btn-sm deleteCustomer_acc" data-id="<?= $customer['customer_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
                                         </td>
                                     </tr>

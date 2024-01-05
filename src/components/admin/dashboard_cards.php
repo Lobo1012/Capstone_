@@ -39,7 +39,7 @@
                 <div class="small-box bg-gradient-success shadow">
                     <div class="inner">
                         <h3><?=getTotalApproved($pdo)?></h3>
-                        <p class="small">Approved Requests</p>
+                        <p class="small">TESTING</p>
                     </div>
                     <div class="icon">
                         <i class="bi bi-clipboard2-check-fill"></i>
@@ -52,7 +52,7 @@
                 <div class="small-box bg-gradient-warning shadow">
                     <div class="inner">
                         <h3><?=getTotalPending($pdo)?></h3>
-                        <p class="small">Pending Requests</p>
+                        <p class="small">TESTING</p>
                     </div>
                     <div class="icon">  
                         <i class="bi bi-clock-fill"></i>
