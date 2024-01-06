@@ -155,6 +155,19 @@
                                         <label class="h6" for="venue_price">Venue Rate/hour.</label>
                                         <input type="text" name="venue_price" class="form-control" id="venue_price" readonly>
                                     </div>
+
+                                    <!-- Payment option select -->
+                                    <div class="form-group">
+                                        <label class="h6" for="payment_option">Payment Options</label>
+                                        <div class="mb-2 icheck-primary">
+                                            <input class="form-check-input" type="radio" name="payment_option" id="payment_option1" value = 'Cash'>
+                                            <label class="form-check-label" for="payment_option1">Cash (Walk-in Payment)</label>
+                                        </div>
+                                        <div class="mb-2 icheck-primary">
+                                            <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'GCash' checked>
+                                            <label class="form-check-label" for="payment_option2">GCash (Online Payment)</label>
+                                        </div>
+                                    </div>
                                 </form>
 
                             <!-- Update button -->
