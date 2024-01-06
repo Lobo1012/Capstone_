@@ -32,8 +32,6 @@
                         <button class="btn btn-block btn-primary">Login</button>
                     </div>
                 </form>
-                <hr>
-                <h6 class="text-center small">Don't have an account? <a href="../department/request_account.php">Request</a></h6>
             </div>
         </div>
     </div>
