@@ -13,8 +13,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['register-email'];
     $phone = $_POST['register-phone'];
     $password = $_POST['register-password'];
+    $reenter_password = $_POST['reenter-password'];
 
-    $error = adminRegisterValidator($pdo, $username, $email, $phone, $password);
+    $error = adminRegisterValidator($pdo, $username, $email, $phone, $password, $reenter_password);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/admin-account.php');

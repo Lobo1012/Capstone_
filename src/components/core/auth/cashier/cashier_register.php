@@ -14,8 +14,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['register-email'];
     $phone = $_POST['register-phone'];
     $password = $_POST['register-password'];
+    $reenter_password = $_POST['reenter-password'];
 
-    $error = cashierRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $password);
+    $error = cashierRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $password, $reenter_password);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/cashier-account.php');

@@ -15,8 +15,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone = $_POST['register-phone'];
     $dept_name = $_POST['register-dept_name'];
     $password = $_POST['register-password'];
+    $reenter_password = $_POST['reenter-password'];
 
-    $error = departmentRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $password, $dept_name);
+    $error = departmentRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $password, $reenter_password, $dept_name);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/department-account.php');

@@ -15,10 +15,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $phone = $_POST['register-phone'];
     $address = $_POST['register-address'];
     $password = $_POST['register-password'];
-    
+    $reenter_password = $_POST['reenter-password'];
     $otp = generateOTP();
     $user = $first_name . ' ' . $last_name;
-    $error = customerRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $address, $password);
+
+    $error = customerRegisterValidator($pdo, $first_name, $last_name, $email, $phone, $address, $password, $reenter_password);
 
     if ($error > 0) {
         redirectWithMessage('register-error', strval($error), '../../../../customer/register.php');

@@ -9,7 +9,8 @@ function cashierRegisterValidator(
     string $last_name,
     string $email, 
     string $phone, 
-    string $password
+    string $password,
+    string $reenter_password
 ): string {
     if ($error = validateRegisterInputs($first_name, $last_name, $email, $phone, $password)) {
         return $error;
@@ -19,7 +20,7 @@ function cashierRegisterValidator(
         return $error;
     } elseif ($error = validateRegisterPhone($pdo, $phone)) {
         return $error;
-    } elseif ($error = validateRegisterPassword($password)) {
+    } elseif ($error = validateRegisterPassword($password, $reenter_password)) {
         return $error;
     }
     return '';
@@ -112,8 +113,10 @@ function validateRegisterPhone(object $pdo, string $phone): string {
 }
 
 // Validate register password.
-function validateRegisterPassword(string $password): string {
-    if (strlen($password) < 8) {
+function validateRegisterPassword(string $password, string $reenter_password): string {
+    if ($password !== $reenter_password) {
+        return 'Passwords don\'t match.';
+    } elseif (strlen($password) < 8) {
         return 'Password must be at least 8 characters long.';
     } elseif (strlen($password) > 255) {
         return 'Password is too long.';
