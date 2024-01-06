@@ -40,21 +40,23 @@
                         <input type="text" class="form-control" name="register-address" id="address" required>
                     </div>
 
-                    <!-- Password input -->
+                    <!-- Password Input -->
                     <div class="mb-2">
                         <label class="h6" for="password">Password</label>
                         <input type="password" class="form-control password" name="register-password" id="password" required>
                     </div>
 
-                    <!-- Password input -->
+                    <!-- Re-enter Password Input -->
                     <div class="mb-2">
-                        <label class="h6" for="password">Re-enter Password</label>
-                        <input type="password" class="form-control password" name="register-password" id="password" required>
+                        <label class="h6" for="reenter-password">Re-enter Password</label>
+                        <input type="password" class="form-control password" name="reenter-password" id="reenter-password" required>
                     </div>
 
-                    <!-- Show password checkbox-->
-                    <input type="checkbox" class="show">
-                    <label class="h6" for="toggle-password">Show password</label>
+                    <!-- Checkbox Password -->
+                    <div class="mt-2">
+                        <input type="checkbox" class="show toggle-password" id="toggle-password" style="cursor:pointer">
+                        <label class="h6" for="toggle-password">Show password</label>
+                    </div>
                     
                     <!-- Register button -->
                     <div class="text-center mt-2 mb-2">

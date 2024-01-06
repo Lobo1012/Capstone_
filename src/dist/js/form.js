@@ -21,3 +21,12 @@ pwShowHide.addEventListener("input", function (e) {
 });
 
 
+// Toggle Password and re-enter password.
+const passwordInputs = document.querySelectorAll('.password');
+const togglePasswords = document.querySelectorAll('.toggle-password');
+
+togglePasswords.addEventListener('change', (event) => {
+    passwordInputs.forEach((input) => {
+    input.type = event.target.checked ? 'text' : 'password';
+    });
+});
