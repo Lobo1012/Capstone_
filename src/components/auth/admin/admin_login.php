@@ -13,18 +13,18 @@
                     <!-- Password input -->
                     <div class="mb-2">
                         <label class="h6" for="password">Password</label>
-                        <input type="password" class="form-control" name="admin-password" id="password">
+                        <input type="password" class="form-control password" name="admin-password" id="password">
                     </div>
 
-                    <!-- Show password checkbox -->
-                    <div class="d-flex justify-content-between">
-                        <div class="icheck-primary">
-                            <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label class="h6" for="toggle-password">Show password</label>
-                        </div>
-                        <div class="forgot" style="margin-top: 5px;">
-                            <small><a href="../admin/find_account.php">Forgot password?</a></small>
-                        </div>
+                    <!-- Checkbox Password -->
+                    <div class="mt-2">
+                        <input type="checkbox" class="show toggle-password" id="toggle-password" style="cursor:pointer">
+                        <label class="h6" for="toggle-password">Show password</label>
+                    </div>
+
+                    <!-- Fogot password link -->
+                    <div class="forgot" style="margin-top: 5px;">
+                        <small><a href="../admin/find_account.php">Forgot password?</a></small>
                     </div>
                     
                     <!-- Login button -->

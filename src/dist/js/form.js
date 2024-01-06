@@ -19,5 +19,3 @@ pwShowHide.addEventListener("input", function (e) {
         s = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])(?=.{8,})");
     s.test(t) ? pwShowHide.setCustomValidity("") : pwShowHide.setCustomValidity("Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one digit, and one special character.");
 });
-
-

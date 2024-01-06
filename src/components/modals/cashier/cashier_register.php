@@ -41,17 +41,19 @@
                     <!-- Password Input -->
                     <div class="mb-2">
                         <label class="h6" for="password">Password</label>
-                        <input type="password" class="form-control" name="register-password" id="password" required>
+                        <input type="password" class="form-control password" name="register-password" id="password" required>
                     </div>
-                    
-                    <!-- Show Password Checkbox-->
-                    <div class="row">
-                        <div class="col-6 d-flex align-items-center">
-                            <div class="icheck-primary">
-                                <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                                <label class="h6" for="toggle-password">Show password</label>
-                            </div>
-                        </div>
+
+                    <!-- Re-enter Password Input -->
+                    <div class="mb-2">
+                        <label class="h6" for="reenter-password">Re-enter Password</label>
+                        <input type="password" class="form-control password" name="reenter-password" id="reenter-password" required>
+                    </div>
+
+                    <!-- Checkbox Password -->
+                    <div class="mt-2">
+                        <input type="checkbox" class="show toggle-password" id="toggle-password" style="cursor:pointer">
+                        <label class="h6" for="toggle-password">Show password</label>
                     </div>
 
                     <!-- Register button -->

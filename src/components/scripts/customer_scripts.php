@@ -38,6 +38,7 @@
 <script src="../dist/js/datatable.min.js"></script>
 <script src="../dist/js/schedule.js"></script>
 <script src="../dist/js/select.min.js"></script>
+<script src="../dist/js/toggle_password.js"></script>
 <script src="../dist/js/form.min.js"></script>
 <script src="../dist/js/show_pass.min.js"></script>
 <script src="../dist/js/notifications/customer_notifications.min.js"></script>

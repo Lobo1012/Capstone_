@@ -16,14 +16,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="current-pass">Current Password</label>
-                                <div class="input-group">
-                                    <input type="password" name="current-pass" class="form-control" id="current-pass" required>
-                                    <div class="input-group-append">
-                                        <span class="input-group-text">
-                                            <i class="bi bi-eye-fill" id="show-password"></i>
-                                        </span>
-                                    </div>
-                                </div>
+                                <input type="password" class="form-control password" name="current-pass" id="current-pass" required>
                             </div>
                         </div>
                     </div>
@@ -33,14 +26,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="new-pass">New Password</label>
-                                <div class="input-group">
-                                    <input type="password" name="new-pass" class="form-control" id="new-pass" required>
-                                    <div class="input-group-append">
-                                        <span class="input-group-text">
-                                            <i class="bi bi-eye-fill" id="show-new-password"></i>
-                                        </span>
-                                    </div>
-                                </div>
+                                <input type="password" class="form-control password" name="new-pass" id="new-pass" required>
                             </div>
                         </div>
 
@@ -48,16 +34,15 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="retype-new-pass">Re-type New Password</label>
-                                <div class="input-group">
-                                    <input type="password" name="retype-new-pass" class="form-control" id="retype-new-pass" required>
-                                    <div class="input-group-append">
-                                        <span class="input-group-text">
-                                            <i class="bi bi-eye-fill" id="show-retype-new-password"></i>
-                                        </span>
-                                    </div>
-                                </div>
+                                <input type="password" class="form-control password" name="retype-new-pass" id="retype-new-pass" required>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- Checkbox Password -->
+                    <div class="mt-2">
+                        <input type="checkbox" class="show toggle-password" id="toggle-password" style="cursor:pointer">
+                        <label class="h6" for="toggle-password">Show password</label>
                     </div>
                 </form>
             </div>
