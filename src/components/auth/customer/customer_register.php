@@ -43,16 +43,18 @@
                     <!-- Password input -->
                     <div class="mb-2">
                         <label class="h6" for="password">Password</label>
-                        <input type="password" class="form-control" name="register-password" id="password" required>
+                        <input type="password" class="form-control password" name="register-password" id="password" required>
+                    </div>
+
+                    <!-- Password input -->
+                    <div class="mb-2">
+                        <label class="h6" for="password">Re-enter Password</label>
+                        <input type="password" class="form-control password" name="register-password" id="password" required>
                     </div>
 
                     <!-- Show password checkbox-->
-                    <div class="d-flex justify-content-between">
-                        <div class="icheck-primary">
-                            <input type="checkbox" id="toggle-password" onclick="togglePassword()">
-                            <label class="h6" for="toggle-password">Show password</label>
-                        </div>
-                    </div>
+                    <input type="checkbox" class="show">
+                    <label class="h6" for="toggle-password">Show password</label>
                     
                     <!-- Register button -->
                     <div class="text-center mt-2 mb-2">
