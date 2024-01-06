@@ -1,6 +1,6 @@
 <!-- Requests header -->
 <section class="content-header">
-    <div class="container-fluid">
+    <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
                 <h3>My Transactions</h3>
@@ -18,7 +18,7 @@
     
 <!-- Requests content -->
 <section class="content">
-    <div class="container-fluid">
+    <div class="container">
         <div class="row">
             <div class="col-12">
                 <div class="box">

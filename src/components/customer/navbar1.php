@@ -17,7 +17,7 @@
             <!-- Left navbar links -->
                 <ul class="navbar-nav ml-2">
                     <li class="nav-item">
-                        <a href="#" class="nav-link">Home</a>
+                        <a href="../customer/home.php" class="nav-link">Home</a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="nav-link">Contact</a>
@@ -26,7 +26,7 @@
                         <a href="#" class="nav-link">Venues</a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link">Transactions</a>
+                        <a href="../customer/transaction.php" class="nav-link">Transactions</a>
                     </li>
                 </ul>
             </li>
