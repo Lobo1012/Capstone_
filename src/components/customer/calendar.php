@@ -17,8 +17,6 @@
 </section>
     
 <!-- Calendar content -->
-
-
 <section class="content">
     <div class="container">
         <div class="row gutters">

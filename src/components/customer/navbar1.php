@@ -23,7 +23,7 @@
                         <a href="#" class="nav-link">Contact</a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link">Venues</a>
+                        <a href="../customer/venues.php" class="nav-link">Venues</a>
                     </li>
                     <li class="nav-item">
                         <a href="../customer/transaction.php" class="nav-link">Transactions</a>
