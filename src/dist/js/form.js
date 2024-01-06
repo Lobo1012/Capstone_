@@ -19,14 +19,3 @@ pwShowHide.addEventListener("input", function (e) {
         s = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])(?=.{8,})");
     s.test(t) ? pwShowHide.setCustomValidity("") : pwShowHide.setCustomValidity("Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one digit, and one special character.");
 });
-
-
-// Toggle Password and re-enter password.
-const passwordInputs = document.querySelectorAll('.password');
-const togglePasswords = document.querySelectorAll('.toggle-password');
-
-togglePasswords.addEventListener('change', (event) => {
-    passwordInputs.forEach((input) => {
-    input.type = event.target.checked ? 'text' : 'password';
-    });
-});
