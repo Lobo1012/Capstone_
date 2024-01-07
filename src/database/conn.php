@@ -2,7 +2,7 @@
 
 $database = [
     'db_host' => 'localhost',
-    'db_name' => 'evsu_venue_reservation',
+    'db_name' => 'event_booking',
     'db_user' => 'root',
     'db_pass' => ''
 ];

@@ -31,10 +31,10 @@
                     <div class="card shadow rounded-lg">
                         <div class="card-body">
                             <div class="form-group row">
-                                <h4 class="text-primary">Add Book</h4>
+                                <h4 class="text-primary">Book a Venue</h4>
                             </div>
-                            <a href="time.php" class="text-primary">Recurrence</a>
-                                <form action="../components/core/admin/approval/customer_approval/create_request.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
+                            <!-- <a href="time.php" class="text-primary">Recurrence</a> -->
+                                <form action="../components/core/admin/booking/customer_booking/create_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="on">
                                     <!-- Hidden ID -->
                                     <input type="hidden" class="id" name="id">
 
@@ -60,8 +60,8 @@
                                     <div class="mb-2">
                                         <label class="h6" for="event_type">Event Type</label>
                                         <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
-                                            <option value="">None</option>
                                                 <?= displayEventTypeOptions($pdo) ?>
+                                                <option value="Others">Others</option>
                                         </select>
                                     </div>
 
@@ -69,9 +69,14 @@
                                     <div class="mb-2">
                                         <label class="h6" for="request_venue">Select Venue</label>
                                         <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
-                                            <option value="">None</option>
+                                            <option value="">Choose Venue</option>
                                             <?= displayVenueOptions($pdo) ?>
                                         </select>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label class="h6" for="number_of_attendees">No. of Attendees</label>
+                                        <input type="number" name="number_of_attendees" class="form-control" id="number_of_attendees" min="<?//php echo $venue_capacity; ?>" max="<?//php echo $venue_capacity; ?>" required>
                                     </div>
 
                                     <!-- Date started -->
@@ -91,18 +96,23 @@
                                     </div>
 
                                     <div class="mb-2">
-                                        <label class="h6" for="total_days">Number of occurences</label>
+                                        <label class="h6" for="total_days">No. of occurences</label>
                                         <input type="text" name="total_days" class="form-control" id="total_days" readonly>
                                     </div>
+                                    <div class="row">
+                                        <div class="col">
+                                            <div class="mb-2">
+                                                <label class="h6" for="start_time">Start Time</label>
+                                                <input type="time" name="start_time" id="start_time" class="form-control"/>
+                                            </div>
+                                        </div>
 
-                                    <div class="mb-2">
-                                        <label class="h6" for="start_time">Start Time</label>
-                                        <input type="time" name="start_time" id="start_time" class="form-control"/>
-                                    </div>
-
-                                    <div class="mb-2">
-                                        <label class="h6" for="end_time">End Time</label>
-                                        <input type="time" name="end_time" id="end_time" class="form-control"/>
+                                        <div class="col">
+                                            <div class="mb-2">
+                                                <label class="h6" for="end_time">End Time</label>
+                                                <input type="time" name="end_time" id="end_time" class="form-control"/>
+                                            </div>
+                                        </div>      
                                     </div>
 
                                     <!-- VDuration /hour input -->
@@ -114,7 +124,7 @@
                                     <!-- Venue rate/hour input -->
                                     <div class="mb-2">
                                         <label class="h6" for="venue_price">Venue Rate/hour.</label>
-                                        <input type="text" name="venue_price" class="form-control" id="venue_price" readonly>
+                                        <input type="text" name="venue_price" class="form-control" id="venue_price" placeholder="0.00" readonly>
                                     </div>
 
                                     <!-- Total Price input -->
@@ -130,16 +140,16 @@
                                             <input class="form-check-input" type="radio" name="payment_option" id="payment_option1" value = 'Cash'>
                                             <label class="form-check-label" for="payment_option1">Cash (Walk-in Payment)</label>
                                         </div>
-                                        <div class="mb-2 icheck-primary">
+                                        <!-- <div class="mb-2 icheck-primary">
                                             <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'GCash' checked>
                                             <label class="form-check-label" for="payment_option2">GCash (Online Payment)</label>
-                                        </div>
+                                        </div> -->
                                     </div>
                                 </form>
 
                             <!-- Update button -->
                             <div class="text-center mt-3">
-                                <button type="submit" class="btn btn-block btn-primary" form="request-form">Book</button>
+                                <button type="submit" class="btn btn-block btn-primary" form="book-now">Book</button>
                             </div>
                         </div>
                     </div>

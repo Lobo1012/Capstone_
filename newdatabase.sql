@@ -109,32 +109,35 @@ CREATE TABLE bookings (
   end_date DATE NOT NULL,
   start_time TIME NOT NULL,
   end_time TIME NOT NULL,
+  total_days INT NULL,
   event_duration VARCHAR(50) NOT NULL,
   headcount INT NULL,
   status ENUM('pending','unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL,
   role ENUM('department-head', 'outsider-renter') NOT NULL,
+  venueTotal_fee DECIMAL(10,2),
+  totalPaymentFee DECIMAL(10,2),
+  paymentType ENUM('Cash', 'GCash', 'N/A', 'Pay Later') NOT NULL DEFAULT 'N/A',
+  paymentStatus ENUM('paid', 'unpaid', 'N/A', 'pending', 'failed') NOT NULL DEFAULT 'N/A',
+  payment_date TIMESTAMP NULL,
   book_ref_number VARCHAR(10) NOT NULL UNIQUE,
   qr_code VARCHAR(50) NOT NULL,
   transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE customer_payments (
-    payment_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-    booking_id INT NOT NULL,
-    customer_id INT NOT NULL,
-    venueTotal_fee DECIMAL(10,2),
-    totalPaymentFee DECIMAL(10,2),
-    paymentType ENUM('Cash', 'GCash', 'Maya', 'N/A', 'Pay Later') NOT NULL DEFAULT 'N/A',
-    paymentStatus ENUM('Paid', 'Unpaid', 'N/A', 'pending', 'failed') NOT NULL DEFAULT 'N/A',
-    payment_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
-);
-
 CREATE TABLE schedule (
     schedule_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-    school_event_id INT NULL,
     booking_id INT NULL,
-    event_started DATETIME NOT NULL,
-    event_ended DATETIME NOT NULL,
+    school_event_id INT NULL,
+    event_name VARCHAR(50) NOT NULL,
+    organization VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    event_type VARCHAR(50) NOT NULL,
+    venue_name VARCHAR(50) NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    status ENUM('pending','unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL,
     role ENUM('department-head', 'outsider-renter', 'school') NOT NULL,
     date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -142,7 +145,9 @@ CREATE TABLE schedule (
 CREATE TABLE school_events (
     school_event_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
     event_name VARCHAR(100) NOT NULL,
+    organization VARCHAR(100) NOT NULL,
     description TEXT NOT NULL,
+    event_type VARCHAR(50) NOT NULL,
     venue_name VARCHAR(100) NOT NULL,
     start_date DATE NOT NULL,
     end_date DATE NOT NULL,
@@ -155,16 +160,19 @@ CREATE TABLE school_events (
 
 CREATE TABLE venues (
   venue_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  venue_name VARCHAR(100) NOT NULL,
-  address VARCHAR(100) NOT NULL,
-  phone VARCHAR(30) NOT NULL,
-  price DECIMAL(10,2),
+  venue_name VARCHAR(255) NOT NULL,
+  location VARCHAR(255) NOT NULL,
+  contact VARCHAR(255) NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  capacity VARCHAR(255) NOT NULL DEFAULT 'N/A',
+  area VARCHAR(255) NOT NULL DEFAULT 'N/A',
+  amenities VARCHAR(255) NOT NULL DEFAULT 'N/A',
+  restrictions VARCHAR(255) NOT NULL DEFAULT 'N/A',
   description TEXT NULL,
   main_photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   photo_1 VARCHAR(255) NOT NULL DEFAULT 'N/A',
   photo_2 VARCHAR(255) NOT NULL DEFAULT 'N/A',
   photo_3 VARCHAR(255) NOT NULL DEFAULT 'N/A',
-  headcount INT NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

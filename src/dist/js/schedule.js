@@ -7,11 +7,11 @@ document.addEventListener("DOMContentLoaded", function () {
     scheds &&
         Object.keys(scheds).forEach((e) => {
             const t = scheds[e];
-            s.push({ id: t.schedule_id, title: t.event_name, start: t.event_started, end: t.event_ended, color: t.color });
+            s.push({ id: t.schedule_id, title: t.event_name, start: t.startdate, end: t.enddate, color: t.color });
         }),
         (d = new FullCalendar.Calendar(e, {
             themeSystem: "bootstrap",
-            headerToolbar: { left: "prev,next today", center: "title", right: "dayGridMonth,timeGridWeek,timeGridDay,listWeek" },
+            headerToolbar: { left: "prev,next today", center: "title", right: "dayGridMonth" },
             selectable: !0,
             events: s,
             eventClick: function (e) {
@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         t.find("#venue").text(e.venue_name),
                         t.find("#start").text(e.sdate),
                         t.find("#end").text(e.edate),
+                        t.find("#time").text(e.time),
                         t.find("#status").text("scheduled" === e.status ? "Not Started" : e.status.charAt(0).toUpperCase() + e.status.slice(1)),
                         t.find("#edit,#delete").attr("data-id", n),
                         t.modal("show");

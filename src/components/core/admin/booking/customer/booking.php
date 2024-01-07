@@ -278,6 +278,7 @@ function displayUserBookings(object $pdo): void {
 function createBookingSchedule(
     object $pdo,
     int $booking_id,
+    int $customer_id,
     string $event_name,
     string $organization,
     string $description,
@@ -287,15 +288,20 @@ function createBookingSchedule(
     string $event_ended,
     string $booked_by,
     string $role,
+    string $headcount,
+    string $total_days,
+    string $duration_hour,
+    string $venue_price,
+    string $total_price,
     string $payment_option
 ): bool {
     try {
 
         $pdo->beginTransaction();
-        $status = 'unscheduled';
+        $status = 'scheduled';
         // create booking schedule.
         $insert_query = <<<'SQL'
-            INSERT INTO schedule (
+            INSERT INTO bookings (
                 booking_id,
                 event_name,
                 organization,
@@ -304,7 +310,6 @@ function createBookingSchedule(
                 venue_name,
                 event_started,
                 event_ended,
-                bookedBy,
                 status,
                 role
             )
@@ -317,7 +322,6 @@ function createBookingSchedule(
                 :venue_name,
                 :event_started,
                 :event_ended,
-                :bookedBy,
                 :schedule_status,
                 :role
             );
@@ -325,6 +329,7 @@ function createBookingSchedule(
 
         $insert_stmt = $pdo->prepare($insert_query);
         $insert_stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $insert_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
         $insert_stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
         $insert_stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
         $insert_stmt->bindParam(':description', $description, PDO::PARAM_STR);
@@ -340,18 +345,18 @@ function createBookingSchedule(
         $payment_status = 'Unpaid';
 
         // Update the status of the booking to scheduled.
-        $update_query = <<<'SQL'
-            UPDATE bookings
+        $schedule_insert = <<<'SQL'
+            UPDATE schedule
             SET status = :status, paymentType = :paymentType, paymentStatus = :paymentStatus
             WHERE booking_id = :id;
         SQL;
 
-        $update_stmt = $pdo->prepare($update_query);
-        $update_stmt->bindParam(':id', $booking_id, PDO::PARAM_INT);
-        $update_stmt->bindParam(':status', $status, PDO::PARAM_STR);
-        $update_stmt->bindParam(':paymentType', $payment_option, PDO::PARAM_STR);
-        $update_stmt->bindParam(':paymentStatus', $payment_status, PDO::PARAM_STR);
-        $update_stmt->execute();
+        $schedule_stmt = $pdo->prepare($schedule_insert);
+        $schedule_stmt->bindParam(':id', $booking_id, PDO::PARAM_INT);
+        $schedule_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':paymentType', $payment_option, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':paymentStatus', $payment_status, PDO::PARAM_STR);
+        $schedule_stmt->execute();
 
         $pdo->commit();
         return true;

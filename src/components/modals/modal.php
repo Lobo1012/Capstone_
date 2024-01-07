@@ -15,10 +15,12 @@
                     <dd id="description" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue: </dt>
                     <dd id="venue" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Start: </dt>
+                    <dt class="col-sm-3">Start Date: </dt>
                     <dd id="start" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event End: </dt>
+                    <dt class="col-sm-3">End Date: </dt>
                     <dd id="end" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Time: </dt>
+                    <dd id="time" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Status: </dt>
                     <dd id="status" class="col-sm-9 font-weight-normal"></dd>
                 </dl>

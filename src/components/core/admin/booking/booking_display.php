@@ -1,21 +1,29 @@
 <?php
 
 try {
-    $get_query = "SELECT * FROM schedule WHERE status IN ('ongoing', 'scheduled', 'ended');";
+    $get_query = "SELECT *
+    FROM schedule 
+    WHERE status IN ('ongoing', 'scheduled', 'ended');";
     
-    $bookings = $pdo->prepare($get_query);
-    $bookings->execute();
+    $schedule = $pdo->prepare($get_query);
+    $schedule->execute();
     $sched_res = [];
 
-    while ($row = $bookings->fetch(PDO::FETCH_ASSOC)) {
-        $row['sdate'] = date('F d, Y h:i A', strtotime($row['event_started']));
-        $row['edate'] = date('F d, Y h:i A', strtotime($row['event_ended']));
-        $row['startdate'] = $row['event_started'];
-        $row['enddate'] = $row['event_ended'];
+    while ($row = $schedule->fetch(PDO::FETCH_ASSOC)) {
+        $row['startdate'] = $row['start_date'] . ' ' . $row['start_time'];
+        $row['enddate'] = $row['end_date'] . ' ' . $row['end_time'];
+
+        $row['sdate'] = date('F d, Y ', strtotime($row['start_date']));
+        $row['edate'] = date('F d, Y ', strtotime($row['end_date']));
+
+        $row['stime'] = date('h:i A', strtotime($row['start_time']));
+        $row['etime'] = date('h:i A', strtotime($row['end_time']));
+        $row['time'] = $row['stime'] . ' - ' . $row['etime'];
+
         $sched_res[$row['schedule_id']] = $row;
     }
 } catch (Exception $e) {
-    throw new Exception('Fetch booking failed. Error: ' . $e->getMessage());
+    throw new Exception('Fetch schedule failed. Error: ' . $e->getMessage());
 } finally {
     $pdo = null;
 }

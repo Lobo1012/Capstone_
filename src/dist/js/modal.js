@@ -320,15 +320,7 @@ $(function () {
                 var n = $(this).data("id");
                 e(n);
             });
-    }),
-    $(function () {
-        $("#request_venue").change(function () {
-            const e = $("#request_venue option:selected"),
-                t = e.attr("data-price");
-            $("#venue_price").val(t);
-        });
-
-    }),
+    }),//Booking Calculations
     $(function () {
 
         const startDateInput = document.getElementById("date-start");
@@ -401,7 +393,6 @@ $(function () {
         totalOccurence.addEventListener("change", updateTotalPrice);
         startTimeInput.addEventListener("change", updateTotalPrice);
         endTimeInput.addEventListener("change", updateTotalPrice);
-        venuePriceInput.addEventListener("change", updateTotalPrice);
         
 
         // Call it once initially
@@ -410,6 +401,14 @@ $(function () {
         calculateDuration();
         // Initial calculation
         calculateDays();
+
+        $("#request_venue").change(function () {
+            const e = $("#request_venue option:selected"),
+                t = e.attr("data-price");
+            $("#venue_price").val(t);
+            // Call it once initially
+            updateTotalPrice();
+        });
     }),
     
     $(function () {
