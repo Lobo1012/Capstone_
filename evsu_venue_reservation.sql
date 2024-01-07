@@ -7,7 +7,7 @@ CREATE TABLE admin (
   phone VARCHAR(40) UNIQUE NOT NULL,
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   password VARCHAR(255) NOT NULL,
-  role ENUM('admin'),
+  role ENUM('admin') DEFAULT 'admin',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
@@ -20,7 +20,7 @@ CREATE TABLE cashiers (
   phone VARCHAR(40) UNIQUE NOT NULL,
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   password VARCHAR(255) NOT NULL, 
-  role ENUM('cashier'),
+  role ENUM('cashier') DEFAULT 'cashier',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
@@ -34,7 +34,7 @@ CREATE TABLE department_users (
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   password VARCHAR(255) NOT NULL,
   department_name VARCHAR(100) NOT NULL,
-  role ENUM('department-head'), 
+  role ENUM('department-head') DEFAULT 'department-head', 
   last_request DATETIME NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -49,7 +49,7 @@ CREATE TABLE customers (
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   address VARCHAR(150) NOT NULL,
   password VARCHAR(255) NOT NULL,
-  role ENUM('outsider-renter'),
+  role ENUM('outsider-renter') DEFAULT 'outsider-renter',
   last_request DATETIME NULL,
   otp INT NULL,
   is_verified tinyint(1) NOT NULL DEFAULT 0,
