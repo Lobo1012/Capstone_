@@ -43,7 +43,7 @@
 <script src="../dist/js/schedule.js"></script>
 <script src="../dist/js/select.js"></script>
 <script src="../dist/js/toggle_password.js"></script>
-<script src="../dist/js/form.min.js"></script>
+<script src="../dist/js/form.js"></script>
 <script src="../dist/js/show_pass.js"></script>
 <script src="../dist/js/apexchart.js"></script>
 <script src="../dist/js/notifications/admin_notifications.js"></script>
