@@ -327,7 +327,91 @@ $(function () {
                 t = e.attr("data-price");
             $("#venue_price").val(t);
         });
+
     }),
+    $(function () {
+
+        const startDateInput = document.getElementById("date-start");
+        const endDateInput = document.getElementById("date-end");
+        const totalDaysInput = document.getElementById("total_days");
+        const durationSelect = $("#totalDuration");
+        const venuePriceInput = $("#venue_price");
+        const totalPriceInput = $("#total_price");
+        const totalOccurence = document.getElementById("total_days");
+        const startTimeInput = document.getElementById("start_time");
+        const endTimeInput = document.getElementById("end_time");
+        const totalDurationInput = document.getElementById("totalDuration");
+
+        // Function to calculate the duration in hours
+        function calculateDuration() {
+        const totalDays = Number(totalOccurence.value);
+        const startTime = new Date(0, 0, 0, startTimeInput.value.slice(0, 2), startTimeInput.value.slice(3));
+        const endTime = new Date(0, 0, 0, endTimeInput.value.slice(0, 2), endTimeInput.value.slice(3));
+
+        const durationInHours = (endTime.getTime() - startTime.getTime()) / (1000 * 60 * 60);
+        const totalDuration = totalDays * durationInHours;
+
+        totalDurationInput.value = totalDuration.toFixed(2); // Display duration with 2 decimal places
+        }
+        
+
+        function updateTotalPrice() {
+            const durationHours = parseFloat(durationSelect.val());
+            const venuePrice = parseFloat(venuePriceInput.val());
+
+          const totalPrice = durationHours * venuePrice;
+          // Check for NaN and set to 0 if necessary
+            totalPriceInput.val(isNaN(totalPrice) ? 0.00 : totalPrice.toFixed(2));
+        }
+
+        function calculateDays() {
+            const startDate = new Date(startDateInput.value);
+            const endDate = new Date(endDateInput.value);
+    
+            // Handle potential errors
+            if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+                totalDaysInput.value = "0";
+                return;
+            }
+    
+            // Ensure end date is not before start date
+            if (endDate < startDate) {
+                totalDaysInput.value = "End date cannot be before start date";
+                return;
+            }
+    
+            const differenceInMilliseconds = endDate.getTime() - startDate.getTime();
+            const differenceInDays = Math.ceil(differenceInMilliseconds / (1000 * 3600 * 24)); // Round up to whole days
+            totalDaysInput.value = differenceInDays + 1; // Include both start and end dates
+        }
+        
+        // Add event listeners to update the duration when inputs change
+        totalOccurence.addEventListener("change", calculateDuration);
+        startTimeInput.addEventListener("change", calculateDuration);
+        endTimeInput.addEventListener("change", calculateDuration);
+
+        startDateInput.addEventListener("input", calculateDays); // Use input event for real-time updates
+        endDateInput.addEventListener("input", calculateDays);
+        startDateInput.addEventListener("input", calculateDuration); // Use input event for real-time updates
+        endDateInput.addEventListener("input", calculateDuration);
+
+        // When duration or venue price changes
+        durationSelect.change(updateTotalPrice);
+        venuePriceInput.change(updateTotalPrice);
+        totalOccurence.addEventListener("change", updateTotalPrice);
+        startTimeInput.addEventListener("change", updateTotalPrice);
+        endTimeInput.addEventListener("change", updateTotalPrice);
+        venuePriceInput.addEventListener("change", updateTotalPrice);
+        
+
+        // Call it once initially
+        updateTotalPrice();
+        // Set initial duration on page load
+        calculateDuration();
+        // Initial calculation
+        calculateDays();
+    }),
+    
     $(function () {
         $("#equipments").change(function () {
             const e = $("#equipments option:selected"),

@@ -33,7 +33,7 @@
                             <div class="form-group row">
                                 <h4 class="text-primary">Add Book</h4>
                             </div>
-                            <a href="time.php" class="text-primary">Time</a>
+                            <a href="time.php" class="text-primary">Recurrence</a>
                                 <form action="../components/core/admin/approval/customer_approval/create_request.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
                                     <!-- Hidden ID -->
                                     <input type="hidden" class="id" name="id">
@@ -76,82 +76,51 @@
 
                                     <!-- Date started -->
                                     <div class="mb-2">
-                                        <label class="h6" for="event-start">Event Started</label>
-                                        <div class="input-group" id="event_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                            <input id="event_started" name="event_started" type="date" id="event-start" class="form-control" data-td-target="#event_started" required/>
+                                        <label class="h6" for="date-start">Start Date</label>
+                                        <div class="input-group" id="date_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                            <input name="date_started" type="date" id="date-start" class="form-control" data-td-target="#event_started" required/>
                                         </div>
-                                    </div>
-
-                                    <div class="mb-2">
-                                        <select name="event_start" class="form-select" style="width: 100%;" id="event-started" required>
-                                            <option value="">00:00</option>
-                                            <option value="">01:00</option>
-                                            <option value="">02:00</option>
-                                            <option value="">03:00</option>
-                                            <option value="">04:00</option>
-                                            <option value="">05:00</option>
-                                            <option value="">06:00</option>
-                                            <option value="">07:00</option>
-                                            <option value="">08:00</option>
-                                            <option value="">09:00</option>
-                                            <option value="">10:00</option>
-                                            <option value="">11:00</option>
-                                            <option value="">12:00</option>
-                                            <option value="">13:00</option>
-                                            <option value="">14:00</option>
-                                            <option value="">15:00</option>
-                                            <option value="">16:00</option>
-                                            <option value="">17:00</option>
-                                            <option value="">18:00</option>
-                                            <option value="">19:00</option>
-                                            <option value="">20:00</option>
-                                            <option value="">21:00</option>
-                                            <option value="">22:00</option>
-                                            <option value="">23:00</option>
-                                        </select>
                                     </div>
 
                                     <!-- Event ended -->
                                     <div class="mb-2">
-                                        <label class="h6" for="event-end">Event Ended</label>
-                                        <div class="input-group" id="event_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                            <input id="event_ended" name="event_ended" type="date" id="event-end" class="form-control" data-td-target="#event_ended" required/>
+                                        <label class="h6" for="date-end">End Date</label>
+                                        <div class="input-group" id="date_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                            <input  name="date_ended" type="date" id="date-end" class="form-control" data-td-target="#event_ended" required/>
                                         </div>
                                     </div>
 
                                     <div class="mb-2">
-                                        <select name="event_end" class="form-select" style="width: 100%;" id="event-ended" required>
-                                            <option value="">00:00</option>
-                                            <option value="">01:00</option>
-                                            <option value="">02:00</option>
-                                            <option value="">03:00</option>
-                                            <option value="">04:00</option>
-                                            <option value="">05:00</option>
-                                            <option value="">06:00</option>
-                                            <option value="">07:00</option>
-                                            <option value="">08:00</option>
-                                            <option value="">09:00</option>
-                                            <option value="">10:00</option>
-                                            <option value="">11:00</option>
-                                            <option value="">12:00</option>
-                                            <option value="">13:00</option>
-                                            <option value="">14:00</option>
-                                            <option value="">15:00</option>
-                                            <option value="">16:00</option>
-                                            <option value="">17:00</option>
-                                            <option value="">18:00</option>
-                                            <option value="">19:00</option>
-                                            <option value="">20:00</option>
-                                            <option value="">21:00</option>
-                                            <option value="">22:00</option>
-                                            <option value="">23:00</option>
-                                        </select>
+                                        <label class="h6" for="total_days">Number of occurences</label>
+                                        <input type="text" name="total_days" class="form-control" id="total_days" readonly>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label class="h6" for="start_time">Start Time</label>
+                                        <input type="time" name="start_time" id="start_time" class="form-control"/>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label class="h6" for="end_time">End Time</label>
+                                        <input type="time" name="end_time" id="end_time" class="form-control"/>
+                                    </div>
+
+                                    <!-- VDuration /hour input -->
+                                    <div class="mb-2">
+                                        <label class="h6" for="duration_hour">Duration hour.</label>
+                                        <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
                                     </div>
 
                                     <!-- Venue rate/hour input -->
                                     <div class="mb-2">
                                         <label class="h6" for="venue_price">Venue Rate/hour.</label>
                                         <input type="text" name="venue_price" class="form-control" id="venue_price" readonly>
+                                    </div>
+
+                                    <!-- Total Price input -->
+                                    <div class="mb-2">
+                                        <label class="h6" for="total_price">Total Price.</label>
+                                        <input type="text" name="total_price" class="form-control" id="total_price" readonly>
                                     </div>
 
                                     <!-- Payment option select -->
