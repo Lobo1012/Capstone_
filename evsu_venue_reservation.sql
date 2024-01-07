@@ -3,12 +3,11 @@ SET time_zone = '+08:00';
 CREATE TABLE admin (
   admin_id INT AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(60) UNIQUE NOT NULL,
-  email VARCHAR(100) UNIQUE NOT NULL,
-  phone VARCHAR(30) UNIQUE NOT NULL,
+  email VARCHAR(254) UNIQUE NOT NULL,
+  phone VARCHAR(40) UNIQUE NOT NULL,
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   password VARCHAR(255) NOT NULL,
-  role ENUM('admin', 'approver', 'cashier', 'department-head', 'operator') NOT NULL DEFAULT 'admin',
-  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+  role ENUM('admin'),
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
@@ -17,28 +16,28 @@ CREATE TABLE cashiers (
   cashier_id INT AUTO_INCREMENT PRIMARY KEY, 
   first_name VARCHAR(60) NOT NULL, 
   last_name VARCHAR(60) NOT NULL, 
-  email VARCHAR(100) UNIQUE NOT NULL, 
-  phone VARCHAR(30) UNIQUE NOT NULL,
+  email VARCHAR(254) UNIQUE NOT NULL, 
+  phone VARCHAR(40) UNIQUE NOT NULL,
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   password VARCHAR(255) NOT NULL, 
-  role ENUM('admin', 'approver', 'cashier', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'cashier', 
-  status ENUM('active', 'inactive', 'pending', 'rejected') NOT NULL DEFAULT 'active', 
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  role ENUM('cashier'),
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE department_users ( 
   department_id INT AUTO_INCREMENT PRIMARY KEY, 
   first_name VARCHAR(60) NOT NULL, 
   last_name VARCHAR(60) NOT NULL, 
-  email VARCHAR(100) UNIQUE NOT NULL, 
-  phone VARCHAR(30) UNIQUE NOT NULL,
+  email VARCHAR(254) UNIQUE NOT NULL, 
+  phone VARCHAR(40) UNIQUE NOT NULL,
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   password VARCHAR(255) NOT NULL,
-  department_name VARCHAR(255) NOT NULL,
-  role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'department-head', 
-  status ENUM('active', 'inactive', 'pending', 'rejected') NOT NULL DEFAULT 'active', 
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  department_name VARCHAR(100) NOT NULL,
+  role ENUM('department-head'), 
   last_request DATETIME NULL
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE customers (
@@ -46,16 +45,16 @@ CREATE TABLE customers (
   first_name VARCHAR(60) NOT NULL,
   last_name VARCHAR(60) NOT NULL,
   email VARCHAR(100) UNIQUE NOT NULL,
-  phone VARCHAR(30) UNIQUE NOT NULL,
+  phone VARCHAR(40) UNIQUE NOT NULL,
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
-  address VARCHAR(100) NOT NULL,
+  address VARCHAR(150) NOT NULL,
   password VARCHAR(255) NOT NULL,
-  role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'outsider-renter',
-  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  role ENUM('outsider-renter'),
   last_request DATETIME NULL,
   otp INT NULL,
-  is_verified tinyint(1) NOT NULL DEFAULT 0
+  is_verified tinyint(1) NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE notifications (
@@ -89,13 +88,6 @@ CREATE TABLE IF NOT EXISTS `password_reset_temp` (
   email varchar(250) NOT NULL,
   otp varchar(250) NOT NULL,
   expDate datetime NOT NULL
-);
-
-CREATE TABLE departments (
-  dept_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  dept_name VARCHAR(100) UNIQUE NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE customer_requests (
@@ -182,6 +174,13 @@ CREATE TABLE schedule (
   date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE departments (
+  dept_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  dept_name VARCHAR(100) UNIQUE NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
 CREATE TABLE venues (
   venue_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   venue_name VARCHAR(255) NOT NULL,
@@ -197,13 +196,15 @@ CREATE TABLE venues (
   photo_1 VARCHAR(255) NOT NULL DEFAULT 'N/A',
   photo_2 VARCHAR(255) NOT NULL DEFAULT 'N/A',
   photo_3 VARCHAR(255) NOT NULL DEFAULT 'N/A',
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE eventTypes (
   eventType_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   eventType_name VARCHAR(100) UNIQUE NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 CREATE TABLE page (
