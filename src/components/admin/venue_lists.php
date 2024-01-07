@@ -115,19 +115,27 @@
                                                             <span aria-hidden="true"><i class="bi bi-chevron-right"></i></span>
                                                             <span class="sr-only">Next</span>
                                                         </button>
-                                                        </div>
-                                                        <dl class="row h6 mt-4">
-                                                            <dt class="col-sm-3">Venue name: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['venue_name']) ?></dd>
-                                                            <dt class="col-sm-3">Location: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['address']) ?></dd>
-                                                            <dt class="col-sm-3">Phone Number: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['phone']) ?></dd>
-                                                            <dt class="col-sm-3">Price Per Hour: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?></dd>
-                                                            <dt class="col-sm-3">Description: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($venue['description']) ?></dd>
-                                                        </dl>
+                                                    </div>
+                                                    <dl class="row h6 mt-4">
+                                                        <dt class="col-sm-3 mb-3">Venue name: </dt>
+                                                        <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['venue_name']) ?></dd>
+                                                        <dt class="col-sm-3 mb-3">Location: </dt>
+                                                        <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['location']) ?></dd>
+                                                        <dt class="col-sm-3 mb-3">Contact: </dt>
+                                                        <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['contact']) ?></dd>
+                                                        <dt class="col-sm-3 mb-3">Price per hour: </dt>
+                                                        <dd class="col-sm-9 font-weight-normal mb-3">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?></dd>
+                                                        <dt class="col-sm-3 mb-3">Capacity: </dt>
+                                                        <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['capacity']) ?></dd>
+                                                        <dt class="col-sm-3 mb-3">Area: </dt>
+                                                        <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['area']) ?></dd>
+                                                        <dt class="col-sm-3 mb-3">Amenities: </dt>
+                                                        <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['amenities']) ?></dd>
+                                                        <dt class="col-sm-3 mb-3">Restrictions: </dt>
+                                                        <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['restrictions']) ?></dd>
+                                                        <dt class="col-sm-3 mb-3">Description: </dt>
+                                                        <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['description']) ?></dd>
+                                                    </dl>
                                                 </div>
 
                                                 <div class="modal-footer">
