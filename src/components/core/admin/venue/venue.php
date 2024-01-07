@@ -178,10 +178,10 @@ function updateVenue(
                 location = :location, 
                 contact = :contact, 
                 price = :price, 
-                capacity = :capacity
-                area = :area
-                amenities = :amenities
-                restrictions = :restrictions
+                capacity = :capacity,
+                area = :area,
+                amenities = :amenities,
+                restrictions = :restrictions,
                 description = :desc
             WHERE venue_id = :id;
         SQL;
