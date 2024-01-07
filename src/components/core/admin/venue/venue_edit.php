@@ -14,18 +14,54 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $address = $_POST['address'];
     $phone = $_POST['phone'];
     $price = (int)$_POST['price'];
+    $capacity = $_POST['capacity'];
+    $area = $_POST['area'];
+    $amenities = $_POST['amenities'];
+    $restrictions = $_POST['restrictions'];
     $description = $_POST['description'];
     $main_photo = $_FILES['edit-main-photo'];
     $photo_1 = $_FILES['edit-photo-1'];
     $photo_2 = $_FILES['edit-photo-2'];
     $photo_3 = $_FILES['edit-photo-3'];
     
-    $error = venueEditValidator($pdo, $venue, $address, $phone, $price, $description, $main_photo, $photo_1, $photo_2, $photo_3, $id);
+    $error = venueEditValidator(
+        $pdo, 
+        $venue, 
+        $address, 
+        $phone, 
+        $price, 
+        $capacity, 
+        $area, 
+        $amenities, 
+        $restrictions,
+        $description, 
+        $main_photo, 
+        $photo_1, 
+        $photo_2, 
+        $photo_3, 
+        $id
+    );
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/manage_venue.php');    
     } else {
-        $success =  updateVenue($pdo, $venue, $address, $phone, $price, $description, $main_photo, $photo_1, $photo_2, $photo_3, $id);
+        $success =  updateVenue(
+            $pdo, 
+            $venue, 
+            $address, 
+            $phone, 
+            $price, 
+            $capacity, 
+            $area, 
+            $amenities, 
+            $restrictions,
+            $description, 
+            $main_photo, 
+            $photo_1, 
+            $photo_2, 
+            $photo_3, 
+            $id
+        );
 
         if ($success === true) {
             // History

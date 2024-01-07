@@ -104,18 +104,10 @@
           </a>
         </li>
         <li class="nav-item">
-          <a href="#" class="nav-link">
+          <a href="../admin/manage_venue.php" class="nav-link">
             <i class="nav-icon bi bi-building-fill"></i>
-            <p class="ml-2 h6">Venue Settings<i class="bi bi-chevron-left right"></i></p>
+            <p class="ml-2 h6">Manage Venues</p>
           </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="../admin/manage_venue.php" class="nav-link">
-                <i class="nav-icon bi bi-map-fill"></i>
-                <p class="ml-2 h6">Manage Venues</p>
-              </a>
-            </li>
-          </ul>
         </li>
 
         <!-- History -->
