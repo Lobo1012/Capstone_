@@ -20,7 +20,7 @@
                     <div class="row mb-4">
                         <div class="col-lg-6">
                             <p class="text-lg font-weight-normal text-muted">
-                                <?= htmlspecialchars(date('F j h:00 A', strtotime($schedule['event_started']))) . ' - ' . htmlspecialchars(date('F j h:00 A', strtotime($schedule['event_ended']))) ?>
+                                <?= htmlspecialchars(date('F j h:00 A', strtotime($schedule['start_date'] . ' ' . $schedule['start_time']))) . ' - ' . htmlspecialchars(date('F j h:00 A', strtotime($schedule['end_date'] . ' ' . $schedule['end_time']))) ?>
                             </p>
                         </div>
                         <div class="col-lg-6">

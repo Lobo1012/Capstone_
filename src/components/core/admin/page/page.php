@@ -151,9 +151,11 @@ function fetchScheduleData(object $pdo): array {
 
     try {
         $get_query = <<<'SQL'
-            SELECT * FROM schedule
-            WHERE status IN ('ongoing', 'scheduled') AND event_started >= :currentTime
-            ORDER BY event_started ASC
+            SELECT *
+            FROM schedule
+            WHERE CONCAT(start_date, ' ', start_time) >= :currentTime 
+            AND status IN ('ongoing', 'scheduled')
+            ORDER BY CONCAT(start_date, ' ', start_time) ASC
             LIMIT 10;
         SQL;
 
@@ -192,7 +194,10 @@ function isScheduleEmpty(object $pdo): bool {
     $currentTime = $date_time->format('Y-m-d H:i:s');
 
     try {
-        $get_query = "SELECT * FROM schedule WHERE event_started >= :currentTime AND status IN ('ongoing', 'scheduled');";
+        $get_query = "SELECT *
+        FROM schedule
+        WHERE CONCAT(start_date, ' ', start_time) >= :currentTime 
+        AND status IN ('ongoing', 'scheduled');";
 
         $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':currentTime', $currentTime);
