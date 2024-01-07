@@ -35,7 +35,7 @@ CREATE TABLE department_users (
   password VARCHAR(255) NOT NULL,
   department_name VARCHAR(100) NOT NULL,
   role ENUM('department-head'), 
-  last_request DATETIME NULL
+  last_request DATETIME NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
