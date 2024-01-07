@@ -4,7 +4,7 @@
         <button class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-list"></i>
         </button>
-        <a href="#" class="navbar-brand">
+        <a href="../../index.php" class="navbar-brand">
             <?php if ($page_photo !== 'N/A'): ?>
                 <img src="../uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="brand-image img-circle elevation-3" style="opacity: .8" alt="brand">
             <?php else: ?>
