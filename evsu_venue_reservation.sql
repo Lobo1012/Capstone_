@@ -1,20 +1,29 @@
 SET time_zone = '+08:00';
 
-CREATE TABLE customers (
-  customer_id INT AUTO_INCREMENT PRIMARY KEY,
-  first_name VARCHAR(60) NOT NULL,
-  last_name VARCHAR(60) NOT NULL,
+CREATE TABLE admin (
+  admin_id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(60) UNIQUE NOT NULL,
   email VARCHAR(100) UNIQUE NOT NULL,
   phone VARCHAR(30) UNIQUE NOT NULL,
   photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
-  address VARCHAR(100) NOT NULL,
   password VARCHAR(255) NOT NULL,
-  role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'outsider-renter',
+  role ENUM('admin', 'approver', 'cashier', 'department-head', 'operator') NOT NULL DEFAULT 'admin',
   status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  last_request DATETIME NULL,
-  otp INT NULL,
-  is_verified tinyint(1) NOT NULL DEFAULT 0
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE cashiers ( 
+  cashier_id INT AUTO_INCREMENT PRIMARY KEY, 
+  first_name VARCHAR(60) NOT NULL, 
+  last_name VARCHAR(60) NOT NULL, 
+  email VARCHAR(100) UNIQUE NOT NULL, 
+  phone VARCHAR(30) UNIQUE NOT NULL,
+  photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
+  password VARCHAR(255) NOT NULL, 
+  role ENUM('admin', 'approver', 'cashier', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'cashier', 
+  status ENUM('active', 'inactive', 'pending', 'rejected') NOT NULL DEFAULT 'active', 
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE department_users ( 
@@ -32,6 +41,23 @@ CREATE TABLE department_users (
   last_request DATETIME NULL
 );
 
+CREATE TABLE customers (
+  customer_id INT AUTO_INCREMENT PRIMARY KEY,
+  first_name VARCHAR(60) NOT NULL,
+  last_name VARCHAR(60) NOT NULL,
+  email VARCHAR(100) UNIQUE NOT NULL,
+  phone VARCHAR(30) UNIQUE NOT NULL,
+  photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
+  address VARCHAR(100) NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'outsider-renter',
+  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  last_request DATETIME NULL,
+  otp INT NULL,
+  is_verified tinyint(1) NOT NULL DEFAULT 0
+);
+
 CREATE TABLE notifications (
   notification_id INT AUTO_INCREMENT PRIMARY KEY,
   customer_id INT NULL,
@@ -42,7 +68,7 @@ CREATE TABLE notifications (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE approver_notifications (
+CREATE TABLE admin_notifications (
   notification_id INT AUTO_INCREMENT PRIMARY KEY,
   notification_type VARCHAR(50) NOT NULL,
   notification_message TEXT NOT NULL,
@@ -51,14 +77,6 @@ CREATE TABLE approver_notifications (
 );
 
 CREATE TABLE cashier_notifications (
-  notification_id INT AUTO_INCREMENT PRIMARY KEY,
-  notification_type VARCHAR(50) NOT NULL,
-  notification_message TEXT NOT NULL,
-  is_viewed TINYINT(1) NOT NULL DEFAULT 0,
-  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE admin_notifications (
   notification_id INT AUTO_INCREMENT PRIMARY KEY,
   notification_type VARCHAR(50) NOT NULL,
   notification_message TEXT NOT NULL,
@@ -76,45 +94,6 @@ CREATE TABLE IF NOT EXISTS `password_reset_temp` (
 CREATE TABLE departments (
   dept_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   dept_name VARCHAR(100) UNIQUE NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
-CREATE TABLE approvers ( 
-  approver_id INT AUTO_INCREMENT PRIMARY KEY, 
-  first_name VARCHAR(60) NOT NULL, 
-  last_name VARCHAR(60) NOT NULL, 
-  email VARCHAR(100) UNIQUE NOT NULL, 
-  phone VARCHAR(30) UNIQUE NOT NULL,
-  photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
-  password VARCHAR(255) NOT NULL, 
-  role ENUM('admin', 'approver', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'approver', 
-  status ENUM('active', 'inactive', 'pending', 'rejected') NOT NULL DEFAULT 'active', 
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE cashiers ( 
-  cashier_id INT AUTO_INCREMENT PRIMARY KEY, 
-  first_name VARCHAR(60) NOT NULL, 
-  last_name VARCHAR(60) NOT NULL, 
-  email VARCHAR(100) UNIQUE NOT NULL, 
-  phone VARCHAR(30) UNIQUE NOT NULL,
-  photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
-  password VARCHAR(255) NOT NULL, 
-  role ENUM('admin', 'approver', 'cashier', 'department-head', 'outsider-renter') NOT NULL DEFAULT 'cashier', 
-  status ENUM('active', 'inactive', 'pending', 'rejected') NOT NULL DEFAULT 'active', 
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE admin (
-  admin_id INT AUTO_INCREMENT PRIMARY KEY,
-  username VARCHAR(60) UNIQUE NOT NULL,
-  email VARCHAR(100) UNIQUE NOT NULL,
-  phone VARCHAR(30) UNIQUE NOT NULL,
-  photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
-  password VARCHAR(255) NOT NULL,
-  role ENUM('admin', 'approver', 'cashier', 'department-head', 'operator') NOT NULL DEFAULT 'admin',
-  status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
@@ -206,9 +185,13 @@ CREATE TABLE schedule (
 CREATE TABLE venues (
   venue_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   venue_name VARCHAR(100) NOT NULL,
-  address VARCHAR(100) NOT NULL,
-  phone VARCHAR(30) NOT NULL,
+  location VARCHAR(100) NOT NULL,
+  contact VARCHAR(30) NOT NULL DEFAULT 'N/A',
   price DECIMAL(10,2),
+  capacity VARCHAR NOT NULL DEFAULT 'N/A',
+  area VARCHAR(30) NOT NULL DEFAULT 'N/A',
+  Amenities VARCHAR(255) NOT NULL DEFAULT 'N/A',
+  restrictions VARCHAR(255) NOT NULL DEFAULT 'N/A',
   description TEXT NULL,
   main_photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   photo_1 VARCHAR(255) NOT NULL DEFAULT 'N/A',
@@ -221,27 +204,6 @@ CREATE TABLE eventTypes (
   eventType_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   eventType_name VARCHAR(100) UNIQUE NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE equipments (
-  equipment_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  name VARCHAR(100) UNIQUE NOT NULL,
-  price DECIMAL(10,2) NOT NULL,
-  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE archive_bookings (
-  booking_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  event_name VARCHAR(100) NOT NULL,
-  event_type VARCHAR(50) NOT NULL,
-  organization VARCHAR(100) NOT NULL,
-  description TEXT NOT NULL,
-  venue_name VARCHAR(100) NOT NULL,
-  event_started DATETIME NOT NULL,
-  event_ended DATETIME DEFAULT NULL,
-  bookedBy VARCHAR(100) NOT NULL,
-  role ENUM('department-head', 'outsider-renter') NOT NULL,
-  archived_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE page (
@@ -261,21 +223,6 @@ CREATE TABLE history (
   role ENUM('Admin', 'Approver', 'Cashier' ,'Department', 'Customer') NOT NULL,
   message VARCHAR(255) NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE gcash (
-  gcash_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  gcash_number VARCHAR(30) UNIQUE NOT NULL,
-  gcash_qr VARCHAR(255) NOT NULL,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-);
-
-CREATE TABLE officials (
-  official_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  igp VARCHAR(100) NOT NULL,
-  campus_director VARCHAR(100) NOT NULL,
-  recommending_approval VARCHAR(100) NOT NULL,
-  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
 ALTER TABLE `customer_requests`
@@ -345,6 +292,3 @@ UPDATE `bookings`
     FROM `schedule`
     WHERE status = 'ended'
   );
-
-
-
