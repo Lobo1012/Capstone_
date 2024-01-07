@@ -15,7 +15,7 @@
 
 <!-- Load Custom Minified JS -->
 <script src="../dist/js/modal.js"></script>
-<script src="../dist/js/app.min.js"></script>
-<script src="../dist/js/index.min.js"></script>
-<script src="../dist/js/custom_theme.min.js"></script>
-<script src="../dist/js/schedule.min.js"></script>
+<script src="../dist/js/app.js"></script>
+<script src="../dist/js/index.js"></script>
+<script src="../dist/js/custom_theme.js"></script>
+<script src="../dist/js/schedule.js"></script>
