@@ -51,6 +51,11 @@
                                         <input type="text" name="organization" class="form-control" id="organization" required>
                                     </div>
 
+                                    <div class="mb-2">
+                                        <label class="h6" for="number_of_attendees">Number of Attendees</label>
+                                        <input type="number" name="number_of_attendees" class="form-control" id="number_of_attendees" min="<?//php echo $venue_capacity; ?>" max="<?//php echo $venue_capacity; ?>" required>
+                                    </div>
+
                                     <!-- Description textarea -->
                                     <div class="form-group">
                                         <label class="h6" for="description">Description</label>
@@ -61,7 +66,7 @@
                                     <div class="mb-2">
                                         <label class="h6" for="event_type">Event Type</label>
                                         <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
-                                            <option value="">None</option>
+                                            <option value="">Select Event Type</option>
                                                 <?= displayEventTypeOptions($pdo) ?>
                                         </select>
                                     </div>
@@ -70,7 +75,7 @@
                                     <div class="mb-2">
                                         <label class="h6" for="request_venue">Select Venue</label>
                                         <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
-                                            <option value="">None</option>
+                                            <option value="">Select Venue</option>
                                             <?= displayVenueOptions($pdo) ?>
                                         </select>
                                     </div>
@@ -84,70 +89,39 @@
                                     </div>
 
                                     <div class="mb-2">
-                                        <label class="h6" for="request_venue">Event Started</label>
-                                        <select name="event_start" class="form-select" style="width: 100%;" id="event-started" required>
-                                            <option value="">00:00</option>
-                                            <option value="">01:00</option>
-                                            <option value="">02:00</option>
-                                            <option value="">03:00</option>
-                                            <option value="">04:00</option>
-                                            <option value="">05:00</option>
-                                            <option value="">06:00</option>
-                                            <option value="">07:00</option>
-                                            <option value="">08:00</option>
-                                            <option value="">09:00</option>
-                                            <option value="">10:00</option>
-                                            <option value="">11:00</option>
-                                            <option value="">12:00</option>
-                                            <option value="">13:00</option>
-                                            <option value="">14:00</option>
-                                            <option value="">15:00</option>
-                                            <option value="">16:00</option>
-                                            <option value="">17:00</option>
-                                            <option value="">18:00</option>
-                                            <option value="">19:00</option>
-                                            <option value="">20:00</option>
-                                            <option value="">21:00</option>
-                                            <option value="">22:00</option>
-                                            <option value="">23:00</option>
-                                        </select>
+                                        <label class="h6" for="start_time">Start Time</label>
+                                        <input type="time" name="start_time" id="start_time" class="form-control" value="" />
                                     </div>
 
-                                    <!-- Event ended -->
                                     <div class="mb-2">
-                                        <label class="h6" for="request_venue">Event Ended</label>
-                                        <select name="event_end" class="form-select" style="width: 100%;" id="event-ended" required>
-                                            <option value="">00:00</option>
-                                            <option value="">01:00</option>
-                                            <option value="">02:00</option>
-                                            <option value="">03:00</option>
-                                            <option value="">04:00</option>
-                                            <option value="">05:00</option>
-                                            <option value="">06:00</option>
-                                            <option value="">07:00</option>
-                                            <option value="">08:00</option>
-                                            <option value="">09:00</option>
-                                            <option value="">10:00</option>
-                                            <option value="">11:00</option>
-                                            <option value="">12:00</option>
-                                            <option value="">13:00</option>
-                                            <option value="">14:00</option>
-                                            <option value="">15:00</option>
-                                            <option value="">16:00</option>
-                                            <option value="">17:00</option>
-                                            <option value="">18:00</option>
-                                            <option value="">19:00</option>
-                                            <option value="">20:00</option>
-                                            <option value="">21:00</option>
-                                            <option value="">22:00</option>
-                                            <option value="">23:00</option>
-                                        </select>
+                                    <label class="h6" for="request_venue">Duration Hour</label>
+                                    <select name="duration_hour" class="form-select" style="width: 100%;" id="duration_hour" required>
+                                        <option value="">Select hour</option>
+                                        <option value="1">1 hour</option>
+                                        <option value="2">2 hours</option>
+                                        <option value="3">3 hours</option>
+                                        <option value="4">4 hours</option>
+                                        <option value="5">5 hours</option>
+                                        <option value="6">6 hours</option>
+                                        <option value="7">7 hours</option>
+                                        <option value="8">8 hours</option>
+                                        <option value="9">9 hours</option>
+                                        <option value="10">10 hours</option>
+                                        <option value="11">11 hours</option>
+                                        <option value="12">12 hours</option>
+                                    </select>
                                     </div>
 
                                     <!-- Venue rate/hour input -->
                                     <div class="mb-2">
                                         <label class="h6" for="venue_price">Venue Rate/hour.</label>
                                         <input type="text" name="venue_price" class="form-control" id="venue_price" readonly>
+                                    </div>
+
+                                    <!-- Total Price input -->
+                                    <div class="mb-2">
+                                        <label class="h6" for="total_price">Total Price.</label>
+                                        <input type="text" name="total_price" class="form-control" id="total_price" readonly>
                                     </div>
 
                                     <!-- Payment option select -->
