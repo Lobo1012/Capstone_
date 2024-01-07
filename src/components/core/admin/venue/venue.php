@@ -25,7 +25,7 @@ function createVenue(
         // Create new venue.
         $insert_venue_query = <<<'SQL'
             INSERT INTO venues (venue_name, location, contact, price, capacity, area, amenities, restrictions, description) 
-            VALUES (:venue_name, :location, :contact, :price, :capacity, area, amenities, restrictions, :desc);
+            VALUES (:venue_name, :location, :contact, :price, :capacity, :area, :amenities, :restrictions, :desc);
         SQL;
 
         $stmt = $pdo->prepare($insert_venue_query);
@@ -33,10 +33,10 @@ function createVenue(
         $stmt->bindParam(':location', $address, PDO::PARAM_STR);
         $stmt->bindParam(':contact', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_INT);
-        $stmt->bindParam(':capacity', $capacity, PDO::PARAM_INT);
-        $stmt->bindParam(':area', $area, PDO::PARAM_INT);
-        $stmt->bindParam(':amenities', $amenities, PDO::PARAM_INT);
-        $stmt->bindParam(':restrictions', $restrictions, PDO::PARAM_INT);
+        $stmt->bindParam(':capacity', $capacity, PDO::PARAM_STR);
+        $stmt->bindParam(':area', $area, PDO::PARAM_STR);
+        $stmt->bindParam(':amenities', $amenities, PDO::PARAM_STR);
+        $stmt->bindParam(':restrictions', $restrictions, PDO::PARAM_STR);
         $stmt->bindParam(':desc', $description, PDO::PARAM_STR);
         $stmt->execute();
 
@@ -191,10 +191,10 @@ function updateVenue(
         $stmt->bindParam(':location', $address, PDO::PARAM_STR);
         $stmt->bindParam(':contact', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_INT);
-        $stmt->bindParam(':capacity', $capacity, PDO::PARAM_INT);
-        $stmt->bindParam(':area', $area, PDO::PARAM_INT);
-        $stmt->bindParam(':amenities', $amenities, PDO::PARAM_INT);
-        $stmt->bindParam(':restrictions', $restrictions, PDO::PARAM_INT);
+        $stmt->bindParam(':capacity', $capacity, PDO::PARAM_STR);
+        $stmt->bindParam(':area', $area, PDO::PARAM_STR);
+        $stmt->bindParam(':amenities', $amenities, PDO::PARAM_STR);
+        $stmt->bindParam(':restrictions', $restrictions, PDO::PARAM_STR);
         $stmt->bindParam(':desc', $description, PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();

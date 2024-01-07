@@ -49,7 +49,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="capacity">Capacity</label>
-                                <input type="number" name="capacity" class="form-control" id="capacity">
+                                <input type="text" name="capacity" class="form-control" id="capacity">
                             </div>
                         </div>
 
@@ -57,7 +57,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="area">Area</label>
-                                <input type="number" name="area" class="form-control" id="area">
+                                <input type="text" name="area" class="form-control" id="area">
                             </div>
                         </div>
                     </div>

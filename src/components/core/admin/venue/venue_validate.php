@@ -166,7 +166,7 @@ function validateArea(string $area): string {
 function validateAmenities(string $amenities): string {
     if (strlen($amenities) < 2) {
         return 'Venue amenities is too short.';
-    } elseif (strlen($amenities) > 50) {
+    } elseif (strlen($amenities) > 200) {
         return 'venue amenities is too long.';
     }
     return '';
@@ -176,7 +176,7 @@ function validateAmenities(string $amenities): string {
 function validateRestrictions(string $restrictions): string {
     if (strlen($restrictions) < 2) {
         return 'Venue $restrictions is too short.';
-    } elseif (strlen($restrictions) > 50) {
+    } elseif (strlen($restrictions) > 200) {
         return 'venue $restrictions is too long.';
     }
     return '';
