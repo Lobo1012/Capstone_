@@ -1,6 +1,6 @@
 <?php
 
-$title = 'EVSU Event Venue Reservation';
+$title = 'Venues';
 
 require_once __DIR__ . "/../components/core/admin/page/page.php";
 require_once __DIR__ . "/../components/core/admin/page/page_fetch_data.php";
