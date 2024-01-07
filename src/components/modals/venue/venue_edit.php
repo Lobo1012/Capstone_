@@ -11,8 +11,8 @@
                     <!-- Hiddent Id -->
                     <input type="hidden" name="venue_id" class="id">
                     
-                    <!-- Venue name input -->
                     <div class="row">
+                        <!-- Venue name -->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="venueName">Venue</label>
@@ -20,31 +20,61 @@
                             </div>
                         </div>
 
-                    <!-- Address input-->
-                    <div class="col">
-                        <div class="mb-2">
-                            <label class="h6" for="venueAddress">Address</label>
+                        <!-- Location-->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="venueAddress">Location</label>
                                 <input type="text" name="address" class="form-control" id="venueAddress" required>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Phone number input-->
+                    <!-- Phone number-->
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="venuePhone">Phone Number</label>
+                                <label class="h6" for="venuePhone">Contact</label>
                                     <input type="number" name="phone" class="form-control" id="venuePhone" required>
                                 </div>
                             </div>
 
-                    <!-- Price/hour input -->
+                    <!-- Price/hour -->
                     <div class="col">
                         <div class="mb-2">
                             <label class="h6" for="venuePrice">Price Per Hour</label>
-                                <input type="number" name="price" id="venuePrice" class="form-control">
+                                <input type="number" name="price" class="form-control" id="venuePrice">
                             </div>
                         </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Capacity -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="capacity">Capacity</label>
+                                <input type="text" name="capacity" class="form-control" id="venueCapacity">
+                            </div>
+                        </div>
+
+                        <!-- Area footage -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="area">Area</label>
+                                <input type="text" name="area" class="form-control" id="venueArea">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Amenities -->
+                    <div class="form-group">
+                        <label class="h6" for="amenities">Amenities</label>
+                        <textarea type="text" name="amenities" class="form-control" id="venueAmenities"></textarea>
+                    </div>
+
+                    <!-- Restrictions -->
+                    <div class="form-group">
+                        <label class="h6" for="restrictions">Restrictions</label>
+                        <textarea type="text" name="restrictions" class="form-control" id="venueRestrictions"></textarea>
                     </div>
 
                     <!-- Description textarea -->

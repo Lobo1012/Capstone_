@@ -474,9 +474,13 @@ $(function () {
                     success: function (e) {
                         $(".id").val(e.venue_id),
                             $("#venueName").val(e.venue_name),
-                            $("#venueAddress").val(e.address),
-                            $("#venuePhone").val(e.phone),
+                            $("#venueAddress").val(e.location),
+                            $("#venuePhone").val(e.contact),
                             $("#venuePrice").val(e.price),
+                            $("#venueCapacity").val(e.capacity),
+                            $("#venueArea").val(e.area),
+                            $("#venueAmenities").val(e.amenities),
+                            $("#venueRestrictions").val(e.restrictions),
                             $("#venueDescription").val(e.description),
                             $("#venue_name_").text(e.venue_name);
                     },

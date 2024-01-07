@@ -30,7 +30,7 @@
                         <!-- Phone number input-->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="venue_phone">Contact Number (required)</label>
+                                <label class="h6" for="venue_phone">Contact (required)</label>
                                 <input type="number" name="phone" class="form-control" id="venue_phone" required>
                             </div>
                         </div>
