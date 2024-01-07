@@ -17,8 +17,8 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.all.min.js"></script>
 
 <!-- Load Custom Minified JS -->
-<script src="../dist/js/app.min.js"></script>
-<script src="../dist/js/index.min.js"></script>
-<script src="../dist/js/form.min.js"></script>
-<script src="../dist/js/otp.min.js"></script>
-<script src="../dist/js/show_pass.min.js"></script>
+<script src="../dist/js/app.js"></script>
+<script src="../dist/js/index.js"></script>
+<script src="../dist/js/form.js"></script>
+<script src="../dist/js/otp.js"></script>
+<script src="../dist/js/show_pass.js"></script>
