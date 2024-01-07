@@ -190,7 +190,7 @@ CREATE TABLE venues (
   price DECIMAL(10,2),
   capacity VARCHAR NOT NULL DEFAULT 'N/A',
   area VARCHAR(30) NOT NULL DEFAULT 'N/A',
-  Amenities VARCHAR(255) NOT NULL DEFAULT 'N/A',
+  amenities VARCHAR(255) NOT NULL DEFAULT 'N/A',
   restrictions VARCHAR(255) NOT NULL DEFAULT 'N/A',
   description TEXT NULL,
   main_photo VARCHAR(255) NOT NULL DEFAULT 'N/A',

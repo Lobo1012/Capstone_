@@ -8,6 +8,10 @@ function venueCreateValidator(
     string $address, 
     string $phone, 
     int $price, 
+    string $capacity, 
+    string $area, 
+    string $amenities, 
+    string $restrictions, 
     string $description, 
     array $main_photo, 
     array $photo_1, 
@@ -24,6 +28,14 @@ function venueCreateValidator(
         return $error;
     } elseif ($error = validatePrice($price)) {
         return $error;
+    } elseif ($error = validateCapacity($capacity)) {
+        return $error;
+    } elseif ($error = validateArea($area)) {
+        return $error;
+    } elseif ($error = validateAmenities($amenities)) {
+        return $error;
+    } elseif ($error = validateRestrictions($restrictions)) {
+        return $error;
     } elseif ($error = validateVenueDescription($description)) {
         return $error;
     } elseif ($error = validatePhoto($main_photo, $photo_1, $photo_2, $photo_3)) {
@@ -39,6 +51,10 @@ function venueEditValidator(
     string $address, 
     string $phone, 
     int $price, 
+    string $capacity, 
+    string $area, 
+    string $amenities, 
+    string $restrictions, 
     string $description, 
     array $main_photo, 
     array $photo_1, 
@@ -46,7 +62,23 @@ function venueEditValidator(
     array $photo_3, 
     int $id
 ): string {
-    if ($error = validateNoChanges($pdo, $venue, $address, $phone, $price, $description, $main_photo, $photo_1, $photo_2, $photo_3, $id)) {
+    if ($error = validateNoChanges(
+        $pdo, 
+        $venue, 
+        $address, 
+        $phone, 
+        $price, 
+        $capacity, 
+        $area, 
+        $amenities, 
+        $restrictions, 
+        $description, 
+        $main_photo, 
+        $photo_1, 
+        $photo_2, 
+        $photo_3, 
+        $id
+    )) {
         return $error;
     } elseif ($error = validateVenueName($venue)) {
         return $error;
@@ -55,6 +87,14 @@ function venueEditValidator(
     } elseif ($error = validateVenuePhone($phone)) {
         return $error;
     } elseif ($error = validatePrice($price)) {
+        return $error;
+    } elseif ($error = validateCapacity($capacity)) {
+        return $error;
+    } elseif ($error = validateArea($area)) {
+        return $error;
+    } elseif ($error = validateAmenities($amenities)) {
+        return $error;
+    } elseif ($error = validateRestrictions($restrictions)) {
         return $error;
     } elseif ($error = validateVenueDescription($description)) {
         return $error;
@@ -98,6 +138,46 @@ function validateVenuePhone(string $phone): string {
         return 'Phone number must be 11 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
         return 'Phone number can only contain digits.';
+    }
+    return '';
+}
+
+// Validate venue capacity.
+function validateCapacity(string $capacity): string {
+    if (strlen($capacity) < 1) {
+        return 'Venue capacity is too short.';
+    } elseif (strlen($capacity) > 200) {
+        return 'venue capacity is too long.';
+    }
+    return '';
+}
+
+// Validate venue area.
+function validateArea(string $area): string {
+    if (strlen($area) < 2) {
+        return 'Venue area is too short.';
+    } elseif (strlen($area) > 200) {
+        return 'venue area is too long.';
+    }
+    return '';
+}
+
+// Validate venue amenities.
+function validateAmenities(string $amenities): string {
+    if (strlen($amenities) < 2) {
+        return 'Venue amenities is too short.';
+    } elseif (strlen($amenities) > 50) {
+        return 'venue amenities is too long.';
+    }
+    return '';
+}
+
+// Validate venue $restrictions.
+function validateRestrictions(string $restrictions): string {
+    if (strlen($restrictions) < 2) {
+        return 'Venue $restrictions is too short.';
+    } elseif (strlen($restrictions) > 50) {
+        return 'venue $restrictions is too long.';
     }
     return '';
 }
@@ -159,6 +239,10 @@ function validateNoChanges(
     string $address,
     string $phone,
     int $price, 
+    string $capacity, 
+    string $area, 
+    string $amenities, 
+    string $restrictions, 
     string $description, 
     array $main_photo, 
     array $photo_1, 
@@ -176,9 +260,13 @@ function validateNoChanges(
 
         if (
             $venue_['venue_name'] === $venue && 
-            $venue_['address'] === $address && 
-            $venue_['phone'] === $phone && 
+            $venue_['location'] === $address && 
+            $venue_['contact'] === $phone && 
             (int)$venue_['price'] === $price &&
+            $venue_['capacity'] === $capacity &&
+            $venue_['area'] === $area &&
+            $venue_['amenities'] === $amenities &&
+            $venue_['restrictions'] === $restrictions &&
             $venue_['description'] === $description &&
             empty($main_photo['name']) &&
             empty($photo_1['name']) &&

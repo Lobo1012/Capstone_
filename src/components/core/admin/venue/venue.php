@@ -9,6 +9,10 @@ function createVenue(
     string $address, 
     string $phone, 
     int $price, 
+    string $capacity, 
+    string $area, 
+    string $amenities, 
+    string $restrictions, 
     string $description, 
     array $main_photo, 
     array $photo_1, 
@@ -20,15 +24,19 @@ function createVenue(
         
         // Create new venue.
         $insert_venue_query = <<<'SQL'
-            INSERT INTO venues (venue_name, address, phone, price, description) 
-            VALUES (:venue_name, :address, :phone, :price, :desc);
+            INSERT INTO venues (venue_name, location, contact, price, capacity, area, amenities, restrictions, description) 
+            VALUES (:venue_name, :location, :contact, :price, :capacity, area, amenities, restrictions, :desc);
         SQL;
 
         $stmt = $pdo->prepare($insert_venue_query);
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
-        $stmt->bindParam(':address', $address, PDO::PARAM_STR);
-        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+        $stmt->bindParam(':location', $address, PDO::PARAM_STR);
+        $stmt->bindParam(':contact', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_INT);
+        $stmt->bindParam(':capacity', $capacity, PDO::PARAM_INT);
+        $stmt->bindParam(':area', $area, PDO::PARAM_INT);
+        $stmt->bindParam(':amenities', $amenities, PDO::PARAM_INT);
+        $stmt->bindParam(':restrictions', $restrictions, PDO::PARAM_INT);
         $stmt->bindParam(':desc', $description, PDO::PARAM_STR);
         $stmt->execute();
 
@@ -149,6 +157,10 @@ function updateVenue(
     string $address, 
     string $phone, 
     int $price, 
+    string $capacity, 
+    string $area, 
+    string $amenities, 
+    string $restrictions, 
     string $description, 
     array $main_photo, 
     array $photo_1, 
@@ -162,15 +174,27 @@ function updateVenue(
         // Update venue information.
         $update_venue_query = <<<'SQL'
             UPDATE venues
-            SET venue_name = :venue_name, address = :address, phone = :phone, price = :price, description = :desc
+            SET venue_name = :venue_name, 
+                location = :location, 
+                contact = :contact, 
+                price = :price, 
+                capacity = :capacity
+                area = :area
+                amenities = :amenities
+                restrictions = :restrictions
+                description = :desc
             WHERE venue_id = :id;
         SQL;
 
         $stmt = $pdo->prepare($update_venue_query);
         $stmt->bindParam(':venue_name', $venue, PDO::PARAM_STR);
-        $stmt->bindParam(':address', $address, PDO::PARAM_STR);
-        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+        $stmt->bindParam(':location', $address, PDO::PARAM_STR);
+        $stmt->bindParam(':contact', $phone, PDO::PARAM_STR);
         $stmt->bindParam(':price', $price, PDO::PARAM_INT);
+        $stmt->bindParam(':capacity', $capacity, PDO::PARAM_INT);
+        $stmt->bindParam(':area', $area, PDO::PARAM_INT);
+        $stmt->bindParam(':amenities', $amenities, PDO::PARAM_INT);
+        $stmt->bindParam(':restrictions', $restrictions, PDO::PARAM_INT);
         $stmt->bindParam(':desc', $description, PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
