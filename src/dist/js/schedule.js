@@ -33,4 +33,11 @@ document.addEventListener("DOMContentLoaded", function () {
             n.find("input:hidden").val(""), n.find("input:visible").first().focus();
         }),
         d.render();
+    const i = new ResizeObserver(function () {
+        d.updateSize();
+    });
+    i.observe(e),
+        (d.updateSize = function () {
+            d.setOption("width", e.clientWidth);
+        });
 });

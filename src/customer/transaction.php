@@ -12,7 +12,7 @@ require_once __DIR__ . "/../components/core/admin/profile/profile.php";
 require_once __DIR__ . "/../components/core/admin/profile/customer_fetch_data.php";
 require_once __DIR__ . "/../components/customer/header.php";
 require_once __DIR__ . "/../components/customer/wrapper_open.php";
-require_once __DIR__ . "/../components/customer/navbar1.php";
+require_once __DIR__ . "/../components/customer/navbar.php";
 require_once __DIR__ . "/../components/customer/transaction.php";
 require_once __DIR__ . "/../components/modals/profile/customer_profile.php";
 require_once __DIR__ . "/../components/modals/change_password/customer_change_pass.php";

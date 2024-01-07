@@ -48,4 +48,3 @@
 <script src="../dist/js/apexchart.js"></script>
 <script src="../dist/js/notifications/admin_notifications.js"></script>
 <script src="../dist/js/admin_imagepreview.js"></script>
-<script src="../dist/js/qr_imagepreview.js"></script>

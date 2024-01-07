@@ -1,38 +1,34 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
-
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="author" content="Corton, Lobo, Saludaga">
-    <meta name="description" content="EVSU Event Venue Reservation">
+    <meta name="description" content="Customer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <!-- Title -->
     <title><?= $title ?></title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.css" />
-    <link href="src/dist/style/landing.min.css" rel="stylesheet" />
-    <link href="src/dist/style/scroll.min.css" rel="stylesheet" />
-    <link rel="icon" href="src/assets/image/evsu-2.png" type="image/x-icon">
-    <style>
-        body {
-            width: 100%;
-            overflow-x: hidden;
-        }
-    </style>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-    tailwind.config = {
-        darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: { "50": "#eff6ff", "100": "#dbeafe", "200": "#bfdbfe", "300": "#93c5fd", "400": "#60a5fa", "500": "#3b82f6", "600": "#2563eb", "700": "#1d4ed8", "800": "#1e40af", "900": "#1e3a8a", "950": "#172554" }
-                    }
-                },
-            }
-        }
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js"></script>
-    <script src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
+    <!-- Bs Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <!-- Bs Icheck -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/icheck-bootstrap/3.0.1/icheck-bootstrap.min.css">
+    
+    <!-- Minified Css -->
+    <link rel="stylesheet" href="./src/dist/style/index.css">
+    <link rel="stylesheet" href="./src/dist/style/datatable.min.css">
+    <link rel="stylesheet" href="./src/dist/style/custom_button.min.css">
+    <link rel="stylesheet" href="./src/dist/style/icon.min.css">
+    <link rel="stylesheet" href="./src/dist/style/check.min.css">
+    <link rel="stylesheet" href="./src/dist/style/profile.min.css">
+    <link rel="stylesheet" href="./src/dist/style/sweetalert.min.css">
+    <link rel="stylesheet" href="./src/dist/style/img_preview.min.css">
+
+    <!-- Overlay Scrollbar -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/overlayscrollbars/1.13.3/css/OverlayScrollbars.min.css">
+
+    <!-- select2 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.0.13/dist/css/select2.min.css" integrity="sha256-FdatTf20PQr/rWg+cAKfl6j4/IY3oohFAJ7gVC3M34E=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@ttskch/select2-bootstrap4-theme/dist/select2-bootstrap4.min.css">
+    <link href="https://cdn.datatables.net/v/bs4/jszip-3.10.1/dt-1.13.6/af-2.6.0/b-2.4.1/b-colvis-2.4.1/b-html5-2.4.1/b-print-2.4.1/cr-1.7.0/fc-4.3.0/fh-3.4.0/kt-2.10.0/r-2.5.0/rg-1.4.0/rr-1.4.1/sc-2.2.0/sb-1.5.0/sp-2.2.0/sl-1.7.0/datatables.min.css" rel="stylesheet">
+    <link rel="icon" href="./src/assets/image/evsu-2.png" type="image/x-icon">
 </head>
-<body class="antialiased">
-</body>
-</html>
+    <body class="hold-transition layout-top-nav layout-navbar-fixed layout-footer-fixed antialiased">

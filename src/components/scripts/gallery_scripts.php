@@ -1,6 +1,0 @@
-<script src="../dist/js/toggle_theme.js" defer></script>
-<script src="../dist/js/scroll.js"></script>
-<script src="src/dist/js/navigation_links.js"></script>
-<script src="https://code.jquery.com/jquery-3.7.1.slim.min.js"></script>
-<script src="../plugins/jquery/jquery.min.js"></script>
-<script src="https://code.jquery.com/jquery-migrate-3.4.1.min.js"></script>

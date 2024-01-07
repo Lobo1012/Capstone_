@@ -251,11 +251,6 @@ VALUES (1, 'admin', 'evsueventvenuereservation@gmail.com', '09596959669', '$2y$1
 INSERT INTO `page` (`page_id`, `brand`, `title`, `hero`, `about`, `brand_photo`, `about_photo_a`, `about_photo_b`)
 VALUES (1, 'EVRS', 'Book a Venue and Schedule efficiently', 'Streamline your event planning. Book spaces with ease and manage events efficiently.', "Say goodbye to booking chaos and hello to streamlined event planning! This system is your one-stop shop for securing the perfect space for any school activity or external event. Whether you're a department hosting a workshop, a club planning a fundraiser, or an external organization looking for a unique venue, we cater to all your needs. For school departments: Enjoy free and effortless booking through our user-friendly platform. Find available spaces, reserve instantly, and manage event details seamlessly. No more juggling phone calls or wading through emails; all the power is in your hands. For external event organizers: We offer a convenient and accessible booking experience with both online and walk-in options. Secure your desired space with our fast and secure GCash online payment gateway. Simply enter your GCash reference number and GCash transaction screenshots during checkout for verification. Enjoy a familiar and efficient process designed to make booking your event a breeze!", 'N/A', 'N/A', 'N/A');
 
-INSERT INTO `gcash` (gcash_id, gcash_number, gcash_qr)
-VALUES (1, '09619602740', '65901c053e86c.jpg');
-
-INSERT INTO `officials` (official_id, igp, campus_director, recommending_approval)
-VALUES (1, 'Engr. JUDE ALEXES M. RAMAS, Ph.D.', 'DR. JEFFREY V. OCAY', 'DR. RUSTICO B. BADILLA, MAEd');
 
 SET GLOBAL event_scheduler="ON";
 

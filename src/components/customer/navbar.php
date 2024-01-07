@@ -1,15 +1,40 @@
 <!-- Navbar -->
-<nav class="main-header navbar navbar-expand navbar-white navbar-light border-0">
-    <!-- Left navbar links -->
-    <ul class="navbar-nav">
-        <li class="nav-item" title="Menu">
-            <a class="nav-link" data-widget="pushmenu" href="#" role="button">
-                <h5><i class="bi bi-list"></i></h5><a>
-        </li>
-    </ul>
+<nav class="main-header navbar navbar-expand-md navbar-light navbar-white">
+    <div class="container">
+        <button class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-list"></i>
+        </button>
+        <a href="../customer/home.php" class="navbar-brand">
+            <?php if ($page_photo !== 'N/A'): ?>
+                <img src="../uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="brand-image img-circle elevation-3" style="opacity: .8" alt="brand">
+            <?php else: ?>
+                <img src="../assets/image/profile.jpg" class="brand-image img-circle elevation-3" style="opacity: .8" alt="brand">
+            <?php endif; ?>
+            <span class="brand-text font-weight-light"><?= htmlspecialchars($page_brand) ?></span>
+        </a>
+        
 
+        <div class="collapse navbar-collapse order-3 justify-content-md-center" id="navbarCollapse">
+            <!-- Left navbar links -->
+                <ul class="navbar-nav ml-2">
+                    <li class="nav-item active">
+                        <a href="../customer/home.php" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../customer/schedules.php" class="nav-link">Schedules</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../customer/venues.php" class="nav-link">Venues</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../customer/transaction.php" class="nav-link">Transactions</a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
     <!-- Right navbar links -->
-    <ul class="navbar-nav ml-auto">
+    <ul class="order-1 order-md-3 navbar-nav navbar-no-expand ml-auto">
         <!-- Notifications Dropdown Menu -->
         
         <li class="nav-item dropdown">
@@ -78,5 +103,7 @@
                 </button>
             </div>
         </li>
-    </ul>
-</nav>
+      </ul>
+    </div>
+  </nav>
+  <!-- /.navbar -->
