@@ -18,11 +18,6 @@
             <div class="text-center mb-3">
                 <a href="./department/index.php" class="btn btn-block btn-default" target="_blank"><i class="bi bi-diagram-3-fill mr-2"></i>Department</a>
             </div>
-
-            <!-- Customer login -->
-            <div class="text-center mb-3">
-                <a href="./customer/index.php" class="btn btn-block btn-default" target="_blank"><i class="bi bi-people-fill mr-2"></i>Customer</a>
-            </div>
             
             <hr>
 
