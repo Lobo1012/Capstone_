@@ -7,7 +7,7 @@
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
                     <li class="breadcrumb-item active"><p class="small">Calendar</p></li>
                 </ol>
@@ -34,9 +34,6 @@
                                 <h4 class="text-primary">School Events</h4>
                             </div>
                                 <form action="../components/core/admin/approval/customer_approval/create_request.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
-                                    <!-- Hidden ID -->
-                                    <input type="hidden" class="id" name="id">
-
                                     <!-- Event name input -->
                                     <div class="mb-2">
                                         <label class="h6" for="event">Event Name</label>
