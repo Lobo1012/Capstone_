@@ -1,4 +1,4 @@
-# Capstone_
+# Capstone\_
 
 Creating the evsu_venue_reservation Database
 
@@ -22,3 +22,7 @@ To log in to the admin account, use the following credentials:
 
 Username: admin
 Password: Admin@1234
+
+Sandbox Paypal:
+Email: sb-rl4fb29166156@personal.example.com
+Password: !s2b+%Sc

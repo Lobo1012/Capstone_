@@ -127,7 +127,6 @@
                                             <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
                                             <?php $booking_id = $booking['booking_id'];?>
                                             <?php $customer_id = $booking['customer_id'];?>
-                                            <?php $request_id = $booking['customerRequest_id'];?>
                                             <?php $status = $booking['status'];?>
                                             <?php $paymentStatus = $booking['paymentStatus'];?>
 
@@ -137,9 +136,9 @@
                                             <td><p class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></p></td>
                                             <?php if ($paymentStatus === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php elseif ($paymentStatus === 'Paid'): ?>
+                                            <?php elseif ($paymentStatus === 'paid'): ?>
                                                 <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php elseif ($paymentStatus === 'Unpaid'): ?>
+                                            <?php elseif ($paymentStatus === 'unpaid'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'processing'): ?>
                                                 <td><p class="small"><span class="badge badge-primary"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
@@ -147,7 +146,7 @@
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php endif; ?>
                                             <td>
-                                                <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $request_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

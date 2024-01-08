@@ -37,16 +37,13 @@ function getDepartmentBookingById(object $pdo): array {
 
 // Fetch department paid bookings.
 function getdepartmentBookings(object $pdo): array {
-    $role = 'outsider-renter';
+    $role = 'department-head';
     
     try {
-        $get_query = 'SELECT bookings.*, departments.first_name, departments.last_name, department_requests.event_name,
-        department_requests.organization, department_requests.description, department_requests.event_type,
-        department_requests.venue_name, department_requests.event_started, department_requests.event_ended,
-        department_requests.equipments,  department_requests.time_requested,  department_requests.approver    
+        $get_query = 'SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name    
         FROM bookings
-        INNER JOIN departments ON bookings.department_id = departments.department_id
-        INNER JOIN department_requests ON bookings.departmentRequest_id = department_requests.request_id WHERE bookings.role = :role;';
+        INNER JOIN department_users ON bookings.department_id = department_users.department_id
+        WHERE bookings.role = :role;';
     
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
@@ -489,14 +486,10 @@ function getDepartmentBookingRow(object $pdo, int $id): string {
 function getDepartmentTransactionRow(object $pdo, int $id): string {
     try {
         $get_query = <<<'SQL'
-            SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name, 
-            department_requests.event_name, department_requests.organization, department_requests.description, department_requests.equipments,
-            department_requests.event_type, department_requests.venue_name, department_requests.event_started, 
-            department_requests.event_ended, department_requests.time_requested, department_requests.approver    
+            SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name  
             FROM bookings
             INNER JOIN department_users ON bookings.department_id = department_users.department_id
-            INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id 
-            WHERE deptRequest_id = :id;
+            WHERE booking_id = :id;
         SQL;
 
         $stmt = $pdo->prepare($get_query);

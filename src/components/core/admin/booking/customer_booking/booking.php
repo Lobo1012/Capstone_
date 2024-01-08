@@ -2,40 +2,7 @@
 
 declare(strict_types=1);
 
-// Create customer approval request.
-function createBooking(object $pdo, int $customerRequest_id, int $customer_id, int $totalPaymentFee, string $reference_number): bool {
-    $new_status = 'pending';
-    $new_paymentStatus = 'pending';
-    $role = 'outsider-renter';
 
-    date_default_timezone_set('Asia/Manila');
-    $date_time = new DateTime();
-    $transaction_date = $date_time->format('Y-m-d H:i:s');
-
-    try {
-        $insert_query = <<<'SQL'
-            INSERT INTO bookings (customerRequest_id, customer_id, totalPaymentFee, paymentStatus, status, role, book_ref_number, transaction_date )
-            VALUES (:customerRequest_id, :customer_id, :totalPaymentFee, :payment_status, :status, :role, :book_ref_number, :transaction_date );
-        SQL;
-
-        $stmt = $pdo->prepare($insert_query);
-        $stmt->bindParam(':customerRequest_id',  $customerRequest_id, PDO::PARAM_INT);
-        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
-        $stmt->bindParam(':payment_status', $new_paymentStatus, PDO::PARAM_STR);
-        $stmt->bindParam(':status', $new_status, PDO::PARAM_STR);
-        $stmt->bindParam(':totalPaymentFee', $totalPaymentFee, PDO::PARAM_INT);
-        $stmt->bindParam(':role', $role, PDO::PARAM_STR);
-        $stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
-        $stmt->bindParam(':transaction_date', $transaction_date, PDO::PARAM_STR);
-
-        if ($stmt->execute()) {
-            return true;
-        }
-        return false;
-    } catch (Exception $e) {
-        throw new Exception('Create customer booking failed. Error: ' . $e->getMessage());
-    }
-}
 
 // Delete customer approve token.
 function deleteApproveToken(object $pdo, int $customerRequest_id): bool {
@@ -54,30 +21,7 @@ function deleteApproveToken(object $pdo, int $customerRequest_id): bool {
     }
 }
 
-// Get customer request approve token.
-function getAllCustomerRequestsByApproveToken(object $pdo, string $approve_token): array {
-    try {
-        $customerRequests = [];
 
-        $get_query = 'SELECT * FROM customer_requests WHERE approve_token = :token';
-    
-        $getStmt = $pdo->prepare($get_query);
-        $getStmt->bindParam(':token', $approve_token);
-    
-        if ($getStmt->execute()) {
-            $getSuccess = $getStmt->fetchAll(PDO::FETCH_ASSOC);
-    
-            if ($getSuccess) {
-                foreach ($getSuccess as $customerRequest) {
-                    $customerRequests[] = $customerRequest;
-                }
-            }
-        }
-        return $customerRequests;
-    } catch (Exception $e) {
-        throw new Exception('Get all customer requests by approve token failed. Error: ' . $e->getMessage());
-    }
-}
 
 // Fetch customer bookings.
 function displayBookings(object $pdo): array {
@@ -548,127 +492,6 @@ function payLaterBookingSchedule(
     }
 }
 
-// Create customer booking schedule.
-function createBookingOnline(
-    object $pdo,
-    int $booking_id,
-    string $event_name,
-    string $organization,
-    string $description,
-    string $event_type,
-    string $venue_name,
-    string $event_started,
-    string $event_ended,
-    string $booked_by,
-    string $role,
-    string $payment_option
-): bool {
-    try {
-
-        $pdo->beginTransaction();
-        $status = 'unscheduled';
-        // create booking schedule.
-        $insert_query = <<<'SQL'
-            INSERT INTO schedule (
-                booking_id,
-                event_name,
-                organization,
-                description,
-                event_type,
-                venue_name,
-                event_started,
-                event_ended,
-                bookedBy,
-                status,
-                role
-            )
-            VALUES (
-                :booking_id,
-                :event_name,
-                :organization,
-                :description,
-                :event_type,
-                :venue_name,
-                :event_started,
-                :event_ended,
-                :bookedBy,
-                :schedule_status,
-                :role
-            );
-        SQL;
-
-        $insert_stmt = $pdo->prepare($insert_query);
-        $insert_stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
-        $insert_stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':description', $description, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':bookedBy', $booked_by, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':schedule_status', $status, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':role', $role, PDO::PARAM_STR);
-        $insert_stmt->execute();
-        
-        $payment_status = 'processing';
-
-        // Update the status of the booking to scheduled.
-        $update_query = <<<'SQL'
-            UPDATE bookings
-            SET status = :status, paymentType = :paymentType, paymentStatus = :paymentStatus
-            WHERE booking_id = :id;
-        SQL;
-
-        $update_stmt = $pdo->prepare($update_query);
-        $update_stmt->bindParam(':id', $booking_id, PDO::PARAM_INT);
-        $update_stmt->bindParam(':status', $status, PDO::PARAM_STR);
-        $update_stmt->bindParam(':paymentType', $payment_option, PDO::PARAM_STR);
-        $update_stmt->bindParam(':paymentStatus', $payment_status, PDO::PARAM_STR);
-        $update_stmt->execute();
-
-        $pdo->commit();
-        return true;
-    } catch (Exception $e) {
-        $pdo->rollBack();
-        throw new Exception('Create booking schedule failed. Error: ' . $e->getMessage());
-    }
-}
-
-function insertGCashPayment(PDO $pdo, int $customer_id, int $booking_id, string $reference_number, string $screenshot_filename): bool
-{
-    try {
-        $gcash_query = <<<'SQL'
-            INSERT INTO gcashPayment (
-                booking_id,
-                customer_id,
-                reference_number,
-                screenshot
-            )
-            VALUES (
-                :book_id,
-                :customer_id,
-                :reference_number,
-                :screenshot
-
-            );
-        SQL;
-
-        $gcash_stmt = $pdo->prepare($gcash_query);
-        $gcash_stmt->bindParam(':book_id', $booking_id, PDO::PARAM_INT);
-        $gcash_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
-        $gcash_stmt->bindParam(':reference_number', $reference_number, PDO::PARAM_STR);
-        $gcash_stmt->bindParam(':screenshot', $screenshot_filename, PDO::PARAM_STR);
-        $gcash_stmt->execute();
-
-        return true; // Return true on successful insertion
-    } catch (PDOException $e) {
-        // Log the error
-        error_log($e->getMessage());
-
-        return false; // Return false on error
-    }
-}
 
 
 function editCustomerBooking(object $pdo, int $booking_id, int $request_id, string $event_started, string $event_ended, string $event_duration): bool {
@@ -702,55 +525,6 @@ function editCustomerBooking(object $pdo, int $booking_id, int $request_id, stri
     return $updated;
 }
 
-// Archive customer deleted booking.
-function archiveDeletedBooking(
-    object $pdo,
-    int $booking_id,
-    string $event_name,
-    string $event_type,
-    string $organization,
-    string $description,
-    string $venue_name,
-    string $event_started,
-    string $event_ended,
-    string $booked_by,
-    string $role
-): bool {
-    try {
-        $pdo->beginTransaction();
-        
-        // Insert the booking into the archive_bookings table.
-        $insert_query = <<<'SQL'
-            INSERT INTO archive_bookings (event_name, event_type, organization, description, venue_name, event_started, event_ended, bookedBy, role)
-            VALUES (:event_name, :event_type, :organization, :description, :venue_name, :event_started, :event_ended, :bookedBy, :role);
-        SQL;
-
-        $insert_stmt = $pdo->prepare($insert_query);
-        $insert_stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':description', $description, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':event_started', $event_started, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':event_ended', $event_ended, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':bookedBy', $booked_by, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':role', $role, PDO::PARAM_STR);
-        $insert_stmt->execute();
-
-        // Delete the booking from the bookings table.
-        $delete_query = 'DELETE FROM bookings WHERE booking_id = :id;';
-
-        $stmt = $pdo->prepare($delete_query);
-        $stmt->bindParam(':id', $booking_id, PDO::PARAM_INT);
-        $stmt->execute();
-
-        $pdo->commit();
-        return true;
-    } catch (Exception $e) {
-        $pdo->rollBack();
-        throw new Exception('Archive customer booking failed. Error: ' . $e->getMessage());
-    }
-}
 
 function getReferenceNumber(object $pdo, string $booking_id): string|null {
     $get_query = 'SELECT reference_number FROM gcashpayment WHERE booking_id = :booking_id;';
@@ -1039,6 +813,34 @@ function unverifyGcashPayment(PDO $pdo, int $unverify_id): bool {
         return true;
     } catch (Exception $e) {
         throw new Exception('Mark as processing customer booking payment status failed. Error: ' . $e->getMessage());
+    }
+}
+
+function paypalPaymentSuccess(PDO $pdo, int $booking_id): bool {
+
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $date_now = $date_time->format('Y-m-d H:i:s');
+    $payment_status = 'paid';
+
+    try {
+        $pdo->beginTransaction();
+
+        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status, payment_date = :payment_date WHERE booking_id = :booking_id";
+
+        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
+        $updateBookingsStatement->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $updateBookingsStatement->bindParam(':payment_status', $payment_status, PDO::PARAM_STR);
+        $updateBookingsStatement->bindParam(':payment_date', $date_now, PDO::PARAM_STR);
+
+
+        $updateBookingsStatement->execute();
+
+        $pdo->commit();
+
+        return true;
+    } catch (Exception $e) {
+        throw new Exception('Paypal failed. Error: ' . $e->getMessage());
     }
 }
 

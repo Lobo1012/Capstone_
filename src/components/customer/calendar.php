@@ -144,10 +144,14 @@
                                         <input class="form-check-input" type="radio" name="payment_option" id="payment_option1" value = 'Cash'>
                                         <label class="form-check-label" for="payment_option1">Cash (Walk-in Payment)</label>
                                     </div>
-                                    <!-- <div class="mb-2 icheck-primary">
-                                        <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'GCash' checked>
-                                        <label class="form-check-label" for="payment_option2">GCash (Online Payment)</label>
-                                    </div> -->
+                                    <div class="mb-2 icheck-primary">
+                                        <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Paypal' checked>
+                                        <label class="form-check-label" for="payment_option2">Paypal</label>
+                                    </div>
+                                    <div class="mb-2 icheck-primary">
+                                        <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Maya' checked>
+                                        <label class="form-check-label" for="payment_option3">Maya</label>
+                                    </div>
                                 </div>
                             </form>
 
