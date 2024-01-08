@@ -23,6 +23,10 @@
             <div class="col">
                 <div class="card shadow">
                     <div class="card-body p-0">
+                        <div class="text-center"> 
+                            <h5>Legend</h5>
+                            <h6><span class="badge bg-primary ml-2">Customer</span><span class="badge bg-success ml-2">Department</span><span class="badge bg-danger ml-2">School Events</span><span class="badge bg-warning ml-2">Test Only</span></h6>
+                        </div>
                         <div id="calendar"></div>
                     </div>
                 </div>
