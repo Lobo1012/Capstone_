@@ -20,7 +20,7 @@ function getSchoolEventId($pdo) {
 function createSchoolEvent(
     object $pdo, 
     int $school_event_id, 
-    int $event_name, 
+    string $event_name, 
     string $description, 
     string $event_type, 
     string $venue_name, 
@@ -38,49 +38,6 @@ function createSchoolEvent(
 
         $status = 'scheduled';
         $role = 'school';
-        
-        $schedule_insert = <<<'SQL'
-            INSERT INTO schedule (
-                school_event_id,
-                event_name,
-                description,
-                event_type,
-                venue_name,
-                start_date,
-                end_date,
-                start_time,
-                end_time,
-                status,
-                role,
-            )
-            VALUES (
-                :school_event_id,
-                :event_name,
-                :description,
-                :event_type,
-                :venue_name,
-                :start_date,
-                :end_date,
-                :start_time,
-                :end_time,
-                :status,
-                :role,
-            );
-        SQL;
-
-        $schedule_stmt = $pdo->prepare($schedule_insert);
-        $schedule_stmt->bindParam(':school_event_id', $school_event_id, PDO::PARAM_STR);
-        $schedule_stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
-        $schedule_stmt->bindParam(':description', $description, PDO::PARAM_STR);
-        $schedule_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
-        $schedule_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $schedule_stmt->bindParam(':start_date', $date_started, PDO::PARAM_STR);
-        $schedule_stmt->bindParam(':end_date', $date_ended, PDO::PARAM_STR);
-        $schedule_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
-        $schedule_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
-        $schedule_stmt->bindParam(':status', $status, PDO::PARAM_STR);
-        $schedule_stmt->bindParam(':role', $role, PDO::PARAM_STR);
-        $schedule_stmt->execute();
 
         $school_event_insert = <<<'SQL'
             INSERT INTO school_events (
@@ -108,9 +65,7 @@ function createSchoolEvent(
                 :start_time,
                 :end_time,
                 :total_days,
-                :event_duration,
-                :role,
-                :status,
+                :duration_hour,
                 :book_ref_number
             );
         SQL;
@@ -129,6 +84,49 @@ function createSchoolEvent(
         $school_event_stmt->bindParam(':duration_hour', $duration_hour, PDO::PARAM_STR);
         $school_event_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
         $school_event_stmt->execute();
+        
+        $schedule_insert = <<<'SQL'
+            INSERT INTO schedule (
+                school_event_id,
+                event_name,
+                description,
+                event_type,
+                venue_name,
+                start_date,
+                end_date,
+                start_time,
+                end_time,
+                status,
+                role
+            )
+            VALUES (
+                :school_event_id,
+                :event_name,
+                :description,
+                :event_type,
+                :venue_name,
+                :start_date,
+                :end_date,
+                :start_time,
+                :end_time,
+                :status,
+                :role
+            );
+        SQL;
+
+        $schedule_stmt = $pdo->prepare($schedule_insert);
+        $schedule_stmt->bindParam(':school_event_id', $school_event_id, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':description', $description, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':start_date', $date_started, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':end_date', $date_ended, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $schedule_stmt->execute();
 
         $pdo->commit();
         return true;

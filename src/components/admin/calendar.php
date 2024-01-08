@@ -35,9 +35,9 @@
                 <div class="card shadow rounded-lg">
                     <div class="card-body">
                         <div class="form-group row">
-                            <h4 class="text-primary">School Events</h4>
+                            <h4 class="text-primary">Add School Event</h4>
                         </div>
-                        <form action="../components/core/admin/booking/school_events/create_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="off">
+                        <form action="../components/core/admin/booking/school_events/create_school_event.php" class="form-horizontal" id="book-now" method="POST" autocomplete="off">
                             <!-- Event name -->
                             <div class="mb-2">
                                 <label class="h6" for="event">Event Name</label>
@@ -95,7 +95,7 @@
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="start_time">Start Time</label>
-                                        <input type="time" name="start_time" id="start_time" class="form-control"/>
+                                        <input type="time" name="start_time" id="start_time" class="form-control" required/>
                                     </div>
                                 </div>
 
@@ -103,7 +103,7 @@
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="end_time">End Time</label>
-                                        <input type="time" name="end_time" id="end_time" class="form-control"/>
+                                        <input type="time" name="end_time" id="end_time" class="form-control" required/>
                                     </div>
                                 </div>      
                             </div>

@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($success === true) {
             // Insert admin notification.
             $notif_type = 'School Event';
-            $notif_message = $admin .' '. 'has added a school event.';
+            $notif_message = $admin .' '. 'has added a school event. Event name: '. $event_name .'.';
             insertAdminNotification($pdo, $notif_type, $notif_message);
 
             // History

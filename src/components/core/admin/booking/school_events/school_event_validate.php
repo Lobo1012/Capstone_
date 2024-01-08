@@ -25,7 +25,7 @@ function schoolEventValidate(
 
 // Validate input fields.
 function validateSchoolEventFields(string $event_name, string $description, string $venue_name): string {
-    if (empty($event_name) || empty($organization) || empty($description) || empty($venue_name)) {
+    if (empty($event_name) || empty($description) || empty($venue_name)) {
         return 'All fields are required.';
     }
     return '';
