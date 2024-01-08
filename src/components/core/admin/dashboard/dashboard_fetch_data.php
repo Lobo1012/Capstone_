@@ -6,10 +6,9 @@ declare(strict_types=1);
 function getTotalUsers(PDO $pdo): int {
     try {
         $totalUsersQuery = <<<SQL
-        SELECT
-            (SELECT COUNT(*) FROM customers) +
-            (SELECT COUNT(*) FROM department_users) +
-            (SELECT COUNT(*) FROM approvers) AS total_users
+            SELECT
+                (SELECT COUNT(*) FROM customers) +
+                (SELECT COUNT(*) FROM department_users) AS total_users
         SQL;
 
         $stmt = $pdo->prepare($totalUsersQuery);
