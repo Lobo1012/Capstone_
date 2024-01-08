@@ -39,8 +39,8 @@
 
     <!-- Right navbar links -->
     <ul class="order-1 order-md-3 navbar-nav navbar-no-expand ml-auto">
-        <a href="src/customer/index.php" type="button" class="btn btn-default mr-2">Login</a>
-        <a href="./src/index.php" type="button" class="btn btn-primary">Sign Up</a>
+        <a href="./src/customer/index.php" type="button" class="btn btn-default mr-2">Login</a>
+        <a href="./src/customer/register.php" type="button" class="btn btn-primary">Sign Up</a>
     </ul>
     </div>
 </nav>

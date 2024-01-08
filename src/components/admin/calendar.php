@@ -15,7 +15,7 @@
         </div>
     </div>
 </section>
-    
+
 <!-- Calendar content -->
 <section class="content">
     <div class="container-fluid">
@@ -37,7 +37,7 @@
                                     <!-- Event name input -->
                                     <div class="mb-2">
                                         <label class="h6" for="event">Event Name</label>
-                                        <input type="text" name="event_name" class="form-control" id="event" required>
+                                        <input type="text" name="event-name" class="form-control" id="event" required>
                                     </div>
 
                                     <!-- Description textarea -->

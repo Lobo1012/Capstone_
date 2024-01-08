@@ -25,7 +25,7 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-primary shadow">
                     <div class="inner">
-                        <h3><?=getTotalEvents($pdo)?></h3>
+                        <h3><?= getTotalEvents($pdo)?></h3>
                         <p class="small">Events</p>
                     </div>
                     <div class="icon">
@@ -38,7 +38,7 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-success shadow">
                     <div class="inner">
-                        <h3><?=getTotalApproved($pdo)?></h3>
+                        <h3><?= 0 //getTotalApproved($pdo)?></h3>
                         <p class="small">TESTING</p>
                     </div>
                     <div class="icon">
@@ -51,7 +51,7 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-warning shadow">
                     <div class="inner">
-                        <h3><?=getTotalPending($pdo)?></h3>
+                        <h3><?= 0// getTotalPending($pdo)?></h3>
                         <p class="small">TESTING</p>
                     </div>
                     <div class="icon">  
@@ -64,7 +64,7 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-danger shadow">
                     <div class="inner">
-                        <h3><?= getTotalUsers($pdo)?></h3>
+                        <h3><?= 0 // getTotalUsers($pdo)?></h3>
                         <p class="small">User Accounts</p>
                     </div>
                     <div class="icon">

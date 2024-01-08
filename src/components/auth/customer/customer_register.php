@@ -68,4 +68,9 @@
                 <h6 class="text-center small">Already have an account?<a href="../customer/index.php"> Login.</a></h6>
             </div>
         </div>
+
+        <!-- Link to homepage -->
+        <h6 class="text-center small m-3">
+            <a href="../../index.php"><i class="bi bi-arrow-left"></i> Back</a>
+        </h6>
     </div>
