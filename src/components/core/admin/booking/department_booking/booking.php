@@ -438,56 +438,20 @@ function scheduleDepartmentBooking(object $pdo, int $schedule_id): bool {
     }
 }
 
-
-
-
-
-
-
-
-
-// Function to insert customer notification into the database
-function insertNotification($pdo, $customer_id, $notification_type, $notification_message) {
+// Function to insert department notification into the database
+function insertNotification($pdo, $department_id, $notification_type, $notification_message) {
     date_default_timezone_set('Asia/Manila');
     $date_time = new DateTime();
     $created_at = $date_time->format('Y-m-d H:i:s');
 
-    $sql = "INSERT INTO notifications (customer_id, notification_type, notification_message, created_at) VALUES (:customer_id, :notification_type, :notification_message, :created_at)";
+    $sql = "INSERT INTO notifications (department_id, notification_type, notification_message, created_at) VALUES (:department_id, :notification_type, :notification_message, :created_at)";
     $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':customer_id', $customer_id);
+    $stmt->bindParam(':department_id', $department_id);
     $stmt->bindParam(':notification_type', $notification_type);
     $stmt->bindParam(':notification_message', $notification_message);
     $stmt->bindParam(':created_at', $created_at);
     $stmt->execute();
 }
-
-// Function to insert approver notification into the database
-function insertApproverNotification($pdo, $notification_type, $notification_message) {
-    date_default_timezone_set('Asia/Manila');
-    $date_time = new DateTime();
-    $created_at = $date_time->format('Y-m-d H:i:s');
-
-    $sql = "INSERT INTO approver_notifications (notification_type, notification_message, created_at) VALUES (:notification_type, :notification_message, :created_at)";
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':notification_type', $notification_type);
-    $stmt->bindParam(':notification_message', $notification_message);
-    $stmt->bindParam(':created_at', $created_at);
-    $stmt->execute();
-};
-
-// Function to insert approver notification into the database
-function insertCashierNotification($pdo, $notification_type, $notification_message) {    
-    date_default_timezone_set('Asia/Manila');
-    $date_time = new DateTime();
-    $created_at = $date_time->format('Y-m-d H:i:s');
-
-    $sql = "INSERT INTO cashier_notifications (notification_type, notification_message, created_at) VALUES (:notification_type, :notification_message, :created_at)";
-    $stmt = $pdo->prepare($sql);
-    $stmt->bindParam(':notification_type', $notification_type);
-    $stmt->bindParam(':notification_message', $notification_message);
-    $stmt->bindParam(':created_at', $created_at);
-    $stmt->execute();
-};
 
 // Function to insert admin notification into the database
 function insertAdminNotification($pdo, $notif_type, $notif_message) {
@@ -503,6 +467,34 @@ function insertAdminNotification($pdo, $notif_type, $notif_message) {
     $stmt->execute();
 }
 
+// Fetch department's booking row.
+function getDepartmentBookingRow(object $pdo, int $id): string {
+    try {
+        $get_query = <<<'SQL'
+            SELECT bookings.*, department_requests.*
+            FROM bookings
+            INNER JOIN department_requests
+            ON bookings.deptRequest_id = department_requests.request_id
+            WHERE deptRequest_id = :id;
+        SQL;
+
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $row = $stmt->fetch();
+
+        if ($row) {
+            return json_encode($row);
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Fetch department booking row failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Function generate referende number.
 function generate_reference_number($pdo) {
     try {
         // Generate a random 10-digit number as a string to ensure compatibility with str_pad
@@ -516,16 +508,13 @@ function generate_reference_number($pdo) {
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$random_number]);
         $exists = (int)$stmt->fetchColumn();
-
-        // If the number already exists, recursively call this function to generate a new one
+        
         if ($exists > 0) {
             return generate_reference_number($pdo);
         }
 
-        return $random_number;  // Return the unique reference number
+        return $random_number;
     } catch (PDOException $e) {
-        // Handle potential database errors gracefully
-        echo "Error: " . $e->getMessage();
-        return "";  // Return an empty string to indicate an error
+        throw new Exception('Generate booking reference number failed. Error: ' . $e->getMessage());
     }
 }

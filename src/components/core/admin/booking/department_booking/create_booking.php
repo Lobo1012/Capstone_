@@ -35,34 +35,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../../department/home.php');
     } else {
-        $success = createBookingSchedule($pdo, $department_id, $booking_id,  $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $venue_price, $total_price, $payment_option, $reference_number);
+        $success = createBookingSchedule($pdo, $department_id, $booking_id,  $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $reference_number);
         
         if ($success === true) {
-            $notification_type = "You've selected walk-in payment.";
-            $notification_message = "Please proceed to the cashier to finalize your payment for your venue booking. You have at least 3 hours to complete this payment. Failure to complete the payment within this timeframe will result in automatic cancellation of your booking.";
-            insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+            $user = getDepartmentName($pdo, $department_id);
 
-            $user = getCustomerName($pdo, $customer_id);
-            // Insert admin notification into the database
-            $notif_type = "customer booking";
-            $notif_message = $user. ' ' . "Selected walk-in payment for his/her booking.";
+            // Insert admin notification.
+            $notif_type = "Department booking";
+            $notif_message = $user. ' ' . "has created a booking.";
             insertAdminNotification($pdo, $notif_type, $notif_message);
 
-            $notification_type = "customer payment";
-            $notification_message = $user. ' ' . "Selected walk-in payment for his/her booking.";
-            insertCashierNotification($pdo, $notification_type, $notification_message);
+            // Insert department notification.
+            $notif_type = "Booking";
+            $notif_message = "You successfully scheduled a new booking..";
+            insertNotification($pdo, $department_id, $notification_type, $notification_message);
 
             // History
-            $role = 'Customer';
-            $message = 'Customer '. $user .' has selected walk-in payment for their booking.';
+            $role = 'Department';
+            $message = 'Department '. $user .' has created a booking.';
             insertHistory($pdo, $role, $message);
             
-            redirectWithMessage('data_success', 'You selected walk-in payment. Please go to the cashier and pay the exact amount.', '../../../../../customer/home.php');
+            redirectWithMessage('data_success', 'Your booking is successfully scheduled.', '../../../../../department/home.php');
         } else {
-            redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later.', '../../../../../customer/home.php');
+            redirectWithMessage('data_error', 'Booking failed. Please try again later.', '../../../../../department/home.php');
         }
-    }
-    
+    }  
 }
 
 // Close the database connection.
