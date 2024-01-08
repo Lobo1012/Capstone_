@@ -19,14 +19,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 if (scheds && scheds[n]) {
                     const e = scheds[n];
                     t.find("#event-name").text(e.event_name),
-                        t.find("#description").text(e.description),
-                        t.find("#venue").text(e.venue_name),
-                        t.find("#start").text(e.sdate),
-                        t.find("#end").text(e.edate),
-                        t.find("#time").text(e.time),
-                        t.find("#status").text("scheduled" === e.status ? "Not Started" : e.status.charAt(0).toUpperCase() + e.status.slice(1)),
-                        t.find("#edit,#delete").attr("data-id", n),
-                        t.modal("show");
+                    t.find("#organization").text(e.organization),
+                    t.find("#description").text(e.description),
+                    t.find("#event-type").text(e.event_type),
+                    t.find("#venue").text(e.venue_name),
+                    t.find("#start").text(e.sdate),
+                    t.find("#end").text(e.edate),
+                    t.find("#time").text(e.time),
+                    t.find("#status").text("scheduled" === e.status ? "Not Started" : e.status.charAt(0).toUpperCase() + e.status.slice(1)),
+                    t.find("#role").text(e.role),
+                    t.find("#edit,#delete").attr("data-id", n),
+                    t.modal("show");
                 } else alert("Event is undefined");
             },
         })),
@@ -38,7 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
         d.updateSize();
     });
     i.observe(e),
-        (d.updateSize = function () {
-            d.setOption("width", e.clientWidth);
-        });
+    (d.updateSize = function () {
+        d.setOption("width", e.clientWidth);
+    });
 });

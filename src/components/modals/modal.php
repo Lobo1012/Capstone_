@@ -9,10 +9,14 @@
             <!-- Details -->
             <div class="modal-body">
                 <dl class="row h6">
-                    <dt class="col-sm-3">Event name: </dt>
+                    <dt class="col-sm-3">Event Name: </dt>
                     <dd id="event-name" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Organization: </dt>
+                    <dd id="organization" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Description: </dt>
                     <dd id="description" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Event Type: </dt>
+                    <dd id="event-type" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue: </dt>
                     <dd id="venue" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Start Date: </dt>
@@ -21,6 +25,8 @@
                     <dd id="end" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Time: </dt>
                     <dd id="time" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Role: </dt>
+                    <dd id="role" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Status: </dt>
                     <dd id="status" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
