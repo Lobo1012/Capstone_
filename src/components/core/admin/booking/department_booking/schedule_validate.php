@@ -26,40 +26,6 @@ function bookingScheduleValidate(
     return '';
 }
 
-function bookingOnlineValidate(
-    object $pdo,
-    string $event_name, 
-    string $organization, 
-    string $description, 
-    string $venue_name, 
-    string $event_started, 
-    string $event_ended,
-    string $reference_number
-): string {
-    if ($error = validateBookingFields($event_name, $organization, $description, $venue_name, $event_started, $event_ended)) {
-        return $error;
-    } elseif ($error = validateBookingOrganization($organization)) {
-        return $error;
-    } elseif ($error = validateBookingDescription($description)) {
-        return $error;
-    } elseif ($error = validateBookingTime($pdo, $event_started, $event_ended, $venue_name)) {
-        return $error;
-    } elseif ($error = validateReferenceNumber($pdo, $reference_number)) {
-        return $error;
-    }
-    return '';
-}
-
-function referenceNumberValidate(
-    object $pdo,
-    string $reference_number
-): string {
-    if ($error = validateReferenceNumber($pdo, $reference_number)) {
-        return $error;
-    }
-    return '';
-}
-
 // Validate input fields.
 function validateBookingFields(
     string $event_name,
@@ -77,10 +43,9 @@ function validateBookingFields(
     return '';
 }
 
-function validateReferenceNumber(PDO $pdo, string $reference_number): string
-{   
-    if (empty($reference_number) 
-    ) {
+// Validate reference number.
+function validateReferenceNumber(PDO $pdo, string $reference_number): string  {   
+    if (empty($reference_number)) {
         return 'Reference number field is required when you selected GCash payment.';
     }
 
@@ -98,6 +63,7 @@ function validateReferenceNumber(PDO $pdo, string $reference_number): string
 }
 
 
+// Department edit schedule validator.
 function scheduleEditValidate(
     object $pdo,
     int $booking_id,
@@ -107,7 +73,7 @@ function scheduleEditValidate(
 ): string {
     if ($error = checkIfDataChanged($pdo, $booking_id, $venue_name, $event_started, $event_ended)) {
         return $error;
-    }elseif ($error = validateBookingTime($pdo, $event_started, $event_ended, $venue_name)) {
+    } elseif ($error = validateBookingTime($pdo, $event_started, $event_ended, $venue_name)) {
         return $error;
     }
     return '';
@@ -127,7 +93,7 @@ function validateBookingOrganization(string $organization): string {
 function validateBookingDescription(string $description): string {
     if (strlen($description) < 5) {
         return 'Description is too short.';
-    } elseif (strlen($description) > 250) {
+    } elseif (strlen($description) > 500) {
         return 'Description is too long.';
     }
     return '';
@@ -165,6 +131,7 @@ function validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $sta
 }
 
 
+// Check if data changed.
 function checkIfDataChanged(object $pdo, int $booking_id, string $venue_name, string $event_started, string $event_ended): string {
     try {
         $get_query = 'SELECT * FROM schedule WHERE booking_id = :booking_id AND venue_name = :venue_name AND event_started = :event_started AND event_ended = :event_ended';
