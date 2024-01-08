@@ -494,6 +494,34 @@ function getDepartmentBookingRow(object $pdo, int $id): string {
     }
 }
 
+// Department transaction row.
+function getDepartmentTransactionRow(object $pdo, int $id): string {
+    try {
+        $get_query = <<<'SQL'
+            SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name, 
+            department_requests.event_name, department_requests.organization, department_requests.description, department_requests.equipments,
+            department_requests.event_type, department_requests.venue_name, department_requests.event_started, 
+            department_requests.event_ended, department_requests.time_requested, department_requests.approver    
+            FROM bookings
+            INNER JOIN department_users ON bookings.department_id = department_users.department_id
+            INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id 
+            WHERE deptRequest_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $row = $stmt->fetch();
+
+        if ($row) {
+            return json_encode($row);
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get department booking row failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Function generate referende number.
 function generate_reference_number($pdo) {
     try {
