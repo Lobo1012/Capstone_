@@ -149,10 +149,6 @@ function validateRegisterDeptName(string $dept_name): string {
 function departmentLoginValidator(object $pdo, string $email, string $password): string {
     if ($error = validateLoginInputs($email, $password)) {
         return $error;
-    } elseif ($error = validateLoginStatusifPending($pdo, $email)) {
-        return $error;
-    } elseif ($error = validateLoginStatusifRejected($pdo, $email)) {
-        return $error;
     } elseif ($error = validateLoginEmail($pdo, $email)) {
         return $error;
     } elseif ($error = validateLoginPassword($pdo, $email, $password)) {
@@ -207,43 +203,6 @@ function validateLoginPassword(object $pdo, string $email, string $password): st
         return '';
     } catch (Exception $e) {
         throw new Exception('Validate department password failed. Error: ' . $e->getMessage());
-    }
-}
-
-// Validate account status .
-function validateLoginStatusifPending(object $pdo, string $email): string {
-    try {
-        $get_query = 'SELECT status FROM department_users WHERE email = :email;';
-        
-        $stmt = $pdo->prepare($get_query);
-        $stmt->bindValue(':email', $email, PDO::PARAM_STR);
-        $stmt->execute();
-        $status = $stmt->fetchColumn();
-
-        if ($status === 'pending') {
-            return 'Your account is currently pending.';
-        } 
-        return ''; 
-    } catch (Exception $e) {
-        throw new Exception('Validate department status failed. Error: ' . $e->getMessage());
-    }
-}
-
-function validateLoginStatusifRejected(object $pdo, string $email): string {
-    try {
-        $get_query = 'SELECT status FROM department_users WHERE email = :email;';
-        
-        $stmt = $pdo->prepare($get_query);
-        $stmt->bindValue(':email', $email, PDO::PARAM_STR);
-        $stmt->execute();
-        $status = $stmt->fetchColumn();
-
-        if ($status === 'rejected') {
-            return 'Your account is rejected.';
-        }
-        return ''; 
-    } catch (Exception $e) {
-        throw new Exception('Validate department status failed. Error: ' . $e->getMessage());
     }
 }
 
