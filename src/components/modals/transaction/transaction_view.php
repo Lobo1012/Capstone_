@@ -20,12 +20,8 @@
                     <!--Event Duration -->
                     <dt class="col-sm-3">Event Duration (Hr/s): </dt>
                     <dd id="display_venueDuration" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Equipments: </dt>
-                    <dd id="display_equipments" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue Total: </dt>
                     <dd id="display_venueTotal" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Equipments Total: </dt>
-                    <dd id="display_equipmentTotal" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Payment Status: </dt>
                     <dd id="display_status" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Payment Type: </dt>

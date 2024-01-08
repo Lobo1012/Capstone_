@@ -227,12 +227,12 @@ function getCustomerTransactionById(object $pdo): array {
 }
 
 // Fetch customer requests by id.
-function getCustomerRequestById(object $pdo, string $request_id): array {
+function getCustomerRequestById(object $pdo, string $booking): array {
     try {
-        $get_query = 'SELECT * FROM customer_requests WHERE request_id = :id;';
+        $get_query = 'SELECT * FROM bookings WHERE booking_id = :id;';
     
         $get_stmt = $pdo->prepare($get_query);
-        $get_stmt->bindParam(':id', $request_id, PDO::PARAM_INT);
+        $get_stmt->bindParam(':id', $booking, PDO::PARAM_INT);
         $get_success = $get_stmt->execute();
 
         if ($get_success) {

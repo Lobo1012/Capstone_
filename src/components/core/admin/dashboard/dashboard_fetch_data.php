@@ -194,13 +194,10 @@ function getCustomerPaidPayments(object $pdo): array {
     $paymentStatus = 'Paid';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
-        customer_requests.organization, customer_requests.description, customer_requests.event_type,
-        customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended,
-        customer_requests.equipments,  customer_requests.time_requested,  customer_requests.approver  
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
-        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role AND bookings.paymentStatus = :paymentStatus;';
+        WHERE bookings.role = :role AND bookings.paymentStatus = :paymentStatus;';
     
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);

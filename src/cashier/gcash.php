@@ -5,7 +5,7 @@ $title = 'GCash Payments';
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/cashier/cashier_not_logged_in.php"; 
-require_once __DIR__ . "/../components/core/admin/booking/customer/booking.php";
+require_once __DIR__ . "/../components/core/admin/booking/customer_booking/booking.php";
 require_once __DIR__ . "/../components/core/admin/venue/venue.php";
 require_once __DIR__ . "/../components/core/admin/page/page.php";
 require_once __DIR__ . "/../components/core/admin/page/page_fetch_data.php";
