@@ -117,13 +117,10 @@ function getCustomerBookings(object $pdo): array {
     $role = 'outsider-renter';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
-        customer_requests.organization, customer_requests.description, customer_requests.event_type,
-        customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended,
-        customer_requests.equipments,  customer_requests.time_requested,  customer_requests.approver    
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
-        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role;';
+        WHERE bookings.role = :role;';
     
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
@@ -143,13 +140,10 @@ function getCustomerWalkinPayments(object $pdo): array {
     $paymentType = 'Cash';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
-        customer_requests.organization, customer_requests.description, customer_requests.event_type,
-        customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended,
-        customer_requests.equipments,  customer_requests.time_requested,  customer_requests.approver 
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
-        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role AND bookings.paymentType = :paymentType;';
+        WHERE bookings.role = :role AND bookings.paymentType = :paymentType;';
     
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
@@ -170,13 +164,10 @@ function getCustomerGCashPayments(object $pdo): array {
     $paymentType = 'GCash';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
-        customer_requests.organization, customer_requests.description, customer_requests.event_type,
-        customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended,
-        customer_requests.equipments,  customer_requests.time_requested,  customer_requests.approver  
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name 
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
-        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role AND bookings.paymentType = :paymentType;';
+        WHERE bookings.role = :role AND bookings.paymentType = :paymentType;';
     
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
@@ -197,13 +188,10 @@ function getCustomerPendingPayments(object $pdo): array {
     // $paymentStatus = 'pending';
     
     try {
-        $get_query = "SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name,
-        customer_requests.organization, customer_requests.description, customer_requests.event_type,
-        customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended,
-        customer_requests.equipments,  customer_requests.time_requested,  customer_requests.approver    
+        $get_query = "SELECT bookings.*, customers.first_name, customers.last_name  
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
-        INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id WHERE bookings.role = :role AND bookings.paymentStatus IN ('pending', 'To be followed')";
+        WHERE bookings.role = :role AND bookings.paymentStatus IN ('pending', 'To be followed')";
     
         $get_stmt = $pdo->prepare($get_query);
         $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
@@ -875,14 +863,10 @@ function getCustomerBookingRow(object $pdo, int $id): string {
 function getCustomerTransactionRow(object $pdo, int $id): string {
     try {
         $get_query = <<<'SQL'
-            SELECT bookings.*, customers.first_name, customers.last_name, customer_requests.event_name, customer_requests.venueTotal_fee,
-            customer_requests.organization, customer_requests.description, customer_requests.event_type, customer_requests.event_duration,
-            customer_requests.venue_name, customer_requests.event_started, customer_requests.event_ended, customer_requests.totalEquipmentFee,
-            customer_requests.equipments, customer_requests.time_requested, customer_requests.approver   
+            SELECT bookings.*, customers.first_name, customers.last_name 
             FROM bookings
             INNER JOIN customers ON bookings.customer_id = customers.customer_id
-            INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id
-            WHERE customerRequest_id = :id;
+            WHERE booking_id = :id;
         SQL;
 
         $stmt = $pdo->prepare($get_query);
@@ -905,7 +889,7 @@ function getReference(object $pdo, int $id): string {
             SELECT bookings.*, gcashpayment.reference_number, gcashpayment.screenshot     
             FROM bookings
             INNER JOIN gcashpayment ON bookings.booking_id = gcashpayment.booking_id  
-            WHERE customerRequest_id = :id;
+            WHERE booking_id = :id;
         SQL;
 
         $stmt = $pdo->prepare($get_query);
@@ -988,27 +972,19 @@ function getCustomerEmail(object $pdo, int $customer_id): string {
 
 function paidCustomerBooking(PDO $pdo, int $paid_id): bool {
     $payment_status = 'Paid';
-    $new_status = 'scheduled';
 
     try {
-        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status, status = :booking_status WHERE booking_id = :paid_id";
-        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :paid_id";
+        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status WHERE booking_id = :paid_id";
 
         $pdo->beginTransaction();
 
         $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
         $updateBookingsStatement->bindParam(':paid_id', $paid_id, PDO::PARAM_INT);
         $updateBookingsStatement->bindParam(':payment_status', $payment_status, PDO::PARAM_STR);
-        $updateBookingsStatement->bindParam(':booking_status', $new_status, PDO::PARAM_STR);
-
-        $updateSchedulesStatement = $pdo->prepare($updateSchedulesQuery);
-        $updateSchedulesStatement->bindParam(':paid_id', $paid_id, PDO::PARAM_INT);
-        $updateSchedulesStatement->bindParam(':schedule_status', $new_status, PDO::PARAM_STR);
 
         $updateBookingsSuccess = $updateBookingsStatement->execute();
-        $updateSchedulesSuccess = $updateSchedulesStatement->execute();
 
-        if ($updateBookingsSuccess && $updateSchedulesSuccess) {
+        if ($updateBookingsSuccess) {
             $pdo->commit();
             return true;
         } else {

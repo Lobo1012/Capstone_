@@ -21,10 +21,12 @@
                     <dd id="display_venue_name" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Equipments: </dt>
                     <dd id="display_equipments" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Started: </dt>
-                    <dd id="display_event_started" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Ended: </dt>
-                    <dd id="display_event_ended" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Start Date: </dt>
+                    <dd id="start" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">End Date: </dt>
+                    <dd id="end" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Time: </dt>
+                    <dd id="time" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
             </div>
 

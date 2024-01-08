@@ -702,7 +702,7 @@ $(function () {
         function t(t) {
             $.ajax({
                 type: "POST",
-                url: "../components/core/admin/booking/customer/transaction_row.php",
+                url: "../components/core/admin/booking/customer_booking/transaction_row.php",
                 data: { id: t },
                 dataType: "json",
                 success: function (t) {
@@ -725,7 +725,7 @@ $(function () {
         function n(e) {
             $.ajax({
                 type: "POST",
-                url: "../components/core/admin/booking/customer/reference_number.php",
+                url: "../components/core/admin/booking/customer_booking/reference_number.php",
                 data: { id: e },
                 dataType: "json",
                 success: function (e) {
@@ -743,7 +743,7 @@ $(function () {
         function e(e) {
             $.ajax({
                 type: "POST",
-                url: "../components/core/admin/booking/department/booking_row.php",
+                url: "../components/core/admin/booking/department_booking/booking_row.php",
                 data: { id: e },
                 dataType: "json",
                 success: function (e) {
@@ -793,7 +793,7 @@ $(function () {
         function t(t) {
             $.ajax({
                 type: "POST",
-                url: "../components/core/admin/booking/customer/booking_row.php",
+                url: "../components/core/admin/booking/customer_booking/booking_row.php",
                 data: { id: t },
                 dataType: "json",
                 success: function (t) {
@@ -839,7 +839,7 @@ $(function () {
         function e(e) {
             $.ajax({
                 type: "POST",
-                url: "../components/core/admin/booking/customer/booking_row.php",
+                url: "../components/core/admin/booking/customer_booking/booking_row.php",
                 data: { id: e },
                 dataType: "json",
                 success: function (e) {
@@ -883,7 +883,7 @@ $(function () {
         function t(t) {
             $.ajax({
                 type: "POST",
-                url: "../components/core/admin/booking/customer/transaction_row.php",
+                url: "../components/core/admin/booking/customer_booking/transaction_row.php",
                 data: { id: t },
                 dataType: "json",
                 success: function (t) {
@@ -918,7 +918,7 @@ $(function () {
         function n(e) {
             $.ajax({
                 type: "POST",
-                url: "../components/core/admin/booking/customer/reference_number.php",
+                url: "../components/core/admin/booking/customer_booking/reference_number.php",
                 data: { id: e },
                 dataType: "json",
                 success: function (e) {
@@ -1020,7 +1020,7 @@ $(function () {
         function e(e) {
             $.ajax({
                 type: "POST",
-                url: "../components/core/admin/booking/department/transaction_row.php",
+                url: "../components/core/admin/booking/department_booking/transaction_row.php",
                 data: { id: e },
                 dataType: "json",
                 success: function (e) {
