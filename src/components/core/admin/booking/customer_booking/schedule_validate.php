@@ -8,7 +8,11 @@ function bookingScheduleValidate(
     string $event_name, 
     string $organization, 
     string $description, 
-    string $venue_name
+    string $venue_name,
+    string $date_started,
+    string $date_ended,
+    string $start_time,
+    string $end_time
 ): string {
     if ($error = validateBookingFields($event_name, $organization, $description, $venue_name)) {
         return $error;
@@ -16,8 +20,8 @@ function bookingScheduleValidate(
         return $error;
     } elseif ($error = validateBookingDescription($description)) {
         return $error;
-    // } elseif ($error = validateBookingTime($pdo, $event_started, $event_ended, $venue_name)) {
-    //     return $error;
+    } elseif ($error = validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time)) {
+        return $error;
     }
     return '';
 }
@@ -130,27 +134,36 @@ function validateBookingDescription(string $description): string {
 }
 
 // Validate the start and end datetimes.
-function validateBookingTime($pdo, $event_started, $event_ended, $venue_name): string {
+function validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time): string {
+    // Format input dates and times to match the database format
+    $formattedStartDate = date("Y-m-d", strtotime($date_started));
+    $formattedEndDate = date("Y-m-d", strtotime($date_ended));
+
     // Check for conflicts with existing events.
-    $get_query = <<<'SQL'
-        SELECT event_started, event_ended
-        FROM schedule
-        WHERE (event_started <= :event_ended AND event_ended >= :event_started AND venue_name = :venue_name) 
-        OR (event_started >= :event_started AND event_ended <= :event_ended AND venue_name = :venue_name);
-    SQL;
+    $sql = "SELECT COUNT(*) AS count
+            FROM schedule
+            WHERE venue_name = :venue_name
+            AND ((start_date <= :end_date AND end_date >= :start_date)
+                OR (start_date <= :start_date AND end_date >= :end_date))
+            AND ((start_time <= :end_time AND end_time >= :start_time)
+                OR (start_time <= :start_time AND end_time >= :end_time))";
 
-    $stmt = $pdo->prepare($get_query);
-    $stmt->bindParam(':event_started', $event_started);
-    $stmt->bindParam(':event_ended', $event_ended);
-    $stmt->bindParam(':venue_name', $venue_name);
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+    $stmt->bindParam(':start_date', $formattedStartDate, PDO::PARAM_STR);
+    $stmt->bindParam(':end_date', $formattedEndDate, PDO::PARAM_STR);
+    $stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
+    $stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
     $stmt->execute();
-    $results = $stmt->fetchAll();
+    $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    if (!empty($results)) {
-        return 'Sorry, but the event time you requested conflicts with an upcoming event.';
+    if ($result['count'] > 0) {
+        return 'Booking schedule Failed .Please check the events in calendar to avoid schedule conflicts.';
     }
+    
     return '';
 }
+
 
 function checkIfDataChanged(object $pdo, int $booking_id, string $venue_name, string $event_started, string $event_ended): string {
     try {
