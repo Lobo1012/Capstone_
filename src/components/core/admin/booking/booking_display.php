@@ -26,23 +26,23 @@ try {
         $row['time'] = $row['stime'] . ' - ' . $row['etime'];
 
         $row['datenow'] = $date_now;
-        $row['pastcolor'] = 'gray';
+        $row['pastcolor'] = '#64748b';
 
         // Set color based on role
         switch ($row['role']) {
             case 'outsider-renter':
-                $row['color'] = 'blue';
+                $row['color'] = '#3b82f6';
                 break;
             case 'department-head':
-                $row['color'] = 'green';
+                $row['color'] = '#22c55e';
                 break;
             case 'school':
-                $row['color'] = 'maroon';
+                $row['color'] = '#f43f5e';
                 break;
             // Add more cases if needed
 
             default:
-                $row['color'] = 'yellow'; // Set a default color if none of the cases match
+                $row['color'] = '#eab308'; // Set a default color if none of the cases match
         }
 
         $sched_res[$row['schedule_id']] = $row;
