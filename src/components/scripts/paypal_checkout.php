@@ -53,8 +53,8 @@ paypal.Button.render({
 			{
 				//total purchase
 				amount: {
-				total: '1',
-				currency: 'USD'
+				total: '<?php echo $payment_details['totalPaymentFee']; ?>',
+				currency: 'PHP'
 				}
 			}
 			]

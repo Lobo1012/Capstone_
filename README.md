@@ -23,6 +23,10 @@ To log in to the admin account, use the following credentials:
 Username: admin
 Password: Admin@1234
 
-Sandbox Paypal:
+Sandbox Paypal Accounts:
+
 Email: sb-rl4fb29166156@personal.example.com
 Password: !s2b+%Sc
+
+Email: jamesreid123@personal.example.com
+Password: James@2024
