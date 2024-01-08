@@ -39,29 +39,26 @@
                         </div>
                             
                         <!-- <a href="time.php" class="text-primary">Recurrence</a> -->
-                        <form action="../components/core/admin/booking/customer_booking/create_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="on">
-                            <!-- Hidden ID -->
-                            <input type="hidden" class="id" name="id">
-
-                            <!-- Event name input -->
+                        <form action="../components/core/admin/booking/department_booking/create_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="off">
+                            <!-- Event name -->
                             <div class="mb-2">
                                 <label class="h6" for="event">Event Name</label>
                                 <input type="text" name="event_name" class="form-control" id="event" required>
                             </div>
 
-                                <!-- Organization input -->
+                            <!-- Organization -->
                             <div class="mb-2">
                                 <label class="h6" for="organization">Organization</label>
                                 <input type="text" name="organization" class="form-control" id="organization" required>
                             </div>
 
-                            <!-- Description textarea -->
+                            <!-- Description -->
                             <div class="form-group">
                                 <label class="h6" for="description">Description</label>
                                 <textarea type="text" name="description" class="form-control" id="description" required></textarea>
                             </div>
 
-                            <!-- select venue -->
+                            <!-- Event type -->
                             <div class="mb-2">
                                 <label class="h6" for="event_type">Event Type</label>
                                 <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
@@ -70,7 +67,7 @@
                                 </select>
                             </div>
 
-                            <!-- Venue rate/hour input -->
+                            <!-- Venue rate/hour -->
                             <div class="mb-2">
                                 <label class="h6" for="request_venue">Select Venue</label>
                                 <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
@@ -79,16 +76,17 @@
                                 </select>
                             </div>
 
+                            <!-- No. of attendees -->
                             <div class="mb-2">
                                 <label class="h6" for="number_of_attendees">No. of Attendees</label>
-                                <input type="number" name="number_of_attendees" class="form-control" id="number_of_attendees" min="<?//php echo $venue_capacity; ?>" max="<?//php echo $venue_capacity; ?>" required>
+                                <input type="number" name="number_of_attendees" class="form-control" id="number_of_attendees" required>
                             </div>
 
                             <!-- Date started -->
                             <div class="mb-2">
                                 <label class="h6" for="date-start">Start Date</label>
                                 <div class="input-group" id="date_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                    <input name="date_started" type="date" id="date-start" class="form-control" data-td-target="#event_started" required/>
+                                    <input type="date" name="date_started" id="date-start" class="form-control" data-td-target="#event_started" required/>
                                 </div>
                             </div>
 
@@ -96,15 +94,18 @@
                             <div class="mb-2">
                                 <label class="h6" for="date-end">End Date</label>
                                 <div class="input-group" id="date_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                    <input  name="date_ended" type="date" id="date-end" class="form-control" data-td-target="#event_ended" required/>
+                                    <input type="date" name="date_ended" id="date-end" class="form-control" data-td-target="#event_ended" required/>
                                 </div>
                             </div>
 
+                            <!-- No. of days display -->
                             <div class="mb-2">
                                 <label class="h6" for="total_days">No. of days</label>
                                 <input type="text" name="total_days" class="form-control" id="total_days" readonly>
                             </div>
+
                             <div class="row">
+                                <!-- Time started -->
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="start_time">Start Time</label>
@@ -112,6 +113,7 @@
                                     </div>
                                 </div>
 
+                                <!-- Time ended -->
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="end_time">End Time</label>
@@ -120,13 +122,19 @@
                                 </div>      
                             </div>
 
-                            <!-- VDuration /hour input -->
+                            <!-- Duration /hour input display -->
                             <div class="mb-2">
                                 <label class="h6" for="duration_hour">Duration hour.</label>
                                 <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
                             </div>
 
-                            <!-- Update button -->
+                            <!-- Venue rate/hour input -->
+                            <div class="mb-2">
+                                <label class="h6" for="venue_price">Venue Rate/hour.</label>
+                                <input type="text" name="venue_price" class="form-control" id="venue_price" placeholder="0.00" readonly>
+                            </div>
+
+                            <!-- Submit button -->
                             <div class="text-center mt-3">
                                 <button type="submit" class="btn btn-block btn-primary" form="book-now">Submit</button>
                             </div>
