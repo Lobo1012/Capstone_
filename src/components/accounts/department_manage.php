@@ -33,23 +33,17 @@
                                     <th><h6>ID</h6></th>
                                     <th><h6>Name</h6></th>
                                     <th><h6>Email</h6></th>
-                                    <th><h6>Status</h6></th>
+                                    <th><h6>Contact</h6></th>
                                     <th><h6>Action</h6></th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (getDepartmentActiveInactive($pdo) as $department): ?>
+                                <?php foreach (getDepartmentUsers($pdo) as $department): ?>
                                     <tr>
                                         <td><p class="small"><?= htmlspecialchars(strval($department['department_id'])) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($department['first_name']) . ' ' . htmlspecialchars($department['last_name']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars(ucfirst($department['first_name'])) . ' ' . htmlspecialchars(ucfirst($department['last_name'])) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($department['email']) ?></p></td>
-
-                                        <?php if ($department['status'] === 'active'): ?>
-                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></p></td>
-                                        <?php elseif ($department['status'] === 'inactive'): ?>
-                                            <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($department['status'])) ?></span></p></td>
-                                        <?php endif; ?>
-
+                                        <td><p class="small"><?= htmlspecialchars($department['phone']) ?></p></td>
                                         <td>
                                             <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $department['department_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                             <button class="btn btn-primary btn-sm editDepartmentbtn" data-id="<?= $department['department_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
@@ -76,19 +70,17 @@
                                                 <div class="modal-body clearfix">
                                                     <dl class="row h6">
                                                         <dt class="col-sm-3">First Name: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['first_name']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($department['first_name'])) ?></dd>
                                                             <dt class="col-sm-3">Last Name: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['last_name']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($department['last_name'])) ?></dd>
                                                             <dt class="col-sm-3">Email: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['email']) ?></dd>
                                                             <dt class="col-sm-3">Contact No: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['phone']) ?></dd>
                                                             <dt class="col-sm-3">Department: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['department_name']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($department['department_name'])) ?></dd>
                                                             <dt class="col-sm-3">Role: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['role']) ?></dd>
-                                                            <dt class="col-sm-3">Status: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['status']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($department['role'])) ?></dd>
                                                         </dl>
                                                     </div>
 

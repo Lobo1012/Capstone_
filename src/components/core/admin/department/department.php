@@ -18,22 +18,6 @@ function getDepartmentUsers(object $pdo): array {
     }
 }
 
-// Fetch department account that is active and inactive.
-function getDepartmentActiveInactive(object $pdo): array {
-    try {
-        $get_query = "SELECT * FROM department_users WHERE status = 'active' OR status = 'inactive';";
-
-        $stmt = $pdo->prepare($get_query);
-
-        if ($stmt->execute()) {
-            return $stmt->fetchAll(PDO::FETCH_ASSOC);
-        }
-        return [];
-    } catch (Exception $e) {
-        throw new Exception('Fetch department data failed. Error: ' . $e->getMessage());
-    }
-}
-
 // Fetch department account that is pending and rejected.
 function getDepartmentPendingRejected(object $pdo): array {
     try {

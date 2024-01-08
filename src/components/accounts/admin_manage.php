@@ -33,7 +33,7 @@
                                     <th><h6>ID</h6></th>
                                     <th><h6>Username</h6></th>
                                     <th><h6>Email</h6></th>
-                                    <th><h6>Status</h6></th>
+                                    <th><h6>Contact</h6></th>
                                     <th><h6>Action</h6></th>
                                 </tr>
                             </thead>
@@ -43,13 +43,7 @@
                                         <td><p class="small"><?= htmlspecialchars(strval($admin['admin_id'])) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($admin['username']) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($admin['email']) ?></p></td>
-                                        
-                                        <?php if ($admin['status'] === 'active'): ?>
-                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($admin['status'])) ?></span></p></td>
-                                        <?php elseif ($admin['status'] === 'inactive'): ?>
-                                            <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($admin['status'])) ?></span></p></td>
-                                        <?php endif; ?>
-                                        
+                                        <td><p class="small"><?= htmlspecialchars($admin['phone']) ?></p></td>
                                         <td>
                                             <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $admin['admin_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                             <button class="btn btn-primary btn-sm" id="admin-edit-btn" data-id="<?= $admin['admin_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
@@ -83,17 +77,13 @@
                                                         <dd id="email-detail" class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars($admin['email']) ?>
                                                         </dd>
-                                                        <dt class="col-sm-3">Contact No: </dt>
+                                                        <dt class="col-sm-3">Contact:</dt>
                                                         <dd id="phone-detail" class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars($admin['phone']) ?>
                                                         </dd>
                                                         <dt class="col-sm-3">Role: </dt>
                                                         <dd id="role-detail" class="col-sm-9 font-weight-normal">
-                                                            <?= htmlspecialchars($admin['role']) ?>
-                                                        </dd>
-                                                        <dt class="col-sm-3">Status: </dt>
-                                                        <dd id="status-detail" class="col-sm-9 font-weight-normal">
-                                                            <?= htmlspecialchars($admin['status']) ?>
+                                                            <?= htmlspecialchars(ucfirst($admin['role'])) ?>
                                                         </dd>
                                                     </dl>
                                                 </div>

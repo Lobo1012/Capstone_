@@ -32,7 +32,7 @@
                                     <th><h6>ID</h6></th>
                                     <th><h6>Name</h6></th>
                                     <th><h6>Email</h6></th>
-                                    <th><h6>Status</h6></th>
+                                    <th><h6>Contact</h6></th>
                                     <th><h6>Action</h6></th>
                                 </tr>
                             </thead>
@@ -40,15 +40,9 @@
                                 <?php foreach (gerCustomers($pdo) as $customer): ?>
                                     <tr>
                                         <td><p class="small"><?= htmlspecialchars(strval($customer['customer_id'])) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($customer['first_name']) . ' ' . htmlspecialchars($customer['last_name']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars(ucfirst($customer['first_name'])) . ' ' . htmlspecialchars(ucfirst($customer['last_name'])) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($customer['email']) ?></p></td>
-
-                                        <?php if ($customer['status'] === 'active'): ?>
-                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($customer['status'])) ?></span></p></td>
-                                        <?php elseif ($customer['status'] === 'inactive'): ?>
-                                            <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($customer['status'])) ?></span></p></td>
-                                        <?php endif; ?>
-                                        
+                                        <td><p class="small"><?= htmlspecialchars($customer['phone']) ?></p></td>
                                         <td>
                                             <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $customer['customer_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                             <button class="btn btn-danger btn-sm deleteCustomer_acc" data-id="<?= $customer['customer_id'] ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
@@ -74,19 +68,17 @@
                                                 <div class="modal-body">
                                                     <dl class="row h6">
                                                         <dt class="col-sm-3">First Name: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['first_name']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($customer['first_name'])) ?></dd>
                                                             <dt class="col-sm-3">Last Name: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['last_name']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($customer['last_name'])) ?></dd>
                                                             <dt class="col-sm-3">Email: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['email']) ?></dd>
                                                             <dt class="col-sm-3">Contact No: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['phone']) ?></dd>
                                                             <dt class="col-sm-3">Address: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['address']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($customer['address'])) ?></dd>
                                                             <dt class="col-sm-3">Role: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['role']) ?></dd>
-                                                            <dt class="col-sm-3">Status: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['status']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($customer['role'])) ?></dd>
                                                         </dl>
                                                     </div>
 

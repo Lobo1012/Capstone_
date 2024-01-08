@@ -33,7 +33,7 @@
                                     <th><h6>ID</h6></th>
                                     <th><h6>Name</h6></th>
                                     <th><h6>Email</h6></th>
-                                    <th><h6>Status</h6></th>
+                                    <th><h6>Contact</h6></th>
                                     <th><h6>Action</h6></th>
                                 </tr>
                             </thead>
@@ -41,15 +41,9 @@
                                 <?php foreach (getCashiers($pdo) as $cashier): ?>
                                     <tr>
                                         <td><p class="small"><?= htmlspecialchars(strval($cashier['cashier_id'])) ?></p></td>
-                                        <td><p class="small"><?= htmlspecialchars($cashier['first_name']) . ' ' . htmlspecialchars($cashier['last_name']) ?></p></td>
+                                        <td><p class="small"><?= htmlspecialchars(ucfirst($cashier['first_name'])) . ' ' . htmlspecialchars(ucfirst($cashier['last_name'])) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($cashier['email']) ?></p></td>
-
-                                        <?php if ($cashier['status'] === 'active'): ?>
-                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($cashier['status'])) ?></span></p></td>
-                                        <?php elseif ($cashier['status'] === 'inactive'): ?>
-                                            <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($cashier['status'])) ?></span></p></td>
-                                        <?php endif; ?>
-                                        
+                                        <td><p class="small"><?= htmlspecialchars($cashier['phone']) ?></p></td>
                                         <td>
                                             <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $cashier['cashier_id'] ?>" title="Details"><i class="bi bi-search"></i></button>
                                             <button class="btn btn-primary btn-sm editCashierbtn" data-id="<?= $cashier['cashier_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
@@ -76,17 +70,15 @@
                                                 <div class="modal-body">
                                                     <dl class="row h6">
                                                         <dt class="col-sm-3">First Name: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($cashier['first_name']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($cashier['first_name'])) ?></dd>
                                                             <dt class="col-sm-3">Last Name: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($cashier['last_name']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($cashier['last_name'])) ?></dd>
                                                             <dt class="col-sm-3">Email: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($cashier['email']) ?></dd>
-                                                            <dt class="col-sm-3">Contact No: </dt>
+                                                            <dt class="col-sm-3">Contact: </dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($cashier['phone']) ?></dd>
                                                             <dt class="col-sm-3">Role: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($cashier['role']) ?></dd>
-                                                            <dt class="col-sm-3">Status: </dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($cashier['status']) ?></dd>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($cashier['role'])) ?></dd>
                                                         </dl>
                                                     </div>
 
