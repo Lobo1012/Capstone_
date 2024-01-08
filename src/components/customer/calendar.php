@@ -96,7 +96,7 @@
                                 </div>
 
                                 <div class="mb-2">
-                                    <label class="h6" for="total_days">No. of occurences</label>
+                                    <label class="h6" for="total_days">No. of days</label>
                                     <input type="text" name="total_days" class="form-control" id="total_days" readonly>
                                 </div>
                                 <div class="row">

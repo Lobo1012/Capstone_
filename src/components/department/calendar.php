@@ -61,8 +61,8 @@
                             <div class="mb-2">
                                 <label class="h6" for="event_type">Event Type</label>
                                 <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
-                                        <?= displayEventTypeOptions($pdo) ?>
-                                        <option value="Others">Others</option>
+                                    <?= displayEventTypeOptions($pdo) ?>
+                                    <option value="Others">Others</option>
                                 </select>
                             </div>
 
@@ -97,7 +97,7 @@
                             </div>
 
                             <div class="mb-2">
-                                <label class="h6" for="total_days">No. of occurences</label>
+                                <label class="h6" for="total_days">No. of days</label>
                                 <input type="text" name="total_days" class="form-control" id="total_days" readonly>
                             </div>
                             <div class="row">
