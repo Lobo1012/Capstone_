@@ -31,68 +31,97 @@
                     </div>
                 </div>
             </div>
-                <div class="col-xl-3">
-                    <div class="card shadow rounded-lg">
-                        <div class="card-body">
-                            <div class="form-group row">
-                                <h4 class="text-primary">School Events</h4>
-                            </div>
-                                <form action="../components/core/admin/approval/customer_approval/create_request.php" class="form-horizontal" id="request-form" method="POST" autocomplete="on">
-                                    <!-- Event name input -->
-                                    <div class="mb-2">
-                                        <label class="h6" for="event">Event Name</label>
-                                        <input type="text" name="event-name" class="form-control" id="event" required>
-                                    </div>
-
-                                    <!-- Description textarea -->
-                                    <div class="form-group">
-                                        <label class="h6" for="description">Description</label>
-                                        <textarea type="text" name="description" class="form-control" id="description" required></textarea>
-                                    </div>
-
-                                    <!-- select venue -->
-                                    <div class="mb-2">
-                                        <label class="h6" for="event_type">Event Type</label>
-                                        <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
-                                            <option value="">None</option>
-                                                <?= displayEventTypeOptions($pdo) ?>
-                                        </select>
-                                    </div>
-
-                                    <!-- Venue rate/hour input -->
-                                    <div class="mb-2">
-                                        <label class="h6" for="request_venue">Select Venue</label>
-                                        <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
-                                            <option value="">None</option>
-                                            <?= displayVenueOptions($pdo) ?>
-                                        </select>
-                                    </div>
-
-                                    <!-- Date started -->
-                                    <div class="mb-2">
-                                        <label class="h6" for="date-start">Start Date</label>
-                                        <div class="input-group" id="date_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                            <input name="date_started" type="date" id="date-start" class="form-control" data-td-target="#event_started" required/>
-                                        </div>
-                                    </div>
-
-                                    <!-- Event ended -->
-                                    <div class="mb-2">
-                                        <label class="h6" for="date-end">End Date</label>
-                                        <div class="input-group" id="date_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                            <input  name="date_ended" type="date" id="date-end" class="form-control" data-td-target="#event_ended" required/>
-                                        </div>
-                                    </div>
-                                </form>
-
-                            <!-- Update button -->
-                            <div class="text-center mt-3">
-                                <button type="submit" class="btn btn-block btn-primary" form="request-form">Book</button>
-                            </div>
+            <div class="col-xl-3">
+                <div class="card shadow rounded-lg">
+                    <div class="card-body">
+                        <div class="form-group row">
+                            <h4 class="text-primary">School Events</h4>
                         </div>
+                        <form action="../components/core/admin/booking/school_events/create_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="off">
+                            <!-- Event name -->
+                            <div class="mb-2">
+                                <label class="h6" for="event">Event Name</label>
+                                <input type="text" name="event_name" class="form-control" id="event" required>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="form-group">
+                                <label class="h6" for="description">Description</label>
+                                <textarea type="text" name="description" class="form-control" id="description" required></textarea>
+                            </div>
+
+                            <!-- Event type -->
+                            <div class="mb-2">
+                                <label class="h6" for="event_type">Event Type</label>
+                                <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
+                                    <?= displayEventTypeOptions($pdo) ?>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+
+                            <!-- Venue -->
+                            <div class="mb-2">
+                                <label class="h6" for="request_venue">Select Venue</label>
+                                <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
+                                    <option value="">Choose Venue</option>
+                                    <?= displayVenueOptions($pdo) ?>
+                                </select>
+                            </div>
+
+                            <!-- Date started -->
+                            <div class="mb-2">
+                                <label class="h6" for="date-start">Start Date</label>
+                                <div class="input-group" id="date_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                    <input type="date" name="date_started" id="date-start" class="form-control" data-td-target="#event_started" required/>
+                                </div>
+                            </div>
+
+                            <!-- Date ended -->
+                            <div class="mb-2">
+                                <label class="h6" for="date-end">End Date</label>
+                                <div class="input-group" id="date_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                    <input type="date" name="date_ended" id="date-end" class="form-control" data-td-target="#event_ended" required/>
+                                </div>
+                            </div>
+
+                            <!-- No. of days display -->
+                            <div class="mb-2">
+                                <label class="h6" for="total_days">No. of days</label>
+                                <input type="text" name="total_days" class="form-control" id="total_days" readonly>
+                            </div>
+
+                            <div class="row">
+                                <!-- Time started -->
+                                <div class="col">
+                                    <div class="mb-2">
+                                        <label class="h6" for="start_time">Start Time</label>
+                                        <input type="time" name="start_time" id="start_time" class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <!-- Time ended -->
+                                <div class="col">
+                                    <div class="mb-2">
+                                        <label class="h6" for="end_time">End Time</label>
+                                        <input type="time" name="end_time" id="end_time" class="form-control"/>
+                                    </div>
+                                </div>      
+                            </div>
+
+                            <!-- Duration/hour display -->
+                            <div class="mb-2">
+                                <label class="h6" for="duration_hour">Duration hour.</label>
+                                <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
+                            </div>
+
+                            <!-- Submit button -->
+                            <div class="text-center mt-3">
+                                <button type="submit" class="btn btn-block btn-primary" form="book-now">Submit</button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
-    </form>
+    </div>
 </section>

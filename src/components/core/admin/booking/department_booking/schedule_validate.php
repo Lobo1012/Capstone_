@@ -43,26 +43,6 @@ function validateBookingFields(
     return '';
 }
 
-// Validate reference number.
-function validateReferenceNumber(PDO $pdo, string $reference_number): string  {   
-    if (empty($reference_number)) {
-        return 'Reference number field is required when you selected GCash payment.';
-    }
-
-    $sql = "SELECT COUNT(*) FROM gcashPayment WHERE reference_number = ?";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([$reference_number]);
-
-    $exists = (int)$stmt->fetchColumn();
-
-    if ($exists > 0) {
-        return "Reference Number is already used";
-    }
-
-    return '';
-}
-
-
 // Department edit schedule validator.
 function scheduleEditValidate(
     object $pdo,
@@ -129,7 +109,6 @@ function validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $sta
     
     return '';
 }
-
 
 // Check if data changed.
 function checkIfDataChanged(object $pdo, int $booking_id, string $venue_name, string $event_started, string $event_ended): string {

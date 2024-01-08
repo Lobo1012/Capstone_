@@ -171,37 +171,39 @@ CREATE TABLE bookings (
 );
 
 CREATE TABLE schedule (
-    schedule_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-    booking_id INT NULL,
-    school_event_id INT NULL,
-    event_name VARCHAR(50) NOT NULL,
-    organization VARCHAR(100) NOT NULL,
-    description TEXT NOT NULL,
-    event_type VARCHAR(50) NOT NULL,
-    venue_name VARCHAR(50) NOT NULL,
-    start_date DATE NOT NULL,
-    end_date DATE NOT NULL,
-    start_time TIME NOT NULL,
-    end_time TIME NOT NULL,
-    status ENUM('pending','unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL,
-    role ENUM('department-head', 'outsider-renter', 'school') NOT NULL,
-    date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  schedule_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  booking_id INT NULL,
+  school_event_id INT NULL,
+  event_name VARCHAR(50) NOT NULL,
+  organization VARCHAR(100) NOT NULL DEFAULT 'N/A',
+  description TEXT NOT NULL,
+  event_type VARCHAR(50) NOT NULL,
+  venue_name VARCHAR(50) NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  start_time TIME NOT NULL,
+  end_time TIME NOT NULL,
+  status ENUM('pending','unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL,
+  role ENUM('department-head', 'outsider-renter', 'school') NOT NULL,
+  date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE school_events (
-    school_event_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-    event_name VARCHAR(100) NOT NULL,
-    organization VARCHAR(100) NOT NULL,
-    description TEXT NOT NULL,
-    event_type VARCHAR(50) NOT NULL,
-    venue_name VARCHAR(100) NOT NULL,
-    start_date DATE NOT NULL,
-    end_date DATE NOT NULL,
-    start_time TIME NOT NULL,
-    end_time TIME NOT NULL,
-    role ENUM('department-head', 'outsider-renter', 'school') NOT NULL,
-    status ENUM('unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL DEFAULT 'scheduled',
-    date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  school_event_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
+  event_name VARCHAR(100) NOT NULL,
+  description TEXT NOT NULL,
+  event_type VARCHAR(50) NOT NULL,
+  venue_name VARCHAR(100) NOT NULL,
+  start_date DATE NOT NULL,
+  end_date DATE NOT NULL,
+  start_time TIME NOT NULL,
+  end_time TIME NOT NULL,
+  total_days INT NULL,
+  event_duration VARCHAR(50) NOT NULL,
+  role ENUM('school') DEFAULT 'school',
+  status ENUM('unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL DEFAULT 'scheduled',
+  book_ref_number VARCHAR(10) NOT NULL UNIQUE,
+  date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 ALTER TABLE `bookings`
