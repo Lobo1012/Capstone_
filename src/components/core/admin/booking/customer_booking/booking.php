@@ -808,6 +808,45 @@ function paypalPaymentSuccess(PDO $pdo, int $booking_id): bool {
     }
 }
 
+function paypalPaymentCancelled(PDO $pdo, int $booking_id): bool {
+
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $date_now = $date_time->format('Y-m-d H:i:s');
+    $payment_status = 'failed';
+    $new_status = 'cancelled';
+
+    try {
+        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status, status = :booking_status, payment_date = :payment_date WHERE booking_id = :booking_id";
+        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :booking_id";
+
+        $pdo->beginTransaction();
+
+        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
+        $updateBookingsStatement->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $updateBookingsStatement->bindParam(':payment_status', $payment_status, PDO::PARAM_STR);
+        $updateBookingsStatement->bindParam(':booking_status', $new_status, PDO::PARAM_STR);
+        $updateBookingsStatement->bindParam(':payment_date', $date_now, PDO::PARAM_STR);
+
+        $updateSchedulesStatement = $pdo->prepare($updateSchedulesQuery);
+        $updateSchedulesStatement->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $updateSchedulesStatement->bindParam(':schedule_status', $new_status, PDO::PARAM_STR);
+
+        $updateBookingsSuccess = $updateBookingsStatement->execute();
+        $updateSchedulesSuccess = $updateSchedulesStatement->execute();
+
+        if ($updateBookingsSuccess && $updateSchedulesSuccess) {
+            $pdo->commit();
+            return true;
+        } else {
+            $pdo->rollBack();
+            return false;
+        }
+    } catch (Exception $e) {
+        throw new Exception('Paypal failed. Error: ' . $e->getMessage());
+    }
+}
+
 function paidWalkinBooking(PDO $pdo, int $booking_id): bool {
 
     date_default_timezone_set('Asia/Manila');
