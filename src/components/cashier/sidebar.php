@@ -25,30 +25,51 @@
                         <p class="ml-2 h6">Dashboard</p>
                     </a>
                 </li>
-
                 <!-- Customer Payments -->
                 <li class="nav-header">
                     <p class="h6">Customer payments</p>
                 </li>
+                <!-- Manage Paypal -->
                 <li class="nav-item">
-                    <a href="pending.php" class="nav-link">
-                        <i class="nav-icon bi bi-hourglass-split"></i>
-                        <p class="ml-2 h6">Pending payments</p>
-                    </a>
+                <a href="#" class="nav-link">
+                    <i class="nav-icon bi bi-paypal"></i>
+                    <p class="ml-2 h6">Paypal payments<i class="bi bi-chevron-left right"></i></p>
+                </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                        <a href="paypal.php" class="nav-link">
+                            <i class="nav-icon bi bi-hourglass-split"></i>
+                            <p class="ml-2 h6">Pending</p>
+                        </a>
+                        </li>
+                        <li class="nav-item">
+                        <a href="paid-paypal.php" class="nav-link">
+                            <i class="nav-icon bi bi-cash-coin"></i>
+                            <p class="ml-2 h6">Paid</p>
+                        </a>
+                        </li>
+                    </ul>
                 </li>
                 <li class="nav-item">
-                    <a href="gcash.php" class="nav-link">
-                        <i class="nav-icon bi bi-credit-card-2-front-fill"></i>
-                        <p class="ml-2 h6">GCash Payments</p>
-                    </a>
+                <a href="#" class="nav-link">
+                    <i class="nav-icon bi bi-person-walking"></i>
+                    <p class="ml-2 h6">Walk-in payments<i class="bi bi-chevron-left right"></i></p>
+                </a>
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                        <a href="walk-in.php" class="nav-link">
+                            <i class="nav-icon bi bi-hourglass-split"></i>
+                            <p class="ml-2 h6">Pending</p>
+                        </a>
+                        </li>
+                        <li class="nav-item">
+                        <a href="paid-walkin.php" class="nav-link">
+                            <i class="nav-icon bi bi-cash-coin"></i>
+                            <p class="ml-2 h6">Paid</p>
+                        </a>
+                        </li>
+                    </ul>
                 </li>
-                <li class="nav-item">
-                    <a href="walk-in.php" class="nav-link">
-                        <i class="nav-icon bi bi-person-walking"></i>
-                        <p class="ml-2 h6">Walk-in payments</p>
-                    </a>
-                </li>
-
                 <!-- Schedule -->
                 <li class="nav-header">
                     <p class="h6">Schedule</p>

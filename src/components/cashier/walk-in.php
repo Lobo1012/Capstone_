@@ -3,7 +3,7 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Customer walk-in payments</h3>
+                <h3>Customer walk-in pending payments</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -30,7 +30,7 @@
                             <thead>
                                 <tr>
                                     <th><h6>ID</h6></th>
-                                    <th><h6>Event Name</h6></th>
+                                    <th><h6>Reference no.</h6></th>
                                     <th><h6>Total Amount</h6></th>
                                     <th><h6>Booked By</h6></th>
                                     <th><h6>Payment Status</h6></th>
@@ -48,7 +48,7 @@
                                         
                                         <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
                                         <?php $paymentStatus = $booking['paymentStatus'];?>
-                                        <td><p class="small"><?=$booking['event_name']?></td>
+                                        <td><p class="small"><?=$booking['book_ref_number']?></td>
                                         <td><p class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></p></td>
                                         <td><p class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></p></td>
 
