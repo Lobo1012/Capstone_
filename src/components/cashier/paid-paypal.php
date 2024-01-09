@@ -72,7 +72,8 @@
                                                 <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-receipt" title="Paid Booking"></i></button>
                                             <?php elseif ($paymentStatus === 'paid'): ?>
                                                 <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                            <?php elseif ($paymentStatus === 'pending'): ?>
+                                                <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/transaction_receipt.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Transaction PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                <?php elseif ($paymentStatus === 'pending'): ?>
                                                 <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <button class="btn btn-success btn-sm GcashConfirmBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-check-lg" title="Confirm Payment"></i></button>
                                                 <button class="btn btn-warning btn-sm notifyCustomerBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-x-lg" title="Notify Customer"></i></button>
