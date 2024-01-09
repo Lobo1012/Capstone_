@@ -586,28 +586,42 @@ function getCustomerBookingRow(object $pdo, int $id): string {
     }
 }
 
-function getCustomerTransactionRow(object $pdo, int $id): string {
+function getCustomerTransactionRow(PDO $pdo, int $id): string
+{
     try {
-        $get_query = <<<'SQL'
-            SELECT bookings.*, customers.first_name, customers.last_name 
+        $getQuery = <<<'SQL'
+            SELECT bookings.*, customers.first_name, customers.last_name
             FROM bookings
             INNER JOIN customers ON bookings.customer_id = customers.customer_id
             WHERE booking_id = :id;
         SQL;
 
-        $stmt = $pdo->prepare($get_query);
+        $stmt = $pdo->prepare($getQuery);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
-        $row = $stmt->fetch();
+
+        // Fetch only one row (assuming a unique booking_id)
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
+            // Format dates and times as needed
+            $row['startdate'] = $row['start_date'] . ' ' . $row['start_time'];
+            $row['enddate'] = $row['end_date'] . ' ' . $row['end_time'];
+            $row['sdate'] = date('F d, Y', strtotime($row['start_date']));
+            $row['edate'] = date('F d, Y', strtotime($row['end_date']));
+            $row['stime'] = date('h:i A', strtotime($row['start_time']));
+            $row['etime'] = date('h:i A', strtotime($row['end_time']));
+            $row['time'] = $row['stime'] . ' - ' . $row['etime'];
+
             return json_encode($row);
+        } else {
+            return ''; // Or consider returning a more informative response
         }
-        return '';
     } catch (Exception $e) {
-        throw new Exception('Get customer booking row failed. Error: ' . $e->getMessage());
+        throw new Exception('Get customer booking row failed: ' . $e->getMessage());
     }
 }
+
 
 function getReference(object $pdo, int $id): string {
     try {

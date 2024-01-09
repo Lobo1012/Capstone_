@@ -19,10 +19,12 @@
                     <dd id="display_eventName" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue: </dt>
                     <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Start: </dt>
+                    <dt class="col-sm-3">Start Date: </dt>
                     <dd id="display_event_started" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event End: </dt>
+                    <dt class="col-sm-3">End Date: </dt>
                     <dd id="display_event_ended" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Time: </dt>
+                    <dd id="display_time" class="col-sm-9 font-weight-normal"></dd>
                     <!--Event Duration -->
                     <dt class="col-sm-3">Event Duration (Hr/s): </dt>
                     <dd id="display_venueDuration" class="col-sm-9 font-weight-normal"></dd>
