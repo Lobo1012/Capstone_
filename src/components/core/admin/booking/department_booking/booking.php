@@ -243,6 +243,81 @@ function createBookingSchedule(
     }
 }
 
+// Fetch department scheduled bookings.
+function getDepartmentScheduledBookings(object $pdo): array {
+    try {
+        $query = <<<'SQL'
+            SELECT *
+            FROM bookings b
+            JOIN schedule s ON b.booking_id = s.booking_id
+            WHERE b.department_id = :department_id
+              AND b.status = 'scheduled';
+        SQL;
+
+        $department_id = $_SESSION['department_id'];
+
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return $result;
+    } catch (Exception $e) {
+        throw new Exception('Error fetching department scheduled bookings: ' . $e->getMessage());
+    }
+}
+
+// Fetch department pending bookings.
+function getDepartmentPendingBookings(object $pdo): array {
+    try {
+        $query = <<<'SQL'
+            SELECT *
+            FROM bookings b
+            JOIN schedule s ON b.booking_id = s.booking_id
+            WHERE b.department_id = :department_id
+              AND b.status = 'pending';
+        SQL;
+
+        $department_id = $_SESSION['department_id'];
+
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return $result;
+    } catch (Exception $e) {
+        throw new Exception('Error fetching department pending bookings: ' . $e->getMessage());
+    }
+}
+
+// Fetch department cancelled bookings.
+function getDepartmentCancelledBookings(object $pdo): array {
+    try {
+        $query = <<<'SQL'
+            SELECT *
+            FROM bookings b
+            JOIN schedule s ON b.booking_id = s.booking_id
+            WHERE b.department_id = :department_id
+              AND b.status = 'cancelled';
+        SQL;
+
+        $department_id = $_SESSION['department_id'];
+
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return $result;
+    } catch (Exception $e) {
+        throw new Exception('Error fetching department cancelled bookings: ' . $e->getMessage());
+    }
+}
+
 // Get admin full name.
 function getAdminUsername(object $pdo, int $admin_id): string {
     try {
