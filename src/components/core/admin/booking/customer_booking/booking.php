@@ -254,6 +254,70 @@ function getCustomerTransactionById(object $pdo): array {
     }
 }
 
+function getCustomerPaidPaymentById(object $pdo): array {
+    $customer_id = $_SESSION['customer_id'];
+    $paymentStatus = 'paid';
+    
+    try {
+        $get_query = "SELECT * FROM bookings WHERE customer_id = :customer_id AND paymentStatus = :paymentStatus;";
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getCustomerFailedPaymentById(object $pdo): array {
+    $customer_id = $_SESSION['customer_id'];
+    $paymentStatus = 'failed';
+    
+    try {
+        $get_query = "SELECT * FROM bookings WHERE customer_id = :customer_id AND paymentStatus = :paymentStatus;";
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getCustomerPendingPaymentById(object $pdo): array {
+    $customer_id = $_SESSION['customer_id'];
+    $paymentStatus = 'pending';
+    
+    try {
+        $get_query = "SELECT * FROM bookings WHERE customer_id = :customer_id AND paymentStatus = :paymentStatus;";
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+
 // Fetch customer requests by Id.
 function getCustomerRequestById(object $pdo, string $booking): array {
     try {
@@ -823,9 +887,10 @@ function getCustomerBookingRow(object $pdo, int $id): string {
 function getCustomerTransactionRow(object $pdo, int $id): string {
     try {
         $get_query = <<<'SQL'
-            SELECT bookings.*, customers.first_name, customers.last_name 
+            SELECT bookings.*, customers.first_name, customers.last_name, venues.price 
             FROM bookings
             INNER JOIN customers ON bookings.customer_id = customers.customer_id
+            INNER JOIN venues ON bookings.venue_name  = venues.venue_name 
             WHERE booking_id = :id;
         SQL;
 

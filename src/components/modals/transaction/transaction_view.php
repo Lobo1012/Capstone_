@@ -71,3 +71,44 @@
     </div>
 </div>
 
+<div class="modal fade" id="changePaymentMethodModal">
+    <div class="modal-dialog ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><b>Change Payment Method</b></h4>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/booking/customer/edit_booking.php" class="form-horizontal" id="changePaymentmethod" method="POST" autocomplete="on">
+                    <!-- Hidden ID -->
+                    <input type="hidden" class="id" name="id">
+                    <div class="form-group">
+                        <h5>Current Payment Method: <b><span class="payment_type"></span></b></h5>
+                    </div>
+                    <div class="form-group">
+                        <label class="h6" for="payment_option">Payment options</label>
+                                <!-- Cash -->
+                            <div class="mb-2 icheck-primary">
+                                <input class="form-check-input" type="radio" name="payment_option" id="payment_option1" value = 'Cash'>
+                                <label class="form-check-label" for="payment_option1">Cash (Walk-in payment)</label>
+                            </div>
+                                <!-- Paypal -->
+                            <div class="mb-2 icheck-primary">
+                                <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Paypal'>
+                                <label class="form-check-label" for="payment_option2">Paypal</label>
+                            </div>
+                    </div>
+
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <!-- Close button -->
+                <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
+                <!-- Request button -->
+                <button class="btn btn-primary btn-sm" form="changePaymentmethod">Change</button>
+            </div>
+        </div>
+    </div>
+</div>
+

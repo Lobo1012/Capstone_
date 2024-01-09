@@ -38,7 +38,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php foreach (getCustomerPendingPaymentBookings($pdo) as $booking): ?>
+                                    <?php foreach (getCustomerPendingPaymentById($pdo) as $booking): ?>
                                         <tr>
                                             <td><p class="small"><?= date('M, d Y h:i A', strtotime($booking['transaction_date'])) ?></p></td>
 
@@ -78,7 +78,7 @@
                                             <td>
                                                 <?php if ($paymentStatus === 'pending'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/payment_slip.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Payment Slip PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                    <button class="btn btn-primary btn-sm changePaymentMethod" data-id="<?= $booking_id ?>" title="Change Payment Method"><i class="bi bi-pen-fill"></i></button>
                                                 <?php elseif ($paymentStatus === 'paid'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/transaction_receipt.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Transaction PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>

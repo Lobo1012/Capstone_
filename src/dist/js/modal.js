@@ -913,13 +913,16 @@ $(function () {
                         $("#display_booking_status").text(t.status.charAt(0).toUpperCase() + t.status.slice(1)),
                         $("#display_payment_status").text(t.paymentStatus.charAt(0).toUpperCase() + t.paymentStatus.slice(1)),
                         $("#display_payment_type").text("Cash" === t.paymentType ? "Cash (Walk-in)" : t.paymentType),
+                        $(".payment_type").text("Cash" === t.paymentType ? "Cash (Walk-in)" : t.paymentType),
                         $("#display_event_started").text(new Date(t.start_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric"})),
                         $("#display_event_ended").text(new Date(t.end_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric"})),
-                        $("#edit_event_started").val(t.start_date),
-                        $("#edit_event_ended").val(t.end_date),
-                        $("#edit_time_started").val(t.start_time),
-                        $("#edit_time_ended").val(t.end_time),
+                        $("#date-start").val(t.start_date),
+                        $("#date-end").val(t.end_date),
+                        $("#start_time").val(t.start_time),
+                        $("#end_time").val(t.end_time),
                         $(".totalPayment").text(e(t.totalPaymentFee)),
+                        $("#totalDuration").value(t.event_duration),
+                        $("#venue_price").value(t.price),
                         $("#display_totalAmount").text(e(t.totalPaymentFee));
                 },
             });
@@ -1016,6 +1019,11 @@ $(function () {
             }),
             $(document).on("click", ".editCustomerSchedulebtn", function (e) {
                 e.preventDefault(), $("#editCustomerSched").modal("show");
+                var n = $(this).data("id");
+                t(n);
+            }),
+            $(document).on("click", ".changePaymentMethod", function (e) {
+                e.preventDefault(), $("#changePaymentMethodModal").modal("show");
                 var n = $(this).data("id");
                 t(n);
             }),

@@ -86,6 +86,7 @@
                                             <td>
                                                 <?php if ($status === 'pending'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-primary btn-sm editCustomerSchedulebtn" data-id="<?= $booking_id ?>" title="Edit schedule"><i class="bi bi-pen-fill"></i></button>
                                                     <button class="btn btn-default btn-sm showCancelCustomerBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-x-lg" title="Cancel Booking"></i></button>
                                                 <?php elseif ($status === 'cancelled'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
