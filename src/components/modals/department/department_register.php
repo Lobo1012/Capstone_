@@ -49,7 +49,7 @@
                     <div class="mb-2">
                         <label class="h6" for="department">Department</label>
                         <select name="register-dept_name" class="form-select" id="department" required>
-                            <option value="">None</option>
+                            <option selected disabled value="">None</option>
                             <?= displayDepartmentTypeOptions($pdo) ?>
                         </select>
                     </div>

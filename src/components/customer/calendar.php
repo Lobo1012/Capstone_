@@ -64,7 +64,7 @@
                                 <div class="mb-2">
                                     <label class="h6" for="event_type">Event Type</label>
                                     <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
-                                        <option value="Others">Event type</option>
+                                        <option selected disabled value="">Event type</option>
                                         <?= displayEventTypeOptions($pdo) ?>
                                     </select>
                                 </div>
@@ -73,7 +73,7 @@
                                 <div class="mb-2">
                                     <label class="h6" for="request_venue">Select Venue</label>
                                     <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
-                                        <option value="">Choose Venue</option>
+                                        <option selected disabled value="">Choose Venue</option>
                                         <?= displayVenueOptions($pdo) ?>
                                     </select>
                                 </div>
@@ -145,14 +145,16 @@
                                         <label class="form-check-label" for="payment_option1">Cash (Walk-in Payment)</label>
                                     </div>
                                     <div class="mb-2 icheck-primary">
-                                        <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Paypal' checked>
+                                        <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Paypal'>
                                         <label class="form-check-label" for="payment_option2">Paypal</label>
                                     </div>
                                     <div class="mb-2 icheck-primary">
-                                        <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Maya' checked>
+                                        <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Maya'>
                                         <label class="form-check-label" for="payment_option3">Maya</label>
                                     </div>
                                 </div>
+
+                               
                             </form>
 
                             <!-- Update button -->
@@ -166,3 +168,21 @@
         </div>
     </div>
 </section>
+
+<script>
+    function validateTime() {
+      var startTime = document.getElementById('start_time').value;
+      var endTime = document.getElementById('end_time').value;
+
+      // Use regex to check if the selected time is in the format HH:mm
+      var timeRegex = /^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$/;
+
+      if (timeRegex.test(startTime) && timeRegex.test(endTime)) {
+        document.getElementById('timeForm').classList.add('was-validated');
+        document.getElementById('validationServer03Feedback').style.display = 'none';
+      } else {
+        document.getElementById('timeForm').classList.remove('was-validated');
+        document.getElementById('validationServer03Feedback').style.display = 'block';
+      }
+    }
+  </script>
