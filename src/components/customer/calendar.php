@@ -160,13 +160,18 @@
                                     <div class="mb-2 icheck-primary">
                                         <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Maya'>
                                         <label class="form-check-label" for="payment_option3">Maya</label>
-                                    </div> -->
+                                    </div>
+                                </div>
+
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" required>
+                                    <label class="custom-control-label"><h6>By clicking "Submit," you agree to our <a class="text-primary">Terms of service.</a></h6></label>
                                 </div>
 
                             </form>
 
                             <!-- Update button -->
-                            <div class="text-center mt-3">
+                            <div class="text-center mt-2">
                                 <button type="submit" class="btn btn-block btn-primary" form="book-now">Submit</button>
                             </div>
                         </form>

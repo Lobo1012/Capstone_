@@ -2,9 +2,10 @@
 <div class="modal fade" id="modal-default">
     <div class="modal-dialog modal-m">
         <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="event-name"></h4>
+            </div>
             <div class="modal-body">
-                <h2 id="event-name"></h2>
-                <br>
                 <dl class="row h6">
                     <dt class="col-sm-3">Venue </dt>
                     <dd id="venue" class="col-sm-9 font-weight-normal"></dd>
