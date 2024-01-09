@@ -26,12 +26,23 @@
                     <li class="nav-item">
                         <a href="../customer/venues.php" class="nav-link">Venues</a>
                     </li>
-                    <li class="nav-item">
-                        <a href="../customer/bookings.php" class="nav-link">My bookings</a>
+                    <li class="nav-item dropdown">
+                        <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My Bookings</a>
+                        <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
+                            <li><a href="../customer/bookings.php" class="dropdown-item">Scheduled </a></li>
+                            <li><a href="../customer/bookings_pending.php" class="dropdown-item">Pending</a></li>
+                            <li><a href="../customer/bookings_cancelled.php" class="dropdown-item">Cancelled</a></li>
+                        </ul>
                     </li>
-                    <li class="nav-item">
-                        <a href="../customer/transaction.php" class="nav-link">My transactions</a>
+                    <li class="nav-item dropdown">
+                        <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My Transactions</a>
+                        <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
+                            <li><a href="../customer/transaction.php" class="dropdown-item">Paid </a></li>
+                            <li><a href="../customer/transaction_pending.php" class="dropdown-item">Pending</a></li>
+                            <li><a href="../customer/transaction_failed.php" class="dropdown-item">Failed</a></li>
+                        </ul>
                     </li>
+
                 </ul>
             </li>
         </ul>

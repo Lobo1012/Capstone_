@@ -3,7 +3,7 @@
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3 class="m-0">My upcoming schedules</h3>
+                <h3 class="m-0">Upcoming schedules</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
