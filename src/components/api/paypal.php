@@ -7,8 +7,11 @@
         },
         commit: true, // Show a 'Pay Now' button
         style: {
-            color: 'gold',
-            size: 'large'
+            layout:  'vertical',
+            size: 'large',
+            color:   'gold',
+            shape:   'rect',
+            label:   'paypal'
         },
         payment: function (data, actions) {
             return actions.payment.create({
