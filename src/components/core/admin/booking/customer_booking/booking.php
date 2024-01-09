@@ -549,6 +549,81 @@ function getCustomerCancelledBookings(object $pdo): array {
     }
 }
 
+// Fetch customer bookings with payment status 'paid'.
+function getCustomerPaidPaymentBookings(object $pdo): array {
+    try {
+        $query = <<<'SQL'
+            SELECT *
+            FROM bookings b
+            JOIN schedule s ON b.booking_id = s.booking_id
+            WHERE b.customer_id = :customer_id
+              AND b.paymentStatus = 'paid';
+        SQL;
+
+        $customer_id = $_SESSION['customer_id'];
+
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return $result;
+    } catch (Exception $e) {
+        throw new Exception('Error fetching customer paid bookings: ' . $e->getMessage());
+    }
+}
+
+// Fetch customer bookings with payment status 'pending'.
+function getCustomerPendingPaymentBookings(object $pdo): array {
+    try {
+        $query = <<<'SQL'
+            SELECT *
+            FROM bookings b
+            JOIN schedule s ON b.booking_id = s.booking_id
+            WHERE b.customer_id = :customer_id
+              AND b.paymentStatus = 'pending';
+        SQL;
+
+        $customer_id = $_SESSION['customer_id'];
+
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return $result;
+    } catch (Exception $e) {
+        throw new Exception('Error fetching customer pending bookings: ' . $e->getMessage());
+    }
+}
+
+// Fetch customer bookings with payment status 'failed'.
+function getCustomerFailedPaymentBookings(object $pdo): array {
+    try {
+        $query = <<<'SQL'
+            SELECT *
+            FROM bookings b
+            JOIN schedule s ON b.booking_id = s.booking_id
+            WHERE b.customer_id = :customer_id
+              AND b.paymentStatus = 'failed';
+        SQL;
+
+        $customer_id = $_SESSION['customer_id'];
+
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return $result;
+    } catch (Exception $e) {
+        throw new Exception('Error fetching customer failed payment bookings: ' . $e->getMessage());
+    }
+}
+
 // Create customer booking schedule.
 function payLaterBookingSchedule(
     object $pdo,

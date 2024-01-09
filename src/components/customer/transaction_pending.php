@@ -3,7 +3,7 @@
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Pending Payments</h3>
+                <h3>Pending payments</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -38,7 +38,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php foreach (getCustomerTransactionById($pdo) as $booking): ?>
+                                    <?php foreach (getCustomerPendingPaymentBookings($pdo) as $booking): ?>
                                         <tr>
                                             <td><p class="small"><?= date('M, d Y h:i A', strtotime($booking['transaction_date'])) ?></p></td>
 
