@@ -18,21 +18,20 @@
 
 <section class="content">
     <div class="container">
-        <h1 class="text-center mt20">Payment Details</h1>
+        <h1 class="text-center mt20">Payment details</h1>
         <div class="row justify-content-center">
             <div class="col-sm-8 mt20">
                 <!-- <h4>Payment Details</h4> -->
                 <table class="table table-bordered mt20">
                     <thead>
-                        <th>Event Name</th>
+                        <th>Event name</th>
                         <th>Venue</th>
-                        <th>Event Duration</th>
+                        <th>Event duration</th>
                         <th>Venue rate per hour.</th>
-                        <th>Total Price</th>
+                        <th>Total price</th>
                     </thead>
                     <tbody>
                         <?php
-                            
                             $booking_id = $_GET['booking_id'];
                             $stmt = $pdo->prepare('SELECT * FROM bookings WHERE booking_id = :booking_id');
                             $stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
@@ -62,7 +61,7 @@
                         </tr>
                     </tbody>
                 </table>
-                <button class='btn btn-danger'>Cancel Payment</button>
+                <button class='btn btn-danger'>Cancel payment</button>
                 <br>
                 <hr>
                 <p><span class='text-warning'><b>Please be aware!</b></span> 

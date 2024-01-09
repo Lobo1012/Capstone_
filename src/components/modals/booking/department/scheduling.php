@@ -3,29 +3,29 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Booking Details</b></h4>
+                <h4 class="modal-title"><b>Booking details</b></h4>
             </div>
 
             <!-- Details -->
             <div class="modal-body">
                 <dl class="row h6">
-                    <dt class="col-sm-3">Booking ID: </dt>
+                    <dt class="col-sm-3">Booking Id</dt>
                     <dd id="display_referenceID" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Booked By: </dt>
+                    <dt class="col-sm-3">Booked by</dt>
                     <dd id="display_departmentName" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Department Name: </dt>
+                    <dt class="col-sm-3">Department name</dt>
                     <dd id="display_Dept" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Name: </dt>
+                    <dt class="col-sm-3">Event name</dt>
                     <dd id="display_eventName" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Start: </dt>
+                    <dt class="col-sm-3">Event start</dt>
                     <dd id="display_eventStart" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event End: </dt>
+                    <dt class="col-sm-3">Event end</dt>
                     <dd id="display_eventEnd" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Venue: </dt>
+                    <dt class="col-sm-3">Venue</dt>
                     <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Equipments </dt>
+                    <dt class="col-sm-3">Equipments</dt>
                     <dd id="display_equipments" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Booking Status: </dt>
+                    <dt class="col-sm-3">Booking status</dt>
                     <dd id="display_booking_status" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
             </div>
@@ -44,7 +44,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Scheduledbooking"><b>Schedule Booking</b></h4>
+                <h4 class="modal-title" id="Scheduledbooking"><b>Schedule booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -74,7 +74,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Unschedulebooking"><b>Unschedule Booking</b></h4>
+                <h4 class="modal-title" id="Unschedulebooking"><b>Unschedule booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -104,7 +104,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Cancelledbooking"><b>Cancel Booking</b></h4>
+                <h4 class="modal-title" id="Cancelledbooking"><b>Cancel booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -134,7 +134,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="deletebooking"><b>Delete Booking</b></h4>
+                <h4 class="modal-title" id="deletebooking"><b>Delete booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -165,7 +165,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Edit Booking Schedule</b></h4>
+                <h4 class="modal-title"><b>Edit booking schedule</b></h4>
             </div>
 
             <div class="modal-body">
@@ -179,7 +179,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="edit_eventName">Event Name</label>
+                                <label class="h6" for="edit_eventName">Event name</label>
                                 <input type="text" name="event_name" class="form-control" id="edit_eventName" readonly>
                             </div>
                         </div>
@@ -195,7 +195,7 @@
 
                     <!-- Date started -->
                     <div class="form-group">
-                        <label class="h6" for="edit_event_started">Event Start</label>
+                        <label class="h6" for="edit_event_started">Event start</label>
                         <div class="input-group" data-td-target-input="nearest" data-td-target-toggle="nearest">
                             <input  name="event_started" type="datetime-local" id="edit_event_started" class="form-control" data-td-target="#event_started" required/>
                         </div>
@@ -203,12 +203,11 @@
 
                     <!-- Event ended -->
                     <div class="form-group">
-                        <label class="h6" for="edit_event_ended">Event End</label>
+                        <label class="h6" for="edit_event_ended">Event end</label>
                         <div class="input-group" data-td-target-input="nearest" data-td-target-toggle="nearest">
                             <input  name="event_ended" type="datetime-local" id="edit_event_ended" class="form-control" data-td-target="#event_ended" required/>
                         </div>
                     </div>
-
                 </form>
             </div>
             

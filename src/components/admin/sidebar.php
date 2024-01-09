@@ -31,7 +31,7 @@
         <li class="nav-item">
           <a href="#" class="nav-link">
             <i class="nav-icon bi bi-person-fill-gear"></i>
-            <p class="ml-2 h6">Manage Accounts<i class="bi bi-chevron-left right"></i></p>
+            <p class="ml-2 h6">Manage accounts<i class="bi bi-chevron-left right"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
@@ -68,7 +68,7 @@
         <li class="nav-item">
           <a href="../admin/department_book.php" class="nav-link">
             <i class="nav-icon bi bi-person-fill"></i>
-            <p class="ml-2 h6">Department Heads</p>
+            <p class="ml-2 h6">Department heads</p>
           </a>
         </li>
         <li class="nav-item">
@@ -94,7 +94,7 @@
         <li class="nav-item">
           <a href="../admin/eventTypes.php" class="nav-link">
             <i class="nav-icon bi bi-collection-fill"></i>
-            <p class="ml-2 h6">Event Types</p>
+            <p class="ml-2 h6">Event types</p>
           </a>
         </li>
         <li class="nav-item">
@@ -106,13 +106,13 @@
         <li class="nav-item">
           <a href="../admin/manage_venue.php" class="nav-link">
             <i class="nav-icon bi bi-building-fill"></i>
-            <p class="ml-2 h6">Manage Venues</p>
+            <p class="ml-2 h6">Manage venues</p>
           </a>
         </li>
 
         <!-- History -->
         <li class="nav-header">
-          <p class="h6">Activity Logs</p>
+          <p class="h6">Activity logs</p>
         </li>
         <li class="nav-item">
           <a href="../admin/history.php" class="nav-link">
@@ -128,7 +128,7 @@
           <li class="nav-item">
             <a href="../admin/pages.php" class="nav-link">
               <i class="nav-icon bi bi-stack"></i>
-              <p class="ml-2 h6">Customize Page</p>
+              <p class="ml-2 h6">Customize</p>
             </a>
           </li>
           <li class="nav-item">

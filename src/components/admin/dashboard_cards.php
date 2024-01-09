@@ -65,7 +65,7 @@
                 <div class="small-box bg-gradient-danger shadow">
                     <div class="inner">
                         <h3><?= 0 // getTotalUsers($pdo)?></h3>
-                        <p class="small">User Accounts</p>
+                        <p class="small">User accounts</p>
                     </div>
                     <div class="icon">
                         <i class="bi bi-people-fill"></i>

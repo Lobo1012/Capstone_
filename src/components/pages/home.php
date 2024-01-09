@@ -4,7 +4,7 @@
             <h1 class="cover-heading"><?= htmlspecialchars($page_title) ?></h1>
             <p class="lead"><?= htmlspecialchars($page_hero) ?></p>
             <p class="lead">
-                <a href="./src/schedules/index.php" class="btn btn-primary">Explore Schedules</a>
+                <a href="./src/schedules/index.php" class="btn btn-primary">Explore schedules</a>
             </p>
         </main>
     </div>

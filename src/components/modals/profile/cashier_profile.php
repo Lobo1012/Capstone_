@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>My Profile</b></h4>
+                <h4 class="modal-title"><b>My profile</b></h4>
             </div>
 
             <div class="modal-body">
@@ -15,7 +15,7 @@
                         <!-- First name input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="firstname-profile">First Name</label>
+                                <label class="h6" for="firstname-profile">First name</label>
                                 <input type="text" name="firstname" class="form-control" id="firstname-profile">
                             </div>
                         </div>
@@ -23,7 +23,7 @@
                         <!-- Last name input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="lastname-profile">Last Name</label>
+                                <label class="h6" for="lastname-profile">Last name</label>
                                 <input type="text" name="lastname" class="form-control" id="lastname-profile">
                             </div>
                         </div>
@@ -41,7 +41,7 @@
                         <!-- Phone number input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="phone-profile">Phone Number</label>
+                                <label class="h6" for="phone-profile">Phone number</label>
                                 <input type="number" name="phone" class="form-control" id="phone-profile">
                             </div>
                         </div>
@@ -49,7 +49,7 @@
 
                     <!-- Profile photo file-->
                     <div class="form-group">
-                        <label class="h6" for="photo-profile">Profile Photo</label>
+                        <label class="h6" for="photo-profile">Profile photo</label>
                         <div class="custom-file">
                             <input type="file" name="photo" class="custom-file-input" id="cashier-photo">
                             <label class="custom-file-label" for="photo">Select a photo</label>

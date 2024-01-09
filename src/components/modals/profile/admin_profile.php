@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Admin Profile</b></h4>
+                <h4 class="modal-title"><b>Admin profile</b></h4>
             </div>
 
             <div class="modal-body">
@@ -33,7 +33,7 @@
                         <!-- Phone number input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="phone-profile">Phone Number</label>
+                                <label class="h6" for="phone-profile">Phone number</label>
                                 <input type="number" name="phone" class="form-control" id="phone-profile" maxlength="11">
                             </div>
                         </div>
@@ -41,7 +41,7 @@
 
                     <!-- Profile photo file -->
                     <div class="form-group">
-                        <label class="h6" for="photo-profile">Profile Photo</label>
+                        <label class="h6" for="photo-profile">Profile photo</label>
                         <div class="custom-file">
                             <input type="file" name="photo" class="custom-file-input" id="admin-photo">
                             <label class="custom-file-label" for="Photo">Select a photo</label>

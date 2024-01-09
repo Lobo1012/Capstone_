@@ -67,15 +67,6 @@
                         </div>
                     </div>
 
-                    <!-- Equipments multiple select -->
-                    <div class="form-group">
-                        <label class="h6" for="equipments">Equipments</label>
-                            <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments">
-                                <?php displayEquipmentOptions($pdo) ?>
-                            </select>
-                        </select>
-                    </div>
-
                     <!-- Date started datetime -->
                     <div class="form-group">
                         <label class="h6" for="event-start">Event Started</label>

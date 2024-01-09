@@ -3,7 +3,7 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Customize Page</h3>
+                <h3>Customize page</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -14,7 +14,7 @@
                         <p class="small"><i class="bi bi-chevron-right"></i></p>
                     </li>
                     <li class="breadcrumb-item active">
-                        <p class="small">Customize Page</p>
+                        <p class="small">Customize page</p>
                     </li>
                 </ol>
             </div>
@@ -54,20 +54,20 @@
                     <div class="card shadow h-100 rounded-lg">
                         <div class="card-body">
                             <div class="form-group row">
-                                <h4 class="text-primary">Customize Page</h4>
+                                <h4 class="text-primary">Customize page</h4>
                             </div>
                             <hr>
                             <!-- Brand name input -->
                             <div class="form-group row">
-                                <label for="brand-name" class="col-sm-2 col-form-label">Brand name:</label>
+                                <label for="brand-name" class="col-sm-2 col-form-label">Brand name</label>
                                 <div class="col-sm-10">
-                                    <input type="text" name="brand-name" class="form-control" id="brand-name"
+                                    <input type="text" name="brand-name" class="form-control" id="brand-name" 
                                         value="<?= htmlspecialchars($page_brand) ?>">
                                 </div>
                             </div>
                             <!-- Brand title input -->
                             <div class="form-group row">
-                                <label for="title" class="col-sm-2 col-form-label">Title:</label>
+                                <label for="title" class="col-sm-2 col-form-label">Title</label>
                                 <div class="col-sm-10">
                                     <input type="text" name="title" class="form-control" id="title"
                                         value="<?= htmlspecialchars($page_title) ?>">
@@ -75,7 +75,7 @@
                             </div>
                             <!-- Brand hero input -->
                             <div class="form-group row">
-                                <label for="hero" class="col-sm-2 col-form-label">Hero:</label>
+                                <label for="hero" class="col-sm-2 col-form-label">Hero</label>
                                 <div class="col-sm-10">
                                     <input type="text" name="hero" class="form-control" id="hero"
                                         value="<?= htmlspecialchars($page_hero) ?>">
@@ -83,7 +83,7 @@
                             </div>
                             <!-- Brand about input -->
                             <div class="form-group row">
-                                <label for="about" class="col-sm-2 col-form-label">About:</label>
+                                <label for="about" class="col-sm-2 col-form-label">About</label>
                                 <div class="col-sm-10">
                                     <textarea id="about" name="about"
                                         class="form-control"><?= htmlspecialchars($page_about) ?></textarea>
@@ -93,7 +93,7 @@
                             <div class="row">
                                 <div class="col">
                                     <div class="mb-2">
-                                        <label class="h6" for="about-photo-a">About Photo A:</label>
+                                        <label class="h6" for="about-photo-a">About photo a</label>
                                         <div class="custom-file">
                                             <input type="file" name="about-photo-a" class="custom-file-input"
                                                 id="main-photo">
@@ -106,7 +106,7 @@
                                 <!-- Photo B -->
                                 <div class="col">
                                     <div class="mb-2">
-                                        <label class="h6" for="about-photo-b">About Photo B:</label>
+                                        <label class="h6" for="about-photo-b">About photo b</label>
                                         <div class="custom-file">
                                             <input type="file" name="about-photo-b" class="custom-file-input"
                                                 id="photo-1">

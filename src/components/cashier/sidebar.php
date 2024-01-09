@@ -28,18 +28,24 @@
 
                 <!-- Customer Payments -->
                 <li class="nav-header">
-                    <p class="h6">Customer Payments</p>
+                    <p class="h6">Customer payments</p>
                 </li>
                 <li class="nav-item">
                     <a href="pending.php" class="nav-link">
                         <i class="nav-icon bi bi-hourglass-split"></i>
-                        <p class="ml-2 h6">Pending Payments</p>
+                        <p class="ml-2 h6">Pending payments</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="gcash.php" class="nav-link">
+                        <i class="nav-icon bi bi-credit-card-2-front-fill"></i>
+                        <p class="ml-2 h6">GCash Payments</p>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="walk-in.php" class="nav-link">
                         <i class="nav-icon bi bi-person-walking"></i>
-                        <p class="ml-2 h6">Walk-in Payments</p>
+                        <p class="ml-2 h6">Walk-in payments</p>
                     </a>
                 </li>
 

@@ -25,7 +25,7 @@
                     <div class="card-body"> 
                         <div class="text-center"> 
                             <h5>Legend</h5>
-                            <h6><span class="badge bg-primary ml-2">Customer</span><span class="badge bg-success ml-2">Department</span><span class="badge bg-danger ml-2">School Events</span><span class="badge bg-warning ml-2">Test Only</span></h6>
+                            <h6><span class="badge bg-primary ml-2">Customer</span><span class="badge bg-success ml-2">Department</span><span class="badge bg-danger ml-2">School events</span><span class="badge bg-warning ml-2">Test only</span></h6>
                         </div>
                         <div id="calendar"></div>
                     </div>
@@ -35,12 +35,12 @@
                 <div class="card shadow rounded-lg">
                     <div class="card-body">
                         <div class="form-group row">
-                            <h4 class="text-primary">Add School Event</h4>
+                            <h4 class="text-primary">Add school event</h4>
                         </div>
                         <form action="../components/core/admin/booking/school_events/create_school_event.php" class="form-horizontal" id="book-now" method="POST" autocomplete="off">
                             <!-- Event name -->
                             <div class="mb-2">
-                                <label class="h6" for="event">Event Name</label>
+                                <label class="h6" for="event">Event name</label>
                                 <input type="text" name="event_name" class="form-control" id="event" required>
                             </div>
 
@@ -52,25 +52,25 @@
 
                             <!-- Event type -->
                             <div class="mb-2">
-                                <label class="h6" for="event_type">Event Type</label>
+                                <label class="h6" for="event_type">Event type</label>
                                 <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
-                                    <option selected disabled value="">Event Type</option>
+                                    <option value="Others">Event Type</option>
                                     <?= displayEventTypeOptions($pdo) ?>
                                 </select>
                             </div>
 
                             <!-- Venue -->
                             <div class="mb-2">
-                                <label class="h6" for="request_venue">Select Venue</label>
+                                <label class="h6" for="request_venue">Select venue</label>
                                 <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
-                                    <option selected disabled value="">Choose Venue</option>
+                                    <option selected disabled value="">Choose venue</option>
                                     <?= displayVenueOptions($pdo) ?>
                                 </select>
                             </div>
 
                             <!-- Date started -->
                             <div class="mb-2">
-                                <label class="h6" for="date-start">Start Date</label>
+                                <label class="h6" for="date-start">Start date</label>
                                 <div class="input-group" id="date_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
                                     <input type="date" name="date_started" id="date-start" class="form-control" data-td-target="#event_started" required/>
                                 </div>
@@ -78,7 +78,7 @@
 
                             <!-- Date ended -->
                             <div class="mb-2">
-                                <label class="h6" for="date-end">End Date</label>
+                                <label class="h6" for="date-end">End date</label>
                                 <div class="input-group" id="date_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
                                     <input type="date" name="date_ended" id="date-end" class="form-control" data-td-target="#event_ended" required/>
                                 </div>
@@ -94,7 +94,7 @@
                                 <!-- Time started -->
                                 <div class="col">
                                     <div class="mb-2">
-                                        <label class="h6" for="start_time">Start Time</label>
+                                        <label class="h6" for="start_time">Start time</label>
                                         <input type="time" name="start_time" id="start_time" class="form-control" step="3600" required/>
                                     </div>
                                 </div>
@@ -102,7 +102,7 @@
                                 <!-- Time ended -->
                                 <div class="col">
                                     <div class="mb-2">
-                                        <label class="h6" for="end_time">End Time</label>
+                                        <label class="h6" for="end_time">End time</label>
                                         <input type="time" name="end_time" id="end_time" class="form-control" step="3600" required/>
                                     </div>
                                 </div>      

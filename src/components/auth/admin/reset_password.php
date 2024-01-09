@@ -1,14 +1,14 @@
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-body rounded-lg">
-            <h3 class="text-gray-900 text-center mt-2 mb-4">Reset Your Password</h3>
+            <h3 class="text-gray-900 text-center mt-2 mb-4">Reset your password</h3>
                 <form action="../components/core/admin/change_password/admin_reset_pass.php" class="form-horizontal"
                     id="reset-password-form" method="POST" autocomplete="off">
                     <!-- Hidden Email -->
                     <input type="hidden" name="email" value="<?= $_SESSION['reset_email'] ?>" />
                     
                     <div class="mb-2">
-                        <label class="h6" for="new-pass">New Password</label>
+                        <label class="h6" for="new-pass">New password</label>
                         <div class="input-group">
                             <input type="password" name="new-password" class="form-control" id="new-pass" required>
                             <div class="input-group-append">
@@ -20,7 +20,7 @@
                     </div>
 
                     <div class="mb-2">
-                        <label class="h6" for="retype-new-pass">Re-type New Password</label>
+                        <label class="h6" for="retype-new-pass">Re-type new password</label>
                         <div class="input-group">
                             <input type="password" name="retype-new-password" class="form-control" id="retype-new-pass" required>
                             <div class="input-group-append">

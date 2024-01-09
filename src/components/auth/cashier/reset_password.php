@@ -8,7 +8,7 @@
                     <input type="hidden" name="email" value="<?= $_SESSION['reset_email'] ?>" />
                     
                     <div class="mb-2">
-                        <label class="h6" for="new-password">New Password</label>
+                        <label class="h6" for="new-password">New password</label>
                         <div class="input-group">
                             <input type="password" name="new-password" class="form-control" id="new-pass" required>
                             <div class="input-group-append">
@@ -20,7 +20,7 @@
                     </div>
 
                     <div class="mb-2">
-                        <label class="h6" for="retype-new-pass">Re-type New Password</label>
+                        <label class="h6" for="retype-new-pass">Re-type new password</label>
                         <div class="input-group">
                             <input type="password" name="retype-new-password" class="form-control" id="retype-new-pass" required>
                             <div class="input-group-append">
@@ -30,7 +30,6 @@
                             </div>
                         </div>
                     </div>
-
 
                     <!-- Login button -->
                     <div class="text-center mt-3 mb-2 h6">

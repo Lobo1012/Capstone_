@@ -48,7 +48,7 @@
                                             <div class="modal-dialog" role="document">
                                                 <div class="modal-content">
                                                     <div class="modal-header">
-                                                        <h4 class="modal-title" id="delete-history"><b>Delete History</span></span></b></h4>
+                                                        <h4 class="modal-title" id="delete-history"><b>Delete history</span></span></b></h4>
                                                     </div>
 
                                                     <div class="modal-body">

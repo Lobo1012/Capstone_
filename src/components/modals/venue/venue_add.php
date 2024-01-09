@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="AddVenue"><b>Add Venue</b></h4>
+                <h4 class="modal-title" id="AddVenue"><b>Add venue</b></h4>
             </div>
 
             <div class="modal-body">
@@ -12,7 +12,7 @@
                         <!-- Venue name input-->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="venue_name">Venue Name (required)</label>
+                                <label class="h6" for="venue_name">Venue name (required)</label>
                                 <input type="text" name="venue_name" class="form-control" id="venue_name" required>
                             </div>
                         </div>
@@ -38,7 +38,7 @@
                         <!-- Price/hour input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="venue_price">Price Per Hour (required)</label>
+                                <label class="h6" for="venue_price">Price per hour (required)</label>
                                 <input type="number" name="price" class="form-control" id="venue_price" required>
                             </div>
                         </div>
@@ -84,7 +84,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="main-photo">Main Photo (Required)</label>
+                                <label class="h6" for="main-photo">Main photo (Required)</label>
                                     <div class="custom-file">
                                         <input type="file" name="main-photo" class="custom-file-input" id="main-photo" required>
                                         <label class="custom-file-label" for="main-photo">Choose Main Photo</label>

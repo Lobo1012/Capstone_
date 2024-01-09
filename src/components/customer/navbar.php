@@ -27,10 +27,10 @@
                         <a href="../customer/venues.php" class="nav-link">Venues</a>
                     </li>
                     <li class="nav-item">
-                        <a href="../customer/bookings.php" class="nav-link">My Bookings</a>
+                        <a href="../customer/bookings.php" class="nav-link">My bookings</a>
                     </li>
                     <li class="nav-item">
-                        <a href="../customer/transaction.php" class="nav-link">My Transactions</a>
+                        <a href="../customer/transaction.php" class="nav-link">My transactions</a>
                     </li>
                 </ul>
             </li>
@@ -108,5 +108,4 @@
         </li>
       </ul>
     </div>
-  </nav>
-  <!-- /.navbar -->
+</nav>

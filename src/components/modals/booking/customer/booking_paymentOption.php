@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Booking Information</b></h4>
+                <h4 class="modal-title"><b>Booking information</b></h4>
             </div>
 
             <div class="modal-body">
@@ -41,7 +41,7 @@
                                 <div class="row">
                                     <div class="col">
                                         <div class="mb-2">
-                                            <label class="h6">Event Name</label>
+                                            <label class="h6">Event name</label>
                                             <input type="text" name="event_name" class="form-control" id="bookEventName" readonly>
                                         </div>
                                     </div>
@@ -59,10 +59,11 @@
                                 <div class="row">
                                     <div class="col">
                                         <div class="mb-2">
-                                            <label class="h6">Event Type</label>
+                                            <label class="h6">Event type</label>
                                             <input type="text" name="event_type" class="form-control" id="bookEventType" readonly>
                                         </div>
                                     </div>
+
                                     <!-- venue input -->
                                     <div class="col">
                                         <div class="mb-2">
@@ -76,7 +77,7 @@
                                     <!-- Event start datetime -->
                                     <div class="col">
                                         <div class="mb-2">
-                                            <label class="h6">Event Started</label>
+                                            <label class="h6">Event started</label>
                                             <input  name="event_start" id="bookEventStart" class="form-control" readonly>
                                         </div>
                                     </div>
@@ -84,23 +85,17 @@
                                     <!-- Event end datetime -->
                                     <div class="col">
                                         <div class="mb-2">
-                                            <label class="h6">Event Ended</label>
+                                            <label class="h6">Event ended</label>
                                             <input  name="event_end" id="bookEventEnd" class="form-control" readonly>
                                         </div>
                                     </div>
                                 </div>
 
-                                <!-- Equipments input -->
-                                <div class="form-group">
-                                    <label class="h6">Equipments</label>
-                                        <input  name="equipment" id="bookEquipments" class="form-control" readonly>
-                                    </div>
-
                                 <!-- Total price input -->
                                 <div class="row">
                                     <div class="col">
                                         <div class="mb-2">
-                                            <label class="h6" >Total Payment Price</label>
+                                            <label class="h6" >Total payment price</label>
                                             <input type="text" name="total_price" class="form-control" id="bookTotal_payment" readonly>
                                         </div>
                                     </div>
@@ -108,11 +103,11 @@
 
                                 <!-- Equipments input -->
                                 <div class="form-group">
-                                    <label class="h6">Reference No (For Gcash Payment)</label>
+                                    <label class="h6">Reference no. (For Gcash Payment)</label>
                                         <input type="number" name="reference_number" id="referenceNo" class="form-control">
                                     </div>
                                 <div class="form-group">
-                                    <label class="h6" for="screenshot">Payment Screenshot (For Gcash Payment)</label>
+                                    <label class="h6" for="screenshot">Payment screenshot (For Gcash Payment)</label>
                                         <div class="custom-file">
                                             <input type="file" name="screenshot" class="custom-file-input" id="screenshot">
                                                 <label class="custom-file-label" for="screenshot">Choose Photo</label>
@@ -121,7 +116,7 @@
                                 <hr>
                                 <!-- Payment option select -->
                                 <div class="form-group">
-                                    <label class="h6" for="payment_option">Payment Options</label>
+                                    <label class="h6" for="payment_option">Payment options</label>
                                         <div class="mb-2 icheck-primary">
                                             <input class="form-check-input" type="radio" name="payment_option" id="payment_option1" value = 'Cash'>
                                             <label class="form-check-label" for="payment_option1">Cash (Walk-in Payment)</label>

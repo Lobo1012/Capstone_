@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="admin-edit"><b>Edit Admin Account</b></h4>
+                <h4 class="modal-title" id="admin-edit"><b>Edit admin account</b></h4>
             </div>
 
             <div class="modal-body">
@@ -25,7 +25,7 @@
 
                     <!-- Phone number input -->
                     <div class="form-group">
-                        <label class="h6" for="phone-edit">Contact Number</label>
+                        <label class="h6" for="phone-edit">Contact number</label>
                         <input type="text" name="phone" id="phone-edit" class="form-control">
                     </div>
                 </form>

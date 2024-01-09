@@ -3,13 +3,13 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Admin Accounts</h3>
+                <h3>Admin accounts</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
-                    <li class="breadcrumb-item active"><p class="small">Admin Accounts</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Admin accounts</p></li>
                 </ol>
             </div>
         </div>
@@ -23,7 +23,7 @@
             <div class="col-12">
                 <div class="card shadow">
                     <div class="card-header ">
-                        <button class='btn btn-primary btn-sm' id="add-admin-btn"><i class="bi bi-plus-lg"></i> Add Account</button>
+                        <button class='btn btn-primary btn-sm' id="add-admin-btn"><i class="bi bi-plus-lg"></i> Add account</button>
                         <a href="../components/core/admin/excel_reports/admin_accounts.php" class="btn btn-default btn-sm"><i class="bi bi-filetype-csv"></i> Export</a>
                     </div>
                     <div class="card-body">
@@ -56,7 +56,7 @@
                                         <div class="modal-dialog modal-lg">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <h4 class="modal-title"><b>Admin Account Details</b></h4>
+                                                    <h4 class="modal-title"><b>Admin account details</b></h4>
                                                 </div>
 
                                                 <div class="modal-body text-center">
@@ -69,19 +69,19 @@
 
                                                 <div class="modal-body">
                                                     <dl class="row h6">
-                                                        <dt class="col-sm-3">Username: </dt>
+                                                        <dt class="col-sm-3">Username</dt>
                                                         <dd id="username-detail" class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars($admin['username']) ?>
                                                         </dd>
-                                                        <dt class="col-sm-3">Email: </dt>
+                                                        <dt class="col-sm-3">Email</dt>
                                                         <dd id="email-detail" class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars($admin['email']) ?>
                                                         </dd>
-                                                        <dt class="col-sm-3">Contact:</dt>
+                                                        <dt class="col-sm-3">Contact</dt>
                                                         <dd id="phone-detail" class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars($admin['phone']) ?>
                                                         </dd>
-                                                        <dt class="col-sm-3">Role: </dt>
+                                                        <dt class="col-sm-3">Role/dt>
                                                         <dd id="role-detail" class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars(ucfirst($admin['role'])) ?>
                                                         </dd>
