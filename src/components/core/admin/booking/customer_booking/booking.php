@@ -2,8 +2,6 @@
 
 declare(strict_types=1);
 
-
-
 // Delete customer approve token.
 function deleteApproveToken(object $pdo, int $customerRequest_id): bool {
     try {
@@ -20,8 +18,6 @@ function deleteApproveToken(object $pdo, int $customerRequest_id): bool {
         throw new Exception('Delete customer approve token failed. Error: ' . $e->getMessage());
     }
 }
-
-
 
 // Fetch customer bookings.
 function displayBookings(object $pdo): array {
@@ -79,6 +75,7 @@ function getCustomerBookings(object $pdo): array {
     }
 }
 
+// Fetch customer walk-in payments.
 function getCustomerWalkinPayments(object $pdo): array {
     $role = 'outsider-renter';
     $paymentType = 'Cash';
@@ -103,6 +100,7 @@ function getCustomerWalkinPayments(object $pdo): array {
     }
 }
 
+// Fetch customer GCash payments.
 function getCustomerGCashPayments(object $pdo): array {
     $role = 'outsider-renter';
     $paymentType = 'GCash';
@@ -127,6 +125,7 @@ function getCustomerGCashPayments(object $pdo): array {
     }
 }
 
+// Fetch customer pending payments.
 function getCustomerPendingPayments(object $pdo): array {
     $role = 'outsider-renter';
     // $paymentStatus = 'pending';
@@ -150,7 +149,8 @@ function getCustomerPendingPayments(object $pdo): array {
         throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
     }
 }
-// Fetch customer bookings with id.
+
+// Fetch customer bookings with Id.
 function getCustomerTransactionById(object $pdo): array {
     $customer_id = $_SESSION['customer_id'];
     
@@ -170,7 +170,7 @@ function getCustomerTransactionById(object $pdo): array {
     }
 }
 
-// Fetch customer requests by id.
+// Fetch customer requests by Id.
 function getCustomerRequestById(object $pdo, string $booking): array {
     try {
         $get_query = 'SELECT * FROM bookings WHERE booking_id = :id;';
@@ -206,36 +206,33 @@ function displayUserBookings(object $pdo): void {
     }
 }
 
+// Fetch customer role.
 function getRole($pdo, $customer_id) {
-    // Prepare a SQL query to fetch the customer's role
     $stmt = $pdo->prepare("SELECT role FROM customers WHERE customer_id = :customer_id");
+
     $stmt->bindParam(':customer_id', $customer_id);
 
-    // Execute the query
     if ($stmt->execute()) {
-        // Fetch the result
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
-
-        // Return the role if found, otherwise return null
         return $result['role'] ?? null;
     } else {
-        // Handle errors if the query fails
         throw new Exception("Failed to retrieve role");
     }
 }
+
+// Fetch customer booking Id.
 function getBookingId($pdo) {
-    // Prepare the SQL query to find the maximum booking_id
     $stmt = $pdo->prepare("SELECT MAX(booking_id) AS max_booking_id FROM bookings");
+
     $stmt->execute();
-    // Fetch the result
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
     if ($result === null) {
         return 1;
     } else {
         return $result['max_booking_id'] + 1;
     }
 }
-
 
 // Create customer booking schedule.
 function createBookingSchedule(
@@ -260,18 +257,12 @@ function createBookingSchedule(
     string $payment_option,
     string $reference_number
 ): bool {
-
     try {
-
         $pdo->beginTransaction();
-
-        date_default_timezone_set('Asia/Manila');
-        $date_time = new DateTime();
-        $date_now = $date_time->format('Y-m-d H:i:s');
             
         $payment_status = 'pending';
         $status = 'scheduled';
-        // create booking schedule.
+
         $insert_query = <<<'SQL'
             INSERT INTO bookings (
                 customer_id,
@@ -294,8 +285,7 @@ function createBookingSchedule(
                 totalPaymentFee,
                 paymentType,
                 paymentStatus,
-                book_ref_number,
-                transaction_date
+                book_ref_number
             )
             VALUES (
                 :customer_id,
@@ -318,35 +308,33 @@ function createBookingSchedule(
                 :total_price,
                 :paymentType,
                 :paymentStatus,
-                :book_ref_number,
-                :transaction_date
+                :book_ref_number
             );
         SQL;
 
-        $insert_stmt = $pdo->prepare($insert_query);
-        $insert_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
-        $insert_stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':description', $description, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':start_date', $date_started, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':end_date', $date_ended, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':total_days', $total_days, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':duration_hour', $duration_hour, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':headcount', $headcount, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':status', $status, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':role', $role, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':venue_price', $venue_price, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':total_price', $total_price, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':paymentType', $payment_option, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':paymentStatus', $payment_status, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':transaction_date', $date_now, PDO::PARAM_STR);
-        $insert_stmt->execute();
+        $booking_stmt = $pdo->prepare($insert_query);
+        $booking_stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $booking_stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':description', $description, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':start_date', $date_started, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':end_date', $date_ended, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':total_days', $total_days, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':duration_hour', $duration_hour, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':headcount', $headcount, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':venue_price', $venue_price, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':total_price', $total_price, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':paymentType', $payment_option, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':paymentStatus', $payment_status, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
+        $booking_stmt->execute();
         
         $schedule_insert = <<<'SQL'
             INSERT INTO schedule (
@@ -361,8 +349,7 @@ function createBookingSchedule(
                 start_time,
                 end_time,
                 status,
-                role,
-                date_scheduled
+                role
             )
             VALUES (
                 :book_id,
@@ -376,8 +363,7 @@ function createBookingSchedule(
                 :stime,
                 :etime,
                 :stat,
-                :event_role,
-                :date_scheduled
+                :event_role
             );
         SQL;
 
@@ -394,7 +380,6 @@ function createBookingSchedule(
         $schedule_stmt->bindParam(':etime', $end_time, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':stat', $status, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':event_role', $role, PDO::PARAM_STR);
-        $schedule_stmt->bindParam(':date_scheduled', $date_now, PDO::PARAM_STR);
         $schedule_stmt->execute();
 
         $pdo->commit();
@@ -421,9 +406,9 @@ function payLaterBookingSchedule(
     string $payment_option
 ): bool {
     try {
-
         $pdo->beginTransaction();
         $status = 'unscheduled';
+
         // create booking schedule.
         $insert_query = <<<'SQL'
             INSERT INTO schedule (
@@ -559,7 +544,6 @@ function getGPaymentScreenshot(object $pdo, string $booking_id): string|null {
         return null;
     }
 }
-
 
 function getVenuePriceByName(object $pdo, string $venue_name): string {
     $get_query = 'SELECT price FROM venues WHERE venue_name = :venue_name;';

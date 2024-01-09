@@ -20,10 +20,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $time_start = $_POST['start_time'];
     $time_end = $_POST['end_time'];
     $duration_hour = $_POST['duration_hour'];
+
+    // Formatted date and time.
     $date_started = (new DateTime($date_start))->format('Y-m-d');
     $date_ended = (new DateTime($date_end))->format('Y-m-d');
     $start_time = (new DateTime($time_start))->format('H:i:s');
     $end_time = (new DateTime($time_end))->format('H:i:s');
+
+    // Call a fucntion and a session.
     $reference_number = generate_reference_number($pdo);
     $admin = $_SESSION['username'];
     
@@ -35,14 +39,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = createSchoolEvent($pdo, $school_event_id, $event_name, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $total_days, $duration_hour, $reference_number);
         
         if ($success === true) {
-            // Insert admin notification.
+            // Admin notification.
             $notif_type = 'School Event';
             $notif_message = $admin .' '. 'has added a school event. Event name: '. $event_name .'.';
             insertAdminNotification($pdo, $notif_type, $notif_message);
 
             // History
             $role = 'Admin';
-            $message = $admin .' has added a school event.';
+            $message = $admin .' has added a school event. Event name: '. $event_name .'.';
             insertHistory($pdo, $role, $message);
             
             redirectWithMessage('data_success', 'School event is added successfully!', '../../../../../admin/calendar.php');

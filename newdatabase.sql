@@ -166,7 +166,7 @@ CREATE TABLE bookings (
   paymentStatus ENUM('paid', 'unpaid', 'N/A', 'pending', 'failed') NOT NULL DEFAULT 'N/A',
   payment_date TIMESTAMP NULL,
   book_ref_number VARCHAR(10) NOT NULL UNIQUE,
-  qr_code VARCHAR(50) NOT NULL,
+  qr_code VARCHAR(50) NOT NULL DEFAULT 'N/A',
   transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
 );
 
