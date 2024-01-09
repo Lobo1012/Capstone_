@@ -53,7 +53,7 @@
                     <!-- Checkbox Password -->
                     <div class="mt-2">
                         <input type="checkbox" class="show toggle-password" id="toggle-password" style="cursor:pointer">
-                        <label class="h6" for="toggle-password">Show password</label>
+                        <label for="toggle-password">Show password</label>
                     </div>
 
                     <!-- Register button -->

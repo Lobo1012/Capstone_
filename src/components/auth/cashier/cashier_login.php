@@ -17,11 +17,10 @@
                     </div>
 
                     <!-- Checkbox Password -->
-                    <div class="mt-2">
-                        <input type="checkbox" class="show toggle-password" id="toggle-password" style="cursor:pointer">
-                        <label class="h6" for="toggle-password">Show password</label>
+                    <div class="custom-control custom-checkbox">
+                        <input type="checkbox" class="show toggle-password custom-control-input" id="toggle-password" style="cursor:pointer">
+                        <label class="custom-control-label" for="toggle-password">Show password</label>
                     </div>
-
                     <!-- Forgot password link -->
                     <div class="forgot" style="margin-top: 5px;">
                         <small><a href="../cashier/find_account.php">Forgot password?</a></small>
