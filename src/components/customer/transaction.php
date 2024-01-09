@@ -63,7 +63,7 @@
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'paid'): ?>
                                                 <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php elseif ($paymentStatus === 'unpaid'): ?>
+                                            <?php elseif ($paymentStatus === 'cancelled'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus  === 'processing'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus )) ?></span></p></td>
