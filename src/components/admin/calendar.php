@@ -54,7 +54,7 @@
                             <div class="mb-2">
                                 <label class="h6" for="event_type">Event Type</label>
                                 <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
-                                    <option value="Others">Event Type</option>
+                                    <option selected disabled value="">Event Type</option>
                                     <?= displayEventTypeOptions($pdo) ?>
                                 </select>
                             </div>
@@ -63,7 +63,7 @@
                             <div class="mb-2">
                                 <label class="h6" for="request_venue">Select Venue</label>
                                 <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
-                                    <option value="">Choose Venue</option>
+                                    <option selected disabled value="">Choose Venue</option>
                                     <?= displayVenueOptions($pdo) ?>
                                 </select>
                             </div>
