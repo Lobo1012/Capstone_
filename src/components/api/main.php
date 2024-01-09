@@ -1,6 +1,6 @@
 <html>
   <head>
-    <title>Wear Vamos</title>
+    <title>Wear vamos</title>
   </head>
   <body>
     <form action="../../components/api/maya.php" method="POST">

@@ -4,7 +4,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="admin-register"><b>Add Admin Account</b></h4>
+                <h4 class="modal-title" id="admin-register"><b>Add admin account</b></h4>
             </div>
 
             <div class="modal-body">
@@ -29,7 +29,7 @@
 
                     <!-- Contact Number Input -->
                     <div class="mb-2">
-                        <label class="h6" for="phone">Contact Number</label>
+                        <label class="h6" for="phone">Contact number</label>
                         <input type="number" class="form-control" name="register-phone" id="phone" required>
                     </div>
 
@@ -41,7 +41,7 @@
 
                     <!-- Re-enter Password Input -->
                     <div class="mb-2">
-                        <label class="h6" for="reenter-password">Re-enter Password</label>
+                        <label class="h6" for="reenter-password">Re-enter password</label>
                         <input type="password" class="form-control password" name="reenter-password" id="reenter-password" required>
                     </div>
 

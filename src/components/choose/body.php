@@ -23,7 +23,7 @@
 
             <!-- Link to homepage -->
             <h6 class="text-center small">
-                <a href="../index.php"><i class="bi bi-arrow-left"></i> Back to Homepage</a>
+                <a href="../index.php"><i class="bi bi-arrow-left"></i> Back to homepage</a>
             </h6>
         </div>
     </div>

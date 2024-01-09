@@ -805,7 +805,7 @@ $(function () {
                         $("#description").val(t.description),
                         $("#bookEventStart").val(t.start_date),
                         $("#bookEventEnd").val(t.end_date),
-                        $("#bookTotal_payment").val(e(t.totalPaymentFee)),
+                        $("#bookTotal_payment").val(t.totalPaymentFee),
                         $("#display_event_name").text(t.event_name),
                         $("#display_event_type").text(t.event_type),
                         $("#display_organization").text(t.organization),
@@ -837,7 +837,7 @@ $(function () {
         function e(e) {
             $.ajax({
                 type: "POST",
-                url: "../components/core/admin/booking/customer_booking/booking_row.php",
+                url: "../components/core/admin/booking/customer_booking/transaction_row.php",
                 data: { id: e },
                 dataType: "json",
                 success: function (e) {
@@ -857,6 +857,7 @@ $(function () {
                         $("#display_discription").text(e.description),
                         $("#display_venue_name").text(e.venue_name),
                         $("#display_equipments").text(e.equipments),
+                        $("#display_time").text(t.time),
                         $("#display_event_started").text(new Date(e.start_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
                         $("#display_event_ended").text(new Date(e.end_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 }));
                 },
@@ -898,6 +899,7 @@ $(function () {
                         $("#display_venue").text(t.venue_name),
                         $("#edit_venue").val(t.venue_name),
                         $("#display_venueDuration").text(t.event_duration),
+                        $("#display_time").text(t.time),
                         $("#display_venueTotal").text(e(t.venueTotal_fee)),
                         $("#display_equipmentTotal").text(e(t.totalEquipmentFee)),
                         $("#display_booking_status").text(t.status.charAt(0).toUpperCase() + t.status.slice(1)),
@@ -1037,6 +1039,7 @@ $(function () {
                         $("#display_eventEnd").text(new Date(e.end_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric"})),
                         $("#edit_event_started").val(e.start_date),
                         $("#edit_event_ended").val(e.end_date),
+                        $("#display_time").text(t.time),
                         $("#edit_time_started").val(e.start_time),
                         $("#edit_time_ended").val(e.end_time),
                         $("#edit_venue").val(e.venue_name),

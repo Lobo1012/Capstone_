@@ -2,7 +2,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="paymentMethodsInfo">Payment Method Information</h4>
+                <h4 class="modal-title" id="paymentMethodsInfo">Payment method information</h4>
             </div>
             <div class="modal-body">
                 <p><strong>Cash (Walk-in payment):</strong> Settle your payment in person using physical bills and coins. Visit our location and hand over the exact amount to our friendly cashier. Perfect for immediate transaction confirmation.</p>

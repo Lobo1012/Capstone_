@@ -30,10 +30,10 @@
                 <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Legal</h2>
                 <ul class="text-gray-500 dark:text-gray-400 font-medium">
                     <li class="mb-4">
-                        <a class="hover:underline">Privacy Policy</a>
+                        <a class="hover:underline">Privacy policy</a>
                     </li>
                     <li class="mb-4">
-                        <a class="hover:underline">Terms &amp; Conditions</a>
+                        <a class="hover:underline">Terms &amp; conditions</a>
                     </li>
                 </ul>
             </div>

@@ -1,7 +1,7 @@
 <html>
-  <head><title>Payment Failed</title></head>
+  <head><title>Payment failed</title></head>
   <body>
-    <h1>Payment Failed!</h1>
+    <h1>Payment failed!</h1>
     <p>
       <a link="/track-order">Create a new order?</a>.
     </p>

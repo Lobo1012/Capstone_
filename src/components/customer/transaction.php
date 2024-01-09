@@ -3,13 +3,13 @@
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>My Transactions</h3>
+                <h3>My Payments</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></p></i></li>
-                    <li class="breadcrumb-item active"><p class="small">My Transactions</p></li>
+                    <li class="breadcrumb-item active"><p class="small">My transactions</p></li>
                 </ol>
             </div>
         </div>
@@ -27,13 +27,13 @@
                             <table id="example" class="table">
                                 <thead>
                                     <tr>
-                                        <th><h6>Transaction Date</h6></th>
+                                        <th><h6>Transaction date</h6></th>
                                         <!-- <th><h6>Venue Fee</h6></th>
                                         <th><h6>Equipment Fee</h6></th> -->
-                                        <th><h6>Total Amount</h6></th>
-                                        <th><h6>Payment Method</h6></th>
+                                        <th><h6>Total amount</h6></th>
+                                        <th><h6>Payment method</h6></th>
                                         <!-- <th><h6>Reference Number</h6></th> -->
-                                        <th><h6>Payment Status</h6></th>
+                                        <th><h6>Payment status</h6></th>
                                         <th><h6>Action</h6></th>
                                     </tr>
                                 </thead>
@@ -42,19 +42,23 @@
                                         <tr>
                                             <td><p class="small"><?= date('M, d Y h:i A', strtotime($booking['transaction_date'])) ?></p></td>
 
-                                            <?php $booking_id = $booking['booking_id'];?>
-                                            <?php $customer_id = $booking['customer_id'];?>
-                                            <?php $status = $booking['status'];?>
-                                            <?php $paymentStatus = $booking['paymentStatus'];?>
-                                            <?php $paymentType = $booking['paymentType']; $paymentText = htmlspecialchars(($paymentType === 'Cash') ? 'Cash (Walk-in)' : $paymentType); ?>
+                                            <?php
+                                                $booking_id = $booking['booking_id'];
+                                                $customer_id = $booking['customer_id'];
+                                                $status = $booking['status'];
+                                                $paymentStatus = $booking['paymentStatus'];
+                                                $paymentType = $booking['paymentType']; $paymentText = htmlspecialchars(($paymentType === 'Cash') ? 'Cash (Walk-in)' : $paymentType);
+                                            ?>
 
                                             <?php foreach (getCustomerRequestById( $pdo, $booking_id)as $request): ?>
                                                 <!-- <td><p class="small">₱<?//= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></p></td>
                                                 <td><p class="small">₱<?//= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></p></td> -->
                                             <?php endforeach; ?>
+                                            
                                             <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
                                             <td><p class="small"><?= $paymentText ?></p></td>
                                             <!-- <td><p class="small"><?//= getReferenceNumber($pdo, $booking_id) ?: 'N/A'; ?></td> -->
+
                                             <?php if ($paymentStatus === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'paid'): ?>
@@ -69,7 +73,8 @@
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus === 'To be followed'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php endif; ?>       
+                                            <?php endif; ?>
+
                                             <td>
                                                 <?php if ($paymentStatus === 'pending'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>

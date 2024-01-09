@@ -4,7 +4,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="AddDepartment"><b>Add Department Account</b></h4>
+                <h4 class="modal-title" id="AddDepartment"><b>Add department account</b></h4>
             </div>
 
             <div class="modal-body">
@@ -13,7 +13,7 @@
                         <!-- First name input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="firstname">First Name</label>
+                                <label class="h6" for="firstname">First name</label>
                                 <input type="text" class="form-control" name="register-first-name" id="firstname" required>
                             </div>
                         </div>
@@ -21,7 +21,7 @@
                         <!-- Last name input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="lastname">Last Name</label>
+                                <label class="h6" for="lastname">Last name</label>
                                 <input type="text" class="form-control" name="register-last-name" id="lastname" required>
                             </div>
                         </div>
@@ -31,7 +31,7 @@
                         <!-- Phone Input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="phone">Contact Number</label>
+                                <label class="h6" for="phone">Contact number</label>
                                 <input type="number" class="form-control" name="register-phone" id="phone" required>
                             </div>
                         </div>
@@ -62,7 +62,7 @@
 
                     <!-- Re-enter Password Input -->
                     <div class="mb-2">
-                        <label class="h6" for="reenter-password">Re-enter Password</label>
+                        <label class="h6" for="reenter-password">Re-enter password</label>
                         <input type="password" class="form-control password" name="reenter-password" id="reenter-password" required>
                     </div>
 

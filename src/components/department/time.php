@@ -31,7 +31,7 @@
                     <div class="card shadow rounded-lg">
                         <div class="card-body">
                             <div class="form-group row">
-                                <h4 class="text-primary">Add Book</h4>
+                                <h4 class="text-primary">Add booking</h4>
                             </div>
                             
                             <a href="home.php" class="text-primary">Date</a>
@@ -41,7 +41,7 @@
 
                                     <!-- Event name input -->
                                     <div class="mb-2">
-                                        <label class="h6" for="event">Event Name</label>
+                                        <label class="h6" for="event">Event name</label>
                                         <input type="text" name="event_name" class="form-control" id="event" required>
                                     </div>
 
@@ -51,8 +51,9 @@
                                         <input type="text" name="organization" class="form-control" id="organization" required>
                                     </div>
 
+                                    <!-- Number of attendees -->
                                     <div class="mb-2">
-                                        <label class="h6" for="number_of_attendees">Number of Attendees</label>
+                                        <label class="h6" for="number_of_attendees">Number of attendees</label>
                                         <input type="number" name="number_of_attendees" class="form-control" id="number_of_attendees" min="<?//php echo $venue_capacity; ?>" max="<?//php echo $venue_capacity; ?>" required>
                                     </div>
 
@@ -64,7 +65,7 @@
 
                                     <!-- select venue -->
                                     <div class="mb-2">
-                                        <label class="h6" for="event_type">Event Type</label>
+                                        <label class="h6" for="event_type">Event type</label>
                                         <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
                                             <option value="">Select Event Type</option>
                                                 <?= displayEventTypeOptions($pdo) ?>
@@ -73,7 +74,7 @@
 
                                     <!-- Venue rate/hour input -->
                                     <div class="mb-2">
-                                        <label class="h6" for="request_venue">Select Venue</label>
+                                        <label class="h6" for="request_venue">Select venue</label>
                                         <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
                                             <option value="">Select Venue</option>
                                             <?= displayVenueOptions($pdo) ?>
@@ -82,19 +83,21 @@
 
                                     <!-- Date started -->
                                     <div class="mb-2">
-                                        <label class="h6" for="event-start">Select Date</label>
+                                        <label class="h6" for="event-start">Select date</label>
                                         <div class="input-group" id="event_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
                                             <input id="event_started" name="event_started" type="date" id="event-start" class="form-control" data-td-target="#event_started" required/>
                                         </div>
                                     </div>
 
+                                    <!-- Start time -->
                                     <div class="mb-2">
-                                        <label class="h6" for="start_time">Start Time</label>
+                                        <label class="h6" for="start_time">Start time</label>
                                         <input type="time" name="start_time" id="start_time" class="form-control" value="" />
                                     </div>
 
+                                    <!-- Hour duration -->
                                     <div class="mb-2">
-                                    <label class="h6" for="request_venue">Duration Hour</label>
+                                    <label class="h6" for="request_venue">Duration hour</label>
                                     <select name="duration_hour" class="form-select" style="width: 100%;" id="duration_hour" required>
                                         <option value="">Select hour</option>
                                         <option value="1">1 hour</option>

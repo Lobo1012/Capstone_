@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="EditCashier"><b>Edit Cashier Account</b></h4>
+                <h4 class="modal-title" id="EditCashier"><b>Edit cashier account</b></h4>
             </div>
 
             <div class="modal-body">
@@ -13,13 +13,13 @@
 
                     <!-- First name -->
                     <div class="form-group">
-                        <label class="h6" for="fname">First Name</label>
+                        <label class="h6" for="fname">First name</label>
                         <input type="text" name="fname" id="fname" class="form-control">
                     </div>
 
                     <!-- Last name -->
                     <div class="form-group">
-                        <label class="h6" for="lname">Last Name</label>
+                        <label class="h6" for="lname">Last name</label>
                         <input type="text" name="lname" id="lname" class="form-control">
                     </div>
 
@@ -31,7 +31,7 @@
 
                     <!-- Phone Number -->
                     <div class="form-group">
-                        <label class="h6" for="_phone_">Contact Number</label>
+                        <label class="h6" for="_phone_">Contact number</label>
                         <input type="text" name="contact" id="_phone_" class="form-control">
                     </div>
                 </form>

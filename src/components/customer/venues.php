@@ -32,7 +32,7 @@
                         <div class="card-body">
                             <h5 class="card-title mb-2"><?= htmlspecialchars($venue['venue_name']) ?></h5>
                             <p class="card-text">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?> per hour</p>
-                            <a href="../customer/details.php?venue_id=<?= htmlspecialchars($venue['venue_id']) ?>" type="button" class="btn btn-primary">More Details</a>
+                            <a href="../customer/details.php?venue_id=<?= htmlspecialchars($venue['venue_id']) ?>" type="button" class="btn btn-primary">More details</a>
                         </div>
                     </div>
                 </div>

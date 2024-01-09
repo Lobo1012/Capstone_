@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="deleteEvent_type"><b>Delete Event Type</b></h4>
+                <h4 class="modal-title" id="deleteEvent_type"><b>Delete event type</b></h4>
             </div>
 
             <div class="modal-body">

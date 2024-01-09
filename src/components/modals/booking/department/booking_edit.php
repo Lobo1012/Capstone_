@@ -33,15 +33,6 @@
                         <label class="h6" for="equipments">Equipments</label>
                         <input type="text" name="venue_name" class="form-control" id="equipments" readonly>
                     </div>
-
-
-                    <!-- Equipments Multiple Select -->
-                    <div class="form-group">
-                        <label class="h6" for="update-equipments">Update Equipments</label>
-                        <select class="select2bs4" name="equipments[]" id="update-equipments" multiple="multiple">
-                            <?php displayEquipmentOptions($pdo) ?>
-                        </select>
-                    </div>
                 </form>
             </div>
             

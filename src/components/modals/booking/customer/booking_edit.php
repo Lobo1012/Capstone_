@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Edit Booking</b></h4>
+                <h4 class="modal-title"><b>Edit booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -15,7 +15,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="eventName">Event Name</label>
+                                <label class="h6" for="eventName">Event name</label>
                                 <input type="text" name="event_name" class="form-control" id="eventName" readonly>
                             </div>
                         </div>
@@ -33,7 +33,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="event_type">Event Type</label>
+                                <label class="h6" for="event_type">Event type</label>
                                 <input type="text" name="event_type" class="form-control" id="event_type" readonly>
                             </div>
                         </div>
@@ -51,7 +51,7 @@
                         <!-- event start datetime -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="event-start">Event Started</label>
+                                <label class="h6" for="event-start">Event started</label>
                                 <input id="event_started" name="event_started" id="event-start" class="form-control" readonly>
                             </div>
                         </div>
@@ -59,7 +59,7 @@
                         <!-- event end datetime -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="event-end">Event Ended</label>
+                                <label class="h6" for="event-end">Event ended</label>
                                 <input id="event_ended" name="event_ended" id="event-end" class="form-control" readonly>
                             </div>
                         </div>
@@ -67,23 +67,15 @@
 
                     <!-- equipments input -->
                     <div class="form-group">
-                        <label class="h6" for="equipments">Equipments</label>
+                        <label class="h6" for="equipments">equipments</label>
                         <input id="equipments_" name="equipment" id="equipments" class="form-control" readonly>
-                    </div>
-
-                    <!-- update equipments select -->
-                    <div class="form-group">
-                        <label class="h6" for="equipments">Update Equipments</label>
-                        <select class="select2bs4" name="equipments[]" multiple="multiple" id="equipments">
-                            <?php displayEquipmentOptions($pdo) ?>
-                        </select>
                     </div>
 
                     <!-- Equipment price input  -->
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6">Equipment Price</label>
+                                <label class="h6">Equipment price</label>
                                 <input type="text" name="equip_price" class="form-control" id="equip_price" readonly>
                             </div>
                         </div>

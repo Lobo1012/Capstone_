@@ -12,7 +12,6 @@
             <?php endif; ?>
             <span class="brand-text font-weight-light"><?= htmlspecialchars($page_brand) ?></span>
         </a>
-        
 
         <div class="collapse navbar-collapse order-3 justify-content-md-center" id="navbarCollapse">
             <!-- Left navbar links -->
@@ -27,12 +26,13 @@
                         <a href="../department/venues.php" class="nav-link">Venues</a>
                     </li>
                     <li class="nav-item">
-                        <a href="../department/mysched.php" class="nav-link">My Schedules</a>
+                        <a href="../department/mysched.php" class="nav-link">My schedules</a>
                     </li>
                 </ul>
             </li>
         </ul>
     </div>
+
     <!-- Right navbar links -->
     <ul class="order-1 order-md-3 navbar-nav navbar-no-expand ml-auto">
         <!-- Notifications Dropdown Menu -->

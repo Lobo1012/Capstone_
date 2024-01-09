@@ -3,13 +3,13 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Customer Walk-in Payments</h3>
+                <h3>Customer walk-in payments</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
-                    <li class="breadcrumb-item active"><p class="small">Walk-in Payments</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Walk-in payments</p></li>
                 </ol>
             </div>
         </div>
@@ -37,47 +37,47 @@
                                     <th><h6>Action</h6></th>
                                 </tr>
                             </thead>
-                                <tbody>
-                                    <?php foreach (getCustomerWalkinPayments($pdo) as $booking): ?>
-                                        <tr>
-                                            <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
-                                            <?php $booking_id = $booking['booking_id'];?>
-                                            <?php $customer_id = $booking['customer_id'];?>
-                                            <?php $status = $booking['status'];?>
-                                            <?php $paymentStatus = $booking['paymentStatus'];?>
+                            <tbody>
+                                <?php foreach (getCustomerWalkinPayments($pdo) as $booking): ?>
+                                    <tr>
+                                        <?php
+                                            $booking_id = $booking['booking_id'];
+                                            $customer_id = $booking['customer_id'];
+                                            $status = $booking['status'];
+                                        ?>
+                                        
+                                        <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
+                                        <?php $paymentStatus = $booking['paymentStatus'];?>
+                                        <td><p class="small"><?=$booking['event_name']?></td>
+                                        <td><p class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></p></td>
+                                        <td><p class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></p></td>
 
-                                            <td><p class="small"><?=$booking['event_name']?></td>
+                                        <?php if ($paymentStatus === 'pending'): ?>
+                                            <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                        <?php elseif ($paymentStatus === 'Paid'): ?>
+                                            <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                        <?php elseif ($paymentStatus === 'Unpaid'): ?>
+                                            <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                        <?php elseif ($paymentStatus === 'processing'): ?>
+                                            <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                        <?php endif; ?>
 
-                                            <td><p class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></p></td>
-                                            <td><p class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></p></td>
+                                        <td>
                                             <?php if ($paymentStatus === 'pending'): ?>
-                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php elseif ($paymentStatus === 'Paid'): ?>
-                                                <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php elseif ($paymentStatus === 'Unpaid'): ?>
-                                                <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php elseif ($paymentStatus === 'processing'): ?>
-                                                <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
+                                                <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-receipt" title="Paid booking"></i></button>
+                                            <?php elseif ($paymentStatus === 'paid'): ?>
+                                                <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                <button class="btn btn-warning btn-sm showUnpaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-receipt-cutoff" title="Unpaid booking"></i></button>
                                             <?php endif; ?>
-
-                                            <td>
-                                                <?php if ($paymentStatus === 'pending'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-receipt" title="Paid Booking"></i></button>
-                                                <?php elseif ($paymentStatus === 'paid'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <button class="btn btn-warning btn-sm showUnpaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-receipt-cutoff" title="Unpaid Booking"></i></button>
-                                                <?php endif; ?>
-                                            </td>
-                                        </tr>
-                                    <?php endforeach; ?>
-                                </tbody>
-                            </table>
-                        </div>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
-
-    
+    </div>
+</section>

@@ -20,19 +20,19 @@
         ?>
 
         <div class="card-body rounded-lg">
-            <h3 class="text-gray-900 text-center mt-2 mb-4">Booking Details</h3>
+            <h3 class="text-gray-900 text-center mt-2 mb-4">Booking details</h3>
             <dl class="row h6">
-                <dt class="col-sm-3 mt-4">Event Name:</dt>
+                <dt class="col-sm-3 mt-4">Event dame:</dt>
                 <dd id="event-name" class="col-sm-9 mt-4 font-weight-normal"><?= ucfirst($event_name) ?></dd>
                 <dt class="col-sm-3 mt-2">Description:</dt>
                 <dd id="description" class="col-sm-9 mt-2 font-weight-normal"><?= ucfirst($description) ?></dd>
                 <dt class="col-sm-3 mt-2">Venue:</dt>
                 <dd id="venue" class="col-sm-9 mt-2 font-weight-normal"><?= ucfirst($venue_name) ?></dd>
-                <dt class="col-sm-3 mt-2">Event Start:</dt>
+                <dt class="col-sm-3 mt-2">Event start:</dt>
                 <dd id="start" class="col-sm-9 mt-2 font-weight-normal"><?= date('M. d, Y | h:i A', strtotime($event_started)) ?></dd>
-                <dt class="col-sm-3 mt-2">Event End:</dt>
+                <dt class="col-sm-3 mt-2">Event end:</dt>
                 <dd id="end" class="col-sm-9 mt-2 font-weight-normal"><?= date('M. d, Y | h:i A', strtotime($event_ended)) ?></dd>
-                <dt class="col-sm-3 mt-2">Booked By:</dt>
+                <dt class="col-sm-3 mt-2">Booked by:</dt>
                 <dd id="end" class="col-sm-9 mt-2 font-weight-normal"><?= ucfirst($booked_by) ?></dd>
                 <dt class="col-sm-3 mt-2">Organization:</dt>
                 <dd id="end" class="col-sm-9 mt-2 font-weight-normal"><?= ucfirst($organization) ?></dd>

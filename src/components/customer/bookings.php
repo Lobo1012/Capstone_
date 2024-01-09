@@ -3,13 +3,13 @@
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>My Bookings</h3>
+                <h3>My bookings</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></p></i></li>
-                    <li class="breadcrumb-item active"><p class="small">My Bookings</p></li>
+                    <li class="breadcrumb-item active"><p class="small">My bookings</p></li>
                 </ol>
             </div>
         </div>
@@ -31,7 +31,6 @@
                                         <!-- Reference code just in case -->
                                         <th><h6>Reference No.</h6></th>
                                         <th><h6>Venue</h6></th>
-                                        <th><h6>Duration</h6></th>
                                         <th><h6>Date</h6></th>
                                         <th><h6>Occurences</h6></th>
                                         <th><h6>Action</h6></th>

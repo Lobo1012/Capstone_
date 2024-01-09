@@ -12,7 +12,6 @@
             <?php endif; ?>
             <span class="brand-text font-weight-light"><?= htmlspecialchars($page_brand) ?></span>
         </a>
-        
 
         <div class="collapse navbar-collapse order-3 justify-content-md-center" id="navbarCollapse">
             <!-- Left navbar links -->

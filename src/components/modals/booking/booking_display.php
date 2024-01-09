@@ -3,29 +3,29 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="displayBooking"><b>Booking Details</b></h4>
+                <h4 class="modal-title" id="displayBooking"><b>Booking details</b></h4>
             </div>
 
             <!-- Booking details -->
             <div class="modal-body">
                 <dl class="row h6">
-                    <dt class="col-sm-3">Event Name: </dt>
+                    <dt class="col-sm-3">Event name</dt>
                     <dd id="display_event_name" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Type: </dt>
+                    <dt class="col-sm-3">Event type</dt>
                     <dd id="display_event_type" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Organization: </dt>
+                    <dt class="col-sm-3">Organization</dt>
                     <dd id="display_organization" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Description: </dt>
+                    <dt class="col-sm-3">Description</dt>
                     <dd id="display_discription" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Venue Name: </dt>
+                    <dt class="col-sm-3">Venue name</dt>
                     <dd id="display_venue_name" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Started: </dt>
+                    <dt class="col-sm-3">Event started</dt>
                     <dd id="display_event_started" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Ended: </dt>
+                    <dt class="col-sm-3">Event ended</dt>
                     <dd id="display_event_ended" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Booked By: </dt>
+                    <dt class="col-sm-3">Booked by</dt>
                     <dd id="display_booked_by" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Role: </dt>
+                    <dt class="col-sm-3">Role</dt>
                     <dd id="display_role" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
             </div>

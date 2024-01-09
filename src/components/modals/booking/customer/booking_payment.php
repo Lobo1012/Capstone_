@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="ApproveRequest"><b>Booking Confirmation</b></h4>
+                <h4 class="modal-title" id="ApproveRequest"><b>Booking confirmation</b></h4>
             </div>
 
             <div class="modal-body">
@@ -22,7 +22,7 @@
                     <input type="text" name="event_end"  id="bookEventEnd" >
                 </form>
                     
-                <h5 class="bold description">Do you want to Confirm your booking?</h5>
+                <h5 class="bold description">Do you want to confirm your booking?</h5>
             </div>
                 
             <div class="modal-footer">

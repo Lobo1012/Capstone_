@@ -3,13 +3,13 @@
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3 class="m-0">Venue Details</h3>
+                <h3 class="m-0">Venue details</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
-                    <li class="breadcrumb-item active"><p class="small">Venue Details</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Venue details</p></li>
                 </ol>
             </div>
         </div>
@@ -45,6 +45,7 @@
                     </div>
                 <?php endif; ?>
             <?php endif; ?>
+            
             <button class="carousel-control-prev" type="button" data-target="#carouselExampleIndicators" data-slide="prev">
                 <span aria-hidden="true"><i class="bi bi-chevron-left text-dark"></i></span>
                 <span class="sr-only">Previous</span>
