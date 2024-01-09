@@ -162,7 +162,7 @@ CREATE TABLE bookings (
   role ENUM('department-head', 'outsider-renter') NOT NULL,
   venueTotal_fee DECIMAL(10,2),
   totalPaymentFee DECIMAL(10,2),
-  paymentType ENUM('Cash', 'GCash', 'N/A', 'Pay Later') NOT NULL DEFAULT 'N/A',
+  paymentType ENUM('Cash', 'GCash', 'N/A', 'Paypal') NOT NULL DEFAULT 'N/A',
   paymentStatus ENUM('paid', 'unpaid', 'N/A', 'pending', 'failed') NOT NULL DEFAULT 'N/A',
   payment_date TIMESTAMP NULL,
   book_ref_number VARCHAR(10) NOT NULL UNIQUE,
