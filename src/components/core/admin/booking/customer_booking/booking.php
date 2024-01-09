@@ -646,20 +646,19 @@ function getCustomerBookingRow(object $pdo, int $id): string {
     }
 }
 
-function getCustomerTransactionRow(PDO $pdo, int $id): string
-{
+function getCustomerTransactionRow(object $pdo, int $id): string {
     try {
-        $getQuery = <<<'SQL'
-            SELECT bookings.*, customers.first_name, customers.last_name
+        $get_query = <<<'SQL'
+            SELECT bookings.*, customers.first_name, customers.last_name 
             FROM bookings
             INNER JOIN customers ON bookings.customer_id = customers.customer_id
             WHERE booking_id = :id;
         SQL;
 
-        $stmt = $pdo->prepare($getQuery);
+        $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
-
+        
         // Fetch only one row (assuming a unique booking_id)
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -678,10 +677,9 @@ function getCustomerTransactionRow(PDO $pdo, int $id): string
             return ''; // Or consider returning a more informative response
         }
     } catch (Exception $e) {
-        throw new Exception('Get customer booking row failed: ' . $e->getMessage());
+        throw new Exception('Get customer booking row failed. Error: ' . $e->getMessage());
     }
 }
-
 
 function getReference(object $pdo, int $id): string {
     try {
