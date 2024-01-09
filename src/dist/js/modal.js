@@ -707,7 +707,7 @@ $(function () {
                 dataType: "json",
                 success: function (t) {
                     $(".id").val(t.booking_id),
-                        $("#display_referenceID").text(t.booking_id),
+                        $("#display_referenceID").text(t.book_ref_number),
                         $("#display_transactionDate").text(new Date(t.transaction_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
                         $("#display_customerID").text(t.customer_id),
                         $("#display_eventName").text(t.event_name),
@@ -748,7 +748,6 @@ $(function () {
                 dataType: "json",
                 success: function (e) {
                     $(".id").val(e.booking_id),
-                        $("#requestID").val(e.deptRequest_id),
                         $("#venueName").val(e.venue_name),
                         $("#venueNameConfirm").val(e.venue_name),
                         $("#equipments").val(e.equipments),
@@ -757,16 +756,16 @@ $(function () {
                         $("#event_type").val(e.event_type),
                         $("#org").val(e.organization),
                         $("#description").val(e.description),
-                        $("#event_started").val(e.event_started),
-                        $("#event_ended").val(e.event_ended),
+                        $("#event_started").val(e.start_date),
+                        $("#event_ended").val(e.end_date),
                         $("#display_event_name").text(e.event_name),
                         $("#display_event_type").text(e.event_type),
                         $("#display_organization").text(e.organization),
                         $("#display_discription").text(e.description),
                         $("#display_venue_name").text(e.venue_name),
                         $("#display_equipments").text(e.equipments),
-                        $("#display_event_started").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
-                        $("#display_event_ended").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 }));
+                        $("#display_event_started").text(new Date(e.start_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
+                        $("#display_event_ended").text(new Date(e.end_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 }));
                 },
             });
         }
@@ -798,15 +797,14 @@ $(function () {
                 dataType: "json",
                 success: function (t) {
                     $(".id").val(t.booking_id),
-                        $("#requestID").val(t.customerRequest_id),
                         $("#bookVenueName").val(t.venue_name),
                         $("#bookEquipments").val(t.equipments),
                         $("#bookEventName").val(t.event_name),
                         $("#bookEventType").val(t.event_type),
                         $("#bookOrg").val(t.organization),
                         $("#description").val(t.description),
-                        $("#bookEventStart").val(t.event_started),
-                        $("#bookEventEnd").val(t.event_ended),
+                        $("#bookEventStart").val(t.start_date),
+                        $("#bookEventEnd").val(t.end_date),
                         $("#bookTotal_payment").val(e(t.totalPaymentFee)),
                         $("#display_event_name").text(t.event_name),
                         $("#display_event_type").text(t.event_type),
@@ -814,8 +812,8 @@ $(function () {
                         $("#display_discription").text(t.description),
                         $("#display_venue_name").text(t.venue_name),
                         $("#display_equipments").text(t.equipments),
-                        $("#display_event_started").text(new Date(t.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
-                        $("#display_event_ended").text(new Date(t.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 }));
+                        $("#display_event_started").text(new Date(t.start_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
+                        $("#display_event_ended").text(new Date(t.end_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 }));
                 },
             });
         }
@@ -844,15 +842,14 @@ $(function () {
                 dataType: "json",
                 success: function (e) {
                     $(".id").val(e.booking_id),
-                        $("#requestID").val(e.customerRequest_id),
                         $("#venueName").val(e.venue_name),
                         $("#equipments_").val(e.equipments),
                         $("#eventName").val(e.event_name),
                         $("#event_type").val(e.event_type),
                         $("#org").val(e.organization),
                         $("#description").val(e.description),
-                        $("#event_started").val(e.event_started),
-                        $("#event_ended").val(e.event_ended),
+                        $("#event_started").val(e.start_date),
+                        $("#event_ended").val(e.end_date),
                         $("#total_payment").val(e.totalPaymentFee),
                         $("#display_event_name").text(e.event_name),
                         $("#display_event_type").text(e.event_type),
@@ -860,8 +857,8 @@ $(function () {
                         $("#display_discription").text(e.description),
                         $("#display_venue_name").text(e.venue_name),
                         $("#display_equipments").text(e.equipments),
-                        $("#display_event_started").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
-                        $("#display_event_ended").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 }));
+                        $("#display_event_started").text(new Date(e.start_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
+                        $("#display_event_ended").text(new Date(e.end_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 }));
                 },
             });
         }
@@ -889,9 +886,10 @@ $(function () {
                 success: function (t) {
                     $(".id").val(t.booking_id),
                         $(".booker_id").val(t.customer_id),
-                        $(".request_id").val(t.customerRequest_id),
-                        $("#display_referenceID").text(t.booking_id),
+                        $(".book_id").val(t.booking_id),
+                        $("#display_referenceID").text(t.book_ref_number),
                         $("#display_transactionDate").text(new Date(t.transaction_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
+                        $("#display_paymentDate").text(new Date(t.payment_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
                         $("#display_customerID").text(t.customer_id),
                         $("#display_eventName").text(t.event_name),
                         $("#edit_eventName").val(t.event_name),
@@ -900,17 +898,17 @@ $(function () {
                         $("#display_venue").text(t.venue_name),
                         $("#edit_venue").val(t.venue_name),
                         $("#display_venueDuration").text(t.event_duration),
-                        $("#display_equipments").text(t.equipments),
                         $("#display_venueTotal").text(e(t.venueTotal_fee)),
                         $("#display_equipmentTotal").text(e(t.totalEquipmentFee)),
                         $("#display_booking_status").text(t.status.charAt(0).toUpperCase() + t.status.slice(1)),
                         $("#display_payment_status").text(t.paymentStatus.charAt(0).toUpperCase() + t.paymentStatus.slice(1)),
                         $("#display_payment_type").text("Cash" === t.paymentType ? "Cash (Walk-in)" : t.paymentType),
-                        $("#display_event_started").text(new Date(t.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
-                        $("#display_event_ended").text(new Date(t.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
-                        $("#edit_event_started").val(t.event_started),
-                        $("#edit_event_ended").val(t.event_ended),
-                        $(".edit_equipmentTotal").val(t.totalEquipmentFee),
+                        $("#display_event_started").text(new Date(t.start_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric"})),
+                        $("#display_event_ended").text(new Date(t.end_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric"})),
+                        $("#edit_event_started").val(t.start_date),
+                        $("#edit_event_ended").val(t.end_date),
+                        $("#edit_time_started").val(t.start_time),
+                        $("#edit_time_ended").val(t.end_time),
                         $("#display_totalAmount").text(e(t.totalPaymentFee));
                 },
             });
@@ -1026,8 +1024,8 @@ $(function () {
                 success: function (e) {
                     $(".id").val(e.booking_id),
                         $(".booker_id").val(e.department_id),
-                        $(".request_id").val(e.deptRequest_id),
-                        $("#display_referenceID").text(e.booking_id),
+                        $(".book_id").val(e.booking_id),
+                        $("#display_referenceID").text(e.book_ref_number),
                         $("#display_transactionDate").text(new Date(e.transaction_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
                         $("#display_departmentID").text(e.department_id),
                         $("#display_eventName").text(e.event_name),
@@ -1035,10 +1033,12 @@ $(function () {
                         $("#display_Dept").text(e.department_name),
                         $("#display_equipments").text(e.equipments),
                         $("#display_venue").text(e.venue_name),
-                        $("#display_eventStart").text(new Date(e.event_started).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
-                        $("#display_eventEnd").text(new Date(e.event_ended).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
-                        $("#edit_event_started").val(e.event_started),
-                        $("#edit_event_ended").val(e.event_ended),
+                        $("#display_eventStart").text(new Date(e.start_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric"})),
+                        $("#display_eventEnd").text(new Date(e.end_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric"})),
+                        $("#edit_event_started").val(e.start_date),
+                        $("#edit_event_ended").val(e.end_date),
+                        $("#edit_time_started").val(e.start_time),
+                        $("#edit_time_ended").val(e.end_time),
                         $("#edit_venue").val(e.venue_name),
                         $("#edit_eventName").val(e.event_name),
                         $("#display_booking_status").text(e.status.charAt(0).toUpperCase() + e.status.slice(1));
