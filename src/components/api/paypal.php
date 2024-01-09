@@ -7,7 +7,7 @@
         },
         commit: true, // Show a 'Pay Now' button
         style: {
-            layout:  'vertical',
+            // layout:  'vertical',
             size: 'large',
             color:   'gold',
             shape:   'rect',

@@ -57,7 +57,7 @@
                                     <span id="paypal-button"></span>
                                 </div> 
                                 <div class="text-center mt-2 mb-2">
-                                    <button type="submit" class="btn btn-danger btn-block">Cancel</button>
+                                    <a type="submit" class="btn btn-danger btn-block" href="../components/core/admin/booking/customer_booking/cancell_payment.php?booking_id=<?=$booking_id?>">Cancel</a>
                                 </div> 
                                 <p class="small"><span class="text-center text-warning"><b>Please be aware!</b></span>
                                     If you choose to cancel your payment for this booking, it will unfortunately result in the automatic cancellation of your reservation. This ensures fairness and allows us to make the reserved time and resources available to other interested guests.

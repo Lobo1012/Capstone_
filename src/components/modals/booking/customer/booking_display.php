@@ -1,12 +1,12 @@
-<!-- View Data -->
-<div class="modal fade" id="displayCustomerBookingSchedule">
+<!-- Bookings display -->
+<div class="modal fade" id="displayCustomerBookingModal">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="displayBooking"><b>Booking Details</b></h4>
             </div>
 
-            <!-- Details -->
+            <!-- Booking details -->
             <div class="modal-body">
                 <dl class="row h6">
                     <dt class="col-sm-3">Event Name: </dt>
@@ -30,10 +30,10 @@
                 </dl>
             </div>
 
-            <div class="modal-footer">
-                <!-- Close button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-            </div>
+        <div class="modal-footer">
+            <!-- Close button -->
+            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
         </div>
     </div>
+</div>
 </div>
