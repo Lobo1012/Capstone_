@@ -658,12 +658,24 @@ function getCustomerTransactionRow(object $pdo, int $id): string {
         $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
-        $row = $stmt->fetch();
+        
+        // Fetch only one row (assuming a unique booking_id)
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
+            // Format dates and times as needed
+            $row['startdate'] = $row['start_date'] . ' ' . $row['start_time'];
+            $row['enddate'] = $row['end_date'] . ' ' . $row['end_time'];
+            $row['sdate'] = date('F d, Y', strtotime($row['start_date']));
+            $row['edate'] = date('F d, Y', strtotime($row['end_date']));
+            $row['stime'] = date('h:i A', strtotime($row['start_time']));
+            $row['etime'] = date('h:i A', strtotime($row['end_time']));
+            $row['time'] = $row['stime'] . ' - ' . $row['etime'];
+
             return json_encode($row);
+        } else {
+            return ''; // Or consider returning a more informative response
         }
-        return '';
     } catch (Exception $e) {
         throw new Exception('Get customer booking row failed. Error: ' . $e->getMessage());
     }
