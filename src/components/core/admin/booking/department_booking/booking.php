@@ -123,13 +123,12 @@ function createBookingSchedule(
     string $duration_hour,
     string $reference_number
 ): bool {
-
     try {
         $pdo->beginTransaction();
 
         $status = 'scheduled';
 
-        $insert_query = <<<'SQL'
+        $insert_booking_query = <<<'SQL'
             INSERT INTO bookings (
                 department_id,
                 booking_id,
@@ -147,10 +146,6 @@ function createBookingSchedule(
                 headcount,
                 status,
                 role,
-                venueTotal_fee,
-                totalPaymentFee,
-                paymentType,
-                paymentStatus,
                 book_ref_number
             )
             VALUES (
@@ -170,35 +165,31 @@ function createBookingSchedule(
                 :headcount,
                 :status,
                 :role,
-                :venue_price,
-                :total_price,
-                :paymentType,
-                :paymentStatus,
                 :book_ref_number
             );
         SQL;
 
-        $insert_stmt = $pdo->prepare($insert_query);
-        $insert_stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
-        $insert_stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':description', $description, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':start_date', $date_started, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':end_date', $date_ended, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':total_days', $total_days, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':duration_hour', $duration_hour, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':headcount', $headcount, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':status', $status, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':role', $role, PDO::PARAM_STR);
-        $insert_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
-        $insert_stmt->execute();
+        $booking_stmt = $pdo->prepare($insert_booking_query);
+        $booking_stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $booking_stmt->bindParam(':booking_id', $booking_id, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':event_name', $event_name, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':organization', $organization, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':description', $description, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':event_type', $event_type, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':start_date', $date_started, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':end_date', $date_ended, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':total_days', $total_days, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':duration_hour', $duration_hour, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':headcount', $headcount, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
+        $booking_stmt->execute();
         
-        $schedule_insert = <<<'SQL'
+        $schedule_insert_query = <<<'SQL'
             INSERT INTO schedule (
                 booking_id,
                 event_name,
@@ -229,7 +220,7 @@ function createBookingSchedule(
             );
         SQL;
 
-        $schedule_stmt = $pdo->prepare($schedule_insert);
+        $schedule_stmt = $pdo->prepare($schedule_insert_query);
         $schedule_stmt->bindParam(':book_id', $booking_id, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':name_event', $event_name, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':org', $organization, PDO::PARAM_STR);
@@ -277,7 +268,7 @@ function getAdminUsername(object $pdo, int $admin_id): string {
 // Get department full name.
 function getDepartmentName(object $pdo, int $department_id): string {
     try {
-        $get_query = 'SELECT first_name, last_name FROM departments WHERE department_id = :department_id;';
+        $get_query = 'SELECT first_name, last_name FROM department_users WHERE department_id = :department_id;';
 
         $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':department_id', $department_id);

@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Insert department notification.
             $notif_type = 'Booking';
             $notif_message = 'You successfully scheduled a new booking.';
-            insertNotification($pdo, $department_id, $notification_type, $notification_message);
+            insertNotification($pdo, $department_id, $notif_type, $notif_message);
 
             // History
             $role = 'Department';

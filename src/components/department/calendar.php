@@ -37,7 +37,7 @@
                         <div class="form-group row">
                             <h4 class="text-primary">Book a venue</h4>
                         </div>
-                            0/-e
+                    
                         <!-- <a href="time.php" class="text-primary">Recurrence</a> -->
                         <form action="../components/core/admin/booking/department_booking/create_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="off">
                             <!-- Event name -->
