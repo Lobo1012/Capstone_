@@ -64,8 +64,8 @@
                                 <div class="mb-2">
                                     <label class="h6" for="event_type">Event Type</label>
                                     <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
-                                            <?= displayEventTypeOptions($pdo) ?>
-                                            <option value="Others">Others</option>
+                                        <option value="Others">Event type</option>
+                                        <?= displayEventTypeOptions($pdo) ?>
                                     </select>
                                 </div>
 
@@ -107,14 +107,14 @@
                                     <div class="col">
                                         <div class="mb-2">
                                             <label class="h6" for="start_time">Start Time</label>
-                                            <input type="time" name="start_time" id="start_time" class="form-control"/>
+                                            <input type="time" name="start_time" id="start_time" class="form-control" step="3600"/>
                                         </div>
                                     </div>
 
                                     <div class="col">
                                         <div class="mb-2">
                                             <label class="h6" for="end_time">End Time</label>
-                                            <input type="time" name="end_time" id="end_time" class="form-control"/>
+                                            <input type="time" name="end_time" id="end_time" class="form-control" step="3600"/>
                                         </div>
                                     </div>      
                                 </div>
