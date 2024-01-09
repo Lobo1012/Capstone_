@@ -27,7 +27,7 @@
                         <a href="../customer/venues.php" class="nav-link">Venues</a>
                     </li>
                     <li class="nav-item">
-                        <a href="../customer/booking.php" class="nav-link">My Bookings</a>
+                        <a href="../customer/bookings.php" class="nav-link">My Bookings</a>
                     </li>
                     <li class="nav-item">
                         <a href="../customer/transaction.php" class="nav-link">My Transactions</a>

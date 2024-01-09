@@ -128,12 +128,6 @@
                                 <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
                             </div>
 
-                            <!-- Venue rate/hour input -->
-                            <div class="mb-2">
-                                <label class="h6" for="venue_price">Venue Rate/hour.</label>
-                                <input type="text" name="venue_price" class="form-control" id="venue_price" placeholder="0.00" readonly>
-                            </div>
-
                             <!-- Submit button -->
                             <div class="text-center mt-3">
                                 <button type="submit" class="btn btn-block btn-primary" form="book-now">Submit</button>
