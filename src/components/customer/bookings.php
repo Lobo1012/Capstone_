@@ -27,13 +27,12 @@
                             <table id="example" class="table">
                                 <thead>
                                     <tr>
-                                        <th><h6>Booking no</h6></th>
-                                        <th><h6>Reference no.</h6></th>
+                                        <th><h6>Booking No</h6></th>
+                                        <!-- Reference code just in case -->
+                                        <th><h6>Reference No.</h6></th>
                                         <th><h6>Venue</h6></th>
-                                        <th><h6>Duration</h6></th>
                                         <th><h6>Date</h6></th>
                                         <th><h6>Occurences</h6></th>
-                                        <!-- Reference code just in case -->
                                         <th><h6>Action</h6></th>
                                     </tr>
                                 </thead>
@@ -41,7 +40,7 @@
                                     <tr>
                                         <td><p class="small">1</p></td>
                                         <td><p class="small">1234567890123</p></td>
-                                        <td><p class="small">Sports court</p></td>
+                                        <td><p class="small">Sports Court</p></td>
                                         <td><p class="small">10hrs</p></td>
                                         <td><p class="small">Jan 10 - Jan 12</p></td>
                                         <td><p class="small">2</p></td>
