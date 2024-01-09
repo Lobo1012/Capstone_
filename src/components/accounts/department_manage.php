@@ -30,7 +30,7 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th><h6>ID</h6></th>
+                                    <th><h6>Id</h6></th>
                                     <th><h6>Name</h6></th>
                                     <th><h6>Email</h6></th>
                                     <th><h6>Contact</h6></th>
@@ -69,10 +69,8 @@
 
                                                 <div class="modal-body clearfix">
                                                     <dl class="row h6">
-                                                        <dt class="col-sm-3">First name</dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($department['first_name'])) ?></dd>
-                                                            <dt class="col-sm-3">Last name</dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($department['last_name'])) ?></dd>
+                                                        <dt class="col-sm-3">Full name</dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($department['first_name'])) .' '. htmlspecialchars(ucfirst($department['last_name'])) ?></dd>
                                                             <dt class="col-sm-3">Email</dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($department['email']) ?></dd>
                                                             <dt class="col-sm-3">Contact no</dt>
