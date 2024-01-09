@@ -261,7 +261,7 @@ function createBookingSchedule(
         $pdo->beginTransaction();
             
         $payment_status = 'pending';
-        $status = 'scheduled';
+        $status = 'pending';
 
         $insert_query = <<<'SQL'
             INSERT INTO bookings (
@@ -528,23 +528,6 @@ function getReferenceNumber(object $pdo, string $booking_id): string|null {
     }
 }
 
-function getGPaymentScreenshot(object $pdo, string $booking_id): string|null {
-    $get_query = 'SELECT screenshot FROM gcashpayment WHERE booking_id = :booking_id;';
-
-    $stmt = $pdo->prepare($get_query);
-    $stmt->bindParam(':booking_id', $booking_id);
-    $stmt->execute();
-
-    // Check if a row was found
-    if ($stmt->rowCount() > 0) {
-        $reference = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $reference['screenshot'];
-    } else {
-        // Return null if no booking found
-        return null;
-    }
-}
-
 function getVenuePriceByName(object $pdo, string $venue_name): string {
     $get_query = 'SELECT price FROM venues WHERE venue_name = :venue_name;';
 
@@ -580,28 +563,13 @@ function getAdminUsername(object $pdo, int $admin_id): string {
     }
 }
 
-function calculateVenueRentalDuration($eventStartedTime, $eventEndedTime) {
-    // Calculate the duration in seconds
-    $durationInSeconds = $eventEndedTime - $eventStartedTime;
-
-    // Convert seconds to hours
-    $durationInHours = $durationInSeconds / 3600;
-
-    // Format the duration with 2 decimal places
-    $formattedDuration = number_format($durationInHours, 2);
-
-    return $formattedDuration;
-}
-
 // Fetch customer's booking row.
 function getCustomerBookingRow(object $pdo, int $id): string {
     try {
         $get_query = <<<'SQL'
-            SELECT bookings.*, customer_requests.*
+            SELECT *
             FROM bookings
-            INNER JOIN customer_requests
-            ON bookings.customerRequest_id = customer_requests.request_id
-            WHERE customerRequest_id = :id;
+            WHERE booking_id = :id;
         SQL;
 
         $stmt = $pdo->prepare($get_query);
@@ -728,77 +696,6 @@ function getCustomerEmail(object $pdo, int $customer_id): string {
     }
 }
 
-function paidCustomerBooking(PDO $pdo, int $paid_id): bool {
-    $payment_status = 'Paid';
-
-    try {
-        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status WHERE booking_id = :paid_id";
-
-        $pdo->beginTransaction();
-
-        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
-        $updateBookingsStatement->bindParam(':paid_id', $paid_id, PDO::PARAM_INT);
-        $updateBookingsStatement->bindParam(':payment_status', $payment_status, PDO::PARAM_STR);
-
-        $updateBookingsSuccess = $updateBookingsStatement->execute();
-
-        if ($updateBookingsSuccess) {
-            $pdo->commit();
-            return true;
-        } else {
-            $pdo->rollBack();
-            return false;
-        }
-    } catch (Exception $e) {
-        $pdo->rollBack();
-        throw new Exception('Mark as paid customer booking failed. Error: ' . $e->getMessage());
-    }
-}
-
-function updateGcashReference(PDO $pdo, int $update_id, string $reference_number): bool {
-    try {
-        // Update the reference number in the gcashPayment table
-        $updateGcashPaymentQuery = "UPDATE gcashPayment SET reference_number = :reference_number WHERE booking_id = :update_id";
-        $updateGcashPaymentStatement = $pdo->prepare($updateGcashPaymentQuery);
-        $updateGcashPaymentStatement->bindParam(':reference_number', $reference_number, PDO::PARAM_STR);
-        $updateGcashPaymentStatement->bindParam(':update_id', $update_id, PDO::PARAM_INT);
-        $updateGcashPaymentSuccess = $updateGcashPaymentStatement->execute();
-
-        // Update the payment status in the bookings table
-        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = 'processing' WHERE booking_id = :update_id";
-        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
-        $updateBookingsStatement->bindParam(':update_id', $update_id, PDO::PARAM_INT);
-        $updateBookingsSuccess = $updateBookingsStatement->execute();
-
-        return $updateGcashPaymentSuccess && $updateBookingsSuccess;
-    } catch (Exception $e) {
-        throw new Exception('Updating GCash reference number and booking payment status failed. Error: ' . $e->getMessage());
-    }
-}
-
-
-function unverifyGcashPayment(PDO $pdo, int $unverify_id): bool {
-    $payment_status = 'unverified';
-
-    try {
-        $pdo->beginTransaction();
-
-        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status WHERE booking_id = :unverify_id";
-
-        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
-        $updateBookingsStatement->bindParam(':unverify_id', $unverify_id, PDO::PARAM_INT);
-        $updateBookingsStatement->bindParam(':payment_status', $payment_status, PDO::PARAM_STR);
-
-
-        $updateBookingsStatement->execute();
-
-        $pdo->commit();
-
-        return true;
-    } catch (Exception $e) {
-        throw new Exception('Mark as processing customer booking payment status failed. Error: ' . $e->getMessage());
-    }
-}
 
 function paypalPaymentSuccess(PDO $pdo, int $booking_id): bool {
 
@@ -806,68 +703,61 @@ function paypalPaymentSuccess(PDO $pdo, int $booking_id): bool {
     $date_time = new DateTime();
     $date_now = $date_time->format('Y-m-d H:i:s');
     $payment_status = 'paid';
+    $new_status = 'scheduled';
 
     try {
-        $pdo->beginTransaction();
+        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status, status = :booking_status, payment_date = :payment_date WHERE booking_id = :booking_id";
+        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :booking_id";
 
-        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status, payment_date = :payment_date WHERE booking_id = :booking_id";
+        $pdo->beginTransaction();
 
         $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
         $updateBookingsStatement->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
         $updateBookingsStatement->bindParam(':payment_status', $payment_status, PDO::PARAM_STR);
+        $updateBookingsStatement->bindParam(':booking_status', $new_status, PDO::PARAM_STR);
         $updateBookingsStatement->bindParam(':payment_date', $date_now, PDO::PARAM_STR);
 
+        $updateSchedulesStatement = $pdo->prepare($updateSchedulesQuery);
+        $updateSchedulesStatement->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
+        $updateSchedulesStatement->bindParam(':schedule_status', $new_status, PDO::PARAM_STR);
 
-        $updateBookingsStatement->execute();
+        $updateBookingsSuccess = $updateBookingsStatement->execute();
+        $updateSchedulesSuccess = $updateSchedulesStatement->execute();
 
-        $pdo->commit();
-
-        return true;
+        if ($updateBookingsSuccess && $updateSchedulesSuccess) {
+            $pdo->commit();
+            return true;
+        } else {
+            $pdo->rollBack();
+            return false;
+        }
     } catch (Exception $e) {
         throw new Exception('Paypal failed. Error: ' . $e->getMessage());
     }
 }
 
-function failedGcashPayment(PDO $pdo, int $failed_id): bool {
-    $payment_status = 'failed';
+function paidWalkinBooking(PDO $pdo, int $booking_id): bool {
+
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $date_now = $date_time->format('Y-m-d H:i:s');
+    $payment_status = 'paid';
+    $new_status = 'scheduled';
 
     try {
-        $pdo->beginTransaction();
-
-        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status WHERE booking_id = :failed_id";
-
-        $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
-        $updateBookingsStatement->bindParam(':failed_id', $failed_id, PDO::PARAM_INT);
-        $updateBookingsStatement->bindParam(':payment_status', $payment_status, PDO::PARAM_STR);
-
-
-        $updateBookingsStatement->execute();
-
-        $pdo->commit();
-
-        return true;
-    } catch (Exception $e) {
-        throw new Exception('Mark as processing customer booking payment status failed. Error: ' . $e->getMessage());
-    }
-}
-
-function unpaidCustomerBooking(PDO $pdo, int $unpaid_id): bool {
-    $payment_status = 'Unpaid';
-    $new_status = 'unscheduled';
-
-    try {
-        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status, status = :booking_status WHERE booking_id = :unpaid_id";
-        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :unpaid_id";
+        $updateBookingsQuery = "UPDATE bookings SET paymentStatus = :payment_status, status = :booking_status, payment_date = :payment_date WHERE booking_id = :booking_id";
+        $updateSchedulesQuery = "UPDATE schedule SET status = :schedule_status WHERE booking_id = :booking_id";
 
         $pdo->beginTransaction();
 
         $updateBookingsStatement = $pdo->prepare($updateBookingsQuery);
-        $updateBookingsStatement->bindParam(':unpaid_id', $unpaid_id, PDO::PARAM_INT);
+        $updateBookingsStatement->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
         $updateBookingsStatement->bindParam(':payment_status', $payment_status, PDO::PARAM_STR);
         $updateBookingsStatement->bindParam(':booking_status', $new_status, PDO::PARAM_STR);
+        $updateBookingsStatement->bindParam(':payment_date', $date_now, PDO::PARAM_STR);
 
         $updateSchedulesStatement = $pdo->prepare($updateSchedulesQuery);
-        $updateSchedulesStatement->bindParam(':unpaid_id', $unpaid_id, PDO::PARAM_INT);
+        $updateSchedulesStatement->bindParam(':booking_id', $booking_id, PDO::PARAM_INT);
         $updateSchedulesStatement->bindParam(':schedule_status', $new_status, PDO::PARAM_STR);
 
         $updateBookingsSuccess = $updateBookingsStatement->execute();
@@ -882,7 +772,7 @@ function unpaidCustomerBooking(PDO $pdo, int $unpaid_id): bool {
         }
     } catch (Exception $e) {
         $pdo->rollBack();
-        throw new Exception('Mark as unpaid customer booking failed. Error: ' . $e->getMessage());
+        throw new Exception('Mark as paid customer booking failed. Error: ' . $e->getMessage());
     }
 }
 
