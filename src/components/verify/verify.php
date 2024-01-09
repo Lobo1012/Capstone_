@@ -2,23 +2,15 @@
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-body rounded-lg">
-            <h3 class="text-gray-900 text-center mt-2">Verify booking</h3>
-            <p class="small text-center text-danger"><strong>Check your reference number at the bottom of the Printed contract!</strong></p>
-                <form action="../components/core/admin/verify/verify_booking.php" method="post" autocomplete="off">
-                    <!-- Reference No input -->
-                    <div class="mb-3">
-                        <label class="h6" for="verify_booking">Reference no.</label>
-                        <input type="number" class="form-control" name="verify_booking" id="verify_booking" placeholder="Enter Booking Reference No." required>
-                    </div>
-                    
-                    <!-- Verify button -->
-                    <div class="text-center mt-2 mb-3 h6">
-                        <button class="btn btn-block btn-primary">Verify</button>
+            <h3 class="text-gray-900 text-center mt-2 mb-4">Verify booking</h3>
+                <form class="needs-validation" method="post" action="" novalidate id="qr_form">
+                    <video class="rounded-lg w-100 shadow" id="preview"></video>
+                    <div class="input-group mb-2 mt-4">
+                        <input type="text" class="input form-control" name="text" id="text" readonly placeholder="Place your QR code in the camera"/>
                     </div>
                 </form>
-
                 <!-- Link to homepage -->
-                <h6 class="text-center small">
+                <h6 class="text-center small mt-4">
                     <a href="../../index.php"><i class="bi bi-arrow-left"></i> Back to homepage</a>
                 </h6>
             </div>

@@ -21,6 +21,8 @@
 
 <!-- Load Custom Minified JS -->
 <script src="../dist/js/modal.js"></script>
+<script src="../dist/js/instascan.min.js"></script>
+<script src="../dist/js/scanner.js"></script>
 <script src="../dist/js/app.js"></script>
 <script src="../dist/js/index.js"></script>
 <script src="../dist/js/select.js"></script>
