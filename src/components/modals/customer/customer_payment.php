@@ -55,25 +55,26 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Paidbooking"><b>Paid Booking</b></h4>
+                <h4 class="modal-title" id="Paidbooking"><b>Confirm Payment</b></h4>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/booking/customer/paid_booking.php"
+                <form action="../components/core/admin/booking/customer_booking/paid_booking.php"
                     id="Paid-booking-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="paid_id" class="id" >
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
-                <h5 class="bold description">Do you want to mark as 'Paid' this booking?</h5>
+                <h5 class="bold description">Do you want to confirm the payment of <span class="customerName"></span>?</h5>
+
             </div>
 
             <div class="modal-footer">
                 <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Cancel</button>
                 <!-- Yes Button -->
-                <button class="btn btn-primary btn-sm" form="Paid-booking-form">Paid</button>
+                <button class="btn btn-primary btn-sm" form="Paid-booking-form">Confirm</button>
             </div>
         </div>
     </div>

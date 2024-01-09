@@ -15,7 +15,7 @@ if (isset($_GET["booking_id"])){
     $success = paypalPaymentSuccess($pdo, $booking_id);
             
             if ($success === true) {
-                $notification_type = "Payment Success";
+                $notification_type = "Your Booking has been scheduled!";
                 $notification_message = "Your booking id number, ".$booking_id." has been paid successfully through Paypal.";
                 insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 

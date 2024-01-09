@@ -70,6 +70,12 @@
                         </li>
                     </ul>
                 </li>
+                <li class="nav-item">
+                    <a href="failed.php" class="nav-link">
+                        <i class="nav-icon bi bi-person-exclamation"></i>
+                        <p class="ml-2 h6">Failed Payments</p>
+                    </a>
+                </li>
                 <!-- Schedule -->
                 <li class="nav-header">
                     <p class="h6">Schedule</p>

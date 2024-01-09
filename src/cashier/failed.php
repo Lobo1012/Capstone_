@@ -1,11 +1,11 @@
 <?php
 
-$title = 'Pending Payments';
+$title = 'Failed Payments';
 
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/functions/session.php";
 require_once __DIR__ . "/../components/core/auth/cashier/cashier_not_logged_in.php"; 
-require_once __DIR__ . "/../components/core/admin/booking/customer/booking.php";
+require_once __DIR__ . "/../components/core/admin/booking/customer_booking/booking.php";
 require_once __DIR__ . "/../components/core/admin/venue/venue.php";
 require_once __DIR__ . "/../components/core/admin/page/page.php";
 require_once __DIR__ . "/../components/core/admin/page/page_fetch_data.php";
@@ -15,7 +15,7 @@ require_once __DIR__ . "/../components/cashier/header.php";
 require_once __DIR__ . "/../components/cashier/wrapper_open.php";
 require_once __DIR__ . "/../components/cashier/navbar.php";
 require_once __DIR__ . "/../components/cashier/sidebar.php";
-require_once __DIR__ . "/../components/cashier/pending.php";
+require_once __DIR__ . "/../components/cashier/failed.php";
 require_once __DIR__ . "/../components/modals/profile/cashier_profile.php";
 require_once __DIR__ . "/../components/modals/change_password/cashier_change_pass.php";
 require_once __DIR__ . "/../components/modals/customer/customer_payment.php";

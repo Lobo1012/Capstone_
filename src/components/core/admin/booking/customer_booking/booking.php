@@ -210,6 +210,30 @@ function getCustomerPendingPayments(object $pdo): array {
     }
 }
 
+function getCustomerFailedPayments(object $pdo): array {
+    $role = 'outsider-renter';
+    $paymentStatus = 'failed';
+    
+    try {
+        $get_query = "SELECT bookings.*, customers.first_name, customers.last_name  
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        WHERE bookings.role = :role AND bookings.paymentStatus = :paymentStatus";
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Fetch customer bookings with Id.
 function getCustomerTransactionById(object $pdo): array {
     $customer_id = $_SESSION['customer_id'];

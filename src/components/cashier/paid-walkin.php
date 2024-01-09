@@ -54,9 +54,9 @@
 
                                         <?php if ($paymentStatus === 'pending'): ?>
                                             <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                        <?php elseif ($paymentStatus === 'Paid'): ?>
+                                        <?php elseif ($paymentStatus === 'paid'): ?>
                                             <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                        <?php elseif ($paymentStatus === 'Unpaid'): ?>
+                                        <?php elseif ($paymentStatus === 'unpaid'): ?>
                                             <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                         <?php elseif ($paymentStatus === 'processing'): ?>
                                             <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
@@ -65,10 +65,10 @@
                                         <td>
                                             <?php if ($paymentStatus === 'pending'): ?>
                                                 <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-receipt" title="Paid booking"></i></button>
+                                                <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-receipt" title="Confirm Payment"></i></button>
                                             <?php elseif ($paymentStatus === 'paid'): ?>
                                                 <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                <button class="btn btn-warning btn-sm showUnpaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-receipt-cutoff" title="Unpaid booking"></i></button>
+                                                <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/transaction_receipt.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Transaction PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                             <?php endif; ?>
                                         </td>
                                     </tr>
