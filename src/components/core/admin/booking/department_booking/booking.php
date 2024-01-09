@@ -318,6 +318,26 @@ function getDepartmentCancelledBookings(object $pdo): array {
     }
 }
 
+// Fetch booking data.
+function getBookingData(object $pdo, int $id): array {
+    try {
+        $query = <<<'SQL'
+            SELECT *
+            FROM bookings b
+            JOIN schedule s ON b.booking_id = s.booking_id
+            WHERE b.booking_id = :booking_id;
+        SQL;
+
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':booking_id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    } catch (Exception $e) {
+        throw new Exception('Error fetching booking data: ' . $e->getMessage());
+    }
+}
+
 // Get admin full name.
 function getAdminUsername(object $pdo, int $admin_id): string {
     try {
