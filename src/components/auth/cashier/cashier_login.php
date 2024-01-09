@@ -22,7 +22,7 @@
                         <label class="custom-control-label" for="toggle-password">Show password</label>
                     </div>
                     <!-- Forgot password link -->
-                    <div class="forgot" style="margin-top: 5px;">
+                    <div class="forgot mt-2" style="margin-top: 5px;">
                         <small><a href="../cashier/find_account.php">Forgot password?</a></small>
                     </div>
                     
