@@ -9,7 +9,7 @@
             <!-- Details -->
             <div class="modal-body">
                 <dl class="row h6">
-                    <dt class="col-sm-3">Booking Id</dt>
+                    <dt class="col-sm-3">Reference Number</dt>
                     <dd id="display_referenceID" class="col-sm-9 font-weight-normal"></dd>
                     <!-- <dt class="col-sm-3">Transaction Date: </dt>
                     <dd id="display_transactionDate" class="col-sm-9 font-weight-normal"></dd> -->

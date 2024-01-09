@@ -85,18 +85,19 @@
 
                                             <td>
                                                 <?php if ($status === 'pending'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <button class="btn btn-default btn-sm showCancelCustomerBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-x-lg" title="Cancel Booking"></i></button>
-                                                <?php elseif ($status === 'cancelled'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-success btn-sm deptbook-confirm" data-id="<?= $booking_id ?>" title="Confirm Booking"><i class="bi bi-check-lg"></i></button>
                                                 <?php elseif ($status === 'scheduled'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <!-- <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a> -->
-                                                    <button class="btn btn-primary btn-sm editCustomerSchedulebtn" data-id="<?= $booking_id ?>" title="Edit Schedule"><i class="bi bi-pen-fill"></i></button>
+                                                    <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php elseif ($status === 'ongoing'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php elseif ($status === 'ended'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                <?php elseif ($status === 'unscheduled'): ?>
+                                                    <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
                                             </td>
                                         </tr>

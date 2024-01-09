@@ -545,26 +545,35 @@ function insertAdminNotification($pdo, $notif_type, $notif_message) {
 function getDepartmentBookingRow(object $pdo, int $id): string {
     try {
         $get_query = <<<'SQL'
-            SELECT bookings.*, department_requests.*
+            SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name  
             FROM bookings
-            INNER JOIN department_requests
-            ON bookings.deptRequest_id = department_requests.request_id
-            WHERE deptRequest_id = :id;
+            INNER JOIN department_users ON bookings.department_id = department_users.department_id
+            WHERE booking_id = :id;
         SQL;
-
 
         $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
-
-        $row = $stmt->fetch();
+        
+        // Fetch only one row (assuming a unique booking_id)
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
+            // Format dates and times as needed
+            $row['startdate'] = $row['start_date'] . ' ' . $row['start_time'];
+            $row['enddate'] = $row['end_date'] . ' ' . $row['end_time'];
+            $row['sdate'] = date('F d, Y', strtotime($row['start_date']));
+            $row['edate'] = date('F d, Y', strtotime($row['end_date']));
+            $row['stime'] = date('h:i A', strtotime($row['start_time']));
+            $row['etime'] = date('h:i A', strtotime($row['end_time']));
+            $row['time'] = $row['stime'] . ' - ' . $row['etime'];
+
             return json_encode($row);
+        } else {
+            return ''; // Or consider returning a more informative response
         }
-        return '';
     } catch (Exception $e) {
-        throw new Exception('Fetch department booking row failed. Error: ' . $e->getMessage());
+        throw new Exception('Get department booking row failed. Error: ' . $e->getMessage());
     }
 }
 
@@ -581,12 +590,24 @@ function getDepartmentTransactionRow(object $pdo, int $id): string {
         $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
-        $row = $stmt->fetch();
+        
+        // Fetch only one row (assuming a unique booking_id)
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
+            // Format dates and times as needed
+            $row['startdate'] = $row['start_date'] . ' ' . $row['start_time'];
+            $row['enddate'] = $row['end_date'] . ' ' . $row['end_time'];
+            $row['sdate'] = date('F d, Y', strtotime($row['start_date']));
+            $row['edate'] = date('F d, Y', strtotime($row['end_date']));
+            $row['stime'] = date('h:i A', strtotime($row['start_time']));
+            $row['etime'] = date('h:i A', strtotime($row['end_time']));
+            $row['time'] = $row['stime'] . ' - ' . $row['etime'];
+
             return json_encode($row);
+        } else {
+            return ''; // Or consider returning a more informative response
         }
-        return '';
     } catch (Exception $e) {
         throw new Exception('Get department booking row failed. Error: ' . $e->getMessage());
     }

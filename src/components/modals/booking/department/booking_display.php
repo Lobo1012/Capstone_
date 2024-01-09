@@ -9,22 +9,23 @@
             <!-- Booking details -->
             <div class="modal-body">
                 <dl class="row h6">
-                    <dt class="col-sm-3">Event name</dt>
-                    <dd id="display_event_name" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event type</dt>
-                    <dd id="display_event_type" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Organization</dt>
-                    <dd id="display_organization" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Description</dt>
-                    <dd id="display_discription" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Venue name</dt>
-                    <dd id="display_venue_name" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Equipments</dt>
-                    <dd id="display_equipments" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event started</dt>
-                    <dd id="display_event_started" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event ended</dt>
-                    <dd id="display_event_ended" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Reference Number: </dt>
+                    <dd id="deptReferenceNumber" class="col-sm-9 font-weight-normal bookingReference"></dd>
+                    <dt class="col-sm-3">Event Name: </dt>
+                    <dd id="eventNamedisplay" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Venue: </dt>
+                    <dd id="eventVenuedisplay" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Start Date: </dt>
+                    <dd id="eventStartDate" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">End Date: </dt>
+                    <dd id="eventEndDate" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Time: </dt>
+                    <dd id="eventTime" class="col-sm-9 font-weight-normal"></dd>
+                    <!--Event Duration -->
+                    <dt class="col-sm-3">Event Duration (Hr/s): </dt>
+                    <dd id="eventDurationdisplay" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Booking Status: </dt>
+                    <dd id="eventStatusdisplay" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
             </div>
 

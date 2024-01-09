@@ -9,22 +9,25 @@
             <!-- Details -->
             <div class="modal-body">
                 <dl class="row h6">
-                    <dt class="col-sm-3">Booking Id</dt>
+                    <dt class="col-sm-3">Reference Number:</dt>
                     <dd id="display_referenceID" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Booked by</dt>
+                    <dt class="col-sm-3">Booked By:</dt>
                     <dd id="display_departmentName" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Department name</dt>
+                    <dt class="col-sm-3">Department:</dt>
                     <dd id="display_Dept" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Event name</dt>
                     <dd id="display_eventName" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event start</dt>
-                    <dd id="display_eventStart" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event end</dt>
-                    <dd id="display_eventEnd" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue</dt>
                     <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Equipments</dt>
-                    <dd id="display_equipments" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Start date</dt>
+                    <dd id="display_sdate" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">End date</dt>
+                    <dd id="display_edate" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Time</dt>
+                    <dd id="display_time" class="col-sm-9 font-weight-normal"></dd>
+                    <!--Event Duration -->
+                    <dt class="col-sm-3">Event duration (Hr/s)</dt>
+                    <dd id="display_duration" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Booking status</dt>
                     <dd id="display_booking_status" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
