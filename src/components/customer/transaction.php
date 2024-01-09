@@ -57,9 +57,9 @@
                                             <!-- <td><p class="small"><?//= getReferenceNumber($pdo, $booking_id) ?: 'N/A'; ?></td> -->
                                             <?php if ($paymentStatus === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php elseif ($paymentStatus === 'Paid'): ?>
+                                            <?php elseif ($paymentStatus === 'paid'): ?>
                                                 <td><p class="small"><span class="badge badge-success"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
-                                            <?php elseif ($paymentStatus === 'Unpaid'): ?>
+                                            <?php elseif ($paymentStatus === 'unpaid'): ?>
                                                 <td><p class="small"><span class="badge badge-danger"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>
                                             <?php elseif ($paymentStatus  === 'processing'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus )) ?></span></p></td>
@@ -74,7 +74,7 @@
                                                 <?php if ($paymentStatus === 'pending'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <a class="btn btn-danger btn-sm" href="../components/core/admin/pdf/payment_slip.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Payment Slip PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
-                                                <?php elseif ($paymentStatus === 'Paid'): ?>
+                                                <?php elseif ($paymentStatus === 'paid'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/transaction_receipt.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Transaction PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php elseif ($paymentStatus === 'processing'): ?>
