@@ -41,7 +41,6 @@
                                         <td><p class="small">1</p></td>
                                         <td><p class="small">1234567890123</p></td>
                                         <td><p class="small">Sports Court</p></td>
-                                        <td><p class="small">10hrs</p></td>
                                         <td><p class="small">Jan 10 - Jan 12</p></td>
                                         <td><p class="small">2</p></td>
                                         <td>
