@@ -30,7 +30,7 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th><h6>ID</h6></th>
+                                    <th><h6>Id</h6></th>
                                     <th><h6>Name</h6></th>
                                     <th><h6>Email</h6></th>
                                     <th><h6>Contact</h6></th>
@@ -69,32 +69,30 @@
 
                                                 <div class="modal-body">
                                                     <dl class="row h6">
-                                                        <dt class="col-sm-3">First name</dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($cashier['first_name'])) ?></dd>
-                                                            <dt class="col-sm-3">Last name</dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($cashier['last_name'])) ?></dd>
-                                                            <dt class="col-sm-3">Email</dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($cashier['email']) ?></dd>
-                                                            <dt class="col-sm-3">Contact</dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($cashier['phone']) ?></dd>
-                                                            <dt class="col-sm-3">Role</dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($cashier['role'])) ?></dd>
-                                                        </dl>
-                                                    </div>
+                                                        <dt class="col-sm-3">Full name</dt>
+                                                        <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($cashier['first_name'])) .' '. htmlspecialchars(ucfirst($cashier['last_name'])) ?></dd>
+                                                        <dt class="col-sm-3">Email</dt>
+                                                        <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($cashier['email']) ?></dd>
+                                                        <dt class="col-sm-3">Contact</dt>
+                                                        <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($cashier['phone']) ?></dd>
+                                                        <dt class="col-sm-3">Role</dt>
+                                                        <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($cashier['role'])) ?></dd>
+                                                    </dl>
+                                                </div>
 
-                                                    <div class="modal-footer">
-                                                        <!-- Close button -->
-                                                        <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                                                    </div>
+                                                <div class="modal-footer">
+                                                    <!-- Close button -->
+                                                    <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                                                 </div>
                                             </div>
                                         </div>
-                                    <?php endforeach; ?>
-                                </tbody>
-                            </table>
-                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>

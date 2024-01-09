@@ -29,7 +29,7 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th><h6>ID</h6></th>
+                                    <th><h6>Id</h6></th>
                                     <th><h6>Name</h6></th>
                                     <th><h6>Email</h6></th>
                                     <th><h6>Contact</h6></th>
@@ -67,18 +67,28 @@
 
                                                 <div class="modal-body">
                                                     <dl class="row h6">
-                                                        <dt class="col-sm-3">First name</dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($customer['first_name'])) ?></dd>
-                                                            <dt class="col-sm-3">Last name</dt>
-                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($customer['last_name'])) ?></dd>
+                                                        <dt class="col-sm-3">Full name</dt>
+                                                            <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($customer['first_name'])) .' '. htmlspecialchars(ucfirst($customer['last_name']))?></dd>
                                                             <dt class="col-sm-3">Email</dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['email']) ?></dd>
-                                                            <dt class="col-sm-3">Contact no</dt>
+                                                            <dt class="col-sm-3">Contact</dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars($customer['phone']) ?></dd>
                                                             <dt class="col-sm-3">Address</dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($customer['address'])) ?></dd>
                                                             <dt class="col-sm-3">Role</dt>
                                                             <dd class="col-sm-9 font-weight-normal"><?= htmlspecialchars(ucfirst($customer['role'])) ?></dd>
+
+                                                            <?php
+                                                                $status = $customer['is_verified'] ? 1 : 0;
+
+                                                                if ($status === 1) {
+                                                                    echo '<dt class="col-sm-3">Status</dt>';
+                                                                    echo '<dd class="col-sm-9 font-weight-normal text-success">Verified</dd>';
+                                                                } else {
+                                                                    echo '<dt class="col-sm-3">Status</dt>';
+                                                                    echo '<dd class="col-sm-9 font-weight-normal text-success">Unverified</dd>';
+                                                                }
+                                                            ?>
                                                         </dl>
                                                     </div>
 

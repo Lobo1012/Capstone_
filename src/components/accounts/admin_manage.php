@@ -30,7 +30,7 @@
                         <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th><h6>ID</h6></th>
+                                    <th><h6>Id</h6></th>
                                     <th><h6>Username</h6></th>
                                     <th><h6>Email</h6></th>
                                     <th><h6>Contact</h6></th>
@@ -81,7 +81,7 @@
                                                         <dd id="phone-detail" class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars($admin['phone']) ?>
                                                         </dd>
-                                                        <dt class="col-sm-3">Role/dt>
+                                                        <dt class="col-sm-3">Role</dt>
                                                         <dd id="role-detail" class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars(ucfirst($admin['role'])) ?>
                                                         </dd>
