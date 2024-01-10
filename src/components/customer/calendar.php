@@ -111,7 +111,7 @@
                                     <div class="col">
                                         <div class="mb-2">
                                             <label class="h6" for="start_time">Start time</label>
-                                            <input type="time" name="start_time" id="start_time" class="form-control" step="3600"/>
+                                            <input type="time" name="start_time" id="start_time" class="form-control"/>
                                         </div>
                                     </div>
 
@@ -119,7 +119,7 @@
                                     <div class="col">
                                         <div class="mb-2">
                                             <label class="h6" for="end_time">End time</label>
-                                            <input type="time" name="end_time" id="end_time" class="form-control" step="3600"/>
+                                            <input type="time" name="end_time" id="end_time" class="form-control"/>
                                         </div>
                                     </div>      
                                 </div>
@@ -182,21 +182,3 @@
         </div>
     </div>
 </section>
-
-<script>
-    function validateTime() {
-      var startTime = document.getElementById('start_time').value;
-      var endTime = document.getElementById('end_time').value;
-
-      // Use regex to check if the selected time is in the format HH:mm
-      var timeRegex = /^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$/;
-
-      if (timeRegex.test(startTime) && timeRegex.test(endTime)) {
-        document.getElementById('timeForm').classList.add('was-validated');
-        document.getElementById('validationServer03Feedback').style.display = 'none';
-      } else {
-        document.getElementById('timeForm').classList.remove('was-validated');
-        document.getElementById('validationServer03Feedback').style.display = 'block';
-      }
-    }
-</script>
