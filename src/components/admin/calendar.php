@@ -19,8 +19,8 @@
 <!-- Calendar content -->
 <section class="content">
     <div class="container-fluid">
-        <div class="row gutters">
-            <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 col-12">
+        <div class="row">
+            <div class="col-xl-8">
                 <div class="card shadow rounded-lg">
                     <div class="card-body"> 
                         <div class="text-center"> 
@@ -31,7 +31,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-xl-3">
+            <div class="col">
                 <div class="card shadow rounded-lg">
                     <div class="card-body">
                         <div class="form-group row">
@@ -95,7 +95,7 @@
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="start_time">Start time</label>
-                                        <input type="time" name="start_time" id="start_time" class="form-control" step="3600" required/>
+                                        <input type="time" name="start_time" id="start_time" class="form-control" required/>
                                     </div>
                                 </div>
 
@@ -103,7 +103,7 @@
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="end_time">End time</label>
-                                        <input type="time" name="end_time" id="end_time" class="form-control" step="3600" required/>
+                                        <input type="time" name="end_time" id="end_time" class="form-control" oninput="validateBookingDuration()" required/>
                                     </div>
                                 </div>      
                             </div>

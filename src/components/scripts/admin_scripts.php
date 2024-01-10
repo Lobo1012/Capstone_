@@ -34,6 +34,7 @@
 <!-- Load Custom Minified JS -->
 <script src="../dist/js/modal.js"></script>
 <script src="../dist/js/carousel.js"></script>
+<script src="../dist/js/form_validation.js"></script>
 <script src="../dist/js/image.js"></script>
 <script src="../dist/js/app.js"></script>
 <script src="../dist/js/index.js"></script>

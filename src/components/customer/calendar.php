@@ -19,19 +19,19 @@
 <!-- Calendar content -->
 <section class="content">
     <div class="container">
-        <div class="row gutters">
-            <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 col-12">
+        <div class="row">
+            <div class="col-xl-8">
                 <div class="card shadow rounded-lg">
                     <div class="card-body">
                     <div class="text-center"> 
                         <h5>Legend</h5>
-                        <h6><span class="badge bg-primary ml-2">Customer</span><span class="badge bg-success ml-2">Department</span><span class="badge bg-danger ml-2">School events</span><span class="badge bg-warning ml-2">Test only</span></h6>
+                        <h6><span class="badge bg-primary ml-2">Customer</span><span class="badge bg-success ml-2">Department</span><span class="badge bg-danger ml-2">School events</span></h6>
                     </div>
                         <div id="calendar"></div>
                     </div>
                 </div>
             </div>
-            <div class="col-xl-3">
+            <div class="col">
                 <div class="card shadow rounded-lg">
                     <div class="card-body">
                         <div class="form-group row">
@@ -61,21 +61,27 @@
                             </div>
 
                             <!-- select venue -->
-                            <div class="mb-2">
-                                <label class="h6" for="event_type">Event type</label>
-                                <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
-                                    <option selected disabled value="">Event type</option>
-                                    <?= displayEventTypeOptions($pdo) ?>
-                                </select>
-                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-2">
+                                        <label class="h6" for="event_type">Event type</label>
+                                        <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
+                                            <option selected disabled value="">Event type</option>
+                                            <?= displayEventTypeOptions($pdo) ?>
+                                        </select>
+                                    </div>
+                                </div>
 
                             <!-- Venue rate/hour input -->
-                            <div class="mb-2">
-                                <label class="h6" for="request_venue">Select venue</label>
-                                <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
-                                    <option selected disabled value="">Choose Venue</option>
-                                    <?= displayVenueOptions($pdo) ?>
-                                </select>
+                            <div class="col">
+                                <div class="mb-2">
+                                    <label class="h6" for="request_venue">Select venue</label>
+                                    <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
+                                        <option selected disabled value="">Choose Venue</option>
+                                            <?= displayVenueOptions($pdo) ?>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- No of attendees -->
@@ -148,21 +154,15 @@
 
                                 <!-- Cash -->
                                 <div class="mb-2 icheck-primary">
-                                    <input class="form-check-input" type="radio" name="payment_option" id="payment_option1" value = 'Cash'>
+                                    <input class="form-check-input" type="radio" name="payment_option" id="payment_option1" value = 'Cash' required>
                                     <label class="form-check-label" for="payment_option1">Cash (Walk-in payment)</label>
                                 </div>
 
                                 <!-- Paypal -->
                                 <div class="mb-2 icheck-primary">
-                                    <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Paypal'>
+                                    <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Paypal' required>
                                     <label class="form-check-label" for="payment_option2">Paypal</label>
                                 </div>
-
-                                <!-- Maya -->
-                                <!-- <div class="mb-2 icheck-primary">
-                                    <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Maya'>
-                                    <label class="form-check-label" for="payment_option3">Maya</label>
-                                </div> -->
                             </div>
 
                             <!-- Terms and condition -->
@@ -173,38 +173,9 @@
                                 </label>
                             </div>
                         </form>
-
-                        <!-- Update button -->
-                        <div class="text-center mt-2">
-                            <button type="submit" class="btn btn-block btn-primary" form="book-now">Submit</button>
-                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
-
-<script>
-    // Function to validate booking duration
-    function validateBookingDuration() {
-        // Get start and end time values
-        var startTime = document.getElementById('start_time').valueAsDate;
-        var endTime = document.getElementById('end_time').valueAsDate;
-
-        // Calculate time difference in milliseconds
-        var timeDiff = endTime - startTime;
-
-        // Convert time difference to hours
-        var hoursDiff = timeDiff / (1000 * 3600);
-
-        // Check if the duration is less than 1 hour
-        if (hoursDiff < 1) {
-            // Set custom validity message
-            document.getElementById('end_time').setCustomValidity('Minimum booking duration is 1 hour.');
-        } else {
-            // Clear custom validity message
-            document.getElementById('end_time').setCustomValidity('');
-        }
-    }
-</script>
