@@ -1,6 +1,6 @@
 
 <div class="container">
-    <footer class="main-footer py-5">
+    <footer class="main-footer mt-4">
         <div class="row">
         <div class="col-6 col-md-2 mb-3">
             <h5>Pages</h5>
