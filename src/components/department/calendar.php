@@ -117,7 +117,7 @@
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="end_time">End time</label>
-                                        <input type="time" name="end_time" id="end_time" class="form-control"/>
+                                        <input type="time" name="end_time" id="end_time" class="form-control" oninput="validateBookingDuration()"/>
                                     </div>
                                 </div>      
                             </div>
@@ -128,14 +128,46 @@
                                 <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
                             </div>
 
-                            <!-- Submit button -->
-                            <div class="text-center mt-3">
-                                <button type="submit" class="btn btn-block btn-primary" form="book-now">Schedule</button>
+                            <!-- Terms and condition -->
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" class="custom-control-input" required>
+                                <label class="custom-control-label">
+                                    <h6 class="mt-1">By clicking "Submit", you accept our <a class="text-primary" style="cursor:pointer;">Terms of service.</a></h6>
+                                </label>
                             </div>
                         </form>
+
+                        <!-- Submit button -->
+                        <div class="text-center mt-3">
+                            <button type="submit" class="btn btn-block btn-primary" form="book-now">Schedule</button>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
+
+<script>
+    // Function to validate booking duration
+    function validateBookingDuration() {
+        // Get start and end time values
+        var startTime = document.getElementById('start_time').valueAsDate;
+        var endTime = document.getElementById('end_time').valueAsDate;
+
+        // Calculate time difference in milliseconds
+        var timeDiff = endTime - startTime;
+
+        // Convert time difference to hours
+        var hoursDiff = timeDiff / (1000 * 3600);
+
+        // Check if the duration is less than 1 hour
+        if (hoursDiff < 1) {
+            // Set custom validity message
+            document.getElementById('end_time').setCustomValidity('Minimum booking duration is 1 hour.');
+        } else {
+            // Clear custom validity message
+            document.getElementById('end_time').setCustomValidity('');
+        }
+    }
+</script>
