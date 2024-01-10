@@ -29,8 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $event_name = getEventName($pdo, $customer_id);
             
             // Customer notification.
-            $notification_type = "Pnding booking";
-            $notification_message = "You successfully update your pending booking.";
+            $notification_type = "Pending booking";
+            $notification_message = "You have successfully updated your pending booking.";
             insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
             // Cashier notification.
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $message = $user. ' ' . 'has update his/her booking. Event name: '. $event_name .'.';
             insertHistory($pdo, $role, $message);
 
-            redirectWithMessage('data_success', 'You successfully update your pending booking.', '../../../../../customer/bookings_pending.php');
+            redirectWithMessage('data_success', 'You successfully updated your pending booking.', '../../../../../customer/bookings_pending.php');
         } else {
             redirectWithMessage('data_error', 'Pending booking update Failed. .', '../../../../../customer/bookings_pending.php');
         }

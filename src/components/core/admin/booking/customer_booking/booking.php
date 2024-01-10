@@ -503,6 +503,20 @@ function getEventName(object $pdo, int $customer_id): ?string {
     }
 }
 
+// Fetch customer payment type.
+function getPaymentType(object $pdo, int $id): ?string {
+    $stmt = $pdo->prepare('SELECT paymentType FROM bookings WHERE customer_id = :customer_id');
+
+    $stmt->bindParam(':customer_id', $id);
+
+    if ($stmt->execute()) {
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $result['paymentType'] ?? null;
+    } else {
+        throw new Exception("Failed to retrieve payment type");
+    }
+}
+
 // Fetch customer booking Id.
 function getBookingId($pdo) {
     $stmt = $pdo->prepare("SELECT MAX(booking_id) AS max_booking_id FROM bookings");
@@ -720,7 +734,29 @@ function updatePendingBooking(
         return true;
     } catch (Exception $e) {
         $pdo->rollBack();
-        throw new Exception('Create booking schedule failed. Error: ' . $e->getMessage());
+        throw new Exception('Update pending booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Update payment method.
+function updatePaymentMethod(object $pdo, string $selected_payment, int $id): bool {
+    try {
+        $bookings_update = <<<'SQL'
+            UPDATE bookings
+            SET paymentType = :payment_type
+            WHERE booking_id = :id;
+        SQL;
+        
+        $stmt = $pdo->prepare($bookings_update);
+        $stmt->bindParam(':payment_type', $selected_payment, PDO::PARAM_STR, 20);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        
+        if ($stmt->execute()) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Update booking payment method failed. Error: ' . $e->getMessage());
     }
 }
 
