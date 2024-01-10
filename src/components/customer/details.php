@@ -54,5 +54,10 @@
                 <span class="sr-only">Next</span>
             </button>
         </div>
+        <h2 class="mt-3"><?= htmlspecialchars($venueDetails['venue_name']) ?></h2>
+        <h6 class="mt-3"><i class="bi bi-geo-alt-fill"></i> Location: <?= htmlspecialchars($venueDetails['location']) ?></h6>
+        <h6 class="mt-3"><i class="bi bi-telephone-fill"></i> Contact no: <?= htmlspecialchars($venueDetails['contact']) ?></h6>
+        <h6 class="mt-3"><i class="bi bi-tag-fill"></i> Price: <?= htmlspecialchars(number_format((float)$venueDetails['price'], 2, '.', ',')) ?> per hour</h6>
+        <h6 class="mt-3"><i class="bi bi-question-circle-fill"></i> Description: <?= htmlspecialchars($venueDetails['description']) ?></h6>
     </div>
 </section>
