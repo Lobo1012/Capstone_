@@ -174,7 +174,13 @@
           <li class="nav-item">
             <a href="../admin/pages.php" class="nav-link">
               <i class="nav-icon bi bi-stack"></i>
-              <p class="ml-2 h6">Customize</p>
+              <p class="ml-2 h6">Customize page</p>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="../admin/terms_and_conditions.php" class="nav-link">
+              <i class="nav-icon  bi bi-file-earmark-check-fill"></i>
+              <p class="ml-2 h6">Terms and conditions</p>
             </a>
           </li>
           <li class="nav-item">

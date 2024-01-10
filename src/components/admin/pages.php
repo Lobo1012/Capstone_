@@ -65,6 +65,7 @@
                                         value="<?= htmlspecialchars($page_brand) ?>">
                                 </div>
                             </div>
+
                             <!-- Brand title input -->
                             <div class="form-group row">
                                 <label for="title" class="col-sm-2 col-form-label">Title</label>
@@ -73,6 +74,7 @@
                                         value="<?= htmlspecialchars($page_title) ?>">
                                 </div>
                             </div>
+
                             <!-- Brand hero input -->
                             <div class="form-group row">
                                 <label for="hero" class="col-sm-2 col-form-label">Hero</label>
@@ -81,16 +83,18 @@
                                         value="<?= htmlspecialchars($page_hero) ?>">
                                 </div>
                             </div>
+
                             <!-- Brand about input -->
                             <div class="form-group row">
                                 <label for="about" class="col-sm-2 col-form-label">About</label>
                                 <div class="col-sm-10">
-                                    <textarea id="about" name="about"
+                                    <textarea id="about" name="about" rows="6"
                                         class="form-control"><?= htmlspecialchars($page_about) ?></textarea>
                                 </div>
                             </div>
-                            <!-- Photo A -->
+
                             <div class="row">
+                                <!-- Photo A -->
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="about-photo-a">About photo a</label>

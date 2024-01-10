@@ -11,6 +11,7 @@ require_once __DIR__ . "/../components/core/admin/page/page.php";
 require_once __DIR__ . "/../components/core/admin/page/page_fetch_data.php";
 require_once __DIR__ . "/../components/core/admin/profile/profile.php";
 require_once __DIR__ . "/../components/core/admin/profile/customer_fetch_data.php";
+require_once __DIR__ . "/../components/core/admin/terms_and_conditions/terms_fetch_data.php";
 require_once __DIR__ . "/../components/customer/header.php";
 require_once __DIR__ . "/../components/customer/wrapper_open.php";
 require_once __DIR__ . "/../components/customer/navbar.php";

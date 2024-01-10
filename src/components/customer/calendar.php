@@ -157,16 +157,18 @@
                                     <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Paypal'>
                                     <label class="form-check-label" for="payment_option2">Paypal</label>
                                 </div>
-                                <div class="mb-2 icheck-primary">
+
+                                <!-- Maya -->
+                                <!-- <div class="mb-2 icheck-primary">
                                     <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Maya'>
                                     <label class="form-check-label" for="payment_option3">Maya</label>
-                                </div>
+                                </div> -->
                             </div>
 
                             <!-- Terms and condition -->
                             <div class="custom-control custom-checkbox">
-                                <input type="checkbox" class="custom-control-input" required>
-                                <label class="custom-control-label">
+                                <input type="checkbox" id="acceptTermsCheckbox" class="show toggle-password custom-control-input" required>
+                                <label for="acceptTermsCheckbox" class="custom-control-label">
                                     <h6 class="mt-1">By clicking "Submit", you accept our <a class="text-primary termsAndCondition" style="cursor:pointer;">Terms of service.</a></h6>
                                 </label>
                             </div>
@@ -205,5 +207,4 @@
             document.getElementById('end_time').setCustomValidity('');
         }
     }
-
 </script>

@@ -135,6 +135,14 @@
                                     <h6 class="mt-1">By clicking "Submit", you accept our <a class="text-primary" style="cursor:pointer;">Terms of service.</a></h6>
                                 </label>
                             </div> -->
+
+                            <!-- Terms and condition -->
+                            <div class="custom-control custom-checkbox">
+                                <input type="checkbox" id="acceptTermsCheckbox" class="show toggle-password custom-control-input" required>
+                                <label for="acceptTermsCheckbox" class="custom-control-label">
+                                    <h6 class="mt-1">By clicking "Submit", you accept our <a class="text-primary termsAndCondition" style="cursor:pointer;">Terms of service.</a></h6>
+                                </label>
+                            </div>
                         </form>
 
                         <!-- Submit button -->
