@@ -54,7 +54,7 @@
                             <div class="mb-2">
                                 <label class="h6" for="event_type">Event type</label>
                                 <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
-                                    <option value="Others">Event Type</option>
+                                    <option selected disabled value="">Event Type</option>
                                     <?= displayEventTypeOptions($pdo) ?>
                                 </select>
                             </div>
