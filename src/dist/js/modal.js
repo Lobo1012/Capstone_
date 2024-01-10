@@ -1146,6 +1146,11 @@ $(function () {
         $(document).on("click", ".officialsBtn", function () {
             $("#officialsmodal").modal("show");
         }),
+        $(document).on("click", ".termsAndCondition", function (e) {
+            e.preventDefault(); // Prevent default link behavior
+            $("#termsAndConditionsModal").modal("show"); // Show the modal
+        }),
+        
             $(document).ready(function () {
                 $(".paymentMethods").click(function () {
                     $("#paymentMethodsInfoModal").modal("show");
