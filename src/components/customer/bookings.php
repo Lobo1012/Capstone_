@@ -92,7 +92,6 @@
                                                 <?php elseif ($status === 'scheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <!-- <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a> -->
-                                                    <button class="btn btn-primary btn-sm editCustomerSchedulebtn" data-id="<?= $booking_id ?>" title="Edit Schedule"><i class="bi bi-pen-fill"></i></button>
                                                 <?php elseif ($status === 'ongoing'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php elseif ($status === 'ended'): ?>

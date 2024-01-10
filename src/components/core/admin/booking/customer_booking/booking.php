@@ -489,6 +489,20 @@ function getRole($pdo, $customer_id) {
     }
 }
 
+// Fetch customer event name.
+function getEventName(object $pdo, int $customer_id): ?string {
+    $stmt = $pdo->prepare('SELECT event_name FROM bookings WHERE customer_id = :customer_id');
+
+    $stmt->bindParam(':customer_id', $customer_id);
+
+    if ($stmt->execute()) {
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $result['event_name'] ?? null;
+    } else {
+        throw new Exception("Failed to retrieve event name");
+    }
+}
+
 // Fetch customer booking Id.
 function getBookingId($pdo) {
     $stmt = $pdo->prepare("SELECT MAX(booking_id) AS max_booking_id FROM bookings");
@@ -659,7 +673,58 @@ function createBookingSchedule(
     }
 }
 
-// Fetch customer scheduled bookings.
+// Update the pending booking.
+function updatePendingBooking(
+    object $pdo, 
+    string $new_venue, 
+    string $date_started, 
+    string $date_ended, 
+    string $start_time, 
+    string $end_time,
+    int $id
+): bool {
+    try {
+        $pdo->beginTransaction();
+
+        $bookings_update = <<<'SQL'
+            UPDATE bookings
+            SET venue_name = :newVenue, start_date = :dateStarted, end_date = :dateEnded, start_time = :startTime, end_time = :endTime
+            WHERE booking_id = :id;
+        SQL;
+
+        $bookings_stmt = $pdo->prepare($bookings_update);
+        $bookings_stmt->bindParam(':newVenue', $new_venue, PDO::PARAM_STR);
+        $bookings_stmt->bindParam(':dateStarted', $date_started, PDO::PARAM_STR);
+        $bookings_stmt->bindParam(':dateEnded', $date_ended, PDO::PARAM_STR);
+        $bookings_stmt->bindParam(':startTime', $start_time, PDO::PARAM_STR);
+        $bookings_stmt->bindParam(':endTime', $end_time, PDO::PARAM_STR);
+        $bookings_stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $bookings_stmt->execute();
+
+        $schedule_update = <<<'SQL'
+            UPDATE schedule
+            SET venue_name = :newVenue, start_date = :dateStarted, end_date = :dateEnded, start_time = :startTime, end_time = :endTime
+            WHERE booking_id = :id;
+        SQL;
+
+        $schedule_stmt = $pdo->prepare($schedule_update);
+        $schedule_stmt->bindParam(':newVenue', $new_venue, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':dateStarted', $date_started, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':dateEnded', $date_ended, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':startTime', $start_time, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':endTime', $end_time, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $schedule_stmt->execute();
+
+        $pdo->commit();
+        return true;
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Create booking schedule failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Fetch customer scheduled and ended bookings.
 function getCustomerScheduledBookings(object $pdo): array {
     try {
         $query = <<<'SQL'
@@ -667,7 +732,7 @@ function getCustomerScheduledBookings(object $pdo): array {
             FROM bookings b
             JOIN schedule s ON b.booking_id = s.booking_id
             WHERE b.customer_id = :customer_id
-              AND b.status = 'scheduled';
+              AND (b.status = 'scheduled' OR b.status = 'ended');
         SQL;
 
         $customer_id = $_SESSION['customer_id'];
@@ -680,7 +745,7 @@ function getCustomerScheduledBookings(object $pdo): array {
 
         return $result;
     } catch (Exception $e) {
-        throw new Exception('Error fetching customer scheduled bookings: ' . $e->getMessage());
+        throw new Exception('Error fetching customer scheduled and ended bookings: ' . $e->getMessage());
     }
 }
 

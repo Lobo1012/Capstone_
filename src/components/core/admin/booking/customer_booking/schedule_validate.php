@@ -22,6 +22,8 @@ function bookingScheduleValidate(
         return $error;
     } elseif ($error = validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time)) {
         return $error;
+    } elseif ($error = validateEditBookingDate($date_started, $date_ended, $start_time, $end_time)) {
+        return $error;
     }
     return '';
 }
@@ -97,7 +99,7 @@ function validateReferenceNumber(PDO $pdo, string $reference_number): string
     return '';
 }
 
-
+// Schedule edit validator.
 function scheduleEditValidate(
     object $pdo,
     int $booking_id,
@@ -166,7 +168,7 @@ function validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $sta
     return '';
 }
 
-
+// Validate if data changed.
 function checkIfDataChanged(object $pdo, int $booking_id, string $venue_name, string $event_started, string $event_ended): string {
     try {
         $get_query = 'SELECT * FROM schedule WHERE booking_id = :booking_id AND venue_name = :venue_name AND event_started = :event_started AND event_ended = :event_ended';
@@ -187,5 +189,60 @@ function checkIfDataChanged(object $pdo, int $booking_id, string $venue_name, st
         }
     } catch (Exception $e) {
         throw new Exception('Check Booking data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Edit pending booking validator.
+function editPendingBookingValidator(
+    object $pdo, 
+    string $new_venue, 
+    string $date_started, 
+    string $date_ended, 
+    string $start_time, 
+    string $end_time
+): string {
+    $venue_name = $new_venue;
+
+    if ($error = validateNewVenue($new_venue)) {
+        return $error;
+    } elseif ($error = validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time)) {
+        return $error;
+    } elseif ($error = validateEditBookingDate($date_started, $date_ended, $start_time, $end_time)) {
+        return $error;
+    }
+    return '';
+}
+
+// Validate edit new venue.
+function validateNewVenue(string $new_venue): string {
+    if (empty($new_venue)) {
+        return 'Venue is required.';
+    }
+    return '';
+}
+
+// Validate edit booking date and time range.
+function validateEditBookingDate(string $date_started, string $date_ended, string $start_time, string $end_time): string {
+    $start_date_time = new DateTime("$date_started $start_time");
+    $end_date_time = new DateTime("$date_ended $end_time");
+
+    // Check if the end date is after or equal to the start date.
+    if ($end_date_time >= $start_date_time) {
+        // Check if the end time is after the start time.
+        if ($end_date_time > $start_date_time) {
+            // Check if the booking time range is at least 1 hour.
+            $interval = $start_date_time->diff($end_date_time);
+            $hours = $interval->h + $interval->i / 60;
+
+            if ($hours >= 1) {
+                return '';
+            } else {
+                return 'The minimum booking time range should be 1 hour.';
+            }
+        } else {
+            return 'The end time should be after the start time.';
+        }
+    } else {
+        return "Please make sure the end date is after or equal to the start date.";
     }
 }

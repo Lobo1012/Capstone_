@@ -38,7 +38,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <?php foreach (getCustomerPendingPaymentById($pdo) as $booking): ?>
+                                    <?php foreach (getCustomerPendingPaymentBookings($pdo) as $booking): ?>
                                         <tr>
                                             <td><p class="small"><?= date('M, d Y h:i A', strtotime($booking['transaction_date'])) ?></p></td>
 
