@@ -1,58 +1,47 @@
-<footer class="bg-white dark:bg-gray-900" id="footer">
-    <div class="mx-auto w-full max-w-screen-xl" id="nav">
-        <div class="grid grid-cols-2 gap-8 px-4 py-6 lg:py-8 md:grid-cols-4">
-            <div>
-                <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Our Team</h2>
-                <ul class="text-gray-500 dark:text-gray-400 font-medium">
-                    <li class="mb-4">
-                        <a class=" hover:underline">About</a>
-                    </li>
-                    <li class="mb-4">
-                        <a class="hover:underline">Member</a>
-                    </li>
-                </ul>
-            </div>
-            <div>
-                <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Contact Us</h2>
-                <ul class="text-gray-500 dark:text-gray-400 font-medium">
-                    <li class="mb-4">
-                        <a class="hover:underline">evsuvenueteam@evsu.edu.ph</a>
-                    </li>
-                    <li class="mb-4">
-                        <a href="#" class="hover:underline">Evsu</a>
-                    </li>
-                    <li class="mb-4">
-                        <a class="hover:underline">09084915344</a>
-                    </li>
-                </ul>
-            </div>
-            <div>
-                <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Legal</h2>
-                <ul class="text-gray-500 dark:text-gray-400 font-medium">
-                    <li class="mb-4">
-                        <a class="hover:underline">Privacy policy</a>
-                    </li>
-                    <li class="mb-4">
-                        <a class="hover:underline">Terms &amp; conditions</a>
-                    </li>
-                </ul>
-            </div>
-            <div>
-                <h2 class="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Pages</h2>
-                <ul class="text-gray-500 dark:text-gray-400 font-medium">
-                    <li class="mb-4"><a href="../../index.php" id="footerHomeLink" class="hover:underline">Home</a></li>
-                    <li class="mb-4"><a href="../../index.php#about" id="footerAboutLink" class="hover:underline">About</a></li>
-                    <li class="mb-4"><a href="../../index.php#pricing" id="footerPricingLink" class="hover:underline">Pricings</a></li>
-                    <li class="mb-4"><a href="../../index.php#schedule" id="footerScheduleLink" class="hover:underline">Events</a></li>
-                    <li class="mb-4"><a href="../calendar/index.php" id="footerCalenderLink" class="hover:underline">Calendar</a></li>
-                </ul>
+
+<div class="container">
+    <footer class="main-footer py-5">
+        <div class="row">
+        <div class="col-6 col-md-2 mb-3">
+            <h5>Pages</h5>
+            <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a href="../../index.php" class="nav-link p-0 text-muted">Home</a></li>
+            <li class="nav-item mb-2"><a href="../schedules/index.php" class="nav-link p-0 text-muted">Schedules</a></li>
+            <li class="nav-item mb-2"><a href="../venue/index.php" class="nav-link p-0 text-muted">Venues</a></li>
+            <li class="nav-item mb-2"><a href="../calendar/index.php" class="nav-link p-0 text-muted">Calendar</a></li>
+            <li class="nav-item mb-2"><a href="../verify/index.php" class="nav-link p-0 text-muted">Verify</a></li>
+            </ul>
+        </div>
+
+        <div class="col-6 col-md-2 mb-3">
+            <h5>Sign as</h5>
+            <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a href="../admin/index.php" class="nav-link p-0 text-muted">Admin</a></li>
+            <li class="nav-item mb-2"><a href="../cashier/index.php" class="nav-link p-0 text-muted">Cashier</a></li>
+            <li class="nav-item mb-2"><a href="../department/index.php" class="nav-link p-0 text-muted">Department</a></li>
+            </ul>
+        </div>
+
+        <div class="col-6 col-md-2 mb-3">
+            <h5>Contact us</h5>
+            <ul class="nav flex-column">
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-muted">lobomm143@gmail.com</a></li>
+            <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-muted">09987654321</a></li>
+            </ul>
+        </div>
+
+            <div class="col-md-5 offset-lg-1 mb-3">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.376075915691!2d124.60095657065057!3d11.010384530886926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3307f131d2ab0ad5%3A0xc22c5f5d5de97bf1!2sEastern%20Visayas%20State%20University%20-%20Ormoc%20City%20Campus!5e0!3m2!1sen!2sph!4v1704689527442!5m2!1sen!2sph" class="rounded-lg shadow" width="400" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
         </div>
-        <div class="px-4 py-6 bg-gray-100 dark:bg-gray-700 md:flex md:items-center md:justify-between">
-            <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">Copyright
-                <?= date('Y') ?> <a href="javascript:void(0);" id="footerBrandLink" class="hover:underline">EVSU Venue
-                    Reservation</a>. All rights reserved.
-            </span>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-between py-4 my-4 border-top">
+        <p><?= 'Copyright ' . date('Y') . ' EVSU Venue Reservation. All rights reserved.' ?></p>
+        <ul class="list-unstyled d-flex">
+            <li class="ms-3"><a class="link-dark" href="#"><svg class="bi" width="24" height="24"><use xlink:href="#twitter"/></svg></a></li>
+            <li class="ms-3"><a class="link-dark" href="#"><svg class="bi" width="24" height="24"><use xlink:href="#instagram"/></svg></a></li>
+            <li class="ms-3"><a class="link-dark" href="#"><svg class="bi" width="24" height="24"><use xlink:href="#facebook"/></svg></a></li>
+        </ul>
         </div>
-    </div>
-</footer>
+    </footer>
+</div>

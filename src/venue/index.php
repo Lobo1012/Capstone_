@@ -9,6 +9,6 @@ require_once __DIR__ . "/../components/header/header.php";
 require_once __DIR__ . "/../components/venue/wrapper_open.php";
 require_once __DIR__ . "/../components/venue/navbar.php";
 require_once __DIR__ . "/../components/venue/venues.php";
-require_once __DIR__ . "/../components/footer/footer.php";
+require_once __DIR__ . "/../components/venue/footer.php";
 require_once __DIR__ . "/../components/venue/wrapper_close.php";
 require_once __DIR__ . "/../components/scripts/landing_scripts.php";

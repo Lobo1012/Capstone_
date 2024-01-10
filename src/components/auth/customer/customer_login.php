@@ -42,9 +42,4 @@
             <h6 class="text-center small">Don't have an account? <a href="../customer/register.php">Register.</a></h6>
         </div>
     </div>
-    
-    <!-- Link to homepage -->
-    <h6 class="text-center small mt-3">
-        <a href="../../index.php"><i class="bi bi-arrow-left"></i> Back</a>
-    </h6>
 </div>
