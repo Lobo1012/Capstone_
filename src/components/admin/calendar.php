@@ -25,7 +25,7 @@
                     <div class="card-body"> 
                         <div class="text-center"> 
                             <h5>Legend</h5>
-                            <h6><span class="badge bg-primary ml-2">Customer</span><span class="badge bg-success ml-2">Department</span><span class="badge bg-danger ml-2">School events</span><span class="badge bg-warning ml-2">Test only</span></h6>
+                            <h6><span class="badge bg-primary ml-2">Customer</span><span class="badge bg-success ml-2">Department</span><span class="badge bg-danger ml-2">School events</span></h6>
                         </div>
                         <div id="calendar"></div>
                     </div>
@@ -37,7 +37,7 @@
                         <div class="form-group row">
                             <h4 class="text-primary">Add school event</h4>
                         </div>
-                        <form action="../components/core/admin/booking/school_events/create_school_event.php" class="form-horizontal" id="book-now" method="POST" autocomplete="off">
+                        <form action="../components/core/admin/booking/school_events/create_school_event.php" class="form-horizontal" id="book-now" method="POST" autocomplete="on">
                             <!-- Event name -->
                             <div class="mb-2">
                                 <label class="h6" for="event">Event name</label>

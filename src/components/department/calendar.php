@@ -19,7 +19,7 @@
 <!-- Calendar content -->
 <section class="content">
     <div class="container">
-        <div class="row gutters">
+        <div class="row">
             <div class="col-xl-8">
                 <div class="card shadow rounded-lg">
                     <div class="card-body"> 
@@ -39,7 +39,7 @@
                         </div>
                     
                         <!-- <a href="time.php" class="text-primary">Recurrence</a> -->
-                        <form action="../components/core/admin/booking/department_booking/create_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="off">
+                        <form action="../components/core/admin/booking/department_booking/create_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="on">
                             <!-- Event name -->
                             <div class="mb-2">
                                 <label class="h6" for="event">Event name</label>
@@ -109,7 +109,7 @@
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="start_time">Start time</label>
-                                        <input type="time" name="start_time" id="start_time" class="form-control"/>
+                                        <input type="time" name="start_time" id="start_time" class="form-control" required/>
                                     </div>
                                 </div>
 
@@ -117,7 +117,7 @@
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="end_time">End time</label>
-                                        <input type="time" name="end_time" id="end_time" class="form-control" oninput="validateBookingDuration()"/>
+                                        <input type="time" name="end_time" id="end_time" class="form-control" oninput="validateBookingDuration()" required/>
                                     </div>
                                 </div>      
                             </div>

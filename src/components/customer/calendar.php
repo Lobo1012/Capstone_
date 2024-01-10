@@ -117,7 +117,7 @@
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="start_time">Start time</label>
-                                        <input type="time" name="start_time" id="start_time" class="form-control"/>
+                                        <input type="time" name="start_time" id="start_time" class="form-control" required/>
                                     </div>
                                 </div>
 
@@ -125,7 +125,7 @@
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="end_time">End time</label>
-                                        <input type="time" name="end_time" id="end_time" class="form-control" oninput="validateBookingDuration()"/>
+                                        <input type="time" name="end_time" id="end_time" class="form-control" oninput="validateBookingDuration()" required/>
                                     </div>
                                 </div>      
                             </div>
@@ -163,14 +163,19 @@
                                     <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value = 'Paypal' required>
                                     <label class="form-check-label" for="payment_option2">Paypal</label>
                                 </div>
+
+                                <!-- Terms and condition -->
+                                <div class="mb-2 icheck-primary">
+                                    <input type="checkbox" id="acceptTermsCheckbox" class="show toggle-password form-check-input" required>
+                                    <label for="acceptTermsCheckbox" class="form-check-label">
+                                        <h6 class="mt-1">By clicking "Submit", you accept our <a class="text-primary termsAndCondition" style="cursor:pointer;">Terms of service.</a></h6>
+                                    </label>
+                                </div>
                             </div>
 
-                            <!-- Terms and condition -->
-                            <div class="custom-control custom-checkbox">
-                                <input type="checkbox" id="acceptTermsCheckbox" class="show toggle-password custom-control-input" required>
-                                <label for="acceptTermsCheckbox" class="custom-control-label">
-                                    <h6 class="mt-1">By clicking "Submit", you accept our <a class="text-primary termsAndCondition" style="cursor:pointer;">Terms of service.</a></h6>
-                                </label>
+                            <!-- Update button -->
+                            <div class="text-center mt-2">
+                                <button type="submit" class="btn btn-block btn-primary" form="book-now">Submit</button>
                             </div>
                         </form>
                     </div>
