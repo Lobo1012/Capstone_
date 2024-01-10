@@ -1156,4 +1156,52 @@ $(function () {
                     $("#paymentMethodsInfoModal").modal("show");
                 });
             });
+    }),
+    $(function () {
+
+            function checkUnpaidBookings() {
+                fetch('../components/core/admin/booking/customer_booking/automatic_cancellation.php') // Replace with the path to your PHP file
+                .then(response => response.text())
+                .then(responseText => {
+                    console.log("Cancellation check response:", responseText); // Log any server-side messages
+                })
+                .catch(error => {
+                    console.error("Error checking unpaid bookings:", error);
+                });
+            }
+            
+            setInterval(checkUnpaidBookings, 60000);
+    }),
+    $(function () {
+
+        function updateEndedSchedule() {
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", "../components/core/admin/booking/ended_events.php"); // Replace with the path to your PHP file
+            xhr.onload = () => {
+                if (xhr.status === 200) {
+                    console.log("Schedule updated successfully!");
+                } else {
+                    console.error("Failed to update schedule:", xhr.statusText);
+                }
+                };
+                xhr.send();
+            }
+    
+        function updateOngoingSchedule() {
+            const xhr = new XMLHttpRequest();
+            xhr.open("POST", "../components/core/admin/booking/ongoing_events.php"); // Replace with the path to your PHP file
+            xhr.onload = () => {
+                if (xhr.status === 200) {
+                    console.log("Schedule updated successfully!");
+                } else {
+                    console.error("Failed to update schedule:", xhr.statusText);
+                }
+                };
+                xhr.send();
+            }
+            
+            setInterval(updateEndedSchedule, 60000); 
+            setInterval(updateOngoingSchedule, 60000); 
     });
+
+
