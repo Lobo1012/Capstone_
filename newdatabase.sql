@@ -206,6 +206,13 @@ CREATE TABLE school_events (
   date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE terms_and_conditions (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  number INT NOT NULL,
+  content TEXT NOT NULL,
+  last_updated TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
 ALTER TABLE `bookings`
 ADD CONSTRAINT FK_CustomerBookings
 FOREIGN KEY (`customer_id`) REFERENCES `customers`(`customer_id`);
@@ -227,3 +234,11 @@ VALUES (1, 'admin', 'evsueventvenuereservation@gmail.com', '09596959669', '$2y$1
 
 INSERT INTO `page` (`page_id`, `brand`, `title`, `hero`, `about`, `brand_photo`, `about_photo_a`, `about_photo_b`)
 VALUES (1, 'EVRS', 'Book a Venue and Schedule efficiently', 'Streamline your event planning. Book spaces with ease and manage events efficiently.', "Say goodbye to booking chaos and hello to streamlined event planning! This system is your one-stop shop for securing the perfect space for any school activity or external event. Whether you're a department hosting a workshop, a club planning a fundraiser, or an external organization looking for a unique venue, we cater to all your needs. For school departments: Enjoy free and effortless booking through our user-friendly platform. Find available spaces, reserve instantly, and manage event details seamlessly. No more juggling phone calls or wading through emails; all the power is in your hands. For external event organizers: We offer a convenient and accessible booking experience with both online and walk-in options. Secure your desired space with our fast and secure GCash online payment gateway. Simply enter your GCash reference number and GCash transaction screenshots during checkout for verification. Enjoy a familiar and efficient process designed to make booking your event a breeze!", 'N/A', 'N/A', 'N/A');
+
+INSERT INTO `terms_and_conditions` (`number`, `content`) VALUES
+(1, "Booking and Confirmation: Bookings must be made through [booking method] or by contacting [contact information]. A confirmed booking requires a non-refundable deposit of [deposit amount] within [deposit timeframe] of initial inquiry. Full payment is due [payment timeframe] before the event date. Confirmation of your booking will be sent via email upon receipt of both the deposit and the signed Terms and Conditions."),
+(2, "Cancellation Policy: Cancellations with more than [notice period] prior to the event date will receive a full refund of the deposit, minus any processing fees. Cancellations within [notice period] will forfeit the deposit, and the full booking fee will be charged if cancelled within [notice period] of the event. We recommend obtaining event cancellation insurance to protect against unforeseen circumstances."),
+(3, "Event Details: The booking confirmation form must include the event date and time, estimated number of guests, and details of any planned activities or equipment usage. Additional fees may apply for exceeding the stated guest capacity or for specific equipment requests. Any changes to the event details must be communicated to [Venue Name] as soon as possible."),
+(4, "Conduct and Responsibilities: The renter is responsible for the conduct of all attendees and for ensuring compliance with local laws and regulations. No illegal activities, excessive noise, or behavior disruptive to other guests will be tolerated. Any damage to the venue or its property will be the responsibility of the renter and subject to charges for repair or replacement."),
+(5, "Security and Safety: [Venue Name] reserves the right to refuse entry or request the removal of any individual exhibiting disruptive or potentially dangerous behavior. Security personnel may be present for certain events, and adherence to their instructions is mandatory. Please familiarize yourself with the venue's emergency procedures and evacuation routes."),
+(6, "Force Majeure: [Venue Name] will not be held liable for any event cancellation or disruption due to unforeseen circumstances beyond our control, such as natural disasters, power outages, or government restrictions. In such cases, we will attempt to reschedule the event or provide a prorated refund, depending on the circumstances.");
