@@ -123,7 +123,7 @@
                             </div>
 
                             <!-- Duration /hour input display -->
-                            <div class="mb-2">
+                            <div class="mb-3">
                                 <label class="h6" for="duration_hour">Duration hour.</label>
                                 <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
                             </div>
@@ -138,7 +138,7 @@
 
                             <!-- Submit button -->
                             <div class="text-center mt-3">
-                                <button type="submit" class="btn btn-block btn-primary" form="book-now">Schedule</button>
+                                <button type="submit" class="btn btn-block btn-primary" form="book-now">Submit</button>
                             </div>
                         </form>
                     </div>

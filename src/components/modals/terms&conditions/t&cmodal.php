@@ -2,7 +2,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Book New</b></h4>
+                <h4 class="modal-title"><b>Terms and Conditions</b></h4>
             </div>
 
             <div class="modal-body">

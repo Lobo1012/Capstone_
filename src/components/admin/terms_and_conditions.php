@@ -26,8 +26,6 @@
 <section class="content">
     <form action="../components/core/admin/terms_and_conditions/terms_edit.php" class="form-horizontal h6" method="post">
         <div class="container-fluid">
-            <div class="row gutters">
-                <div class="col-xl-9">
                     <div class="card shadow h-100 rounded-lg">
                         <div class="card-body">
                             <div class="form-group row">
@@ -89,7 +87,5 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
     </form>
 </section>

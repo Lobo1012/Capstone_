@@ -30,11 +30,11 @@ document.addEventListener("DOMContentLoaded", function () {
                     .css("color", function() {
                         switch (e.status) {
                         case "ongoing":
-                            return "green";
+                            return "#22c55e";
                         case "scheduled":
-                            return "blue";
+                            return "#3b82f6";
                         case "ended":
-                            return "red";
+                            return "#f43f5e";
                         default:
                             return "black"; // Default color for other statuses
                         }

@@ -116,7 +116,7 @@
 
                             <!-- Submit button -->
                             <div class="text-center mt-3">
-                                <button type="submit" class="btn btn-block btn-primary" form="book-now">Schedule</button>
+                                <button type="submit" class="btn btn-block btn-primary" form="book-now">Submit</button>
                             </div>
                         </form>
                     </div>
