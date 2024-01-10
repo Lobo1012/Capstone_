@@ -66,16 +66,62 @@
           <p class="h6">Bookings</p>
         </li>
         <li class="nav-item">
-          <a href="../admin/department_book.php" class="nav-link">
+          <a href="#" class="nav-link">
             <i class="nav-icon bi bi-person-fill"></i>
-            <p class="ml-2 h6">Department heads</p>
+            <p class="ml-2 h6">Departments<i class="bi bi-chevron-left right"></i></p>
           </a>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a href="../admin/department_book.php" class="nav-link">
+                <i class="nav-icon bi bi-calendar-check-fill"></i>
+                <p class="ml-2 h6">Scheduled</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/department-account.php" class="nav-link">
+                <i class="nav-icon bi bi-calendar-x-fill"></i>
+                <p class="ml-2 h6">Cancelled</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/cashier-account.php" class="nav-link">
+                <i class="nav-icon bi bi-check-square-fill"></i>
+                <p class="ml-2 h6">Ended</p>
+              </a>
+            </li>
+          </ul>
         </li>
         <li class="nav-item">
-          <a href="../admin/customer_book.php" class="nav-link">
+          <a href="#" class="nav-link">
             <i class="nav-icon bi bi-people-fill"></i>
-            <p class="ml-2 h6">Customers</p>
+            <p class="ml-2 h6">Customers<i class="bi bi-chevron-left right"></i></p>
           </a>
+          <ul class="nav nav-treeview">
+          <li class="nav-item">
+              <a href="../admin/department-account.php" class="nav-link">
+                <i class="nav-icon bi bi-hourglass-split"></i>
+                <p class="ml-2 h6">Pending</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/customer_book.php" class="nav-link">
+                <i class="nav-icon bi bi-calendar-check-fill"></i>
+                <p class="ml-2 h6">Scheduled</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/department-account.php" class="nav-link">
+                <i class="nav-icon bi bi-calendar-x-fill"></i>
+                <p class="ml-2 h6">Cancelled</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/cashier-account.php" class="nav-link">
+                <i class="nav-icon bi bi-check-square-fill"></i>
+                <p class="ml-2 h6">Ended</p>
+              </a>
+            </li>
+          </ul>
         </li>
         <li class="nav-header">
           <p class="h6">Schedules</p>

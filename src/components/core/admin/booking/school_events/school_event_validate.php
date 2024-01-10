@@ -79,11 +79,12 @@ function validateSchoolEventTime(
     // Format input dates and times to match the database format
     $formattedStartDate = date("Y-m-d", strtotime($date_started));
     $formattedEndDate = date("Y-m-d", strtotime($date_ended));
+    $status = 'scheduled';
 
     // Check for conflicts with existing events.
     $sql = "SELECT COUNT(*) AS count
             FROM schedule
-            WHERE venue_name = :venue_name
+            WHERE venue_name = :venue_name AND status = :status
             AND ((start_date <= :end_date AND end_date >= :start_date)
                 OR (start_date <= :start_date AND end_date >= :end_date))
             AND ((start_time <= :end_time AND end_time >= :start_time)
@@ -95,6 +96,7 @@ function validateSchoolEventTime(
     $stmt->bindParam(':end_date', $formattedEndDate, PDO::PARAM_STR);
     $stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
     $stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+    $stmt->bindParam(':status', $status, PDO::PARAM_STR);
     $stmt->execute();
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
 

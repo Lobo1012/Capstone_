@@ -129,12 +129,12 @@
                             </div>
 
                             <!-- Terms and condition -->
-                            <div class="custom-control custom-checkbox">
+                            <!-- <div class="custom-control custom-checkbox">
                                 <input type="checkbox" class="custom-control-input" required>
                                 <label class="custom-control-label">
                                     <h6 class="mt-1">By clicking "Submit", you accept our <a class="text-primary" style="cursor:pointer;">Terms of service.</a></h6>
                                 </label>
-                            </div>
+                            </div> -->
                         </form>
 
                         <!-- Submit button -->

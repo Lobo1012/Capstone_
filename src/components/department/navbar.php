@@ -26,10 +26,10 @@
                         <a href="../department/venues.php" class="nav-link">Venues</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My Schedules</a>
+                        <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My Bookings</a>
                         <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
                             <li><a href="../department/bookings.php" class="dropdown-item">Scheduled </a></li>
-                            <li><a href="../department/bookings_pending.php" class="dropdown-item">Pending</a></li>
+                            <li><a href="../department/bookings_pending.php" class="dropdown-item">Completed</a></li>
                             <li><a href="../department/bookings_cancelled.php" class="dropdown-item">Cancelled</a></li>
                         </ul>
                     </li>
