@@ -3,7 +3,7 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Department booking list</h3>
+                <h3>Department scheduled booking list</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -39,7 +39,7 @@
                                 </tr>
                             </thead>
                                 <tbody>
-                                    <?php foreach (getDepartmentBookings($pdo) as $booking): ?>
+                                    <?php foreach (getAllDeptScheduledBookings($pdo) as $booking): ?>
                                         <tr>
                                             <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
                                             <?php $booking_id = $booking['booking_id'];?>

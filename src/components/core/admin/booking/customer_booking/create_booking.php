@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($success === true) {
                 // Customer notification.
                 $notification_type = "You've selected Paypal payment.";
-                $notification_message = "You have at least 3 hours to complete this payment. Failure to complete the payment within this timeframe will result in cancellation of your booking.";
+                $notification_message = "You have to complete this payment 30 minutes before your event starts. Failure to complete the payment within this timeframe will result in cancellation of your booking.";
                 insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
                 // Admin notification.
@@ -86,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($success === true) {
                 // Customer notification.
                 $notification_type = "You've selected walk-in payment.";
-                $notification_message = "Please proceed to the cashier to finalize your payment for your venue booking. You have at least 3 hours to complete this payment. Failure to complete the payment within this timeframe will result in cancellation of your booking.";
+                $notification_message = "Please proceed to the cashier to finalize your payment for your venue booking. You have to complete this payment 30 minutes before your event starts. Failure to complete the payment within this timeframe will result in cancellation of your booking. ";
                 insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
                 // Admin notification.

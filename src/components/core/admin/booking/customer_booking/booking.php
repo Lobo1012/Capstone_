@@ -75,6 +75,127 @@ function getCustomerBookings(object $pdo): array {
     }
 }
 
+function getAllCustomerScheduledBookings(object $pdo): array {
+    $role = 'outsider-renter';
+    $status = 'scheduled';
+    
+    try {
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        WHERE bookings.role = :role AND bookings.status = :status; ';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getAllCustomerPendingBookings(object $pdo): array {
+    $role = 'outsider-renter';
+    $status = 'pending';
+    
+    try {
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        WHERE bookings.role = :role AND bookings.status = :status; ';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getAllCustomerEndedBookings(object $pdo): array {
+    $role = 'outsider-renter';
+    $status = 'ended';
+    
+    try {
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        WHERE bookings.role = :role AND bookings.status = :status; ';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getAllCustomerOngoingBookings(object $pdo): array {
+    $role = 'outsider-renter';
+    $status = 'ongoing';
+    
+    try {
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        WHERE bookings.role = :role AND bookings.status = :status; ';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+
+function getAllCustomerCancelledBookings(object $pdo): array {
+    $role = 'outsider-renter';
+    $status = 'Cancelled';
+    
+    try {
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        WHERE bookings.role = :role AND bookings.status = :status; ';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Fetch customer walk-in payments.
 function getCustomerWalkinPayments(object $pdo): array {
     $role = 'outsider-renter';

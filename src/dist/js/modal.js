@@ -401,7 +401,7 @@ $(function () {
         calculateDuration();
         // Initial calculation
         calculateDays();
-
+        
         $("#request_venue").change(function () {
             const e = $("#request_venue option:selected"),
                 t = e.attr("data-price");

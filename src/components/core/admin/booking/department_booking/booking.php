@@ -58,6 +58,101 @@ function getdepartmentBookings(object $pdo): array {
     }
 }
 
+function getAllDeptCancelledBookings(object $pdo): array {
+    $role = 'department-head';
+    $status = 'cancelled';
+    
+    try {
+        $get_query = 'SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name    
+        FROM bookings
+        INNER JOIN department_users ON bookings.department_id = department_users.department_id
+        WHERE bookings.role = :role AND bookings.status = :status;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get department booking failed. Error: ' . $e->getMessage());
+    }
+}
+function getAllDeptOngoingBookings(object $pdo): array {
+    $role = 'department-head';
+    $status = 'ongoing';
+    
+    try {
+        $get_query = 'SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name    
+        FROM bookings
+        INNER JOIN department_users ON bookings.department_id = department_users.department_id
+        WHERE bookings.role = :role AND bookings.status = :status;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get department booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getAllDeptEndedBookings(object $pdo): array {
+    $role = 'department-head';
+    $status = 'ended';
+    
+    try {
+        $get_query = 'SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name    
+        FROM bookings
+        INNER JOIN department_users ON bookings.department_id = department_users.department_id
+        WHERE bookings.role = :role AND bookings.status = :status;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get department booking failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getAllDeptScheduledBookings(object $pdo): array {
+    $role = 'department-head';
+    $status = 'scheduled';
+    
+    try {
+        $get_query = 'SELECT bookings.*, department_users.first_name, department_users.last_name, department_users.department_name    
+        FROM bookings
+        INNER JOIN department_users ON bookings.department_id = department_users.department_id
+        WHERE bookings.role = :role AND bookings.status = :status;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get department booking failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Display department bookings.
 function displayDepartmentBookings(object $pdo): void {
     try {
