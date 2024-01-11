@@ -242,13 +242,8 @@ function createBookingSchedule(
                 headcount,
                 status,
                 role,
-<<<<<<< HEAD
                 book_ref_number,
-                preparation_time,
                 qr_code
-=======
-                book_ref_number
->>>>>>> parent of 6f94a18 (ll)
             )
             VALUES (
                 :department_id,
@@ -267,13 +262,8 @@ function createBookingSchedule(
                 :headcount,
                 :status,
                 :role,
-<<<<<<< HEAD
                 :book_ref_number,
-                :preparation_time,
                 :qr_code
-=======
-                :book_ref_number
->>>>>>> parent of 6f94a18 (ll)
             );
         SQL;
 
@@ -295,11 +285,7 @@ function createBookingSchedule(
         $booking_stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $booking_stmt->bindParam(':role', $role, PDO::PARAM_STR);
         $booking_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
-<<<<<<< HEAD
         $booking_stmt->bindParam(':qr_Code', $qrIDText, PDO::PARAM_STR);
-        $booking_stmt->bindParam(':preparation_time', $prepration_time, PDO::PARAM_INT);
-=======
->>>>>>> parent of 6f94a18 (ll)
         $booking_stmt->execute();
         
         $schedule_insert_query = <<<'SQL'
@@ -364,7 +350,7 @@ function getDepartmentScheduledBookings(object $pdo): array {
             FROM bookings b
             JOIN schedule s ON b.booking_id = s.booking_id
             WHERE b.department_id = :department_id
-              AND b.status = 'scheduled';
+            AND b.status = 'scheduled';
         SQL;
 
         $department_id = $_SESSION['department_id'];
