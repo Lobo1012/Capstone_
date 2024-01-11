@@ -45,26 +45,28 @@
 <div class="modal fade" id="DeptBookingCancel" tabindex="-1" role="dialog" aria-labelledby="DisapproveRequest" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-        <div class="modal-header">
-            <h4 class="modal-title" id="DisapproveRequest">Department Booking Cancellation</h4>
-        </div>
-        <div class="modal-body">
-            <h5 class="bold description">Do you want to cancell the booking of <span class="deptbooker"></span> from <span class="dept"></span> department?</h5>
-                <form action="../components/core/admin/booking/customer/unverify_payment.php" id="notify-form" method="POST">
-                <div class="form-group">
-                    <label class="h6" for="reason">Reason:</label>
-                    <div class="mb-2">
-                        <textarea type="text" name="message" class="form-control mt-2" placeholder="Please specify the reason for Cancellation."></textarea>
+            <div class="modal-header">
+                <h4 class="modal-title" id="DisapproveRequest">Department Booking Cancellation</h4>
+            </div>
+
+            <div class="modal-body">
+                <h5 class="bold description">Do you want to cancell the booking of <span class="deptbooker"></span> from <span class="dept"></span> department?</h5>
+                <form action="../components/core/admin/booking/department_booking/admin/cancel_booking.php" id="notify-form" method="POST">
+                    <input type="hidden" name="id" class="id">
+
+                    <div class="form-group">
+                        <label class="h6" for="reason">Reason:</label>
+                        <div class="mb-2">
+                            <textarea type="text" name="reason" class="form-control mt-2" placeholder="Please specify the reason for Cancellation."></textarea>
+                        </div>
                     </div>
-                </div>
-                <input type="hidden" name="cancelled_id" class="id" >
-                <input type="hidden" name="department_id" class="booker_id">
                 </form>
             </div>
-        <div class="modal-footer">
-            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-            <button class="btn btn-primary btn-sm" form="notify-form">Confirm</button>
-        </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <button class="btn btn-primary btn-sm" form="notify-form">Confirm</button>
+            </div>
         </div>
     </div>
 </div>

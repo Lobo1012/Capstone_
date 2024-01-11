@@ -43,9 +43,9 @@ function updateDepartmentBooking(
         $schedule_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':id', $id, PDO::PARAM_INT);
-        $schedule_stmt->execute();
 
-        if ($booking_stmt->rowCount() > 0 && $schedule_stmt->execute()) {
+        // Check both conditions for booking and schedule updates
+        if ($booking_stmt->rowCount() > 0 && $schedule_stmt->execute() && $schedule_stmt->rowCount() > 0) {
             $pdo->commit();
             return true;
         }
@@ -54,6 +54,47 @@ function updateDepartmentBooking(
     } catch (Exception $e) {
         $pdo->rollBack();
         throw new Exception('Update department booking and schedule failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Cancel department booking and schedule.
+function cancelDepartmentBooking(object $pdo, int $id): bool {
+    try {
+        $pdo->beginTransaction();
+
+        $new_status = 'cancelled';
+
+        $booking_query = <<<'SQL'
+            UPDATE bookings 
+            SET status = :status
+            WHERE booking_id = :id;
+        SQL;
+
+        $booking_stmt = $pdo->prepare($booking_query);
+        $booking_stmt->bindParam(':status', $new_status, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $booking_stmt->execute();
+
+        $schedule_query = <<<'SQL'
+            UPDATE schedule 
+            SET status = :status   
+            WHERE schedule_id = :id;
+        SQL;
+
+        $schedule_stmt = $pdo->prepare($schedule_query);
+        $schedule_stmt->bindParam(':status', $new_status, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':id', $id, PDO::PARAM_INT);
+
+        // Check both conditions for booking and schedule updates
+        if ($booking_stmt->rowCount() > 0 && $schedule_stmt->execute() && $schedule_stmt->rowCount() > 0) {
+            $pdo->commit();
+            return true;
+        }
+        
+        return false;
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Cancel department booking and schedule failed. Error: ' . $e->getMessage());
     }
 }
 
