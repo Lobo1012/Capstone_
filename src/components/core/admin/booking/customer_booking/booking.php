@@ -1615,3 +1615,23 @@ function generate_reference_number($pdo) {
         return "";  // Return an empty string to indicate an error
     }
 }
+
+// Fetch customer booking data. Fetch QR Code.
+function fetchCustomerBookingData(object $pdo): array {
+    try {
+        $get_query = 'SELECT * FROM bookings;';
+        
+        $stmt = $pdo->prepare($get_query);
+        $stmt->execute();
+
+        $bookings_data = [];
+
+        while ($booking = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $bookings_data[$booking['booking_id']] = $booking;
+        }
+
+        return $bookings_data;
+    } catch (Exception $e) {
+        throw new Exception('Fetch bookings data failed. Error: ' . $e->getMessage());
+    }
+}

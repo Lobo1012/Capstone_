@@ -10,14 +10,17 @@ function updateDepartmentBooking(
     string $end_date, 
     string $start_time, 
     string $end_time, 
-    int $id
+    int $id,
+    string $total_days,
+    string $duration_hour
 ): bool {
     try {
         $pdo->beginTransaction();
 
         $booking_query = <<<'SQL'
             UPDATE bookings 
-            SET venue_name = :venue_name, start_date = :start_date, end_date = :end_date, start_time = :start_time, end_time = :end_time  
+            SET venue_name = :venue_name, start_date = :start_date, end_date = :end_date, 
+            start_time = :start_time, end_time = :end_time, total_days = :total_days, event_duration = :duration_hour 
             WHERE booking_id = :id;
         SQL;
 
@@ -28,6 +31,8 @@ function updateDepartmentBooking(
         $booking_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
         $booking_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
         $booking_stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $booking_stmt->bindParam(':total_days', $total_days, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':duration_hour', $duration_hour, PDO::PARAM_STR);
         $booking_stmt->execute();
 
         $schedule_query = <<<'SQL'
@@ -152,4 +157,33 @@ function getEventName(object $pdo, int $id): ?string {
     } catch (Exception $e) {
         throw new Exception('Fetch department booking event name failed. Error: ' . $e->getMessage());
     }
+}
+
+// Function to insert department notification into the database
+function insertNotification($pdo, $department_id, $notification_type, $notification_message) {
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $created_at = $date_time->format('Y-m-d H:i:s');
+
+    $sql = "INSERT INTO notifications (department_id, notification_type, notification_message, created_at) VALUES (:department_id, :notification_type, :notification_message, :created_at)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':department_id', $department_id);
+    $stmt->bindParam(':notification_type', $notification_type);
+    $stmt->bindParam(':notification_message', $notification_message);
+    $stmt->bindParam(':created_at', $created_at);
+    $stmt->execute();
+}
+
+// Function to insert admin notification into the database
+function insertAdminNotification($pdo, $notif_type, $notif_message) {
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $created_at = $date_time->format('Y-m-d H:i:s');
+
+    $sql = "INSERT INTO admin_notifications (notification_type, notification_message, created_at) VALUES (:notif_type, :notif_message, :created_at)";
+    $stmt = $pdo->prepare($sql);
+    $stmt->bindParam(':notif_type', $notif_type);
+    $stmt->bindParam(':notif_message', $notif_message);
+    $stmt->bindParam(':created_at', $created_at);
+    $stmt->execute();
 }
