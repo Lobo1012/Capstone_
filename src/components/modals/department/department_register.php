@@ -48,7 +48,7 @@
                     <!-- Select Department -->
                     <div class="mb-2">
                         <label class="h6" for="department">Department</label>
-                        <select name="register-dept_name" class="form-select" id="department" required>
+                        <select name="register-dept_name" class="form-control" id="department" required>
                             <option selected disabled value="">None</option>
                             <?= displayDepartmentTypeOptions($pdo) ?>
                         </select>

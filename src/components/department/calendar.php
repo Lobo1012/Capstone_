@@ -65,21 +65,27 @@
                             </div>
 
                             <!-- Event type -->
-                            <div class="mb-2">
-                                <label class="h6" for="event_type">Event type</label>
-                                <select name="event_type" class="form-select" style="width: 100%;" id="event_type" required>
-                                    <option value="Others">Event Type</option>
-                                    <?= displayEventTypeOptions($pdo) ?>
-                                </select>
-                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-2">
+                                        <label class="h6" for="event_type">Event type</label>
+                                        <select name="event_type" class="form-control" style="width: 100%;" id="event_type" required>
+                                            <option selected disabled value="">Event Type</option>
+                                            <?= displayEventTypeOptions($pdo) ?>
+                                        </select>
+                                    </div>
+                                </div>
 
                             <!-- Venue rate/hour -->
-                            <div class="mb-2">
-                                <label class="h6" for="request_venue">Select venue</label>
-                                <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue" required>
-                                    <option value="">Choose Venue</option>
-                                    <?= displayVenueOptions($pdo) ?>
-                                </select>
+                            <div class="col">
+                                <div class="mb-2">
+                                    <label class="h6" for="request_venue">Select venue</label>
+                                    <select name="venue_name" class="form-control" style="width: 100%;" id="request_venue" required>
+                                        <option selected disabled value="">Choose Venue</option>
+                                            <?= displayVenueOptions($pdo) ?>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- No. of attendees -->

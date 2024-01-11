@@ -28,6 +28,12 @@
 <!-- Bootstrap file-->
 <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
 
+<script>
+  $("select").select2({
+    theme: "bootstrap4",
+    tags: true
+});
+</script>
 <!-- Load Custom Minified JS -->
 <script src="./src/dist/js/modal.js"></script>
 <script src="./src/dist/js/carousel.js"></script>
@@ -37,4 +43,3 @@
 <script src="./src/dist/js/custom_theme.js"></script>
 <script src="./src/dist/js/datatable.js"></script>
 <script src="./src/dist/js/schedule.js"></script>
-<script src="./src/dist/js/select.js"></script>

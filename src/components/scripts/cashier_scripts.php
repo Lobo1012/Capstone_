@@ -31,6 +31,12 @@
 <!-- ApexChart Js -->
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
+<script>
+  $("select").select2({
+    theme: "bootstrap4",
+    tags: true
+});
+</script>
 <!-- Load Custom Minified JS -->
 <script src="../dist/js/modal.js"></script>
 <script src="../dist/js/app.js"></script>
@@ -39,8 +45,7 @@
 <script src="../dist/js/custom_theme.js"></script>
 <script src="../dist/js/datatable.js"></script>
 <script src="../dist/js/schedule.js"></script>
-<script src="../dist/js/select.js"></script>
-<script src="../dist/js/toggle_password.js"></script>
+<script src="../dist/js/toggle_password.js"></>
 <script src="../dist/js/form.js"></script>
 <script src="../dist/js/show_pass.js"></script>
 <script src="../dist/js/apexchart.js"></script>
