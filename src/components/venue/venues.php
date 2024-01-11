@@ -19,7 +19,7 @@
             <?php foreach (displayVenueNames($pdo) as $venue): ?>
                 <div class="col-sm-4">
                     <div class="card rounded-lg shadow">
-                        <img src="../uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['main_photo']) ?>" class="card-img-top rounded-top" alt="" />
+                        <img src="../uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['main_photo']) ?>" class="card-img-top rounded-top" width="500px" height="250px" alt="venues" />
                         <div class="card-body">
                             <h5 class="card-title mb-2"><?= htmlspecialchars($venue['venue_name']) ?></h5>
                             <p class="card-text">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?> per hour</p>
