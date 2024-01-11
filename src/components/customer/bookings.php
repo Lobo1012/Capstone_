@@ -103,6 +103,26 @@
                                             </td>
                                         </tr>
 
+                                        <!-- Customer -->
+<div class="modal fade" id="showQrcodeModalCustomer">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><b>Qr Code</b></h4>
+            </div>
+
+            <div class="modal-body text-center">
+                <img class="img-fluid img-thumbnail mt-3" src="../uploads/qrcodes/1928734491.png.png" width="40%" height="40%">
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
+                <a href="#" class="btn btn-primary btn-sm" download> Download Qr</a>
+            </div>
+        </div>
+    </div>
+</div>
+
                                         <!-- Venue photo modal -->
                                         <div class="modal fade" id="detailsModal<?= $booking['booking_id'] ?>">
                                             <div class="modal-dialog">
@@ -111,9 +131,9 @@
                                                         <h4 class="modal-title"><b>QR Code Booking</b></h4>
                                                     </div>
 
-                                                    <div class="modal-body" style="display:flex;justify-content:center;align-items:center;">
+                                                    <div class="modal-body text-center">
                                                         <?php if ($booking['qr_code'] !== 'N/A'): ?>
-                                                            <img src="../../src/uploads/qrcodes/<?= $booking['qr_code'] ?>" class="img-fluid mt-1 rounded-lg" style="cursor:pointer;border:1px solid green;;" width="370px" height="370px" alt="QR Code">
+                                                            <img src="../../src/uploads/qrcodes/<?= $booking['qr_code'] ?>" class="img-fluid img-thumbnail mt-3" width="40%" height="40%" style="cursor:pointer;" alt="QR Code">
                                                         <?php else: ?>
                                                             <?= 'empty' ?>
                                                         <?php endif; ?>

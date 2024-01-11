@@ -113,9 +113,9 @@
                                                         <h4 class="modal-title"><b>QR Code Booking</b></h4>
                                                     </div>
 
-                                                    <div class="modal-body" style="display:flex;justify-content:center;align-items:center;">
+                                                    <div class="modal-body text-center">
                                                         <?php if ($booking['qr_code'] !== 'N/A'): ?>
-                                                            <img src="../../src/uploads/qrcodes/<?= $booking['qr_code'] ?>" class="img-fluid mt-1 rounded-lg" style="cursor:pointer;border:1px solid green;;" width="370px" height="370px" alt="QR Code">
+                                                            <img src="../../src/uploads/qrcodes/<?= $booking['qr_code'] ?>" class="img-fluid img-thumbnail mt-3" width="40%" height="40%" style="cursor:pointer;" alt="QR Code">
                                                         <?php else: ?>
                                                             <?= 'empty' ?>
                                                         <?php endif; ?>
