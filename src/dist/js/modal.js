@@ -1052,18 +1052,20 @@ $(function () {
                         $("#display_departmentID").text(e.department_id),
                         $("#display_eventName").text(e.event_name),
                         $("#display_departmentName").text(e.first_name + " " + e.last_name),
+                        $(".deptbooker").text(e.first_name + " " + e.last_name),
                         $("#display_Dept").text(e.department_name),
+                        $(".dept").text(e.department_name),
                         $("#display_venue").text(e.venue_name),
                         $(".startDate").text(new Date(e.start_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric"})),
                         $(".endDate").text(new Date(e.end_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric"})),
-                        $("#edit_event_started").val(e.start_date),
-                        $("#edit_event_ended").val(e.end_date),
+                        $("#date-start").val(e.start_date),
+                        $("#date-end").val(e.end_date),
                         $("#display_time").text(e.time),
                         $("#display_sdate").text(e.sdate),
                         $("#display_edate").text(e.edate),
                         $("#display_duration").text(e.event_duration),
-                        $("#edit_time_started").val(e.start_time),
-                        $("#edit_time_ended").val(e.end_time),
+                        $("#start_time").val(e.start_time),
+                        $("#end_time").val(e.end_time),
                         $("#edit_venue").val(e.venue_name),
                         $("#edit_eventName").val(e.event_name),
                         $("#display_booking_status").text(e.status.charAt(0).toUpperCase() + e.status.slice(1));
@@ -1163,14 +1165,14 @@ $(function () {
                 fetch('../components/core/admin/booking/customer_booking/automatic_cancellation.php') // Replace with the path to your PHP file
                 .then(response => response.text())
                 .then(responseText => {
-                    console.log("Cancellation check response:", responseText); // Log any server-side messages
+                    // console.log("Cancellation check response:", responseText); // Log any server-side messages
                 })
                 .catch(error => {
                     console.error("Error checking unpaid bookings:", error);
                 });
             }
             
-            setInterval(checkUnpaidBookings, 1000);
+            setInterval(checkUnpaidBookings, 60000);
     }),
     $(function () {
 
@@ -1179,7 +1181,7 @@ $(function () {
             xhr.open("POST", "../components/core/admin/booking/ended_events.php"); // Replace with the path to your PHP file
             xhr.onload = () => {
                 if (xhr.status === 200) {
-                    console.log("Schedule updated successfully!");
+                    // console.log("Schedule updated successfully!");
                 } else {
                     console.error("Failed to update schedule:", xhr.statusText);
                 }
@@ -1192,7 +1194,7 @@ $(function () {
             xhr.open("POST", "../components/core/admin/booking/ongoing_events.php"); // Replace with the path to your PHP file
             xhr.onload = () => {
                 if (xhr.status === 200) {
-                    console.log("Schedule updated successfully!");
+                    // console.log("Schedule updated successfully!");
                 } else {
                     console.error("Failed to update schedule:", xhr.statusText);
                 }
@@ -1200,8 +1202,8 @@ $(function () {
                 xhr.send();
             }
             
-            setInterval(updateEndedSchedule, 1000); 
-            setInterval(updateOngoingSchedule, 1000); 
+            setInterval(updateEndedSchedule, 60000); 
+            setInterval(updateOngoingSchedule, 60000); 
     });
 
 

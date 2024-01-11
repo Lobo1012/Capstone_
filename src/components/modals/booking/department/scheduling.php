@@ -41,92 +41,29 @@
     </div>
 </div>
 
-<!-- Scheduled Department booking-->
-<div class="modal fade" id="DepartmentSchedModal" tabindex="-1" role="dialog" aria-labelledby="Scheduledbooking"
-    aria-hidden="true">
+<div class="modal fade" id="DeptBookingCancel" tabindex="-1" role="dialog" aria-labelledby="DisapproveRequest" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="Scheduledbooking"><b>Schedule booking</b></h4>
-            </div>
-
-            <div class="modal-body">
-                <form action="../components/core/admin/booking/department/schedule_booking.php"
-                    id="Scheduled-booking-form" method="POST">
-                    <!-- Hidden Id -->
-                    <input type="hidden" name="schedule_id" class="id" >
-                    <input type="hidden" name="department_id" class="booker_id">
-                </form>
-
-                <h5 class="bold description">Do you want to mark as 'Scheduled' this booking?</h5>
-            </div>
-
-            <div class="modal-footer">
-                <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-primary btn-sm" form="Scheduled-booking-form">Schedule</button>
-            </div>
+        <div class="modal-header">
+            <h4 class="modal-title" id="DisapproveRequest">Department Booking Cancellation</h4>
         </div>
-    </div>
-</div>
-
-<!-- Unschedule Department booking-->
-<div class="modal fade" id="DepartmentUnSchedModal" tabindex="-1" role="dialog" aria-labelledby="Unschedulebooking"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="Unschedulebooking"><b>Unschedule booking</b></h4>
-            </div>
-
-            <div class="modal-body">
-                <form action="../components/core/admin/booking/department/unschedule_booking.php"
-                    id="Unschedule-booking-form" method="POST">
-                    <!-- Hidden Id -->
-                    <input type="hidden" name="unschedule_id" class="id" >
-                    <input type="hidden" name="department_id" class="booker_id">
+        <div class="modal-body">
+            <h5 class="bold description">Do you want to cancell the booking of <span class="deptbooker"></span> from <span class="dept"></span> department?</h5>
+                <form action="../components/core/admin/booking/customer/unverify_payment.php" id="notify-form" method="POST">
+                <div class="form-group">
+                    <label class="h6" for="reason">Reason:</label>
+                    <div class="mb-2">
+                        <textarea type="text" name="message" class="form-control mt-2" placeholder="Please specify the reason for Cancellation."></textarea>
+                    </div>
+                </div>
+                <input type="hidden" name="cancelled_id" class="id" >
+                <input type="hidden" name="department_id" class="booker_id">
                 </form>
-
-                <h5 class="bold description">Do you want to mark as 'Unschedule' this booking?</h5>
             </div>
-
-            <div class="modal-footer">
-                <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="Unschedule-booking-form">Unschedule</button>
-            </div>
+        <div class="modal-footer">
+            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+            <button class="btn btn-primary btn-sm" form="notify-form">Confirm</button>
         </div>
-    </div>
-</div>
-
-<!-- Cancelled Department booking-->
-<div class="modal fade" id="DeptBookingCancel" tabindex="-1" role="dialog" aria-labelledby="Cancelledbooking"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="Cancelledbooking"><b>Cancel booking</b></h4>
-            </div>
-
-            <div class="modal-body">
-                <form action="../components/core/admin/booking/department/cancelled_booking.php"
-                    id="Cancelled-booking-form" method="POST">
-                    <!-- Hidden Id -->
-                    <input type="hidden" name="cancelled_id" class="id" >
-                    <input type="hidden" name="department_id" class="booker_id">
-                </form>
-
-                <h5 class="bold description">Do you want to mark as 'Cancelled' this booking?</h5>
-            </div>
-
-            <div class="modal-footer">
-                <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="Cancelled-booking-form">Cancel</button>
-            </div>
         </div>
     </div>
 </div>
@@ -137,7 +74,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="deletebooking"><b>Delete booking</b></h4>
+                <h4 class="modal-title" id="deletebooking"><b>Delete Department Booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -145,11 +82,10 @@
                     id="delete-booking-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="delete_id" class="id" >
-                    <input type="hidden" name="req_id" class="request_id" >
                     <input type="hidden" name="department_id" class="booker_id">
                 </form>
 
-                <h5 class="bold description">Do you want to Delete this booking?</h5>
+                <h5 class="bold description">Do you want to cancell the booking of <span class="deptbooker"></span> from <span class="dept"></span> department?</h5>
             </div>
 
             <div class="modal-footer">
@@ -162,53 +98,100 @@
     </div>
 </div>
 
-
-<!-- department edit booking form -->
 <div class="modal fade" id="editDeptSched">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog ">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Edit booking schedule</b></h4>
+                <h4 class="modal-title"><b>Edit Booking Schedule</b></h4>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/booking/department/edit_booking.php" class="form-horizontal" id="editBooking" method="POST" autocomplete="on">
+                <form action="../components/core/admin/booking/customer_booking/edit_pending_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
-                    <input type="hidden" class="request_id" name="request_id">
-                    <input type="hidden" name="department_id" class="booker_id">
 
-                    <!-- Event name input -->
                     <div class="row">
+                        <!-- Event name -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="edit_eventName">Event name</label>
+                                <label class="h6" for="event">Event name</label>
                                 <input type="text" name="event_name" class="form-control" id="edit_eventName" readonly>
                             </div>
                         </div>
 
-                        <!-- Organization input -->
+                        <!-- Current venue -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="edit_venue">Venue</label>
-                                <input type="text" name="edit_venue" class="form-control" id="edit_venue" readonly>
+                                <label class="h6" for="event">Current venue</label>
+                                <input type="text" name="current_venue" class="form-control" id="edit_venue" readonly>
                             </div>
-                        </div>      
-                    </div>
-
-                    <!-- Date started -->
-                    <div class="form-group">
-                        <label class="h6" for="edit_event_started">Event start</label>
-                        <div class="input-group" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                            <input  name="event_started" type="datetime-local" id="edit_event_started" class="form-control" data-td-target="#event_started" required/>
                         </div>
                     </div>
 
-                    <!-- Event ended -->
-                    <div class="form-group">
-                        <label class="h6" for="edit_event_ended">Event end</label>
-                        <div class="input-group" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                            <input  name="event_ended" type="datetime-local" id="edit_event_ended" class="form-control" data-td-target="#event_ended" required/>
+                    <!-- New venue -->
+                    <div class="mb-2">
+                        <label class="h6" for="request_venue">Change venue</label>
+                        <select name="new_venue" class="form-select"style="width: 100%;" id="request_venue" required>
+                            <option selected disabled value="">Choose Venue</option>
+                            <?= displayVenueOptions($pdo) ?>
+                        </select>
+                    </div>
+
+                    <div class="row">
+                        <!-- Date started -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="date-start">Start date</label>
+                                <div class="input-group" id="date_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                    <input type="date" name="date_started" id="date-start" class="form-control" data-td-target="#event_started" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Date ended -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="date-end">End date</label>
+                                <div class="input-group" id="date_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                    <input type="date" name="date_ended" id="date-end" class="form-control" data-td-target="#event_ended" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- Start time -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="start_time">Start time</label>
+                                <input type="time" name="start_time" id="start_time" class="form-control"/>
+                            </div>
+                        </div>
+
+                        <!-- End time -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="end_time">End time</label>
+                                <input type="time" name="end_time" id="end_time" class="form-control"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <!-- No of days -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="total_days">No. of days</label>
+                                <input type="text" name="total_days" class="form-control" id="total_days" readonly>
+                            </div>
+                        </div>
+
+                        <div class="col"> 
+                            <!-- Duration /hour input -->
+                            <div class="mb-2">
+                                <label class="h6" for="duration_hour">Duration hour.</label>
+                                <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
+                            </div>
                         </div>
                     </div>
                 </form>
@@ -218,7 +201,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Request button -->
-                <button class="btn btn-primary btn-sm" form="editBooking">Update</button>
+                <button class="btn btn-primary btn-sm" form="book-now">Update</button>
             </div>
         </div>
     </div>

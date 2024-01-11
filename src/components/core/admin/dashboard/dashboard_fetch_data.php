@@ -144,25 +144,25 @@ function getTotalpendingPayment(PDO $pdo): int {
 }
 
 // Total gcash dashboard display.
-function getTotalGCashPayment(PDO $pdo): int {
+function getTotalPaypalPayment(PDO $pdo): int {
     try {
-        $totalGcashQuery = <<<SQL
+        $totalPaypalQuery = <<<SQL
             SELECT
-                (SELECT COUNT(*) FROM bookings WHERE paymentType = 'GCash') 
-                AS total_Gcash
+                (SELECT COUNT(*) FROM bookings WHERE paymentType = 'Paypal') 
+                AS total_Paypal
         SQL;
 
-        $stmt = $pdo->prepare($totalGcashQuery);
+        $stmt = $pdo->prepare($totalPaypalQuery);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
             $row = $stmt->fetch();
-            return $row['total_Gcash'];
+            return $row['total_Paypal'];
         }
 
         return 0;
     } catch (PDOException $e) {
-        throw new Exception('Retrieving total gcash payment failed. Error: ' . $e->getMessage());
+        throw new Exception('Retrieving total Paypal payment failed. Error: ' . $e->getMessage());
     }
 }
 

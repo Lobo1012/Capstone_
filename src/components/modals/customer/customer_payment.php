@@ -80,54 +80,30 @@
     </div>
 </div>
 
-<!-- Unpaid customer booking-->
-<div class="modal fade" id="CustomerUnpaidModal" tabindex="-1" role="dialog" aria-labelledby="Unpaidbooking"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="Unpaidbooking"><b>Unpaid Booking</b></h4>
-            </div>
-
-            <div class="modal-body">
-                <form action="../components/core/admin/booking/customer/unpaid_booking.php"
-                    id="Unpaid-booking-form" method="POST">
-                    <!-- Hidden Id -->
-                    <input type="hidden" name="unpaid_id" class="id" >
-                    <input type="hidden" name="customer_id" class="booker_id">
-                </form>
-
-                <h5 class="bold description">Do you want to mark as 'Unpaid' this booking?</h5>
-            </div>
-
-            <div class="modal-footer">
-                <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="Unpaid-booking-form">Unpaid</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Cancelled customer booking-->
 <div class="modal fade" id="CustomerBookingCancel" tabindex="-1" role="dialog" aria-labelledby="Cancelledbooking"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Cancelledbooking"><b>Cancel Booking</b></h4>
+                <h4 class="modal-title" id="Cancelledbooking"><b>Cancel Customer Booking</b></h4>
             </div>
 
             <div class="modal-body">
+                <h5 class="bold description">Do you want to cancell the booking of <span class="customerName"></span>?</h5>
+
                 <form action="../components/core/admin/booking/customer/cancelled_booking.php"
                     id="Cancelled-booking-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="cancelled_id" class="id" >
                     <input type="hidden" name="customer_id" class="booker_id">
+                    <div class="form-group">
+                    <label class="h6" for="reason">Reason:</label>
+                    <div class="mb-2">
+                        <textarea type="text" name="message" class="form-control mt-2" placeholder="Please specify the reason for Cancellation."></textarea>
+                    </div>
+                </div>
                 </form>
-
-                <h5 class="bold description">Do you want to mark as 'Cancelled' this booking?</h5>
             </div>
 
             <div class="modal-footer">
@@ -146,7 +122,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="deletebooking"><b>Delete Booking</b></h4>
+                <h4 class="modal-title" id="deletebooking"><b>Delete Customer Booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -154,11 +130,10 @@
                     id="delete-booking-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="delete_id" class="id" >
-                    <input type="hidden" name="req_id" class="request_id" >
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
-                <h5 class="bold description">Do you want to Delete this booking?</h5>
+                <h5 class="bold description">Do you want to delete the booking of <span class="customerName"></span>?</h5>
             </div>
 
             <div class="modal-footer">
@@ -171,65 +146,6 @@
     </div>
 </div>
 
-<!-- Scheduled customer booking-->
-<div class="modal fade" id="customerSchedModal" tabindex="-1" role="dialog" aria-labelledby="Scheduledbooking"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="Scheduledbooking"><b>Schedule Booking</b></h4>
-            </div>
-
-            <div class="modal-body">
-                <form action="../components/core/admin/booking/customer/schedule_booking.php"
-                    id="Scheduled-booking-form" method="POST">
-                    <!-- Hidden Id -->
-                    <input type="hidden" name="schedule_id" class="id" >
-                    <input type="hidden" name="customer_id" class="booker_id">
-                </form>
-
-                <h5 class="bold description">Do you want to mark as 'Scheduled' this booking?</h5>
-            </div>
-
-            <div class="modal-footer">
-                <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-primary btn-sm" form="Scheduled-booking-form">Schedule</button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Unschedule customer booking-->
-<div class="modal fade" id="customerUnSchedModal" tabindex="-1" role="dialog" aria-labelledby="Unschedulebooking"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="Unschedulebooking"><b>Unschedule Booking</b></h4>
-            </div>
-
-            <div class="modal-body">
-                <form action="../components/core/admin/booking/customer/unschedule_booking.php"
-                    id="Unschedule-booking-form" method="POST">
-                    <!-- Hidden Id -->
-                    <input type="hidden" name="unschedule_id" class="id" >
-                    <input type="hidden" name="customer_id" class="booker_id">
-                </form>
-
-                <h5 class="bold description">Do you want to mark as 'Unschedule' this booking?</h5>
-            </div>
-
-            <div class="modal-footer">
-                <!-- No button -->
-                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="Unschedule-booking-form">Unschedule</button>
-            </div>
-        </div>
-    </div>
-</div>
 
 <!-- Customer edit booking form -->
 <div class="modal fade" id="editCustomerSched">
@@ -240,7 +156,7 @@
             </div>
 
             <div class="modal-body">
-            <form action="../components/core/admin/booking/customer_booking/create_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="on">
+            <form action="../components/core/admin/booking/customer_booking/create_booking.php" class="form-horizontal" id="edit_schedule" method="POST" autocomplete="on">
                                 <!-- Hidden ID -->
                                 <input type="hidden" class="id" name="id">
                             <div class="row">
@@ -343,7 +259,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Request button -->
-                <button class="btn btn-primary btn-sm" form="editBooking">Update</button>
+                <button class="btn btn-primary btn-sm" form="edit_schedule">Update</button>
             </div>
         </div>
     </div>

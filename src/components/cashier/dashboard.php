@@ -26,13 +26,13 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-primary shadow">
                     <div class="inner">
-                        <h3><?=getTotalGCashPayment($pdo)?></h3>
-                        <p class="small">GCash payments</p>
+                        <h3><?=getTotalPaypalPayment($pdo)?></h3>
+                        <p class="small">Paypal payments</p>
                     </div>
                     <div class="icon">  
-                        <i class="bi bi-credit-card-2-front-fill"></i>
+                        <i class="bi bi-paypal"></i>
                     </div>
-                    <a href="../cashier/gcash.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../cashier/paypal.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- Schedules -->

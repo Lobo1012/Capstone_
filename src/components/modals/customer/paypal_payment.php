@@ -37,7 +37,7 @@
                     <dt class="col-sm-3">Payment Type: </dt>
                     <dd id="display_payment_type" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Total Amount: </dt>
-                    <dd id="display_totalAmount" class="col-sm-9 font-weight-normal"></dd>
+                    <dd class="col-sm-9 font-weight-normal totalPayment"></dd>
                     <dt class="col-sm-3">Date paid: </dt>
                     <dd id="display_paymentDate" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
