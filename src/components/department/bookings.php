@@ -105,12 +105,12 @@
                                             </td>
                                         </tr>
 
-                                        <!-- Venue photo modal -->
+                                                                            <!-- Customer -->
                                         <div class="modal fade" id="detailsModal<?= $booking['booking_id'] ?>">
                                             <div class="modal-dialog">
                                                 <div class="modal-content">
                                                     <div class="modal-header">
-                                                        <h4 class="modal-title"><b>QR Code Booking</b></h4>
+                                                        <h4 class="modal-title"><b>Qr Code</b></h4>
                                                     </div>
 
                                                     <div class="modal-body text-center">
@@ -123,7 +123,7 @@
 
                                                     <div class="modal-footer">
                                                         <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                                                        <a href="../../src/uploads/qrcodes/<?= $booking['qr_code'] ?>" download="<?= $booking['qr_code'] ?>" class="btn btn-primary btn-sm">Download QR</a>
+                                                        <a href="../../src/uploads/qrcodes/<?= $booking['qr_code'] ?>" download="<?= $booking['qr_code'] ?>" class="btn btn-primary btn-sm">Download QR</a>                     
                                                     </div>
                                                 </div>
                                             </div>

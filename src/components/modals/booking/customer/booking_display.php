@@ -77,7 +77,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/booking/customer_booking/customer-schedule-update.php" class="form-horizontal" id="update-schedule" method="POST" autocomplete="on">
+                <form action="../components/core/admin/booking/customer_booking/edit_pending_booking.php" class="form-horizontal" id="update-schedule" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
 
