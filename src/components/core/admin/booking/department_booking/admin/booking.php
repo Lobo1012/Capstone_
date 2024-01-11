@@ -46,10 +46,10 @@ function updateDepartmentBooking(
         $schedule_stmt->execute();
 
         if ($booking_stmt->rowCount() > 0 && $schedule_stmt->execute()) {
+            $pdo->commit();
             return true;
         }
         
-        $pdo->commit();
         return false;
     } catch (Exception $e) {
         $pdo->rollBack();
