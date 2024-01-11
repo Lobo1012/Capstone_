@@ -208,6 +208,7 @@ function createBookingSchedule(
     string $description,
     string $event_type,
     string $venue_name,
+    int $prepration_time,
     string $date_started,
     string $date_ended,
     string $start_time,
@@ -241,7 +242,8 @@ function createBookingSchedule(
                 headcount,
                 status,
                 role,
-                book_ref_number
+                book_ref_number,
+                preparation_time
             )
             VALUES (
                 :department_id,
@@ -260,7 +262,8 @@ function createBookingSchedule(
                 :headcount,
                 :status,
                 :role,
-                :book_ref_number
+                :book_ref_number,
+                :preparation_time
             );
         SQL;
 
@@ -282,6 +285,7 @@ function createBookingSchedule(
         $booking_stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $booking_stmt->bindParam(':role', $role, PDO::PARAM_STR);
         $booking_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':preparation_time', $prepration_time, PDO::PARAM_INT);
         $booking_stmt->execute();
         
         $schedule_insert_query = <<<'SQL'
@@ -297,7 +301,8 @@ function createBookingSchedule(
                 start_time,
                 end_time,
                 status,
-                role
+                role,
+                preparation_time
             )
             VALUES (
                 :book_id,
@@ -311,7 +316,8 @@ function createBookingSchedule(
                 :stime,
                 :etime,
                 :stat,
-                :event_role
+                :event_role,
+                :preparation_time
             );
         SQL;
 
@@ -328,6 +334,7 @@ function createBookingSchedule(
         $schedule_stmt->bindParam(':etime', $end_time, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':stat', $status, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':event_role', $role, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':preparation_time', $prepration_time, PDO::PARAM_INT);
         $schedule_stmt->execute();
 
         $pdo->commit();
