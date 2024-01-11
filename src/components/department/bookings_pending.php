@@ -3,13 +3,13 @@
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Pending bookings</h3>
+                <h3>Completed bookings</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></p></i></li>
-                    <li class="breadcrumb-item active"><p class="small">Pending bookings</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Completed bookings</p></li>
                 </ol>
             </div>
         </div>
@@ -37,7 +37,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                <?php foreach (getDepartmentPendingBookings($pdo) as $booking): ?>
+                                <?php foreach (getDepartmentEndedBookings($pdo) as $booking): ?>
                                         <tr>
                                             <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
                                             <?php $booking_id = $booking['booking_id'];?>

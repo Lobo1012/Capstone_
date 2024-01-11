@@ -45,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $ecc = 'M';
     $pixel_Size = 10;
     $frame_Size = 10;
-	$file = $path . $qrIDText . ".png";
+	$file = $path . $qrIDText;
 	$text  = "$qrIDText";
     
     // Paypal and walk-in payment options for booking.
