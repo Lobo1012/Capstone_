@@ -1,6 +1,5 @@
-
 <div class="container">
-    <footer class="main-footer mt-4">
+    <footer class="main-footer mt-5">
         <div class="row">
         <div class="col-6 col-md-2 mb-3">
             <h5>Pages</h5>
@@ -14,7 +13,7 @@
         </div>
 
         <div class="col-6 col-md-2 mb-3">
-            <h5>Sign as</h5>
+            <h5>Sign ass</h5>
             <ul class="nav flex-column">
             <li class="nav-item mb-2"><a href="./src/admin/index.php" class="nav-link p-0 text-muted" target="_blank">Admin</a></li>
             <li class="nav-item mb-2"><a href="./src/cashier/index.php" class="nav-link p-0 text-muted" target="_blank">Cashier</a></li>
@@ -36,7 +35,7 @@
         </div>
 
         <div class="d-flex flex-column flex-sm-row justify-content-center py-4 my-4 border-top">
-        <p><?= 'Copyright ' . date('Y') . ' EVSU Venue Reservation. All rights reserved.' ?></p>
+        <p><?= 'Copyright ' . date('Y') . ' EVSU Venue Booking. All rights reserved.' ?></p>
         </div>
     </footer>
 </div>

@@ -18,9 +18,10 @@
             <div class="col-lg-6 col-xl-8">
                 <?php foreach (fetchScheduleData($pdo) as $schedule): ?>
                     <ul class="list-unstyled mb-0">
-                        <li class="row d-flex flex-md-row py-4">
-                            <span class="flex-shrink-0 d-block mb-3 text-muted col-md-6">
-                                <?= htmlspecialchars(date('F j h:00 A', strtotime($schedule['start_date'] . ' ' . $schedule['start_time']))) . ' - ' . htmlspecialchars(date('F j h:00 A', strtotime($schedule['end_date'] . ' ' . $schedule['end_time']))) ?>
+                        <li class="row d-flex flex-md-row py-4" style="display:flex;align-items:center">
+                            <span class="flex-shrink-0 d-block mb-3 text-secondary col-md-6">
+                            <?= htmlspecialchars(date('F j - F j, h:i A', strtotime($schedule['start_date'] . ' ' . $schedule['start_time']))) . ' - ' . htmlspecialchars(date('h:i A', strtotime($schedule['end_date'] . ' ' . $schedule['end_time']))) ?>
+
                             </span>
                             <div class="col-md-6 border-left">
                                 <h4 class="ml-4" href="./src/calendar/index.php">

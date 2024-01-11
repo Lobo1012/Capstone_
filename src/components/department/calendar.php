@@ -33,7 +33,7 @@
                 <div class="card shadow rounded-lg">
                     <div class="card-body">
                         <h2 class="text-danger text-center font-weight-bolder">Notice before booking an event venue!</h2>
-                        <p>
+                        <p style="line-height:2;">
                             The booking of the venues shall be made one week before the said scheduled date and subject to CHANGE/CANCELLATION in case there will be an urgent activity of the university. 
                             The requesting personnel/officials are hereby responsible for the cleanliness and orderliness after the conduct of the said activity.
                         </p>

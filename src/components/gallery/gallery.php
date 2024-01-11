@@ -15,6 +15,8 @@
                     <li data-target="#carouselExampleIndicators" data-slide-to="<?= $i ?>" <?= ($i === 0) ? 'class="active"' : '' ?>></li>
                 <?php endfor; ?>
             </ol>
+
+            <!-- Venue photos -->
             <?php if (isset($_GET['venue_id'])): ?>
                 <?php $venueId = $_GET['venue_id'] ?>
                 <?php $venueDetails = getVenueDetails($pdo, $venueId) ?>
@@ -36,6 +38,7 @@
                     </div>
                 <?php endif; ?>
             <?php endif; ?>
+
             <button class="carousel-control-prev" type="button" data-target="#carouselExampleIndicators" data-slide="prev">
                 <span aria-hidden="true"><i class="bi bi-chevron-left text-dark"></i></span>
                 <span class="sr-only">Previous</span>
@@ -45,11 +48,24 @@
                 <span class="sr-only">Next</span>
             </button>
         </div>
-        <h2 class="mt-3"><?= htmlspecialchars($venueDetails['venue_name']) ?></h2>
-        <h6 class="mt-3"><i class="bi bi-geo-alt-fill"></i> Location: <?= htmlspecialchars($venueDetails['location']) ?></h6>
-        <h6 class="mt-3"><i class="bi bi-telephone-fill"></i> Contact no: <?= htmlspecialchars($venueDetails['contact']) ?></h6>
-        <h6 class="mt-3"><i class="bi bi-tag-fill"></i> Price: <?= htmlspecialchars(number_format((float)$venueDetails['price'], 2, '.', ',')) ?> per hour</h6>
-        <h6 class="mt-3"><i class="bi bi-question-circle-fill"></i> Description: <?= htmlspecialchars($venueDetails['description']) ?></h6>
-    </div>
 
+        <!-- Venue name -->
+        <h2 class="mt-4 mb-2"><?= htmlspecialchars($venueDetails['venue_name']) ?></h2>
+        
+        <!-- Venue details -->
+        <div class="row">
+           <div class="col">
+                <h6 class="mt-4 mb-4"><i class="bi bi-geo-alt-fill"></i> Location: <?= htmlspecialchars($venueDetails['location']) ?></h6>
+                <h6 class="mt-4 mb-4"><i class="bi bi-telephone-fill"></i> Contact no: <?= htmlspecialchars($venueDetails['contact']) ?></h6>
+                <h6 class="mt-4 mb-4"><i class="bi bi-tag-fill"></i> Price: <?= htmlspecialchars(number_format((float)$venueDetails['price'], 2, '.', ',')) ?> per hour</h6>
+                <h6 class="mt-4 mb-4"><i class="bi bi-people-fill"></i> Capacity: <?= htmlspecialchars($venueDetails['capacity']) ?></h6>
+           </div>
+           <div class="col">
+                <h6 class="mt-4 mb-4"><i class="bi bi-rulers"></i> Area: <?= htmlspecialchars($venueDetails['area']) ?></h6>
+                <h6 class="mt-4 mb-4"><i class="bi bi-x-diamond-fill"></i> Amenities: <?= htmlspecialchars($venueDetails['amenities']) ?></h6>
+                <h6 class="mt-4 mb-4"><i class="bi bi-exclamation-triangle-fill"></i> Restrictions: <?= htmlspecialchars($venueDetails['restrictions']) ?></h6>
+                <h6 class="mt-4 mb-4"><i class="bi bi-question-circle-fill"></i> Description: <?= htmlspecialchars($venueDetails['description']) ?></h6>
+           </div>
+        </div>
+    </div>
 </section>
