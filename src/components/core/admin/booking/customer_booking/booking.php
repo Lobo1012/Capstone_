@@ -1675,7 +1675,7 @@ function updateCustomerBooking(
         $schedule_query = <<<'SQL'
             UPDATE schedule 
             SET venue_name = :venue_name, start_date = :start_date, end_date = :end_date, start_time = :start_time, end_time = :end_time  
-            WHERE schedule_id = :id;
+            WHERE booking_id = :id;
         SQL;
 
         $schedule_stmt = $pdo->prepare($schedule_query);

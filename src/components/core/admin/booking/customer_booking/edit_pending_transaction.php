@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $message = $user. ' ' . 'has update his/her booking payment method. Event name: '. $event_name .'.';
             insertHistory($pdo, $role, $message);
 
-            redirectWithMessage('data_success', 'You have successfully updated your payment method.', '../../../../../customer/transaction_pending.php');
+            redirectWithMessage('data_success', "Your booking id number, ".$id." payment method has been changed into ".$selected_payment.".", '../../../../../customer/transaction_pending.php');
         } else {
             redirectWithMessage('data_error', 'Payment method update update Failed. .', '../../../../../customer/transaction_pending.php');
         }

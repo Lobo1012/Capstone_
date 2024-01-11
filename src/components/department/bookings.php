@@ -89,6 +89,7 @@
                                                     <button class="btn btn-success btn-sm deptbook-confirm" data-id="<?= $booking_id ?>" title="Confirm Booking"><i class="bi bi-check-lg"></i></button>
                                                 <?php elseif ($status === 'scheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-default btn-sm showCancelDeptBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-x-lg" title="Cancel booking"></i></button>
                                                     
                                                 <?php elseif ($status === 'ongoing'): ?>
                                                     <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
