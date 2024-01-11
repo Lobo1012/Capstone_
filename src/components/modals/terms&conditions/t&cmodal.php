@@ -18,7 +18,7 @@
 
             <div class="modal-footer">
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                <button class="btn btn-primary btn-sm" id="agreeToTerms">I Agree</button>
+                <button class="btn btn-primary btn-sm" id="agreeToTerms" data-dismiss="modal">I Agree</button>
             </div>
         </div>
     </div>
