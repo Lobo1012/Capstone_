@@ -3,7 +3,7 @@
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3 class="m-0">My Upcoming Events</h3>
+                <h3 class="m-0">Upcoming Events</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -17,28 +17,30 @@
 </section>
 
 <section class="bg-white text-dark" id="schedule">
-    <div class="container py-5">
+    <div class="container d-flex align-items-center justify-content-center">
         <!-- Display Schedules -->
         <?php if (isScheduleEmpty($pdo) === true): ?>
-            <div class="container d-flex align-items-center justify-content-center" style="min-height: 50vh;"> 
-                <h6 class="text-muted text-center">You have no upcoming schedules at the moment. Book your event now!</h6>
+            <div class="container d-flex align-items-center justify-content-center" style="min-height: 50vh;">
+                <h6 class="text-muted text-center">No upcoming schedules at the moment. Book your event now!</h6>
             </div>
         <?php else: ?>
-            <div class="container">
-                <?php foreach (fetchCustomerScheduleData($pdo) as $schedule): ?>
-                    <div class="row text-center">
-                        <div class="col-lg-6 mt-2">
-                            <h5 class="text-dark">
+            <div class="col-lg-6 col-xl-8">
+                <?php foreach (fetchScheduleData($pdo) as $schedule): ?>
+                    <ul class="list-unstyled mb-0">
+                        <li class="row d-flex flex-md-row py-4">
+                            <span class="flex-shrink-0 d-block mb-3 text-muted col-md-6">
                                 <?= htmlspecialchars(date('F j h:00 A', strtotime($schedule['start_date'] . ' ' . $schedule['start_time']))) . ' - ' . htmlspecialchars(date('F j h:00 A', strtotime($schedule['end_date'] . ' ' . $schedule['end_time']))) ?>
-                            </h5>
-                        </div>
-                        <div class="col-lg-6 mt-2">
-                            <h5 class="font-weight-bold">
-                                <p href="./src/calendar/index.php" class="font-weight-medium"><?= htmlspecialchars($schedule['event_name']) ?>, <?= htmlspecialchars($schedule['venue_name']) ?></p>
-                            </h5>
-                        </div>
-                    </div>
-                    <hr/>
+                            </span>
+                            <div class="col-md-6 border-left">
+                                <h4 class="ml-4" href="./src/calendar/index.php">
+                                    <?= htmlspecialchars($schedule['event_name']) ?>
+                                </h4>
+                                <p class="ml-4">
+                                    <?= htmlspecialchars($schedule['venue_name']) ?>
+                                </p>
+                            </div>
+                        </li>
+                    </ul>
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>

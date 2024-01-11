@@ -7,7 +7,7 @@
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
-                    <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><a href="../department/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
                     <li class="breadcrumb-item active"><p class="small">Calendar</p></li>
                 </ol>
