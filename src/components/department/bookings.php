@@ -99,6 +99,9 @@
                                                 <?php elseif ($status === 'unscheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
+
+                                                <!-- Qrcode -->
+                                                <button class="btn btn-primary btn-sm showQrcodeDepartment" title="qrcode"><i class="bi bi-qr-code"></i></button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

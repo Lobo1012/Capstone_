@@ -97,6 +97,9 @@
                                                 <?php elseif ($status === 'ended'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
+
+                                                <!-- Qrcode -->
+                                                <button class="btn btn-primary btn-sm showQrcodeCustomer" title="qrcode"><i class="bi bi-qr-code"></i></button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

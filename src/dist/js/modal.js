@@ -1207,3 +1207,16 @@ $(function () {
     });
 
 
+// Qr Code modal //
+$(function () {
+    $(document).on("click", ".showQrcodeCustomer", function (t) {
+        t.preventDefault(), $("#showQrcodeModalCustomer").modal("show");
+        var n = $(this).data("id");
+        e(n);
+    }),
+    $(document).on("click", ".showQrcodeDepartment", function (t) {
+        t.preventDefault(), $("#showQrcodeModalDepartment").modal("show");
+        var n = $(this).data("id");
+        e(n);
+    });
+})
