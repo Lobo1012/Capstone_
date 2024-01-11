@@ -1170,7 +1170,7 @@ $(function () {
                 });
             }
             
-            setInterval(checkUnpaidBookings, 60000);
+            setInterval(checkUnpaidBookings, 1000);
     }),
     $(function () {
 
@@ -1200,8 +1200,8 @@ $(function () {
                 xhr.send();
             }
             
-            setInterval(updateEndedSchedule, 60000); 
-            setInterval(updateOngoingSchedule, 60000); 
+            setInterval(updateEndedSchedule, 1000); 
+            setInterval(updateOngoingSchedule, 1000); 
     });
 
 
