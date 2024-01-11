@@ -13,11 +13,6 @@ class ComposerStaticInit254c78f5fa051b6495d6ff9e021ca9fb
     );
 
     public static $prefixLengthsPsr4 = array (
-        'c' => 
-        array (
-            'chillerlan\\Settings\\' => 20,
-            'chillerlan\\QRCode\\' => 18,
-        ),
         'P' => 
         array (
             'Psr\\Http\\Message\\' => 17,
@@ -33,14 +28,6 @@ class ComposerStaticInit254c78f5fa051b6495d6ff9e021ca9fb
     );
 
     public static $prefixDirsPsr4 = array (
-        'chillerlan\\Settings\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/chillerlan/php-settings-container/src',
-        ),
-        'chillerlan\\QRCode\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/chillerlan/php-qrcode/src',
-        ),
         'Psr\\Http\\Message\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/http-factory/src',

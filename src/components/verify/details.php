@@ -48,7 +48,7 @@
                 <?php if ($status === 'pending'): ?>
                     <dd class="col-sm-9 mt-2 font-weight-normal"><span class="badge badge-warning"><?= ucfirst($status) ?></span></dd>
                 <?php elseif ($status === 'scheduled'): ?>
-                    <dd class="col-sm-9 mt-2 font-weight-normal"><span class="badge badge-primary"><?= ucfirst($status)?></span></dd class="col-sm-9 mt-2 font-weight-normal">
+                    <dd class="col-sm-9 mt-2 font-weight-normal"><span class="badge badge-success"><?= ucfirst($status)?></span></dd class="col-sm-9 mt-2 font-weight-normal">
                 <?php elseif ($status === 'cancelled'): ?>
                     <dd class="col-sm-9 mt-2 font-weight-normal"><span class="badge badge-secondary"><?= ucfirst($status)?></span></dd class="col-sm-9 mt-2 font-weight-normal">
                 <?php elseif ($status === 'unscheduled'): ?>
