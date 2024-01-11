@@ -17,7 +17,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $event_name = $_POST['event_name'];
     $event_type = $_POST['event_type'];
     $description = $_POST['description'];
-    $prepration_time = $_POST['prepration_time'];
     $date_start = $_POST['date_started'];
     $date_end = $_POST['date_ended'];
     $total_days = $_POST['total_days'];
@@ -46,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	$file = $path . $qrIDText;
 	$text  = "$qrIDText";
     
-    $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $prepration_time, $date_started, $date_ended, $start_time, $end_time);
+    $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../../department/home.php');

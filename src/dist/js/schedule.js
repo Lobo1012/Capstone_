@@ -23,14 +23,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     t.find("#description").text(e.description),
                     t.find("#event-type").text(e.event_type),
                     t.find("#venue").text(e.venue_name),
-                    t.find("#prep-time").text(function() {
-                        if (e.preparation_time === null) {
-                          return "No preparation time";
-                        } else {
-                          const hours = e.preparation_time === 1 ? "hour" : "hours";
-                          return `${e.preparation_time} ${hours} preparation before the event start.`;
-                        }
-                      }),
                     t.find("#start").text(e.sdate),
                     t.find("#end").text(e.edate),
                     t.find("#time").text(e.time),

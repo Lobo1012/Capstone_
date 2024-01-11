@@ -72,31 +72,11 @@
                                     <?= displayVenueOptions($pdo) ?>
                                 </select>
                             </div>
-                            
+
                             <!-- No. of attendees -->
                             <div class="mb-2">
                                 <label class="h6" for="number_of_attendees">No. of attendees</label>
                                 <input type="number" name="number_of_attendees" class="form-control" id="number_of_attendees" required>
-                            </div>
-
-                            <!-- Preparation time -->
-                            <div class="mb-2">
-                                <label class="h6" for="prepration_time">Preparation time <span class="text-primary">(Optional)</span></label>
-                                <select name="prepration_time" class="form-select" style="width: 100%;" id="prepration_time">
-                                    <option value="">Select hour</option>
-                                    <option value="1">1 hour</option>
-                                    <option value="2">2 hours</option>
-                                    <option value="3">3 hours</option>
-                                    <option value="4">4 hours</option>
-                                    <option value="5">5 hours</option>
-                                    <option value="6">6 hours</option>
-                                    <option value="7">7 hours</option>
-                                    <option value="8">8 hours</option>
-                                    <option value="9">9 hours</option>
-                                    <option value="10">10 hours</option>
-                                    <option value="11">11 hours</option>
-                                    <option value="12">12 hours</option>
-                                </select>
                             </div>
 
                             <!-- Date started -->
