@@ -77,7 +77,7 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/booking/customer_booking/edit_pending_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="on">
+                <form action="../components/core/admin/booking/customer_booking/customer-schedule-update.php" class="form-horizontal" id="update-schedule" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
 
@@ -190,7 +190,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Request button -->
-                <button class="btn btn-primary btn-sm" form="book-now">Update</button>
+                <button class="btn btn-primary btn-sm" form="update-schedule">Update</button>
             </div>
         </div>
     </div>

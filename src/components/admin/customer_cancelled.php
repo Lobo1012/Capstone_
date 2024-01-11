@@ -72,30 +72,7 @@
                                                     <button class="btn btn-default btn-sm showCancelCustomerBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-x-lg" title="Cancel booking"></i></button>
                                                 <?php elseif ($status === 'cancelled'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <button class="btn btn-success btn-sm showCustomerScheduleBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-calendar-check-fill" title="Schedule"></i></button>
-                                                    <button class="btn btn-primary btn-sm editCustomerSchedulebtn" data-id="<?= $booking_id ?>" title="Edit schedule"><i class="bi bi-pen-fill"></i></button>
                                                     <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $booking_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                                <?php elseif ($status === 'unscheduled'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <button class="btn btn-success btn-sm showCustomerScheduleBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-calendar-check-fill" title="Schedule"></i></button>
-                                                    <button class="btn btn-primary btn-sm editCustomerSchedulebtn" data-id="<?= $booking_id ?>" title="Edit schedule"><i class="bi bi-pen-fill"></i></button>
-                                                    <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $booking_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                                    <button class="btn btn-default btn-sm showCancelCustomerBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-x-lg" title="Cancel booking"></i></button>
-                                                <?php elseif ($status === 'scheduled'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <!-- <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a> -->
-                                                    <button class="btn btn-primary btn-sm editCustomerSchedulebtn" data-id="<?= $booking_id ?>" title="Edit schedule"><i class="bi bi-pen-fill"></i></button>
-                                                    <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $booking_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                                    <button class="btn btn-default btn-sm showCancelCustomerBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-x-lg" title="Cancel booking"></i></button>
-                                                <?php elseif ($status === 'ongoing'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <!-- <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a> -->
-                                                    <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $booking_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                                <?php elseif ($status === 'ended'): ?>
-                                                    <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <!-- <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a> -->
-                                                    <button class="btn btn-danger btn-sm showDeleteBookingBtn" data-id="<?= $booking_id  ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
-                                                
                                                 <?php endif; ?>
                                             </td>
                                         </tr>
