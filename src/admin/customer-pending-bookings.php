@@ -18,7 +18,7 @@ require_once __DIR__ . "/../components/admin/sidebar.php";
 require_once __DIR__ . "/../components/admin/customer_pending.php";
 require_once __DIR__ . "/../components/modals/profile/admin_profile.php";
 require_once __DIR__ . "/../components/modals/change_password/admin_change_pass.php";
-require_once __DIR__ . "/../components/modals/customer/customer_payment.php";
+require_once __DIR__ . "/../components/modals/customer/cancell_booking.php";
 require_once __DIR__ . "/../components/modals/backup/backup.php";
 require_once __DIR__ . "/../components/modals/admin/admin_logout.php";
 require_once __DIR__ . "/../components/footer/footer.php";

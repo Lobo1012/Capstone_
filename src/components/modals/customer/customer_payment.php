@@ -92,10 +92,10 @@
             <div class="modal-body">
                 <h5 class="bold description">Do you want to cancel the booking of <span class="customerName text-primary"></span>?</h5>
 
-                <form action="../components/core/admin/booking/customer/cancelled_booking.php"
+                <form action="../components/core/admin/booking/customer_booking/admin/cancel_booking.php"
                     id="Cancelled-booking-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="hidden" name="cancelled_id" class="id" >
+                    <input type="hidden" name="id" class="id" >
                     <input type="hidden" name="customer_id" class="booker_id">
                     <div class="form-group">
                     <label class="h6" for="reason">Reason:</label>
@@ -156,9 +156,10 @@
             </div>
 
             <div class="modal-body">
-            <form action="../components/core/admin/booking/customer_booking/create_booking.php" class="form-horizontal" id="edit_schedule" method="POST" autocomplete="on">
+            <form action="../components/core/admin/booking/customer_booking/admin/edit_booking.php" class="form-horizontal" id="edit_schedule" method="POST" autocomplete="on">
                                 <!-- Hidden ID -->
                                 <input type="hidden" class="id" name="id">
+                                <input type="hidden" name="customer_id" class="booker_id">
                             <div class="row">
                                 <div class="col">
                                 <!-- Event name input -->
@@ -176,7 +177,7 @@
                             </div>
                                 <div class="mb-2">
                                     <label class="h6" for="request_venue">Change Venue</label>
-                                    <select name="venue_name" class="form-select"style="width: 100%;" id="request_venue">
+                                    <select name="new_venue" class="form-select"style="width: 100%;" id="request_venue">
                                         <option selected disabled value="">Choose Venue</option>
                                         <?= displayVenueOptions($pdo) ?>
                                     </select>
