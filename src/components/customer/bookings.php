@@ -37,7 +37,7 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                <?php foreach (getCustomerScheduledBookings($pdo) as $booking): ?>
+                                    <?php foreach (getCustomerScheduledBookings($pdo) as $booking): ?>
                                         <tr>
                                             <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
                                             <?php $booking_id = $booking['booking_id'];?>
@@ -98,10 +98,34 @@
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
 
-                                                <!-- Qrcode -->
-                                                <button class="btn btn-primary btn-sm showQrcodeCustomer" title="qrcode"><i class="bi bi-qr-code"></i></button>
+                                                <!-- Qrcode button -->
+                                                <button class="btn btn-primary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $booking['booking_id'] ?>" title="QR Code"><i class="bi bi-qr-code"></i></button>
                                             </td>
                                         </tr>
+
+                                        <!-- Venue photo modal -->
+                                        <div class="modal fade" id="detailsModal<?= $booking['booking_id'] ?>">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h4 class="modal-title"><b>QR Code Booking</b></h4>
+                                                    </div>
+
+                                                    <div class="modal-body" style="display:flex;justify-content:center;align-items:center;">
+                                                        <?php if ($booking['qr_code'] !== 'N/A'): ?>
+                                                            <img src="../../src/uploads/qrcodes/<?= $booking['qr_code'] ?>" class="img-fluid mt-1 rounded-lg" style="cursor:pointer;border:1px solid green;;" width="370px" height="370px" alt="QR Code">
+                                                        <?php else: ?>
+                                                            <?= 'empty' ?>
+                                                        <?php endif; ?>
+                                                    </div>
+
+                                                    <div class="modal-footer">
+                                                        <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
+                                                        <a href="../../src/uploads/qrcodes/<?= $booking['qr_code'] ?>" download="<?= $booking['qr_code'] ?>" class="btn btn-primary btn-sm">Download QR</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
                                     <?php endforeach; ?>
                                 </tbody>
                             </table>
