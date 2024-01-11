@@ -524,10 +524,10 @@ function getCashierName(object $pdo, int $cashier_id): string {
     } catch (Exception $e) {
         throw new Exception('Get cashier name failed. Error: ' . $e->getMessage());
     }
-}schedu
+}
 
 // Get department email.
-function getdepartmentEmail(object $pdo, int $department_id): string {
+function getDepartmentEmail(object $pdo, int $department_id): string {
     try {
         $get_query = 'SELECT email FROM departments WHERE department_id = :department_id;';
 
@@ -657,7 +657,7 @@ function cancelDepartmentBooking(object $pdo, int $booking_id): bool {
         $schedule_query = <<<'SQL'
             UPDATE schedule 
             SET status = :status   
-            WHERE booking_id = :booking_id;
+            WHERE schedule_id = :booking_id;
         SQL;
 
         $schedule_stmt = $pdo->prepare($schedule_query);
