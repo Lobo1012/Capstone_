@@ -9,6 +9,7 @@ function bookingScheduleValidate(
     string $organization, 
     string $description, 
     string $venue_name,
+    int $prepration_time,
     string $date_started,
     string $date_ended,
     string $start_time,
@@ -20,7 +21,7 @@ function bookingScheduleValidate(
         return $error;
     } elseif ($error = validateBookingDescription($description)) {
         return $error;
-    } elseif ($error = validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time)) {
+    } elseif ($error = validateBookingTime($pdo, $venue_name, $prepration_time, $date_started, $date_ended, $start_time, $end_time)) {
         return $error;
     }
     return '';
@@ -79,33 +80,46 @@ function validateBookingDescription(string $description): string {
     return '';
 }
 
-// Validate the start and end datetimes.
-function validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time): string {
+// Validate the start and end datetimes including its preparation time.
+function validateBookingTime(
+    object $pdo, 
+    string $venue_name, 
+    int $preparation_time, 
+    string $date_started, 
+    string $date_ended, 
+    string $start_time, 
+    string $end_time
+): string {
     // Format input dates and times to match the database format
     $formattedStartDate = date("Y-m-d", strtotime($date_started));
     $formattedEndDate = date("Y-m-d", strtotime($date_ended));
     $status = 'scheduled';
+    
+    // Calculate the actual start and end times considering preparation time
+    $adjustedStartTime = date("H:i:s", strtotime("-$preparation_time minutes", strtotime($start_time)));
+    $adjustedEndTime = date("H:i:s", strtotime("-$preparation_time minutes", strtotime($end_time)));
+
     // Check for conflicts with existing events.
     $sql = "SELECT COUNT(*) AS count
             FROM schedule
             WHERE venue_name = :venue_name AND status = :status
             AND ((start_date <= :end_date AND end_date >= :start_date)
                 OR (start_date <= :start_date AND end_date >= :end_date))
-            AND ((start_time <= :end_time AND end_time >= :start_time)
-                OR (start_time <= :start_time AND end_time >= :end_time))";
+            AND ((start_time <= :adjusted_end_time AND end_time >= :adjusted_start_time)
+                OR (start_time <= :adjusted_start_time AND end_time >= :adjusted_end_time))";
 
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
     $stmt->bindParam(':start_date', $formattedStartDate, PDO::PARAM_STR);
     $stmt->bindParam(':end_date', $formattedEndDate, PDO::PARAM_STR);
-    $stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
-    $stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+    $stmt->bindParam(':adjusted_start_time', $adjustedStartTime, PDO::PARAM_STR);
+    $stmt->bindParam(':adjusted_end_time', $adjustedEndTime, PDO::PARAM_STR);
     $stmt->bindParam(':status', $status, PDO::PARAM_STR);
     $stmt->execute();
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($result['count'] > 0) {
-        return 'Booking schedule Failed .Please check the events in calendar to avoid schedule conflicts.';
+        return 'Booking schedule Failed. Please check the events in the calendar to avoid schedule conflicts.';
     }
     
     return '';
