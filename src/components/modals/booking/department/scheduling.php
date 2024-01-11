@@ -49,7 +49,7 @@
             </div>
 
             <div class="modal-body">
-                <h5 class="bold description">Do you want to cancell the booking of <span class="deptbooker"></span> from <span class="dept"></span> department?</h5>
+                <h5 class="bold description">Do you want to cancel the booking of <span class="deptbooker text-primary"></span> from <span class="dept text-danger"></span> department?</h5>
                 <form action="../components/core/admin/booking/department_booking/admin/cancel_booking.php" id="notify-form" method="POST">
                     <!-- Hidden Id -->
                     <input type="hidden" name="id" class="id">
@@ -87,7 +87,7 @@
                     <input type="hidden" name="id" class="id" >
                 </form>
 
-                <h5 class="bold description">Do you want to delete the booking of <span class="deptbooker"></span> from <span class="dept"></span> department?</h5>
+                <h5 class="bold description">Do you want to delete the booking of <span class="deptbooker text-primary"></span> from <span class="dept text-danger"></span> department?</h5>
             </div>
 
             <div class="modal-footer">
