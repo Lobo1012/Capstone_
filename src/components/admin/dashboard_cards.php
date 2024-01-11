@@ -38,26 +38,26 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-success shadow">
                     <div class="inner">
-                        <h3><?= 0 //getTotalApproved($pdo)?></h3>
-                        <p class="small">TESTING</p>
+                        <h3>4</h3>
+                        <p class="small">Scheduled</p>
                     </div>
                     <div class="icon">
                         <i class="bi bi-clipboard2-check-fill"></i>
                     </div>
-                    <a href="../admin/customer-approval.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="#" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- User accounts -->
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-warning shadow">
                     <div class="inner">
-                        <h3><?= 0// getTotalPending($pdo)?></h3>
-                        <p class="small">TESTING</p>
+                        <h3>2</h3>
+                        <p class="small">Cancelled</p>
                     </div>
                     <div class="icon">  
                         <i class="bi bi-clock-fill"></i>
                     </div>
-                    <a href="../admin/customer-approval.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="#" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- Approved -->

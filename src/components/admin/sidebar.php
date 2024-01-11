@@ -79,7 +79,7 @@
             </li>
             <li class="nav-item">
               <a href="../admin/dept-ongoing-events.php" class="nav-link">
-                <i class="nav-icon bi bi-calendar-check-fill"></i>
+                <i class="nav-icon bi bi-calendar-minus-fill"></i>
                 <p class="ml-2 h6">Ongoing</p>
               </a>
             </li>
@@ -117,7 +117,7 @@
             </li>
             <li class="nav-item">
               <a href="../admin/customer-ongoing-bookings.php" class="nav-link">
-                <i class="nav-icon bi bi-calendar-check-fill"></i>
+                <i class="nav-icon bi bi-calendar-minus-fill"></i>
                 <p class="ml-2 h6">Ongoing</p>
               </a>
             </li>
