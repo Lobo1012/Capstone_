@@ -3,13 +3,13 @@
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3 class="m-0">Upcoming schedules</h3>
+                <h3 class="m-0">My Upcoming Events</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
-                    <li class="breadcrumb-item active"><p class="small">Upcoming schedules</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Upcoming events</p></li>
                 </ol>
             </div>
         </div>
@@ -25,7 +25,7 @@
             </div>
         <?php else: ?>
             <div class="container">
-                <?php foreach (fetchScheduleData($pdo) as $schedule): ?>
+                <?php foreach (fetchDepartmentScheduleData($pdo) as $schedule): ?>
                     <div class="row text-center">
                         <div class="col-lg-6 mt-2">
                             <h5 class="text-dark">

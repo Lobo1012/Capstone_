@@ -172,6 +172,70 @@ function fetchScheduleData(object $pdo): array {
     }
 }
 
+function fetchCustomerScheduleData(object $pdo): array {
+
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $currentTime = $date_time->format('Y-m-d H:i:s');
+    $customer_id = $_SESSION['customer_id'];
+
+    try {
+        $get_query = <<<'SQL'
+            SELECT *
+            FROM bookings
+            WHERE CONCAT(start_date, ' ', start_time) >= :currentTime
+            AND customer_id = :customer_id 
+            AND status IN ('ongoing', 'scheduled')
+            ORDER BY CONCAT(start_date, ' ', start_time) ASC
+            LIMIT 10;
+        SQL;
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':currentTime', $currentTime);
+        $stmt->bindParam(':customer_id', $customer_id);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch schedules data failed. Error: ' . $e->getMessage());
+    }
+}
+
+function fetchDepartmentScheduleData(object $pdo): array {
+
+    date_default_timezone_set('Asia/Manila');
+    $date_time = new DateTime();
+    $currentTime = $date_time->format('Y-m-d H:i:s');
+    $department_id = $_SESSION['department_id'];
+
+    try {
+        $get_query = <<<'SQL'
+            SELECT *
+            FROM bookings
+            WHERE CONCAT(start_date, ' ', start_time) >= :currentTime
+            AND department_id = :department_id 
+            AND status IN ('ongoing', 'scheduled')
+            ORDER BY CONCAT(start_date, ' ', start_time) ASC
+            LIMIT 10;
+        SQL;
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':currentTime', $currentTime);
+        $stmt->bindParam(':department_id', $department_id);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch schedules data failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Fetch the count venues data.
 function isVenueEmpty(object $pdo): bool {
     try {
