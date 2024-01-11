@@ -217,7 +217,8 @@ function createBookingSchedule(
     string $headcount,
     string $total_days,
     string $duration_hour,
-    string $reference_number
+    string $reference_number,
+    string $qrIDText
 ): bool {
     try {
         $pdo->beginTransaction();
@@ -243,7 +244,8 @@ function createBookingSchedule(
                 status,
                 role,
                 book_ref_number,
-                preparation_time
+                preparation_time,
+                qr_code
             )
             VALUES (
                 :department_id,
@@ -263,7 +265,8 @@ function createBookingSchedule(
                 :status,
                 :role,
                 :book_ref_number,
-                :preparation_time
+                :preparation_time,
+                :qr_code
             );
         SQL;
 
@@ -285,6 +288,7 @@ function createBookingSchedule(
         $booking_stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $booking_stmt->bindParam(':role', $role, PDO::PARAM_STR);
         $booking_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':qr_Code', $qrIDText, PDO::PARAM_STR);
         $booking_stmt->bindParam(':preparation_time', $prepration_time, PDO::PARAM_INT);
         $booking_stmt->execute();
         

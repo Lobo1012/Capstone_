@@ -3,17 +3,17 @@
 declare(strict_types=1);
 
 // Verify Booking reference number.
-function verifyBooking(object $pdo, string $verify_booking): bool {
+function verifyBooking(object $pdo, string $qr_code): bool {
     try {
-        $get_query = 'SELECT * FROM bookings WHERE book_ref_number = :ref_num;';
+        $get_query = 'SELECT * FROM bookings WHERE qr_code = :qr_code;';
 
         $stmt = $pdo->prepare($get_query);
-        $stmt->bindParam(':ref_num', $verify_booking, PDO::PARAM_STR);
+        $stmt->bindParam(':qr_code', $qr_code, PDO::PARAM_STR);
         
         if ($stmt->execute()) {
-            $booking_ref_num = $stmt->fetch(PDO::FETCH_ASSOC);
+            $booking_qr_code = $stmt->fetch(PDO::FETCH_ASSOC);
 
-            if ($booking_ref_num && $booking_ref_num['book_ref_number'] === $verify_booking) {
+            if ($booking_qr_code && $booking_qr_code['qr_code'] === $qr_code) {
                 return true;
             }
             return false;
@@ -27,7 +27,7 @@ function verifyBooking(object $pdo, string $verify_booking): bool {
 function fetchBookingData(object $pdo): array {
     try {
         $get_query = <<<'SQL'
-            SELECT bookings.book_ref_number, schedule.*
+            SELECT bookings.qr_code, schedule.*
             FROM bookings
             INNER JOIN schedule
             ON bookings.booking_id = schedule.booking_id
@@ -39,7 +39,7 @@ function fetchBookingData(object $pdo): array {
         $booking_data = [];
 
         while ($booking = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $booking_data[$booking['book_ref_number']] = $booking;
+            $booking_data[$booking['qr_code']] = $booking;
         }
 
         return $booking_data;

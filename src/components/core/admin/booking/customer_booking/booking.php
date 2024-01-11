@@ -552,7 +552,8 @@ function createBookingSchedule(
     string $venue_price,
     string $total_price,
     string $payment_option,
-    string $reference_number
+    string $reference_number,
+    string $qrIDText
 ): bool {
     try {
         $pdo->beginTransaction();
@@ -582,7 +583,8 @@ function createBookingSchedule(
                 totalPaymentFee,
                 paymentType,
                 paymentStatus,
-                book_ref_number
+                book_ref_number,
+                qr_code
             )
             VALUES (
                 :customer_id,
@@ -605,7 +607,8 @@ function createBookingSchedule(
                 :total_price,
                 :paymentType,
                 :paymentStatus,
-                :book_ref_number
+                :book_ref_number,
+                :qr_code
             );
         SQL;
 
@@ -631,6 +634,7 @@ function createBookingSchedule(
         $booking_stmt->bindParam(':paymentType', $payment_option, PDO::PARAM_STR);
         $booking_stmt->bindParam(':paymentStatus', $payment_status, PDO::PARAM_STR);
         $booking_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':qr_code', $qrIDText, PDO::PARAM_STR);
         $booking_stmt->execute();
         
         $schedule_insert = <<<'SQL'

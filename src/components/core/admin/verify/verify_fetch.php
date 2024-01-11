@@ -5,7 +5,7 @@ require_once __DIR__ . '/verify.php';
 
 $booking_data = fetchBookingData($pdo);
 
-$ref_num = isset($_GET['ref_num']) ? $_GET['ref_num'] : null;
+$qr_code = isset($_GET['qr_code']) ? $_GET['qr_code'] : null;
 
 // Use the booking reference number to directly access bookings
-$booking = $booking_data[$ref_num] ?? null;
+$booking = $booking_data[$qr_code] ?? null;

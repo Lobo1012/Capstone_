@@ -6,6 +6,7 @@ require_once __DIR__ . '/../../../functions/redirect.php';
 require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/schedule_validate.php';
 require_once __DIR__ . '/booking.php';
+require '../../../../../../vendor/phpqrcode/qrlib.php';
 
 // Department booking handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -35,15 +36,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $role = getRole($pdo, $department_id);
     $reference_number = generate_reference_number($pdo);
     $user = getDepartmentName($pdo, $department_id);
+
+    //QRcode Generator
+    $path = '../../../../../../src/uploads/qrcodes/';
+    $qrIDText = $reference_number .'.png';
+    $ecc = 'M';
+    $pixel_Size = 10;
+    $frame_Size = 10;
+	$file = $path . $qrIDText . ".png";
+	$text  = "$qrIDText";
     
     $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $prepration_time, $date_started, $date_ended, $start_time, $end_time);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../../department/home.php');
     } else {
-        $success = createBookingSchedule($pdo, $department_id, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $prepration_time, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $reference_number);
+        $success = createBookingSchedule($pdo, $department_id, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $prepration_time, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $reference_number, $qrIDText);
         
         if ($success === true) {
+
+            QRcode::png($text, $file, $ecc, $pixel_Size, $frame_Size);
+
             // Insert admin notification.
             $notif_type = 'Department booking';
             $notif_message = $user. ' ' . 'has created a booking. Event name: '. $event_name .'.';

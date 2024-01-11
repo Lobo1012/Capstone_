@@ -6,6 +6,7 @@ require_once __DIR__ . '/../../../functions/redirect.php';
 require_once __DIR__ . '/../../history/history.php';
 require_once __DIR__ . '/schedule_validate.php';
 require_once __DIR__ . '/booking.php';
+require '../../../../../../vendor/phpqrcode/qrlib.php';
 
 // Customer booking payment option handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -37,6 +38,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $role = getRole($pdo, $customer_id);
     $reference_number = generate_reference_number($pdo);
     $user = getCustomerName($pdo, $customer_id);
+
+    //QRcode Generator
+    $path = '../../../../../../src/uploads/qrcodes/';
+    $qrIDText = $reference_number .'.png';
+    $ecc = 'M';
+    $pixel_Size = 10;
+    $frame_Size = 10;
+	$file = $path . $qrIDText . ".png";
+	$text  = "$qrIDText";
     
     // Paypal and walk-in payment options for booking.
     if ($payment_option === 'Paypal') {
@@ -46,9 +56,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirectWithMessage('data_error', strval($error), '../../../../../customer/booking.php');
         } else {
             // Booking with Paypal payment method.
-            $success = createBookingSchedule($pdo, $customer_id, $booking_id,  $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $venue_price, $total_price, $payment_option, $reference_number);
+            $success = createBookingSchedule($pdo, $customer_id, $booking_id,  $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $venue_price, $total_price, $payment_option, $reference_number, $qrIDText);
             
             if ($success === true) {
+
+                QRcode::png($text, $file, $ecc, $pixel_Size, $frame_Size);
                 // Customer notification.
                 $notification_type = "You've selected Paypal payment.";
                 $notification_message = "You have to complete this payment 30 minutes before your event starts. Failure to complete the payment within this timeframe will result in cancellation of your booking.";
@@ -81,9 +93,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirectWithMessage('data_error', strval($error), '../../../../../customer/home.php');
         } else {
             // Booking with walk-in payment method.
-            $success = createBookingSchedule($pdo, $customer_id, $booking_id,  $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $venue_price, $total_price, $payment_option, $reference_number);
+            $success = createBookingSchedule($pdo, $customer_id, $booking_id,  $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $venue_price, $total_price, $payment_option, $reference_number, $qrIDText);
             
             if ($success === true) {
+                QRcode::png($text, $file, $ecc, $pixel_Size, $frame_Size);
                 // Customer notification.
                 $notification_type = "You've selected walk-in payment.";
                 $notification_message = "Please proceed to the cashier to finalize your payment for your venue booking. You have to complete this payment 30 minutes before your event starts. Failure to complete the payment within this timeframe will result in cancellation of your booking. ";

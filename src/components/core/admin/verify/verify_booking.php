@@ -8,17 +8,17 @@ require_once __DIR__ . '/verify.php';
 
 // Verify booking handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $verify_booking = $_POST['verify_booking'];
+    $qr_code = $_POST['text'];
     
-    $error = verifyBookingValidator($pdo, $verify_booking);
+    $error = verifyBookingValidator($pdo, $qr_code);
 
     if ($error > 0) {
         redirectWithMessage('reference_error', strval($error), '../../../../verify/index.php');   
     } else {
-        $success = verifyBooking($pdo, $verify_booking);
+        $success = verifyBooking($pdo, $qr_code);
 
         if ($success === true) {
-            redirect('../../../../verify/details.php?ref_num=' . urlencode($verify_booking));
+            redirect('../../../../verify/details.php?qr_code='. urlencode($qr_code));
         } else {
             redirectWithMessage('reference_error', 'Booking not found.', '../../../../cashier/home.php');
         }
