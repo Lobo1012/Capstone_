@@ -80,11 +80,11 @@ function validateBookingDescription(string $description): string {
     return '';
 }
 
-// Validate the start and end datetimes.
+// Validate the start and end datetimes including its preparation time.
 function validateBookingTime(
     object $pdo, 
     string $venue_name, 
-    string $prepration_time, 
+    int $preparation_time, 
     string $date_started, 
     string $date_ended, 
     string $start_time, 
@@ -94,24 +94,10 @@ function validateBookingTime(
     $formattedStartDate = date("Y-m-d", strtotime($date_started));
     $formattedEndDate = date("Y-m-d", strtotime($date_ended));
     $status = 'scheduled';
-
-    // Convert to hours
-    $prepration_timehours = (floatval($prepration_time) / 60) ?: $prepration_time;
-
-    // Calculate hours and minutes
-    $hours = floor($prepration_timehours);
-    $minutes = round(($prepration_timehours - $hours) * 60);
-
-    // Format as HH:MM
-    $prepration_timeformatted = sprintf('%02d:%02d', $hours, $minutes);
     
     // Calculate the actual start and end times considering preparation time
-    $adjustedStartTime = date("H:i:s", strtotime("-$prepration_timeformatted minutes", strtotime($start_time)));
-    $adjustedEndTime = date("H:i:s", strtotime($end_time));
-
-    // Calculate the preparation time range
-    $preparationStartTime = date("H:i:s", strtotime("-$prepration_timeformatted minutes", strtotime($start_time)));
-    $preparationEndTime = date("H:i:s", strtotime($start_time));
+    $adjustedStartTime = date("H:i:s", strtotime("-$preparation_time minutes", strtotime($start_time)));
+    $adjustedEndTime = date("H:i:s", strtotime("-$preparation_time minutes", strtotime($end_time)));
 
     // Check for conflicts with existing events.
     $sql = "SELECT COUNT(*) AS count
@@ -119,24 +105,15 @@ function validateBookingTime(
             WHERE venue_name = :venue_name AND status = :status
             AND ((start_date <= :end_date AND end_date >= :start_date)
                 OR (start_date <= :start_date AND end_date >= :end_date))
-            AND (
-                -- Check for conflicts with the actual time of other events
-                (start_time <= :adjusted_end_time AND end_time >= :adjusted_start_time)
-                OR (start_time <= :adjusted_start_time AND end_time >= :adjusted_end_time)
-                -- Check for conflicts with the preparation time of other events
-                OR (start_time <= :preparationEndTime AND end_time >= :preparationStartTime)
-                -- Check for conflicts with the preparation time of your event
-                OR (start_time <= :adjustedEndTime AND end_time >= :adjustedStartTime)
-            )";
- 
+            AND ((start_time <= :adjusted_end_time AND end_time >= :adjusted_start_time)
+                OR (start_time <= :adjusted_start_time AND end_time >= :adjusted_end_time))";
+
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
     $stmt->bindParam(':start_date', $formattedStartDate, PDO::PARAM_STR);
     $stmt->bindParam(':end_date', $formattedEndDate, PDO::PARAM_STR);
     $stmt->bindParam(':adjusted_start_time', $adjustedStartTime, PDO::PARAM_STR);
     $stmt->bindParam(':adjusted_end_time', $adjustedEndTime, PDO::PARAM_STR);
-    $stmt->bindParam(':preparationStartTime', $preparationStartTime, PDO::PARAM_STR);
-    $stmt->bindParam(':preparationEndTime', $preparationEndTime, PDO::PARAM_STR);
     $stmt->bindParam(':status', $status, PDO::PARAM_STR);
     $stmt->execute();
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
