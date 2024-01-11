@@ -1,0 +1,78 @@
+<?php
+
+declare(strict_types=1);
+
+// Update department booking and schedule.
+function updateDepartmentBooking(
+    object $pdo, 
+    string $new_venue, 
+    string $start_date, 
+    string $end_date, 
+    string $start_time, 
+    string $end_time, 
+    int $id
+): bool {
+    try {
+        $pdo->beginTransaction();
+
+        $booking_query = <<<'SQL'
+            UPDATE bookings 
+            SET venue_name = :venue_name, start_date = :start_date, end_date = :end_date, start_time = :start_time, end_time = :end_time  
+            WHERE booking_id = :id;
+        SQL;
+
+        $booking_stmt = $pdo->prepare($booking_query);
+        $booking_stmt->bindParam(':venue_name', $new_venue, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':start_date', $start_date, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':end_date', $end_date, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $booking_stmt->execute();
+
+        $schedule_query = <<<'SQL'
+            UPDATE schedule 
+            SET venue_name = :venue_name, start_date = :start_date, end_date = :end_date, start_time = :start_time, end_time = :end_time  
+            WHERE schedule_id = :id;
+        SQL;
+
+        $schedule_stmt = $pdo->prepare($schedule_query);
+        $schedule_stmt->bindParam(':venue_name', $new_venue, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':start_date', $start_date, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':end_date', $end_date, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $schedule_stmt->execute();
+
+        if ($booking_stmt->rowCount() > 0 && $schedule_stmt->execute()) {
+            return true;
+        }
+        
+        $pdo->commit();
+        return false;
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Update department booking and schedule failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Get department booking event name.
+function getEventName(object $pdo, int $id): ?string {
+    try {
+        $get_query = <<<'SQL'
+            SELECT event_name 
+            FROM bookings
+            WHERE booking_id = :id;
+        SQL;
+    
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+    
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $result['event_name'] ?? null;
+    } catch (Exception $e) {
+        throw new Exception('Fetch department booking event name failed. Error: ' . $e->getMessage());
+    }
+}

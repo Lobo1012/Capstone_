@@ -1,4 +1,4 @@
-<!-- View Data -->
+<!-- Details booking modal -->
 <div class="modal fade" id="displayDepartmentBookingSchedule">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -41,6 +41,7 @@
     </div>
 </div>
 
+<!-- Cancel booking modal -->
 <div class="modal fade" id="DeptBookingCancel" tabindex="-1" role="dialog" aria-labelledby="DisapproveRequest" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -68,7 +69,7 @@
     </div>
 </div>
 
-<!-- Delete Department booking-->
+<!-- Delete booking modal -->
 <div class="modal fade" id="DepartmentDeleteBookingModal" tabindex="-1" role="dialog" aria-labelledby="deletebooking"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -98,15 +99,16 @@
     </div>
 </div>
 
+<!-- Edit booking modal -->
 <div class="modal fade" id="editDeptSched">
     <div class="modal-dialog ">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Edit Booking Schedule</b></h4>
+                <h4 class="modal-title"><b>Edit Booking Schedules</b></h4>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/booking/customer_booking/edit_pending_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="on">
+                <form action="../components/core/admin/booking/department_booking/admin/edit_booking.php" class="form-horizontal" id="edit-booking" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="id">
 
@@ -143,7 +145,7 @@
                             <div class="mb-2">
                                 <label class="h6" for="date-start">Start date</label>
                                 <div class="input-group" id="date_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                    <input type="date" name="date_started" id="date-start" class="form-control" data-td-target="#event_started" />
+                                    <input type="date" name="start_date" id="date-start" class="form-control" data-td-target="#event_started" />
                                 </div>
                             </div>
                         </div>
@@ -153,7 +155,7 @@
                             <div class="mb-2">
                                 <label class="h6" for="date-end">End date</label>
                                 <div class="input-group" id="date_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                    <input type="date" name="date_ended" id="date-end" class="form-control" data-td-target="#event_ended" />
+                                    <input type="date" name="end_date" id="date-end" class="form-control" data-td-target="#event_ended" />
                                 </div>
                             </div>
                         </div>
@@ -200,10 +202,9 @@
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                <!-- Request button -->
-                <button class="btn btn-primary btn-sm" form="book-now">Update</button>
+                <!-- Update button -->
+                <button class="btn btn-primary btn-sm" form="edit-booking">Update</button>
             </div>
         </div>
     </div>
 </div>
-
