@@ -90,7 +90,7 @@
             </div>
 
             <div class="modal-body">
-                <h5 class="bold description">Do you want to cancell the booking of <span class="customerName"></span>?</h5>
+                <h5 class="bold description">Do you want to cancel the booking of <span class="customerName text-primary"></span>?</h5>
 
                 <form action="../components/core/admin/booking/customer/cancelled_booking.php"
                     id="Cancelled-booking-form" method="POST">
