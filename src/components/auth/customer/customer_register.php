@@ -24,15 +24,21 @@
                 </div>
 
                 <!-- Email input -->
-                <div class="mb-2">
-                    <label class="h6" for="email">Email</label>
-                    <input type="email" class="form-control" name="register-email" id="email" required>
-                </div>
+                <div class="row">
+                    <div class="col">
+                        <div class="mb-2">
+                            <label class="h6" for="email">Email</label>
+                            <input type="email" class="form-control" name="register-email" id="email" required>
+                        </div>
+                    </div>
 
                 <!-- Phone input -->
-                <div class="mb-2">
-                    <label class="h6" for="phone">Contact number</label>
-                    <input type="number" class="form-control" name="register-phone" id="phone" required>
+                <div class="col">
+                    <div class="mb-2">
+                        <label class="h6" for="phone">Contact number</label>
+                            <input type="number" class="form-control" name="register-phone" id="phone" required>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Address input -->

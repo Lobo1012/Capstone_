@@ -33,13 +33,10 @@
             </div>
             <div class="col">
                 <div class="card shadow rounded-lg">
-                    <div class="card-body">
-                        <div class="form-group row">
-                            <h4 class="text-primary">Book a venue</h4>
-                        </div>
-                    
+                    <div class="card-body">                  
                         <!-- <a href="time.php" class="text-primary">Recurrence</a> -->
                         <form action="../components/core/admin/booking/department_booking/create_booking.php" class="form-horizontal" id="book-now" method="POST" autocomplete="on">
+                            <h4 class="text-primary">Book a venue</h4>    
                             <!-- Event name -->
                             <div class="mb-2">
                                 <label class="h6" for="event">Event name</label>

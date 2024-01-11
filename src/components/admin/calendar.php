@@ -34,10 +34,8 @@
             <div class="col">
                 <div class="card shadow rounded-lg">
                     <div class="card-body">
-                        <div class="form-group row">
-                            <h4 class="text-primary">Add school event</h4>
-                        </div>
                         <form action="../components/core/admin/booking/school_events/create_school_event.php" class="form-horizontal" id="book-now" method="POST" autocomplete="on">
+                            <h4 class="text-primary">Add school event</h4>    
                             <!-- Event name -->
                             <div class="mb-2">
                                 <label class="h6" for="event">Event name</label>
