@@ -285,7 +285,7 @@ function createBookingSchedule(
         $booking_stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $booking_stmt->bindParam(':role', $role, PDO::PARAM_STR);
         $booking_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
-        $booking_stmt->bindParam(':qr_Code', $qrIDText, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':qr_code', $qrIDText, PDO::PARAM_STR);
         $booking_stmt->execute();
         
         $schedule_insert_query = <<<'SQL'

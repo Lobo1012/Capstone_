@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../../department/home.php');
     } else {
-        $success = createBookingSchedule($pdo, $department_id, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $prepration_time, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $reference_number, $qrIDText);
+        $success = createBookingSchedule($pdo, $department_id, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $reference_number, $qrIDText);
         
         if ($success === true) {
 
