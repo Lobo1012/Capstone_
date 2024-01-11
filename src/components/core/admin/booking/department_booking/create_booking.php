@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $ecc = 'M';
     $pixel_Size = 10;
     $frame_Size = 10;
-	$file = $path . $qrIDText . ".png";
+	$file = $path . $qrIDText;
 	$text  = "$qrIDText";
     
     $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $prepration_time, $date_started, $date_ended, $start_time, $end_time);

@@ -399,6 +399,31 @@ function getDepartmentPendingBookings(object $pdo): array {
     }
 }
 
+// Fetch department pending bookings.
+function getDepartmentEndedBookings(object $pdo): array {
+    try {
+        $query = <<<'SQL'
+            SELECT *
+            FROM bookings b
+            JOIN schedule s ON b.booking_id = s.booking_id
+            WHERE b.department_id = :department_id
+              AND b.status = 'ended';
+        SQL;
+
+        $department_id = $_SESSION['department_id'];
+
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':department_id', $department_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return $result;
+    } catch (Exception $e) {
+        throw new Exception('Error fetching department ended bookings: ' . $e->getMessage());
+    }
+}
+
 // Fetch department cancelled bookings.
 function getDepartmentCancelledBookings(object $pdo): array {
     try {

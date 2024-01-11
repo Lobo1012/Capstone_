@@ -76,12 +76,14 @@
                                             <?php endif; ?>
 
                                             <td>
-                                                <?php if ($paymentStatus === 'pending'): ?>
+                                                <?php if (($paymentStatus === 'pending')&&($paymentType === 'Cash')): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-primary btn-sm changePaymentMethod" data-id="<?= $booking_id ?>" title="Change Payment Method"><i class="bi bi-pen-fill"></i></button>
-                                                <?php elseif ($paymentStatus === 'paid'): ?>
+                                                <?php elseif (($paymentStatus === 'pending')&&($paymentType === 'Paypal')): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/transaction_receipt.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Transaction PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                                                    <button class="btn btn-primary btn-sm changePaymentMethod" data-id="<?= $booking_id ?>" title="Change Payment Method"><i class="bi bi-pen-fill"></i></button>
+                                                    <a href="paypal_checkout.php?booking_id=<?= $booking_id; ?>" class="btn btn-warning btn-sm"><i class="bi bi-paypal" title="Pay Now With Paypal"></i></a>
+
                                                 <?php elseif ($paymentStatus === 'processing'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php elseif ($paymentStatus === 'unverified'): ?>
