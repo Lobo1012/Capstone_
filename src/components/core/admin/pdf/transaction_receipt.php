@@ -5,22 +5,19 @@ require_once __DIR__ . '/../../functions/redirect.php';
 
 require_once('../../../../../vendor/tecnickcom/tcpdf/tcpdf.php');
 
-if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["request_id"])) {
+if (isset($_GET["booking_id"]) && isset($_GET["customer_id"])) {
 
     $booking_id = $_GET['booking_id'];
     $customer_id = $_GET['customer_id'];
-    $request_id = $_GET['request_id'];
 
-    $sql = "SELECT bookings.*, customers.first_name, customers.last_name, customers.email, customers.phone,customers.address, customer_requests.*
+    $sql = "SELECT bookings.*, customers.first_name, customers.last_name, customers.email, customers.phone,customers.address
             FROM bookings
             INNER JOIN customers ON bookings.customer_id = customers.customer_id
-            INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id
-            WHERE bookings.booking_id = :booking_id and bookings.customer_id = :customer_id and bookings.customerRequest_id= :request_id";
+            WHERE bookings.booking_id = :booking_id and bookings.customer_id = :customer_id";
 
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':booking_id', $booking_id);
     $stmt->bindParam(':customer_id', $customer_id);
-    $stmt->bindParam(':request_id', $request_id);
     $stmt->execute();
 
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -90,11 +87,16 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
 
     // add a page
     $pdf->AddPage();
+            
+    $stime = date('h:i A', strtotime($row['start_time']));
+    $etime = date('h:i A', strtotime($row['end_time']));
+    $time = $stime . ' - ' . $etime;
 
-    $eventStart = date("F j, g:i A", strtotime($row['event_started']));
-    $eventEnd = date("F j, g:i A", strtotime($row['event_ended']));
+    $start_date = date("F j, g:i A", strtotime($row['start_date']));
+    $end_date = date("F j, g:i A", strtotime($row['end_date']));
+    $date = $start_date . ' - ' . $end_date;
 
-    $currentDate = date("Y-m-d H:i:s"); // Get the current date and time
+    $currentDate = date("F j, g:i A"); // Get the current date and time
     $pdf->Cell(35, 10, '', 0, 0);
     $pdf->Cell(155, 10, '', 0, 1);
 
@@ -128,23 +130,20 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     $pdf->Cell(40, 10, 'Event Duration:', 1, 0);
     $pdf->Cell(55, 10, $row['event_duration'] . ' ' . "Hr/s", 1, 1);
 
-    $pdf->Cell(35, 10, 'Event Start:', 1, 0);
-    $pdf->Cell(50, 10, $eventStart, 1, 0);
+    $pdf->Cell(35, 10, 'Date:', 1, 0);
+    $pdf->Cell(145, 10, $date, 1, 1);
 
-    $pdf->Cell(40, 10, 'Event End:', 1, 0);
-    $pdf->Cell(55, 10, $eventEnd, 1, 1);
+    $pdf->Cell(35, 10, 'Time:', 1, 0);
+    $pdf->Cell(50, 10, $time, 1, 0);
 
-    $pdf->Cell(35, 10, 'Payment Status:', 1, 0);
-    $pdf->Cell(50, 10, $row['paymentStatus'], 1, 0);
+    $pdf->Cell(40, 10, 'Payment Status:', 1, 0);
+    $pdf->Cell(55, 10, $row['paymentStatus'], 1, 1);
 
-    $pdf->Cell(40, 10, 'Payment Type:', 1, 0);
-    $pdf->Cell(55, 10, $row['paymentType'], 1, 1);
+    $pdf->Cell(35, 10, 'Payment Type:', 1, 0);
+    $pdf->Cell(50, 10, $row['paymentType'], 1, 0);
 
-    $pdf->Cell(35, 10, 'Venue Name:', 1, 0);
-    $pdf->Cell(145, 10, $row['venue_name'], 1, 1);
-
-    $pdf->Cell(35, 10, 'Equipments:', 1, 0);
-    $pdf->Cell(145, 10, $row['equipments'], 1, 1);
+    $pdf->Cell(40, 10, 'Venue Name:', 1, 0);
+    $pdf->Cell(55   , 10, $row['venue_name'], 1, 1);
 
 
     $pdf->Cell(35, 10, '', 0, 0);
@@ -153,23 +152,19 @@ if (isset($_GET["booking_id"]) && isset($_GET["customer_id"]) && isset($_GET["re
     $pdf->Cell(50, 10, 'Total Venue Fee:', 0, 0);
     $pdf->Cell(100, 10, 'PHP' . ' ' .  number_format($row['venueTotal_fee'], 2), 0, 1);
 
-    $pdf->Cell(50, 10, 'Total Equipment Fee:', 0, 0);
-    $pdf->Cell(100, 10, 'PHP' . ' ' .  number_format($row['totalEquipmentFee'], 2), 0, 1);
-
     $pdf->Cell(50, 10, 'Total Payment:', 0, 0);
     $pdf->Cell(50, 10, 'PHP' . ' ' .  number_format($row['totalPaymentFee'], 2), 1, 0);
 
     $pdf->Cell(35, 10, '', 0, 0);
     $pdf->Cell(155, 10, '', 0, 1);
 
-    
     $pdf->Cell(50, 10, '', 0, 0);
     $pdf->Cell(50, 50, '', 0, 1);
 
     $pdf->Cell(40, 10, 'Reference Number:', 0, 0);
     $pdf->Cell(50, 10, $row['book_ref_number'], 0, 1);
 
-    $pdf->Output('transaction-Report' . $row['booking_id'] . '.pdf', 'D');
+    $pdf->Output('transaction-Report' . $row['booking_id'] . '.pdf', 'I');
     exit;  // Ensure no further output after download
 }
 ?>
