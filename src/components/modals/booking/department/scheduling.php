@@ -25,7 +25,6 @@
                     <dd id="display_edate" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Time</dt>
                     <dd id="display_time" class="col-sm-9 font-weight-normal"></dd>
-                    <!--Event Duration -->
                     <dt class="col-sm-3">Event duration (Hr/s)</dt>
                     <dd id="display_duration" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Booking status</dt>
@@ -46,14 +45,16 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="DisapproveRequest">Department Booking Cancellation</h4>
+                <h4 class="modal-title" id="DisapproveRequest">Department booking cancellation</h4>
             </div>
 
             <div class="modal-body">
-                <h5 class="bold description">Do you want to cancel the booking of <span class="deptbooker text-primary"></span> from <span class="dept text-danger"></span> department?</h5>
+                <h5 class="bold description">Do you want to cancell the booking of <span class="deptbooker"></span> from <span class="dept"></span> department?</h5>
                 <form action="../components/core/admin/booking/department_booking/admin/cancel_booking.php" id="notify-form" method="POST">
+                    <!-- Hidden Id -->
                     <input type="hidden" name="id" class="id">
 
+                    <!-- Reason -->
                     <div class="form-group">
                         <label class="h6" for="reason">Reason:</label>
                         <div class="mb-2">
@@ -71,24 +72,22 @@
     </div>
 </div>
 
-<!-- Delete booking modal -->
+<!-- Delete cancelled booking modal -->
 <div class="modal fade" id="DepartmentDeleteBookingModal" tabindex="-1" role="dialog" aria-labelledby="deletebooking"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="deletebooking"><b>Delete Department Booking</b></h4>
+                <h4 class="modal-title" id="deletebooking"><b>Delete department booking</b></h4>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/booking/department/delete_booking.php"
-                    id="delete-booking-form" method="POST">
+                <form action="../components/core/admin/booking/department_booking/admin/delete_booking.php" id="delete-booking-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="hidden" name="delete_id" class="id" >
-                    <input type="hidden" name="department_id" class="booker_id">
+                    <input type="hidden" name="id" class="id" >
                 </form>
 
-                <h5 class="bold description">Do you want to cancell the booking of <span class="deptbooker"></span> from <span class="dept"></span> department?</h5>
+                <h5 class="bold description">Do you want to delete the booking of <span class="deptbooker"></span> from <span class="dept"></span> department?</h5>
             </div>
 
             <div class="modal-footer">
@@ -106,12 +105,12 @@
     <div class="modal-dialog ">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Edit Booking Schedules</b></h4>
+                <h4 class="modal-title"><b>Edit booking schedules</b></h4>
             </div>
 
             <div class="modal-body">
                 <form action="../components/core/admin/booking/department_booking/admin/edit_booking.php" class="form-horizontal" id="edit-booking" method="POST" autocomplete="on">
-                    <!-- Hidden ID -->
+                    <!-- Hidden Id -->
                     <input type="hidden" class="id" name="id">
 
                     <div class="row">

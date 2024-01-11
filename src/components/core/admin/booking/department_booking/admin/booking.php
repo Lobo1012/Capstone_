@@ -98,6 +98,42 @@ function cancelDepartmentBooking(object $pdo, int $id): bool {
     }
 }
 
+// Delete department booking and schedule.
+function deleteDepartmentBooking(object $pdo, int $id): bool {
+    try {
+        $pdo->beginTransaction();
+
+        $schedule_query = <<<'SQL'
+            DELETE FROM schedule 
+            WHERE schedule_id = :id;
+        SQL;
+
+        $schedule_stmt = $pdo->prepare($schedule_query);
+        $schedule_stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $schedule_stmt->execute();
+
+        $booking_query = <<<'SQL'
+            DELETE FROM bookings
+            WHERE booking_id = :id;
+        SQL;
+
+        $booking_stmt = $pdo->prepare($booking_query);
+        $booking_stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $booking_stmt->execute();
+
+        // Check if both the booking and schedule deletions were successful
+        if ($booking_stmt->rowCount() > 0 && $schedule_stmt->rowCount() > 0) {
+            $pdo->commit();
+            return true;
+        }
+        
+        return false;
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Delete department booking and schedule failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Get department booking event name.
 function getEventName(object $pdo, int $id): ?string {
     try {
