@@ -95,10 +95,10 @@
                                                     <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php elseif ($status === 'ended'): ?>
                                                     <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/departmentContract.php?department_id=<?= $department_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                                                 <?php elseif ($status === 'unscheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
+                                                
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

@@ -1,6 +1,6 @@
 <?php
 
-$title = 'Completed Bookings';
+$title = 'Cancelled Bookings';
 
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/functions/session.php";

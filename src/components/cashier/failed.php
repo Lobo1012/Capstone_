@@ -23,7 +23,7 @@
             <div class="col-12">
                 <div class="card shadow">
                     <div class="card-header">
-                    <a href="../components/core/admin/excel_reports/pending_payments.php" title="Pending Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export</a>
+                    <a href="../components/core/admin/excel_reports/failed_payments.php" title="Failed Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export</a>
                     </div>
                     <div class="card-body">
                     <table id="example" class="table">

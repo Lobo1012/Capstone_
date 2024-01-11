@@ -1,6 +1,6 @@
 <?php
 
-$title = 'Pending Bookings';
+$title = 'Ended Bookings';
 
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/functions/session.php";
@@ -13,7 +13,7 @@ require_once __DIR__ . "/../components/core/admin/booking/department_booking/boo
 require_once __DIR__ . "/../components/department/header.php";
 require_once __DIR__ . "/../components/department/wrapper_open.php";
 require_once __DIR__ . "/../components/department/navbar.php";
-require_once __DIR__ . "/../components/department/bookings_pending.php";
+require_once __DIR__ . "/../components/department/bookings_ended.php";
 require_once __DIR__ . "/../components/modals/profile/department_profile.php";
 require_once __DIR__ . "/../components/modals/change_password/department_change_pass.php";
 require_once __DIR__ . "/../components/modals/modal.php";

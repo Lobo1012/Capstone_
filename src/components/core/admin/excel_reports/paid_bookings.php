@@ -5,13 +5,12 @@ require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
 
 $sql = "SELECT bookings.booking_id, customers.first_name, customers.last_name,
-            customer_requests.event_name, customer_requests.venue_name, customer_requests.event_duration, 
-            customer_requests.venueTotal_fee, customer_requests.totalEquipmentFee, bookings.totalPaymentFee,
-            bookings.paymentType, bookings.paymentStatus, bookings.transaction_date
+            bookings.event_name, bookings.venue_name, bookings.event_duration, 
+            bookings.venueTotal_fee, bookings.totalPaymentFee,
+            bookings.paymentType, bookings.paymentStatus, bookings.payment_date
             FROM bookings
             INNER JOIN customers ON bookings.customer_id = customers.customer_id
-            INNER JOIN customer_requests ON bookings.customerRequest_id = customer_requests.request_id
-            WHERE bookings.role = 'outsider-renter' AND bookings.paymentStatus = 'Paid';";
+            WHERE bookings.role = 'outsider-renter' AND bookings.paymentStatus = 'paid';";
 
 $stmt = $pdo->query($sql);
 
@@ -34,7 +33,6 @@ if ($stmt->rowCount() > 0) {
         "Venue",
         "Event Duration (hr/s)",
         "Venue Fee",
-        "Equipment Fee",
         "Total Payment Fee",
         "Payment Type",
         "Payment Status",

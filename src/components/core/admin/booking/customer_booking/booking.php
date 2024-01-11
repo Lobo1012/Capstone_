@@ -772,7 +772,7 @@ function getCustomerScheduledBookings(object $pdo): array {
             FROM bookings b
             JOIN schedule s ON b.booking_id = s.booking_id
             WHERE b.customer_id = :customer_id
-              AND (b.status = 'scheduled' OR b.status = 'ended');
+              AND (b.status = 'scheduled' OR b.status = 'ongoing');
         SQL;
 
         $customer_id = $_SESSION['customer_id'];
@@ -811,6 +811,30 @@ function getCustomerPendingBookings(object $pdo): array {
         return $result;
     } catch (Exception $e) {
         throw new Exception('Error fetching customer pending bookings: ' . $e->getMessage());
+    }
+}
+
+function getCustomerEndedBookings(object $pdo): array {
+    try {
+        $query = <<<'SQL'
+            SELECT *
+            FROM bookings b
+            JOIN schedule s ON b.booking_id = s.booking_id
+            WHERE b.customer_id = :customer_id
+              AND b.status = 'ended';
+        SQL;
+
+        $customer_id = $_SESSION['customer_id'];
+
+        $stmt = $pdo->prepare($query);
+        $stmt->bindParam(':customer_id', $customer_id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return $result;
+    } catch (Exception $e) {
+        throw new Exception('Error fetching customer ended bookings: ' . $e->getMessage());
     }
 }
 

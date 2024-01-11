@@ -350,7 +350,7 @@ function getDepartmentScheduledBookings(object $pdo): array {
             FROM bookings b
             JOIN schedule s ON b.booking_id = s.booking_id
             WHERE b.department_id = :department_id
-            AND b.status = 'scheduled';
+            AND (b.status = 'scheduled' OR b.status = 'ongoing');
         SQL;
 
         $department_id = $_SESSION['department_id'];

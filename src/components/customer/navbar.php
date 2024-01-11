@@ -29,8 +29,9 @@
                     <li class="nav-item dropdown">
                         <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My bookings</a>
                         <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
-                            <li><a href="../customer/bookings.php" class="dropdown-item">Scheduled </a></li>
                             <li><a href="../customer/bookings_pending.php" class="dropdown-item">Pending</a></li>
+                            <li><a href="../customer/bookings.php" class="dropdown-item">Scheduled </a></li>
+                            <li><a href="../customer/bookings_ended.php" class="dropdown-item">Completed</a></li>
                             <li><a href="../customer/bookings_cancelled.php" class="dropdown-item">Cancelled</a></li>
                         </ul>
                     </li>
