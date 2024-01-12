@@ -15,14 +15,16 @@ try {
 
     function cancelBooking($pdo, $bookingId, $customerId) {
         try {
-            // Update booking status
-            $sql = "UPDATE bookings SET status = 'cancelled' , paymentStatus = 'failed' WHERE booking_id = :bookingId";
+
+            
+            // Update schedule status (assuming a table named 'schedule' and a 'booking_id' column)
+            $sql = "UPDATE schedule SET status = 'cancelled' WHERE booking_id = :bookingId";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam(':bookingId', $bookingId, PDO::PARAM_INT);
             $stmt->execute();
-
-            // Update schedule status (assuming a table named 'schedule' and a 'booking_id' column)
-            $sql = "UPDATE schedule SET status = 'cancelled' WHERE booking_id = :bookingId";
+            
+            // Update booking status
+            $sql = "UPDATE bookings SET status = 'cancelled' , paymentStatus = 'failed' WHERE booking_id = :bookingId";
             $stmt = $pdo->prepare($sql);
             $stmt->bindParam(':bookingId', $bookingId, PDO::PARAM_INT);
             $stmt->execute();
@@ -31,7 +33,7 @@ try {
             // Insert notification for cancelled booking
             $customer_id = $customerId;
             $notification_type = 'Booking Cancellation';
-            $notificationMessage = "Your booking has been cancelled. This is because you did not pay 30 mins before the start of your event."; // Customize if needed
+            $notificationMessage = "Your booking id number: ".$bookingId." has been cancelled. This is because you did not pay 30 mins before the start of your event."; // Customize if needed
             insertNotification($pdo, $customer_id, $notification_type, $notificationMessage);
 
             $pdo->commit();
@@ -47,7 +49,15 @@ try {
         $date_time = new DateTime();
         $currentTimestamp = $date_time->format('Y-m-d H:i:s');
     
-        $sql = "SELECT booking_id, customer_id FROM bookings WHERE paymentStatus = 'pending' AND CONCAT(start_date, ' ', start_time) < :currentTimestamp - INTERVAL 30 MINUTE";
+        $sql = "SELECT booking_id, customer_id 
+        FROM bookings 
+        WHERE paymentStatus = 'pending' 
+        AND (
+            (CONCAT(start_date, ' ', start_time) <= :currentTimestamp) 
+            OR 
+            (CONCAT(start_date, ' ', start_time) >= :currentTimestamp - INTERVAL 30 MINUTE)
+        )";
+        
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':currentTimestamp', $currentTimestamp, PDO::PARAM_STR);
         $stmt->execute();

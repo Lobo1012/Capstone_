@@ -1170,14 +1170,14 @@ $(function () {
                 fetch('../components/core/admin/booking/customer_booking/automatic_cancellation.php') // Replace with the path to your PHP file
                 .then(response => response.text())
                 .then(responseText => {
-                    // console.log("Cancellation check response:", responseText); // Log any server-side messages
+                    console.log("Cancellation check response:", responseText); // Log any server-side messages
                 })
                 .catch(error => {
                     console.error("Error checking unpaid bookings:", error);
                 });
             }
             
-            setInterval(checkUnpaidBookings, 60000);
+            setInterval(checkUnpaidBookings, 1000);
     }),
     $(function () {
 
