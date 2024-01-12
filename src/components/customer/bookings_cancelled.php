@@ -89,6 +89,7 @@
                                                     <button class="btn btn-default btn-sm showCancelCustomerBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-x-lg" title="Cancel Booking"></i></button>
                                                 <?php elseif ($status === 'cancelled'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-danger btn-sm reasonCancelationBtn" data-id="<?= $booking_id ?>" title="Notice of Cancellation"><i class="bi bi-exclamation-lg"></i></button>
                                                 <?php elseif ($status === 'scheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <!-- <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a> -->

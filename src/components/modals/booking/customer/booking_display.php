@@ -78,11 +78,14 @@
             </button>
         </div>
         <div class="modal-body">
-            <p class="text-center text-danger">Your booking has been cancelled.</p>
+            <h4 class="text-center text-danger">Your booking has been cancelled.</h4>
             <p><strong>Reason for Cancellation:</strong></p>
             <ul class="list-unstyled">
             <li>
                 <strong>Booking Cancelled by You:</strong> No further action is needed.
+            </li>
+            <li>
+                <strong>Payment Deadline:</strong> All bookings must be paid 30 minutes before the event starts. Your booking may be cancelled because of unpaid payment.
             </li>
             <li>
                 <strong>School Event Priority:</strong> We prioritize these events to ensure optimal space utilization.

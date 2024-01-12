@@ -1014,6 +1014,11 @@ $(function () {
                 var n = $(this).data("id");
                 t(n);
             }),
+            $(document).on("click", ".reasonCancelationBtn", function (e) {
+                e.preventDefault(), $("#reasonCancelationModal").modal("show");
+                var n = $(this).data("id");
+                t(n);
+            }),
             $(document).on("click", ".showCustomerScheduleBtn", function (e) {
                 e.preventDefault(), $("#customerSchedModal").modal("show");
                 var n = $(this).data("id");
