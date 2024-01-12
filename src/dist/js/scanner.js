@@ -1,12 +1,12 @@
 let scanner = new Instascan.Scanner({
-    video: document.getElementById('preview')
+    video: document.getElementById('preview'),
+    mirror: false 
 });
 scanner.addListener('scan', function(content) {
     console.log(content);
 });
 Instascan.Camera.getCameras().then(function(cameras) {
     if (cameras.length > 0) {
-        //If the user has a rear/back camera
         if (cameras[1]) {
             scanner.start(cameras[1]);
         } else {

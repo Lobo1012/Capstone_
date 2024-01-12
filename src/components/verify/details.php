@@ -1,6 +1,6 @@
 <!-- Booking Details -->
 <!-- Status will be verified if paid in online, unverified if unpaid online or the payment is walk in, verified or unverified / paid or unpaid you can chose the 2 status message -->
-<div class="register-box w-50">
+<div class="register-box">
     <div class="card shadow rounded-lg">
         <?php
             // Check if bookings data exists
