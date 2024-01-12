@@ -159,21 +159,14 @@
                             </div>
 
                             <!-- Duration /hour input -->
-                            <div class="row">
-                                <div class="col">
-                                    <div class="mb-2">
-                                        <label class="h6" for="duration_hour">Duration hour.</label>
-                                        <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
-                                    </div>
-                                </div>
-
+                            <div class="mb-2">
+                                <label class="h6" for="duration_hour">Duration hour.</label>
+                                <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
+                            </div>
                             <!-- Venue rate/hour input -->
-                            <div class="col">
-                                <div class="mb-2">
-                                    <label class="h6" for="venue_price">Venue rate/hour.</label>
-                                        <input type="text" name="venue_price" class="form-control" id="venue_price" placeholder="0.00" readonly>
-                                    </div>
-                                </div>
+                            <div class="mb-2">
+                                <label class="h6" for="venue_price">Venue rate/hour.</label>
+                                <input type="text" name="venue_price" class="form-control" id="venue_price" placeholder="0.00" readonly>
                             </div>
 
                             <!-- Total Price input -->
