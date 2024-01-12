@@ -337,8 +337,27 @@ $(function () {
         // Function to calculate the duration in hours
         function calculateDuration() {
         const totalDays = Number(totalOccurence.value);
+        
+        if (isNaN(totalDays) || totalDays <= 0 || startTimeInput.value === "" || endTimeInput.value === "") {
+            totalDurationInput.value = "0";
+            return;
+        }
         const startTime = new Date(0, 0, 0, startTimeInput.value.slice(0, 2), startTimeInput.value.slice(3));
         const endTime = new Date(0, 0, 0, endTimeInput.value.slice(0, 2), endTimeInput.value.slice(3));
+
+        // Calculate time difference in milliseconds
+        const timeDiff = endTime - startTime;
+        const hoursDiff = timeDiff / (1000 * 3600);
+
+        if (endTime < startTime) {
+            totalDurationInput.value = "End time cannot be before start time";
+            return;
+        }
+
+        if (hoursDiff < 1) {
+            totalDurationInput.value = "Minimum duration is 1 hour only";
+            return;
+        }
 
         const durationInHours = (endTime.getTime() - startTime.getTime()) / (1000 * 60 * 60);
         const totalDuration = totalDays * durationInHours;
@@ -1207,8 +1226,8 @@ $(function () {
                 xhr.send();
             }
             
-            setInterval(updateEndedSchedule, 60000); 
-            setInterval(updateOngoingSchedule, 60000); 
+            setInterval(updateEndedSchedule, 1000); 
+            setInterval(updateOngoingSchedule, 1000); 
     });
 
 
