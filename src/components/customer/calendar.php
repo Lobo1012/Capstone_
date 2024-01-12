@@ -46,6 +46,10 @@
                                 <li>If departments have booked the same venue and schedule with confirmed payments, your pending booking may be cancelled to fulfill their confirmed reservation.</li>
                             </ul>
                             </li>
+                            <li><strong>Walk-in Payment Users:</strong>Please be advised that the school cashier's hours for walk-in payments are:</li>
+                            <ul>
+                                <li>Monday - Friday: 7:00 AM to 5:00 PM</li>
+                            </ul>
                         </ul>
                         <p><strong>Tips for a Smooth Booking Experience:</strong></p>
                         <ul>

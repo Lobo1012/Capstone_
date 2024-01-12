@@ -27,6 +27,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $start_time = (new DateTime($time_start))->format('H:i:s');
     $end_time = (new DateTime($time_end))->format('H:i:s');
 
+    $email = getCustomerEmail($pdo, $customer_id);
+    $user = getCustomerName($pdo, $customer_id);
+
+    $formattedStartDate = (new DateTime($start_date))->format('F j, Y');
+    $formattedEndDate = (new DateTime($end_date))->format('F j, Y');
+    $formattedStartTime = (new DateTime($start_time))->format('h:i A');
+    $formattedEndTime = (new DateTime($end_time))->format('h:i A');
+
     $error = bookingScheduleValidate($pdo, $id, $new_venue, $start_date, $end_date, $start_time, $end_time);
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../../../admin/customer-scheduled-bookings.php');
@@ -34,6 +42,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = updateCustomerBooking($pdo, $new_venue, $start_date, $end_date, $start_time, $end_time, $id, $total_days, $duration_hour, $venue_price, $total_price);
 
         if ($success === true) {
+
+            include '../../../../mail/sendRescheduledNotice.php';
+
             // History
             $role = 'Admin';
             $message = 'Customer booking event name: "'. $event_name .'" has been moved by '. $_SESSION['username'] .'.';
