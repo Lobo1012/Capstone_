@@ -6,22 +6,22 @@ require_once __DIR__ . '/../../../../functions/redirect.php';
 require_once __DIR__ . '/../../../history/history.php';
 require_once __DIR__ . '/booking.php';
 
-// Admin delete for department booking handler.
+// Admin delete for Customer booking handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)$_POST['id'];
     $event_name = getEventName($pdo, $id);
 
-    $success = deleteDepartmentBooking($pdo, $id);
+    $success = deleteCustomerBooking($pdo, $id);
 
     if ($success === true) {
         // History
         $role = 'Admin';
-        $message = 'Department booking event name: "'. $event_name .'" has been deleted by '. $_SESSION['username'] .'.';
+        $message = 'Customer booking event name: "'. $event_name .'" has been deleted by '. $_SESSION['username'] .'.';
         insertHistory($pdo, $role, $message);
         
-        redirectWithMessage('data_success', 'Department booking deleted successfully!', '../../../../../../admin/dept-ended-events.php');
+        redirectWithMessage('data_success', 'Customer booking id number: "'. $id .'" deleted successfully!', '../../../../../../admin/customer-ended-bookings.php');
     } else {
-        redirectWithMessage('data_error', 'Department booking delete failed', '../../../../../../admin/dept-ended-events.php');
+        redirectWithMessage('data_error', 'Customer booking delete failed', '../../../../../../admin/customer-ended-bookings.php');
     }
 }
 

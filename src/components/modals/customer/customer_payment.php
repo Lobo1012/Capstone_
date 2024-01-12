@@ -126,14 +126,14 @@
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/booking/customer/delete_booking.php"
+                <form action="../components/core/admin/booking/customer_booking/admin/delete_booking.php"
                     id="delete-booking-form" method="POST">
                     <!-- Hidden Id -->
-                    <input type="hidden" name="delete_id" class="id" >
+                    <input type="hidden" name="id" class="id" >
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
-                <h5 class="bold description">Do you want to delete the booking of <span class="customerName"></span>?</h5>
+                <h5 class="bold description">Do you want to delete the booking of <span class="customerName text-primary"></span>?</h5>
             </div>
 
             <div class="modal-footer">

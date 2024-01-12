@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $message = 'Customer booking event name: "'. $event_name .'" has been deleted by '. $_SESSION['username'] .'.';
         insertHistory($pdo, $role, $message);
         
-        redirectWithMessage('data_success', 'Customer booking deleted successfully!', '../../../../../../admin/customer-cancelled-bookings.php');
+        redirectWithMessage('data_success', 'Customer booking id number: "'. $id .'" deleted successfully!', '../../../../../../admin/customer-cancelled-bookings.php');
     } else {
         redirectWithMessage('data_error', 'Customer booking delete failed', '../../../../../../admin/customer-cancelled-bookings.php');
     }
