@@ -13,9 +13,13 @@
                 $status = htmlspecialchars($booking['status']);
                 $start_date = strtotime($booking['start_date']);
                 $end_date = strtotime($booking['end_date']);
+                $number_of_attendies = $booking['headcount'];
+                $event_duration = $booking['event_duration'];
+                $reference_number = $booking['book_ref_number'];
+                $date_booked = $booking['transaction_date'];
             } else {
                 // Provide default or error handling if booking data is not available
-                $event_name = $description = $venue_name = $start_date = $end_date = $booked_by = $organization = $status = '';
+                $event_name = $description = $venue_name = $start_date = $end_date = $booked_by = $organization = $status = $number_of_attendies = '';
             }
         ?>
         <div class="card-body rounded-lg">
@@ -44,6 +48,8 @@
                 <dd id="end" class="col-sm-9 mt-2 font-weight-normal"><?= ucfirst($role) ?></dd>
                 <dt class="col-sm-3 mt-2">Organization:</dt>
                 <dd id="end" class="col-sm-9 mt-2 font-weight-normal"><?= ucfirst($organization) ?></dd>
+                <dt class="col-sm-3 mt-2">No of attendies:</dt>
+                <dd id="end" class="col-sm-9 mt-2 font-weight-normal"><?= $number_of_attendies ?></dd>
                 <dt class="col-sm-3 mt-2">Status:</dt>
                 <?php if ($status === 'pending'): ?>
                     <dd class="col-sm-9 mt-2 font-weight-normal"><span class="badge badge-warning"><?= ucfirst($status) ?></span></dd>

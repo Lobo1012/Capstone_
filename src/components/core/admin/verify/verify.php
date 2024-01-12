@@ -27,10 +27,7 @@ function verifyBooking(object $pdo, string $qr_code): bool {
 function fetchBookingData(object $pdo): array {
     try {
         $get_query = <<<'SQL'
-            SELECT bookings.qr_code, schedule.*
-            FROM bookings
-            INNER JOIN schedule
-            ON bookings.booking_id = schedule.booking_id
+            SELECT * FROM bookings
         SQL;
         
         $stmt = $pdo->prepare($get_query);
