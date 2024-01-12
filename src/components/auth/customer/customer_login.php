@@ -38,8 +38,14 @@
             <!-- Register link -->
             <h6 class="text-center small"><a href="../customer/resend_verification.php">Account not verified? </a></h6>
 
-            <!-- Register link -->
-            <h6 class="text-center small">Don't have an account? <a href="../customer/register.php">Register.</a></h6>
+            <?php
+                if (isset($_GET['selected_venue'])) {
+                    $selected_venue = $_GET['selected_venue'];
+                    echo '<h6 class="text-center small">Don\'t have an account? <a href="../customer/register.php?selected_venue=' . $selected_venue . '">Register.</a></h6>';
+                } else {
+                    echo '<h6 class="text-center small">Don\'t have an account? <a href="../customer/register.php">Register.</a></h6>';
+                }
+            ?>
         </div>
     </div>
 </div>

@@ -19,7 +19,14 @@
                 </div>
             </form>
             <p class="text-muted text-center small mt-4">
-                Didn't receive code? <a href="../components/core/auth/customer/resend_verify.php">Request again</a>
+                <?php
+                    if (isset($_GET['selected_venue'])) {
+                        $selected_venue = $_GET['selected_venue'];
+                        echo 'Didn\'t receive code? <a href="../components/core/auth/customer/resend_verify.php?selected_venue=' . $selected_venue . '">Request again</a>';
+                    } else {
+                        echo 'Didn\'t receive code? <a href="../components/core/auth/customer/resend_verify.php">Request again</a>';
+                    }
+                ?>
             </p>
         </div>
     </div>

@@ -64,8 +64,8 @@
                                 <textarea type="text" name="description" class="form-control" id="description" required></textarea>
                             </div>
 
-                            <!-- Event type -->
                             <div class="row">
+                                <!-- Event type -->
                                 <div class="col">
                                     <div class="mb-2">
                                         <label class="h6" for="event_type">Event type</label>
@@ -76,13 +76,13 @@
                                     </div>
                                 </div>
 
-                            <!-- Venue rate/hour -->
-                            <div class="col">
-                                <div class="mb-2">
-                                    <label class="h6" for="request_venue">Select venue</label>
-                                    <select name="venue_name" class="form-control" style="width: 100%;" id="request_venue" required>
-                                        <option selected disabled value="">Choose Venue</option>
-                                            <?= displayVenueOptions($pdo) ?>
+                                <!-- Venue select -->
+                                <div class="col">
+                                    <div class="mb-2">
+                                        <label class="h6" for="request_venue">Select venue</label>
+                                        <select name="venue_name" class="form-control" style="width: 100%;" id="request_venue" required>
+                                            <option selected disabled value="">Choose Venue</option>
+                                            <?= displayBookingVenue($pdo) ?>
                                         </select>
                                     </div>
                                 </div>
@@ -134,8 +134,8 @@
                                 </div>      
                             </div>
 
-                            <!-- Duration /hour input display -->
-                            <div class="mb-3">
+                             <!-- Duration /hour input -->
+                             <div class="mb-2">
                                 <label class="h6" for="duration_hour">Duration hour.</label>
                                 <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
                             </div>

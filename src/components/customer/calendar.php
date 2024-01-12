@@ -88,7 +88,7 @@
                                 <textarea type="text" name="description" class="form-control" id="description" required></textarea>
                             </div>
 
-                            <!-- select venue -->
+                            <!-- Event type select -->
                             <div class="row">
                                 <div class="col">
                                     <div class="mb-2">
@@ -100,13 +100,13 @@
                                     </div>
                                 </div>
 
-                            <!-- Venue rate/hour input -->
-                            <div class="col">
-                                <div class="mb-2">
-                                    <label class="h6" for="request_venue">Select venue</label>
-                                    <select name="venue_name" class="form-control" style="width: 100%;" id="request_venue" required>
-                                        <option selected disabled value="">Choose Venue</option>
-                                            <?= displayVenueOptions($pdo) ?>
+                                <!-- Venue select -->
+                                <div class="col">
+                                    <div class="mb-2">
+                                        <label class="h6" for="request_venue">Select venue</label>
+                                        <select name="venue_name" class="form-control" style="width: 100%;" id="request_venue" required>
+                                            <option selected disabled value="">Choose Venue</option>
+                                            <?= displayBookingVenue($pdo) ?>
                                         </select>
                                     </div>
                                 </div>
@@ -134,7 +134,7 @@
                                 </div>
                             </div>
 
-                            <!-- No of days -->
+                            <!-- No of days input -->
                             <div class="mb-2">
                                 <label class="h6" for="total_days">No. of days</label>
                                 <input type="text" name="total_days" class="form-control" id="total_days" readonly>
@@ -163,6 +163,7 @@
                                 <label class="h6" for="duration_hour">Duration hour.</label>
                                 <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
                             </div>
+
                             <!-- Venue rate/hour input -->
                             <div class="mb-2">
                                 <label class="h6" for="venue_price">Venue rate/hour.</label>
@@ -213,3 +214,19 @@
         </div>
     </div>
 </section>
+
+<script>
+    // JavaScript to update the venue rate input when a venue is selected
+    document.addEventListener('DOMContentLoaded', function () {
+        var selectedOption = document.getElementById('request_venue').options[document.getElementById('request_venue').selectedIndex];
+        var venuePrice = selectedOption.getAttribute('data-price');
+        document.getElementById('venue_price').value = venuePrice;
+    });
+
+    // Add event listener for changes in the venue select
+    document.getElementById('request_venue').addEventListener('change', function() {
+        var selectedOption = this.options[this.selectedIndex];
+        var venuePrice = selectedOption.getAttribute('data-price');
+        document.getElementById('venue_price').value = venuePrice;
+    });
+</script>

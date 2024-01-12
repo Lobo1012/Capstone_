@@ -7,6 +7,11 @@ require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/customer_validate.php';
 require_once __DIR__ . '/customer.php';
 
+// Get the ID of the selected venue.
+if (isset($_SESSION['selected_venue'])) {
+    $selected_venue = $_SESSION['selected_venue'];
+}
+
 // Customer register form handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $first_name = $_POST['register-first-name'];
@@ -41,7 +46,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['verify_email'] = $email;
             $_SESSION['verify_user'] = $first_name . ' ' . $last_name;
 
-            redirectWithMessage('register-success', 'OTP has been Sent to your Email!', '../../../../customer/register-otp.php');
+            if (empty($selected_venue)) {
+                redirectWithMessage('register-success', 'OTP has been Sent to your Email!', '../../../../customer/register-otp.php');
+            } else {
+                redirectWithMessage('register-success', 'OTP has been Sent to your Email!', '../../../../customer/register-otp.php?selected_venue=' . $selected_venue);
+            }
         } else {
             redirectWithMessage('register-error', 'Register failed.', '../../../../customer/register.php');
         }

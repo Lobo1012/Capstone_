@@ -411,3 +411,24 @@ function displayVenueOptions(object $pdo): void {
         '</option>';
     }
 }
+
+// Display venue for booking.
+function displayBookingVenue(object $pdo): void {
+    // Check if the key "selected_venue" is set in the $_GET array
+    $selectedVenueId = isset($_GET['selected_venue']) ? $_GET['selected_venue'] : null;
+
+    // Check if $selectedVenueId is not set or empty, then don't display any options
+    if ($selectedVenueId === null || $selectedVenueId === '') {
+        return;
+    }
+
+    foreach (displayVenueNames($pdo) as $venue) {
+        $isSelected = ($venue['venue_id'] == $selectedVenueId);
+
+        echo '<option value="' . 
+            htmlspecialchars(ucfirst($venue['venue_name'])) . '" data-price="' . 
+            htmlspecialchars($venue['price']) . '" ' . ($isSelected ? 'selected' : '') . '>' . 
+            htmlspecialchars(ucfirst($venue['venue_name'])) . 
+        '</option>';
+    }
+}

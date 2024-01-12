@@ -72,7 +72,14 @@
             </form>
             <hr>
             <!-- Login link -->
-            <h6 class="text-center small">Already have an account?<a href="../customer/index.php"> Login.</a></h6>
+            <?php
+                if (isset($_GET['selected_venue'])) {
+                    $selected_venue = $_GET['selected_venue'];
+                    echo '<h6 class="text-center small">Already have an account?<a href="../customer/index.php?selected_venue=' . $selected_venue . '"> Login.</a></h6>';
+                } else {
+                    echo '<h6 class="text-center small">Already have an account?<a href="../customer/index.php"> Login.</a></h6>';
+                }
+            ?>
         </div>
     </div>
 </div>
