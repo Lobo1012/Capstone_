@@ -11,30 +11,46 @@ if (isset($_GET["booking_id"])){
 
     $booking_id = $_GET["booking_id"];
     $customer_id = (int)$_SESSION['customer_id'];
+    $customerBooking = getCustomerBookingsById($pdo, $booking_id);
 
     $success = paypalPaymentSuccess($pdo, $booking_id);
             
             if ($success === true) {
-                $notification_type = "Your Booking has been scheduled!";
-                $notification_message = "Your booking id number, ".$booking_id." has been paid successfully through Paypal.";
-                insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+                foreach ($customerBooking as $customerBooking) {
 
-                $user = getCustomerName($pdo, $customer_id);
-                // Insert admin notification into the database
-                $notif_type = "customer booking";
-                $notif_message = $user. ' ' . "booking id number, ".$booking_id." has been paid successfully through Paypal.";
-                insertAdminNotification($pdo, $notif_type, $notif_message);
+                    $venue_name = $customerBooking['venue_name']; 
+                    $date_started = $customerBooking['start_date']; 
+                    $date_ended = $customerBooking['end_date']; 
+                    $start_time = $customerBooking['start_time']; 
+                    $end_time = $customerBooking['end_time'];
+                    
+                    $cancellBooking = cancelCustomerUnpaidBookings( $pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time, $booking_id);
+                    
+                    if ($cancellBooking === true) {
+                        $notification_type = "Your Booking has been scheduled!";
+                        $notification_message = "Your booking id number, ".$booking_id." has been paid successfully through Paypal.";
+                        insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
-                $notification_type = "customer payment";
-                $notification_message = $user. ' ' . "booking id number, ".$booking_id." has been paid successfully through Paypal.";
-                insertCashierNotification($pdo, $notification_type, $notification_message);
+                        $user = getCustomerName($pdo, $customer_id);
+                        // Insert admin notification into the database
+                        $notif_type = "customer booking";
+                        $notif_message = $user. ' ' . "booking id number, ".$booking_id." has been paid successfully through Paypal.";
+                        insertAdminNotification($pdo, $notif_type, $notif_message);
 
-                // History
-                $role = 'Customer';
-                $message = 'Customer '. $user . ' '."booking id number, ".$booking_id." has been paid successfully through Paypal.";
-                insertHistory($pdo, $role, $message);
-                
-                redirectWithMessage('data_success', "Your booking id number, ".$booking_id." has been paid successfully through Paypal.", '../../../../../customer/home.php');
+                        $notification_type = "customer payment";
+                        $notification_message = $user. ' ' . "booking id number, ".$booking_id." has been paid successfully through Paypal.";
+                        insertCashierNotification($pdo, $notification_type, $notification_message);
+
+                        // History
+                        $role = 'Customer';
+                        $message = 'Customer '. $user . ' '."booking id number, ".$booking_id." has been paid successfully through Paypal.";
+                        insertHistory($pdo, $role, $message);
+                        
+                        redirectWithMessage('data_success', "Your booking id number, ".$booking_id." has been paid successfully through Paypal.", '../../../../../customer/home.php');
+                    } else {
+                        redirectWithMessage('data_error', 'Payment Error. Please try again later.', '../../../../../customer/home.php');
+                    }
+                }
             } else {
                 redirectWithMessage('data_error', 'Payment Error. Please try again later.', '../../../../../customer/home.php');
             }
