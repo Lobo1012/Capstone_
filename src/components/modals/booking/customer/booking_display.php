@@ -68,6 +68,42 @@
     </div>
 </div>
 
+<div class="modal fade" id="reasonCancelationModal" tabindex="-1" role="dialog" aria-labelledby="cancellationReason" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title" id="cancellationReason">Booking Cancellation Notice</h4>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p class="text-center text-danger">Your booking has been cancelled.</p>
+            <p><strong>Reason for Cancellation:</strong></p>
+            <ul class="list-unstyled">
+            <li>
+                <strong>Booking Cancelled by You:</strong> No further action is needed.
+            </li>
+            <li>
+                <strong>School Event Priority:</strong> We prioritize these events to ensure optimal space utilization.
+            </li>
+            <li>
+                <strong>Schedule Conflict with Paid Booking:</strong> We prioritize confirmed reservations.
+            </li>
+            <li>
+                <strong>Department Event Conflict:</strong> Pending bookings may be cancelled as per our policy.
+            </li>
+            </ul>
+            <p class="text-center">We sincerely apologize for any inconvenience this may cause.</p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+        </div>
+        </div>
+    </div>
+</div>
+
+
 <!-- Edit pending booking modal -->
 <div class="modal fade" id="editCustomerSched">
     <div class="modal-dialog ">

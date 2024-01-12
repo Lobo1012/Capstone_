@@ -25,17 +25,38 @@ function getTotalUsers(PDO $pdo): int {
     }
 }
 
-// Total events pending display.
+// Total events ongoing display.
+function getTotalOngoing(PDO $pdo): int {
+    try {
+        $totalOngoingQuery = <<<SQL
+            SELECT
+                (SELECT COUNT(*) FROM schedule WHERE status = 'ongoing') 
+                AS total_ongoing
+        SQL;
+
+        $stmt = $pdo->prepare($totalOngoingQuery);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            $row = $stmt->fetch();
+            return $row['total_ongoing'];
+        }
+
+        return 0;
+    } catch (PDOException $e) {
+        throw new Exception('Retrieving total ongoing bookings failed. Error: ' . $e->getMessage());
+    }
+}
+
 function getTotalPending(PDO $pdo): int {
     try {
-        $totalPendingsQuery = <<<SQL
+        $totalPendingQuery = <<<SQL
             SELECT
-                (SELECT COUNT(*) FROM customer_requests WHERE status = 'pending') +
-                (SELECT COUNT(*) FROM department_requests WHERE status = 'pending')
+                (SELECT COUNT(*) FROM schedule WHERE status = 'pending') 
                 AS total_pending
         SQL;
 
-        $stmt = $pdo->prepare($totalPendingsQuery);
+        $stmt = $pdo->prepare($totalPendingQuery);
         $stmt->execute();
 
         if ($stmt->rowCount() > 0) {
@@ -45,7 +66,7 @@ function getTotalPending(PDO $pdo): int {
 
         return 0;
     } catch (PDOException $e) {
-        throw new Exception('Retrieving total pending requests failed. Error: ' . $e->getMessage());
+        throw new Exception('Retrieving total pending bookings failed. Error: ' . $e->getMessage());
     }
 }
 

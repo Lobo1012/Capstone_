@@ -38,8 +38,8 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-success shadow">
                     <div class="inner">
-                        <h3>4</h3>
-                        <p class="small">Scheduled</p>
+                        <h3><?= getTotalOngoing($pdo)?></h3>
+                        <p class="small">Ongoing Events</p>
                     </div>
                     <div class="icon">
                         <i class="bi bi-clipboard2-check-fill"></i>
@@ -51,8 +51,8 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-warning shadow">
                     <div class="inner">
-                        <h3>2</h3>
-                        <p class="small">Cancelled</p>
+                        <h3><?= getTotalPending($pdo)?></h3>
+                        <p class="small">Pending Bookings</p>
                     </div>
                     <div class="icon">  
                         <i class="bi bi-clock-fill"></i>
@@ -64,7 +64,7 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-danger shadow">
                     <div class="inner">
-                        <h3><?= 0 // getTotalUsers($pdo)?></h3>
+                        <h3><?= getTotalUsers($pdo)?></h3>
                         <p class="small">User accounts</p>
                     </div>
                     <div class="icon">
