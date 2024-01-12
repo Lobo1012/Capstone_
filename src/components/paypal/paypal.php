@@ -1,7 +1,7 @@
 <section class="content">
     <div class="container text-justify">
         <div class="row align-items-center justify-content-center">
-                <div class="col-5">
+                <div class="col-sm-12 col-md-6">
                     <div class="card rounded-lg shadow">
                         <div class="card-header">
                             <h1 class="text-center mt-4">Payment Details</h1>
