@@ -112,7 +112,7 @@
                 <form action="../components/core/admin/booking/department_booking/admin/edit_booking.php" class="form-horizontal" id="edit-booking" method="POST" autocomplete="on">
                     <!-- Hidden Id -->
                     <input type="hidden" class="id" name="id">
-
+                    <input type="hidden" class="booker_id" name="department_id">
                     <div class="row">
                         <!-- Event name -->
                         <div class="col">

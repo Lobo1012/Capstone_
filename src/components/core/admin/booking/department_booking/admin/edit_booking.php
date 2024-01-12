@@ -10,6 +10,7 @@ require_once __DIR__ . '/booking.php';
 // Admin edit for department booking handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)$_POST['id'];
+    $department_id = $_POST['department_id'];
     $new_venue = $_POST['new_venue'];
     $date_start = $_POST['start_date'];
     $date_end = $_POST['end_date'];
@@ -24,6 +25,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $start_time = (new DateTime($time_start))->format('H:i:s');
     $end_time = (new DateTime($time_end))->format('H:i:s');
 
+    $email = getDepartmentEmail($pdo, $department_id);
+    $user = getDepartmentName($pdo, $department_id);
+
+    $formattedStartDate = (new DateTime($start_date))->format('F j, Y');
+    $formattedEndDate = (new DateTime($end_date))->format('F j, Y');
+    $formattedStartTime = (new DateTime($start_time))->format('h:i A');
+    $formattedEndTime = (new DateTime($end_time))->format('h:i A');
+
     $error = bookingScheduleValidate($pdo, $id, $new_venue, $start_date, $end_date, $start_time, $end_time);
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../../../admin/department_book.php');
@@ -31,6 +40,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = updateDepartmentBooking($pdo, $new_venue, $start_date, $end_date, $start_time, $end_time, $id, $total_days, $duration_hour);
 
         if ($success === true) {
+
+            include '../../../../mail/sendRescheduledNotice.php';
+
             // History
             $role = 'Admin';
             $message = 'Department booking event name: "'. $event_name .'" has been moved by '. $_SESSION['username'] .'.';

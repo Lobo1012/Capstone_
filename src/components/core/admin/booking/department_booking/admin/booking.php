@@ -187,3 +187,44 @@ function insertAdminNotification($pdo, $notif_type, $notif_message) {
     $stmt->bindParam(':created_at', $created_at);
     $stmt->execute();
 }
+
+function getDepartmentEmail(object $pdo, int $department_id): string {
+    try {
+        $get_query = 'SELECT email FROM department_users WHERE department_id = :department_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':department_id', $department_id);
+
+        if ($stmt->execute()) {
+            $department = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($department) {
+                return $department['email'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get department email failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Get department full name.
+function getDepartmentName(object $pdo, int $department_id): string {
+    try {
+        $get_query = 'SELECT first_name, last_name FROM department_users WHERE department_id = :department_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':department_id', $department_id);
+
+        if ($stmt->execute()) {
+            $department = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($department) {
+                return $department['first_name'] . ' ' . $department['last_name'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get department name failed. Error: ' . $e->getMessage());
+    }
+}
