@@ -53,9 +53,9 @@ try {
         FROM bookings 
         WHERE paymentStatus = 'pending' 
         AND (
-            (CONCAT(start_date, ' ', start_time) <= :currentTimestamp) 
-            OR 
-            (CONCAT(start_date, ' ', start_time) >= :currentTimestamp - INTERVAL 30 MINUTE)
+            (CONCAT(start_date, ' ', start_time) >= :currentTimestamp - INTERVAL 30 MINUTE) 
+            AND 
+            (CONCAT(start_date, ' ', start_time) <= :currentTimestamp + INTERVAL 30 MINUTE)
         )";
         
         $stmt = $pdo->prepare($sql);

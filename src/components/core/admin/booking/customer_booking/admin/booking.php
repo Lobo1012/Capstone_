@@ -235,3 +235,44 @@ function insertAdminNotification($pdo, $notif_type, $notif_message) {
     $stmt->bindParam(':created_at', $created_at);
     $stmt->execute();
 }
+
+// Gets customer email.
+function getCustomerEmail(object $pdo, int $customer_id): string {
+    try {
+        $get_query = 'SELECT email FROM customers WHERE customer_id = :customer_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':customer_id', $customer_id);
+
+        if ($stmt->execute()) {
+            $customer = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($customer) {
+                return $customer['email'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get customer email failed. Error: ' . $e->getMessage());
+    }
+}
+
+function getCustomerName(object $pdo, int $customer_id): string {
+    try {
+        $get_query = 'SELECT first_name, last_name FROM customers WHERE customer_id = :customer_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':customer_id', $customer_id);
+
+        if ($stmt->execute()) {
+            $customer = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($customer) {
+                return $customer['first_name'] . ' ' . $customer['last_name'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get customer name failed. Error: ' . $e->getMessage());
+    }
+}

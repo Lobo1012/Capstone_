@@ -13,9 +13,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $reason = $_POST['message'];
     $event_name = getEventName($pdo, $id);
 
+    $type = 'pending';
+    $email = getCustomerEmail($pdo, $customer_id);
+    $user = getCustomerName($pdo, $customer_id);
+
     $success = cancelCustomerPendingBooking($pdo, $id);
 
     if ($success === true) {
+
+        include '../../../../mail/sendScheduleCancelationNotice.php';
+
         // History
         $role = 'Admin';
         $message = 'Customer booking event name: "'. $event_name .'" has been cancelled by '. $_SESSION['username'] .'. Reason: '. $reason .'.';

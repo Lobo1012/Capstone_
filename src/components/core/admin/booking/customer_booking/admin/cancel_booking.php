@@ -13,15 +13,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $reason = $_POST['message'];
     $event_name = getEventName($pdo, $id);
 
+    $email = getCustomerEmail($pdo, $customer_id);
+    $user = getCustomerName($pdo, $customer_id);
+    $type = 'scheduled';
+
     $success = cancelCustomerBooking($pdo, $id);
 
     if ($success === true) {
+
+        include '../../../../mail/sendScheduleCancelationNotice.php';
         // History
         $role = 'Admin';
         $message = 'Customer booking event name: "'. $event_name .'" has been cancelled by '. $_SESSION['username'] .'. Reason: '. $reason .'.';
         insertHistory($pdo, $role, $message);
         
-        redirectWithMessage('data_success', 'Customer booking id number "'. $id .'" cancelled successfully!', '../../../../../../admin/customer-scheduled-bookings.php');
+        redirectWithMessage('data_success', 'Customer booking id number "'. $id .'" "'. $email .'" "'. $user .'" cancelled successfully!', '../../../../../../admin/customer-scheduled-bookings.php');
     } else {
         redirectWithMessage('data_error', 'Customer booking id number "'. $id .'" cancell failed', '../../../../../../admin/customer-scheduled-bookings.php');
     }

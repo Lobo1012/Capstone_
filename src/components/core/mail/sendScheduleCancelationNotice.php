@@ -43,22 +43,21 @@ $bodyContent .= "<body>";
 $bodyContent .= "<br>";
 $bodyContent .= "<p>Dear $user,</p>";
 $bodyContent .= "<br>";
-$bodyContent .= "We regret to inform you that your request has been rejected due to: ";
+$bodyContent .= "We regret to inform you that your $type booking was cancelled due to:";
 $bodyContent .= "<br>";
-$bodyContent .= "$message";
+$bodyContent .= "$reason";
 $bodyContent .= "<br>";
-$bodyContent .= "We apologize for any inconvenience this may cause.";
+$bodyContent .= "We understand that cancellations can be inconvenient, and we apologize for any disruption this may cause.";
 $bodyContent .= "<br>";
-$bodyContent .= "<p>Please feel free to submit your another request.</p>";
+$bodyContent .= "<p>Please feel free to reach out if you have any questions or if you would like to reschedule.</p>";
 $bodyContent .= "<br>";
 $bodyContent .= "<p>Regards,</p>";
 $bodyContent .= "<p>EverdevTeam</p>";
 $bodyContent .= "</body>";
 $bodyContent .= "</html>";
 
-
-$mail->Subject = "Request Rejected - EverdevTeam";
-$mail->Body= $bodyContent;
+$mail->Subject = "Booking Cancellation - EverdevTeam";
+$mail->Body = $bodyContent;
 $mail->AltBody = "This is the plain text version of the email content";
 
 if (!$mail->send()) { header('location: ../index.php');

@@ -57,7 +57,7 @@
                     <div class="icon">
                         <i class="nav-icon bi bi-hourglass-split"></i>
                     </div>
-                    <a href="../cashier/pending.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../cashier/walk-in.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
             <!-- Approved -->
@@ -70,7 +70,7 @@
                     <div class="icon">
                         <i class="bi bi-person-walking"></i>
                     </div>
-                    <a href="../cashier/walk-in.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../cashier/paid-walkin.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
 
