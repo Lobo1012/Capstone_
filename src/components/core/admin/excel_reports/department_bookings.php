@@ -4,12 +4,11 @@ require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
 
-$sql = "SELECT bookings.booking_id, bookings.status, department_users.first_name, department_users.last_name,department_users.department_name, 
-            department_requests.event_name, department_requests.venue_name, department_requests.event_started, 
-            department_requests.event_ended, bookings.transaction_date
+$sql = "SELECT bookings.book_ref_number, bookings.status, CONCAT(department_users.first_name, ' ', department_users.last_name), department_users.department_name, 
+            bookings.event_name, bookings.venue_name, bookings.start_date, bookings.end_date, bookings.start_time,
+            bookings.end_time, bookings.headcount, bookings.transaction_date
             FROM bookings
             INNER JOIN department_users ON bookings.department_id = department_users.department_id
-            INNER JOIN department_requests ON bookings.deptRequest_id = department_requests.request_id
             WHERE bookings.role = 'department-head'";
 
 $stmt = $pdo->query($sql);
@@ -26,15 +25,17 @@ if ($stmt->rowCount() > 0) {
 
     // Output header
     fputcsv($output, array(
-        "Booking ID",
+        "Reference Number",
         "Booking Status",
-        "First Name",
-        "Last Name",
+        "Renter Name",
         "Department",
         "Event Name",
         "Venue",
-        "Event Start",
-        "Event End",
+        "Start Date",
+        "End Date",
+        "Start Time",
+        "End Time",
+        "No. of attendies",
         "Transaction Date"
     ));
 

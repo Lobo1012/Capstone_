@@ -37,6 +37,22 @@
                             The booking of the venues shall be made one week before the said scheduled date and subject to CHANGE/CANCELLATION in case there will be an urgent activity of the university. 
                             The requesting personnel/officials are hereby responsible for the cleanliness and orderliness after the conduct of the said activity.
                         </p>
+                        <p><strong>Please note:</strong></p>
+                        <ul>
+                            <li><strong>Payment Deadline:</strong> All bookings must be paid 30 minutes before the event starts. Failure to do so will automatically result in cancellation.</li>
+                            <li><strong>Schedule Conflicts:</strong>
+                            <ul>
+                                <li>In case of conflicting bookings with other paid bookings for the same venue and schedule, your booking may be cancelled to prioritize confirmed reservations.</li>
+                                <li>If departments have booked the same venue and schedule with confirmed payments, your pending booking may be cancelled to fulfill their confirmed reservation.</li>
+                            </ul>
+                            </li>
+                        </ul>
+                        <p><strong>Tips for a Smooth Booking Experience:</strong></p>
+                        <ul>
+                            <li>We recommend completing your payment within 24 hours of booking to secure your preferred time slot.</li>
+                            <li>If you anticipate delays in payment, consider choosing a less in-demand time slot or exploring alternate venues.</li>
+                            <li>Feel free to contact us if you have any questions or require assistance with the booking process.</li>
+                        </ul>
                     </div>
                 </div>
             </div>
