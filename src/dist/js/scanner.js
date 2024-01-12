@@ -18,3 +18,17 @@ scanner.addListener('scan', function(c) {
     document.getElementById('text').value = c;
     document.getElementById('qr_form').submit();
 });
+
+if (cameras.length > 0) {
+    var selectedCam = cameras[0];
+    $.each(cameras, (i, c) => {
+        if (c.name.indexOf('back') != -1) {
+            selectedCam = c;
+            return false;
+        }
+    });
+
+    scanner.start(selectedCam);
+} else {
+    console.error('No cameras found.');
+}

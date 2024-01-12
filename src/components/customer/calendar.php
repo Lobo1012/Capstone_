@@ -157,13 +157,10 @@
                             </div>
 
                             <!-- Total Price input -->
-                            <div class="row">
-                                <div class="col">
-                                    <div class="mb-2">
-                                        <label class="h6" for="total_price">Total price.</label>
-                                        <input type="text" name="total_price" class="form-control" id="total_price" readonly>
-                                    </div>
-                                </div>
+                            <div class="mb-2">
+                                <label class="h6" for="total_price">Total price.</label>
+                                <input type="text" name="total_price" class="form-control" id="total_price" readonly>
+                            </div>
 
                             <!-- Payment option select -->
                             <div class="form-group">
