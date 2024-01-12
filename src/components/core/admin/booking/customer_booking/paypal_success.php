@@ -48,7 +48,7 @@ if (isset($_GET["booking_id"])){
                         
                         redirectWithMessage('data_success', "Your booking id number, ".$booking_id." has been paid successfully through Paypal.", '../../../../../customer/home.php');
                     } else {
-                        redirectWithMessage('data_error', 'Payment Error. Please try again later.', '../../../../../customer/home.php');
+                        redirectWithMessage('data_error', 'Cancellation of ther bookings error.', '../../../../../customer/home.php');
                     }
                 }
             } else {

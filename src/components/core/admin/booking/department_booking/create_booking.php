@@ -55,23 +55,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($success === true) {
 
             QRcode::png($text, $file, $ecc, $pixel_Size, $frame_Size);
-
-            // Insert admin notification.
-            $notif_type = 'Department booking';
-            $notif_message = $user. ' ' . 'has created a booking. Event name: '. $event_name .'.';
-            insertAdminNotification($pdo, $notif_type, $notif_message);
-
-            // Insert department notification.
-            $notif_type = 'Booking';
-            $notif_message = 'You successfully scheduled a new booking.';
-            insertNotification($pdo, $department_id, $notif_type, $notif_message);
-
-            // History
-            $role = 'Department';
-            $message = 'Department '. $user .' has created a booking. Event name: '. $event_name .'.';
-            insertHistory($pdo, $role, $message);
+            $cancellBooking = cancelCustomerUnpaidBookings( $pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time, $booking_id);
             
-            redirectWithMessage('data_success', 'Your booking is successfully scheduled.', '../../../../../department/home.php');
+            if ($cancellBooking === true) {
+                // Insert admin notification.
+                $notif_type = 'Department booking';
+                $notif_message = $user. ' ' . 'has created a booking. Event name: '. $event_name .'.';
+                insertAdminNotification($pdo, $notif_type, $notif_message);
+
+                // Insert department notification.
+                $notif_type = 'Booking';
+                $notif_message = 'You successfully scheduled a new booking.';
+                insertNotification($pdo, $department_id, $notif_type, $notif_message);
+
+                // History
+                $role = 'Department';
+                $message = 'Department '. $user .' has created a booking. Event name: '. $event_name .'.';
+                insertHistory($pdo, $role, $message);
+                
+                redirectWithMessage('data_success', 'Your booking is successfully scheduled.', '../../../../../department/home.php');
+            } else {
+                redirectWithMessage('data_error', 'Cancel Conflicted Customers Unpaid Bookings Failed.', '../../../../../department/home.php');
+            }
         } else {
             redirectWithMessage('data_error', 'Booking failed. Please try again later.', '../../../../../department/home.php');
         }
