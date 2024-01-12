@@ -25,8 +25,8 @@
         <div class="card-body rounded-lg">
             <h3 class="text-gray-900 text-center mt-2 mb-4">Event Details</h3>
             <dl class="row h6">
-                <dt class="col-sm-3 mt-4">Event name:</dt>
-                <dd id="event-name" class="col-sm-9 mt-4 font-weight-normal"><?= ucfirst($event_name) ?></dd>
+                <dt class="col-sm-3 mt-2">Event name:</dt>
+                <dd id="event-name" class="col-sm-9 mt-2 font-weight-normal"><?= ucfirst($event_name) ?></dd>
                 <dt class="col-sm-3 mt-2">Description:</dt>
                 <dd id="description" class="col-sm-9 mt-2 font-weight-normal"><?= ucfirst($description) ?></dd>
                 <dt class="col-sm-3 mt-2">Date:</dt>
