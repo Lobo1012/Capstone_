@@ -209,7 +209,7 @@
                                     <div class="col">
                                         <div class="mb-2">
                                             <label class="h6" for="start_time">Start time</label>
-                                            <input type="time" name="start_time" id="start_time" class="form-control" step="3600"/>
+                                            <input type="time" name="start_time" id="start_time" class="form-control"/>
                                         </div>
                                     </div>
 
@@ -217,7 +217,7 @@
                                     <div class="col">
                                         <div class="mb-2">
                                             <label class="h6" for="end_time">End time</label>
-                                            <input type="time" name="end_time" id="end_time" class="form-control" step="3600"/>
+                                            <input type="time" name="end_time" id="end_time" class="form-control"/>
                                         </div>
                                     </div>      
                                 </div>

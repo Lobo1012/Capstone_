@@ -144,6 +144,12 @@
             <p class="ml-2 h6">Calendar</p>
           </a>
         </li>
+        <li class="nav-item">
+          <a href="../admin/school_events.php" class="nav-link">
+            <i class="nav-icon bi bi-calendar-event-fill"></i>
+            <p class="ml-2 h6">School Events</p>
+          </a>
+        </li>
 
         <!-- Manage -->
         <li class="nav-header">

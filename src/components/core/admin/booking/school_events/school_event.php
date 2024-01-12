@@ -207,25 +207,53 @@ function insertAdminNotification($pdo, $notif_type, $notif_message) {
     $stmt->execute();
 }
 
+function getAllSchoolEvents(object $pdo): array {
+    
+    try {
+        $get_query = 'SELECT * FROM school_events;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get school events failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Fetch school events row.
 function getSchoolEventsRow(object $pdo, int $id): string {
     try {
-        $get_query = 'SELECT * FROM school_events;';
+        $get_query = 'SELECT * FROM school_events WHERE school_event_id = :id;';
 
         $stmt = $pdo->prepare($get_query);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
-        $row = $stmt->fetch();
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
+            // Format dates and times as needed
+            $row['startdate'] = $row['start_date'] . ' ' . $row['start_time'];
+            $row['enddate'] = $row['end_date'] . ' ' . $row['end_time'];
+            $row['sdate'] = date('F d, Y', strtotime($row['start_date']));
+            $row['edate'] = date('F d, Y', strtotime($row['end_date']));
+            $row['stime'] = date('h:i A', strtotime($row['start_time']));
+            $row['etime'] = date('h:i A', strtotime($row['end_time']));
+            $row['time'] = $row['stime'] . ' - ' . $row['etime'];
+
             return json_encode($row);
+        } else {
+            return ''; // Or consider returning a more informative response
         }
-        return '';
     } catch (Exception $e) {
         throw new Exception('Fetch school events failed. Error: ' . $e->getMessage());
     }
 }
+
 
 // Function to generate school event reference number.
 function generate_reference_number($pdo) {

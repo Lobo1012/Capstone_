@@ -26,6 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
 
+    $sql = "UPDATE school_events SET status = 'ongoing' WHERE school_event_id IN (SELECT school_event_id FROM schedule WHERE status = 'ongoing')";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute();
+
     $pdo->commit(); // Commit the transaction if both updates succeed
 
     echo "Schedule and bookings updated successfully!";

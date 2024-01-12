@@ -77,8 +77,6 @@ function validateSchoolEventTime(
     string $end_time
 ): string {
     // Format input dates and times to match the database format
-    $formattedStartDate = date("Y-m-d", strtotime($date_started));
-    $formattedEndDate = date("Y-m-d", strtotime($date_ended));
     $status = 'scheduled';
 
     // Check for conflicts with existing events.
@@ -92,8 +90,8 @@ function validateSchoolEventTime(
 
     $stmt = $pdo->prepare($sql);
     $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
-    $stmt->bindParam(':start_date', $formattedStartDate, PDO::PARAM_STR);
-    $stmt->bindParam(':end_date', $formattedEndDate, PDO::PARAM_STR);
+    $stmt->bindParam(':start_date', $date_started, PDO::PARAM_STR);
+    $stmt->bindParam(':end_date', $date_ended, PDO::PARAM_STR);
     $stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
     $stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
     $stmt->bindParam(':status', $status, PDO::PARAM_STR);

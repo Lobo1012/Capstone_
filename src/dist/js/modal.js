@@ -1184,6 +1184,63 @@ $(function () {
             });
     }),
     $(function () {
+        function e(e) {
+            $.ajax({
+                type: "POST",
+                url: "../components/core/admin/booking/school_events/transaction.php",
+                data: { id: e },
+                dataType: "json",
+                success: function (e) {
+                    $(".id").val(e.school_event_id),
+                        $(".book_id").val(e.school_event_id),
+                        $("#display_referenceID").text(e.book_ref_number),
+                        $(".bookingReference").text(e.book_ref_number),
+                        $("#display_transactionDate").text(new Date(e.transaction_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "numeric", hour12: !0 })),
+                        $("#display_eventName").text(e.event_name),
+                        $("#display_venue").text(e.venue_name),
+                        $(".startDate").text(new Date(e.start_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric"})),
+                        $(".endDate").text(new Date(e.end_date).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric"})),
+                        $("#date-start").val(e.start_date),
+                        $("#date-end").val(e.end_date),
+                        $("#display_time").text(e.time),
+                        $("#display_sdate").text(e.sdate),
+                        $("#display_edate").text(e.edate),
+                        $("#display_duration").text(e.event_duration),
+                        $("#start_time").val(e.start_time),
+                        $("#end_time").val(e.end_time),
+                        $("#edit_venue").val(e.venue_name),
+                        $("#edit_eventName").val(e.event_name),
+                        $("#display_booking_status").text(e.status.charAt(0).toUpperCase() + e.status.slice(1));
+                },
+            });
+        }
+        $(document).on("click", ".showSchoolBookingDetails", function (t) {
+            t.preventDefault(), $("#displaySchoolEventSchedule").modal("show");
+            var n = $(this).data("id");
+            e(n);
+        }),
+            $(document).on("click", ".showDelSchoolBookingBtn", function (t) {
+                t.preventDefault(), $("#DeleteSchoolEventModal").modal("show");
+                var n = $(this).data("id");
+                e(n);
+            }),
+            $(document).on("click", ".showDel2SchoolBookingBtn", function (t) {
+                t.preventDefault(), $("#Delete2SchoolEventModal").modal("show");
+                var n = $(this).data("id");
+                e(n);
+            }),
+            $(document).on("click", ".editSchoolSchedulebtn", function (t) {
+                t.preventDefault(), $("#editSchoolSched").modal("show");
+                var n = $(this).data("id");
+                e(n);
+            }),
+            $(document).on("click", ".showCancelSchoolBtn", function (t) {
+                t.preventDefault(), $("#CancellSchoolEvent").modal("show");
+                var n = $(this).data("id");
+                e(n);
+            });
+    }),
+    $(function () {
 
             function checkUnpaidBookings() {
                 fetch('../components/core/admin/booking/customer_booking/automatic_cancellation.php') // Replace with the path to your PHP file
