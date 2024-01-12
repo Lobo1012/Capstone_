@@ -139,22 +139,31 @@
                             </div>
 
                             <!-- Duration /hour input -->
-                            <div class="mb-2">
-                                <label class="h6" for="duration_hour">Duration hour.</label>
-                                <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
-                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-2">
+                                        <label class="h6" for="duration_hour">Duration hour.</label>
+                                        <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
+                                    </div>
+                                </div>
 
                             <!-- Venue rate/hour input -->
-                            <div class="mb-2">
-                                <label class="h6" for="venue_price">Venue rate/hour.</label>
-                                <input type="text" name="venue_price" class="form-control" id="venue_price" placeholder="0.00" readonly>
+                            <div class="col">
+                                <div class="mb-2">
+                                    <label class="h6" for="venue_price">Venue rate/hour.</label>
+                                        <input type="text" name="venue_price" class="form-control" id="venue_price" placeholder="0.00" readonly>
+                                    </div>
+                                </div>
                             </div>
 
                             <!-- Total Price input -->
-                            <div class="mb-2">
-                                <label class="h6" for="total_price">Total price.</label>
-                                <input type="text" name="total_price" class="form-control" id="total_price" readonly>
-                            </div>
+                            <div class="row">
+                                <div class="col">
+                                    <div class="mb-2">
+                                        <label class="h6" for="total_price">Total price.</label>
+                                        <input type="text" name="total_price" class="form-control" id="total_price" readonly>
+                                    </div>
+                                </div>
 
                             <!-- Payment option select -->
                             <div class="form-group">
