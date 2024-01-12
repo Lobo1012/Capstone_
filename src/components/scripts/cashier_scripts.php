@@ -31,23 +31,18 @@
 <!-- ApexChart Js -->
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
 
-<script>
-  $("select").select2({
-    theme: "bootstrap4",
-    tags: true
-});
-</script>
 <!-- Load Custom Minified JS -->
-<script src="../dist/js/modal.js"></script>
-<script src="../dist/js/app.js"></script>
-<script src="../dist/js/index.js"></script>
-<script src="../dist/js/fileinput.js"></script>
-<script src="../dist/js/custom_theme.js"></script>
-<script src="../dist/js/datatable.js"></script>
-<script src="../dist/js/schedule.js"></script>
-<script src="../dist/js/toggle_password.js"></>
-<script src="../dist/js/form.js"></script>
-<script src="../dist/js/show_pass.js"></script>
-<script src="../dist/js/apexchart.js"></script>
-<script src="../dist/js/notifications/cashier_notifications.js"></script>
-<script src="../dist/js/cashier_imagepreview.js"></script>
+<script src="../dist/js/bootstrapselect4.min.js"></script>
+<script src="../dist/js/modal.min.js"></script>
+<script src="../dist/js/app.min.js"></script>
+<script src="../dist/js/index.min.js"></script>
+<script src="../dist/js/fileinput.min.js"></script>
+<script src="../dist/js/custom_theme.min.js"></script>
+<script src="../dist/js/datatable.min.js"></script>
+<script src="../dist/js/schedule.min.js"></script>
+<script src="../dist/js/toggle_password.min.js"></>
+<script src="../dist/js/form.min.js"></script>
+<script src="../dist/js/show_pass.min.js"></script>
+<script src="../dist/js/apexchart.min.js"></script>
+<script src="../dist/js/notifications/cashier_notifications.min.js"></script>
+<script src="../dist/js/cashier_imagepreview.min.js"></script>

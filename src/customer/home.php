@@ -4,14 +4,7 @@ $title = 'Home';
 
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/functions/session.php";
-
-// Selected venue ID
-if (isset($_GET['selected_venue'])) {
-    $_SESSION['selected_venue'] = $_GET['selected_venue'];
-} else {
-    $_SESSION['selected_venue'] = null;
-}
-
+require_once __DIR__ . "/../components/core/admin/booking/select_booking.php";
 require_once __DIR__ . "/../components/core/auth/customer/customer_not_logged_in.php";
 require_once __DIR__ . "/../components/core/admin/venue/venue.php";
 require_once __DIR__ . "/../components/core/admin/eventTypes/eventTypes.php";

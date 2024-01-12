@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/icheck-bootstrap/3.0.1/icheck-bootstrap.min.css">
     
     <!-- Minified Css -->
-    <link rel="stylesheet" href="./src/dist/style/index.css">
+    <link rel="stylesheet" href="./src/dist/style/index.min.css">
     <link rel="stylesheet" href="./src/dist/style/datatable.min.css">
     <link rel="stylesheet" href="./src/dist/style/custom_button.min.css">
     <link rel="stylesheet" href="./src/dist/style/icon.min.css">

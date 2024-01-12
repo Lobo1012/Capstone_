@@ -28,18 +28,13 @@
 <!-- Bootstrap file-->
 <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
 
-<script>
-  $("select").select2({
-    theme: "bootstrap4",
-    tags: true
-});
-</script>
 <!-- Load Custom Minified JS -->
-<script src="./src/dist/js/modal.js"></script>
-<script src="./src/dist/js/carousel.js"></script>
-<script src="./src/dist/js/app.js"></script>
-<script src="./src/dist/js/index.js"></script>
-<script src="./src/dist/js/fileinput.js"></script>
-<script src="./src/dist/js/custom_theme.js"></script>
-<script src="./src/dist/js/datatable.js"></script>
-<script src="./src/dist/js/schedule.js"></script>
+<script src="../dist/js/bootstrapselect4.min.js"></script>
+<script src="./src/dist/js/modal.min.js"></script>
+<script src="./src/dist/js/carousel.min.js"></script>
+<script src="./src/dist/js/app.min.js"></script>
+<script src="./src/dist/js/index.min.js"></script>
+<script src="./src/dist/js/fileinput.min.js"></script>
+<script src="./src/dist/js/custom_theme.min.js"></script>
+<script src="./src/dist/js/datatable.min.js"></script>
+<script src="./src/dist/js/schedule.min.js"></script>

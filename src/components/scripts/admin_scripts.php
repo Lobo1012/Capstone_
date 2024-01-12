@@ -30,27 +30,23 @@
 
 <!-- ApexChart Js -->
 <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-<script>
-  $("select").select2({
-    theme: "bootstrap4",
-    tags: true
-});
-</script>
+
 <!-- Load Custom Minified JS -->
-<script src="../dist/js/modal.js"></script>
-<script src="../dist/js/disable_pastdates.js"></script>
-<script src="../dist/js/carousel.js"></script>
-<script src="../dist/js/form_validation.js"></script>
-<script src="../dist/js/image.js"></script>
-<script src="../dist/js/app.js"></script>
-<script src="../dist/js/index.js"></script>
-<script src="../dist/js/fileinput.js"></script>
-<script src="../dist/js/custom_theme.js"></script>
-<script src="../dist/js/datatable.js"></script>
-<script src="../dist/js/schedule.js"></script>
-<script src="../dist/js/toggle_password.js"></script>
-<script src="../dist/js/form.js"></script>
-<script src="../dist/js/show_pass.js"></script>
-<script src="../dist/js/apexchart.js"></script>
-<script src="../dist/js/notifications/admin_notifications.js"></script>
-<script src="../dist/js/admin_imagepreview.js"></script>
+<script src="../dist/js/bootstrapselect4.min.js"></script>
+<script src="../dist/js/modal.min.js"></script>
+<script src="../dist/js/disable_pastdates.min.js"></script>
+<script src="../dist/js/carousel.min.js"></script>
+<script src="../dist/js/form_validation.min.js"></script>
+<script src="../dist/js/image.min.js"></script>
+<script src="../dist/js/app.min.js"></script>
+<script src="../dist/js/index.min.js"></script>
+<script src="../dist/js/fileinput.min.js"></script>
+<script src="../dist/js/custom_theme.min.js"></script>
+<script src="../dist/js/datatable.min.js"></script>
+<script src="../dist/js/schedule.min.js"></script>
+<script src="../dist/js/toggle_password.min.js"></script>
+<script src="../dist/js/form.min.js"></script>
+<script src="../dist/js/show_pass.min.js"></script>
+<script src="../dist/js/apexchart.min.js"></script>
+<script src="../dist/js/notifications/admin_notifications.min.js"></script>
+<script src="../dist/js/admin_imagepreview.min.js"></script>

@@ -14,8 +14,8 @@
 <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 
 <!-- Load Custom Minified JS -->
-<script src="../dist/js/modal.js"></script>
-<script src="../dist/js/app.js"></script>
-<script src="../dist/js/index.js"></script>
-<script src="../dist/js/custom_theme.js"></script>
-<script src="../dist/js/schedule.js"></script>
+<script src="../dist/js/modal.min.js"></script>
+<script src="../dist/js/app.min.js"></script>
+<script src="../dist/js/index.min.js"></script>
+<script src="../dist/js/custom_theme.min.js"></script>
+<script src="../dist/js/schedule.min.js"></script>

@@ -19,16 +19,10 @@
 <!-- Load sweetalert -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.all.min.js"></script>
 
-<script>
-  $("select").select2({
-    theme: "bootstrap4",
-    tags: true
-});
-</script>
 <!-- Load Custom Minified JS -->
-<script src="../dist/js/modal.js"></script>
+<script src="../dist/js/modal.min.js"></script>
 <script src="../dist/js/instascan.min.js"></script>
-<script src="../dist/js/scanner.js"></script>
-<script src="../dist/js/app.js"></script>
-<script src="../dist/js/index.js"></script>
-<script src="../dist/js/form.js"></script>
+<script src="../dist/js/scanner.min.js"></script>
+<script src="../dist/js/app.min.js"></script>
+<script src="../dist/js/index.min.js"></script>
+<script src="../dist/js/form.min.js"></script>

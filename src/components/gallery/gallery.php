@@ -69,12 +69,12 @@
         </div>
 
         <!-- Book now button -->
-        <div style="width:100%;text-align:center;">
+        <div style="text-center">
             <?php
                 if (isset($_SESSION['customer_id'])) {
-                    echo '<a href="../../src/customer/home.php?selected_venue='. $venueId .'" class="btn btn-primary my-5" style="width:15rem;">Book this venue</a>';
+                    echo '<a href="../../src/customer/home.php?selected_venue='. $venueId .'" class="btn btn-primary">Book this venue</a>';
                 } else {
-                    echo '<a href="../../src/customer/index.php?selected_venue='. $venueId .'" class="btn btn-primary my-5" style="width:15rem;">Book this venue</a>';
+                    echo '<a href="../../src/customer/index.php?selected_venue='. $venueId .'" class="btn btn-primary">Book this venue</a>';
                 }
             ?>
         </div>
