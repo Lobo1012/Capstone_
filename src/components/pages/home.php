@@ -9,7 +9,7 @@
             <h1 class="cover-heading text-light" style="font-size: 3.3rem; margin-top: 7rem;"><?= htmlspecialchars($page_title) ?></h1>
             <p class="lead text-light"><?= htmlspecialchars($page_hero) ?></p>
             <p class="lead mt-4">
-                <a href="./src/venue/index.php" class="btn btn-primary">Book Now!</a>
+                <a href="./src/venue/index.php" class="btn btn-primary">Book Now</a>
             </p>
         </main>
     </div>
