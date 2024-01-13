@@ -14,6 +14,7 @@ function createVenue(
     string $amenities, 
     string $restrictions, 
     string $description, 
+    string $status, 
     array $main_photo, 
     array $photo_1, 
     array $photo_2, 
@@ -24,8 +25,8 @@ function createVenue(
         
         // Create new venue.
         $insert_venue_query = <<<'SQL'
-            INSERT INTO venues (venue_name, location, contact, price, capacity, area, amenities, restrictions, description) 
-            VALUES (:venue_name, :location, :contact, :price, :capacity, :area, :amenities, :restrictions, :desc);
+            INSERT INTO venues (venue_name, location, contact, price, capacity, area, amenities, restrictions, description, status) 
+            VALUES (:venue_name, :location, :contact, :price, :capacity, :area, :amenities, :restrictions, :desc, :status);
         SQL;
 
         $stmt = $pdo->prepare($insert_venue_query);
@@ -38,6 +39,7 @@ function createVenue(
         $stmt->bindParam(':amenities', $amenities, PDO::PARAM_STR);
         $stmt->bindParam(':restrictions', $restrictions, PDO::PARAM_STR);
         $stmt->bindParam(':desc', $description, PDO::PARAM_STR);
+        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $stmt->execute();
 
         // Get the last inserted ID
@@ -162,6 +164,7 @@ function updateVenue(
     string $amenities, 
     string $restrictions, 
     string $description, 
+    string $status, 
     array $main_photo, 
     array $photo_1, 
     array $photo_2, 
@@ -182,7 +185,8 @@ function updateVenue(
                 area = :area,
                 amenities = :amenities,
                 restrictions = :restrictions,
-                description = :desc
+                description = :desc,
+                status = :status
             WHERE venue_id = :id;
         SQL;
 
@@ -196,6 +200,7 @@ function updateVenue(
         $stmt->bindParam(':amenities', $amenities, PDO::PARAM_STR);
         $stmt->bindParam(':restrictions', $restrictions, PDO::PARAM_STR);
         $stmt->bindParam(':desc', $description, PDO::PARAM_STR);
+        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
@@ -412,23 +417,16 @@ function displayVenueOptions(object $pdo): void {
     }
 }
 
-// Display venue for booking.
+// Display venue option for booking.
 function displayBookingVenue(object $pdo): void {
     // Check if the key "selected_venue" is set in the $_GET array
     $selectedVenueId = isset($_GET['selected_venue']) ? $_GET['selected_venue'] : null;
 
     // Check if $selectedVenueId is not set or empty, then don't display any options
-    if ($selectedVenueId === null || $selectedVenueId === '') {
-        return;
-    }
-
     foreach (displayVenueNames($pdo) as $venue) {
+        $venueName = htmlspecialchars(ucfirst($venue['venue_name']));
         $isSelected = ($venue['venue_id'] == $selectedVenueId);
 
-        echo '<option value="' . 
-            htmlspecialchars(ucfirst($venue['venue_name'])) . '" data-price="' . 
-            htmlspecialchars($venue['price']) . '" ' . ($isSelected ? 'selected' : '') . '>' . 
-            htmlspecialchars(ucfirst($venue['venue_name'])) . 
-        '</option>';
+        echo '<option value="' . $venueName . '" data-price="' . htmlspecialchars($venue['price']) . '" ' . ($isSelected ? 'selected' : '') . '>' . $venueName . '</option>';
     }
 }

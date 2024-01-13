@@ -83,6 +83,23 @@
                         <textarea type="text" name="description" class="form-control" id="venueDescription"></textarea>
                     </div>
 
+                    <!-- Status radio buttons -->
+                    <div class="form-group">
+                        <label class="h6">Status</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status" id="available" value="available">
+                            <label class="form-check-label" for="available">Available</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status" id="not-available" value="not-available">
+                            <label class="form-check-label" for="not-available">Not available</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status" id="under-maintenance" value="under-maintenance">
+                            <label class="form-check-label" for="under-maintenance">Under maintenance</label>
+                        </div>
+                    </div>
+
                     <!-- Venue main photo -->
                     <div class="row">
                         <div class="col">
@@ -90,18 +107,18 @@
                                 <label class="h6" for="edit-main-photo">Main Photo (required)</label>
                                     <div class="custom-file">
                                         <input type="file" name="edit-main-photo" class="custom-file-input" id="edit-main-photo">
-                                            <label class="custom-file-label" for="edit-main-photo">Choose Main Photo</label>
-                                        </div>
-                                    <div id="edit-preview-container-1" class="preview-container"></div>
-                                </div>
+                                        <label class="custom-file-label" for="edit-main-photo">Choose Main Photo</label>
+                                    </div>
+                                <div id="edit-preview-container-1" class="preview-container"></div>
                             </div>
+                        </div>
 
-                    <!-- Venue photo 1 -->
-                    <div class="col">
-                        <div class="mb-2">
-                            <label class="h6" for="edit-photo-1">Photo 1</label>
-                                <div class="custom-file">
-                                    <input type="file" name="edit-photo-1" class="custom-file-input" id="edit-photo-1">
+                        <!-- Venue photo 1 -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="edit-photo-1">Photo 1</label>
+                                    <div class="custom-file">
+                                        <input type="file" name="edit-photo-1" class="custom-file-input" id="edit-photo-1">
                                         <label class="custom-file-label" for="edit-photo-1">Choose Photo 1</label>
                                     </div>
                                 <div id="edit-preview-container-2" class="preview-container"></div>
@@ -116,18 +133,18 @@
                                 <label class="h6" for="edit-photo-2">Photo 2</label>
                                     <div class="custom-file">
                                         <input type="file" name="edit-photo-2" class="custom-file-input" id="edit-photo-2">
-                                            <label class="custom-file-label" for="edit-photo-2">Choose Photo 2</label>
-                                        </div>
-                                    <div id="edit-preview-container-3" class="preview-container"></div>
-                                </div>
+                                        <label class="custom-file-label" for="edit-photo-2">Choose Photo 2</label>
+                                    </div>
+                                <div id="edit-preview-container-3" class="preview-container"></div>
                             </div>
+                        </div>
 
-                    <!-- Venue photo 3 -->
-                    <div class="col">
-                        <div class="mb-2">
-                            <label class="h6" for="edit-photo-3">Photo 3</label>
-                                <div class="custom-file">
-                                    <input type="file" name="edit-photo-3" class="custom-file-input" id="edit-photo-3">
+                        <!-- Venue photo 3 -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="edit-photo-3">Photo 3</label>
+                                    <div class="custom-file">
+                                        <input type="file" name="edit-photo-3" class="custom-file-input" id="edit-photo-3">
                                         <label class="custom-file-label" for="edit-photo-3">Choose Photo 3</label>
                                     </div>
                                 <div id="edit-preview-container-4" class="preview-container"></div>

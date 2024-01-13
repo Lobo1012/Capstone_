@@ -79,7 +79,7 @@
         </div>
 
         <!-- Book now button -->
-        <div style="text-center">
+        <div>
             <a href="../../src/department/home.php?selected_venue=<?= $venueId ?>" class="btn btn-primary">Book this venue</a>
         </div>
     </div>

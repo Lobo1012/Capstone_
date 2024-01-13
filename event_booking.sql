@@ -108,6 +108,7 @@ CREATE TABLE venues (
   amenities VARCHAR(255) NOT NULL DEFAULT 'N/A',
   restrictions VARCHAR(255) NOT NULL DEFAULT 'N/A',
   description TEXT NULL,
+  status ENUM('available', 'not-available', 'under-maintenance') NOT NULL,
   main_photo VARCHAR(255) NOT NULL DEFAULT 'N/A',
   photo_1 VARCHAR(255) NOT NULL DEFAULT 'N/A',
   photo_2 VARCHAR(255) NOT NULL DEFAULT 'N/A',

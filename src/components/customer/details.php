@@ -79,7 +79,7 @@
         </div>
 
         <!-- Book now button -->
-        <div style="text-center">
+        <div>
             <?php
                 if (isset($_SESSION['customer_id'])) {
                     echo '<a href="../../src/customer/home.php?selected_venue='. $venueId .'" class="btn btn-primary">Book this venue</a>';

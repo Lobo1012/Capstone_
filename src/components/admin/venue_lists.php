@@ -33,6 +33,7 @@
                                     <th><h6>Id</h6></th>
                                     <th><h6>Venue name</h6></th>
                                     <th><h6>Price per hour</h6></th>
+                                    <th><h6>Status</h6></th>
                                     <th><h6>Actions</h6></th>
                                 </tr>
                             </thead>
@@ -42,6 +43,21 @@
                                         <td><p class="small"><?= htmlspecialchars(strval($venue['venue_id'])) ?></p></td>
                                         <td><p class="small"><?= htmlspecialchars($venue['venue_name']) ?></p></td>
                                         <td><p class="small">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?></p></td>
+
+                                        <?php
+                                            $status = htmlspecialchars($venue['status']);
+
+                                            if ($venue['status'] === 'available') {
+                                                echo '<td><p class="small text-success">'. $status .'</p></td>';
+                                            } elseif ($venue['status'] === 'not-available') {
+                                                echo '<td><p class="small text-danger">'. $status .'</p></td>';
+                                            }   elseif ($venue['status'] === 'under-maintenance') {
+                                                echo '<td><p class="small text-warning">'. $status .'</p></td>';
+                                            } else {
+                                                echo '<td><p class="small">' . $status . '</p></td>';
+                                            }
+                                        ?>
+
                                         <td>
                                             <button class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $venue['venue_id'] ?>" title="View Venue"><i class="bi bi-image"></i></button>
                                             <button class="btn btn-primary btn-sm editVenuebtn" data-id="<?= $venue['venue_id'] ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
@@ -135,6 +151,21 @@
                                                         <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['restrictions']) ?></dd>
                                                         <dt class="col-sm-3 mb-3">Description</dt>
                                                         <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['description']) ?></dd>
+                                                        <dt class="col-sm-3 mb-3">Status</dt>
+
+                                                        <?php
+                                                            $status = htmlspecialchars($venue['status']);
+
+                                                            if ($venue['status'] === 'available') {
+                                                                echo '<dd class="col-sm-9 text-success font-weight-normal mb-3">'. htmlspecialchars($venue['status']) .'</dd>';
+                                                            } elseif ($venue['status'] === 'not-available') {
+                                                                echo '<dd class="col-sm-9 text-danger font-weight-normal mb-3">'. htmlspecialchars($venue['status']) .'</dd>';
+                                                            }   elseif ($venue['status'] === 'under-maintenance') {
+                                                                echo '<dd class="col-sm-9 text-warning font-weight-normal mb-3">'. htmlspecialchars($venue['status']) .'</dd>';
+                                                            } else {
+                                                                echo '<dd class="col-sm-9 font-weight-normal mb-3">'. htmlspecialchars($venue['status']) .'</dd>';
+                                                            }
+                                                        ?>
                                                     </dl>
                                                 </div>
 

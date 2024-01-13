@@ -80,6 +80,23 @@
                         <textarea type="text" name="description" class="form-control" id="description"></textarea>
                     </div>
 
+                    <!-- Status radio buttons -->
+                    <div class="form-group">
+                        <label class="h6">Status</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status" id="available" value="available" checked>
+                            <label class="form-check-label" for="available">Available</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status" id="not-available" value="not-available">
+                            <label class="form-check-label" for="not-available">Not available</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="status" id="under-maintenance" value="under-maintenance">
+                            <label class="form-check-label" for="under-maintenance">Under maintenance</label>
+                        </div>
+                    </div>
+
                     <!-- Venue main photo -->
                     <div class="row">
                         <div class="col">

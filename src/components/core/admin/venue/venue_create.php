@@ -18,6 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $amenities = $_POST['amenities'];
     $restrictions = $_POST['restrictions'];
     $description = $_POST['description'];
+    $status = $_POST['status'];
     $main_photo = $_FILES['main-photo'];
     $photo_1 = $_FILES['photo-1'];
     $photo_2 = $_FILES['photo-2'];
@@ -53,6 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $amenities, 
             $restrictions, 
             $description, 
+            $status, 
             $main_photo, 
             $photo_1, 
             $photo_2, 
