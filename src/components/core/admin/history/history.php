@@ -21,14 +21,20 @@ function getHistory(object $pdo): array {
 // Create history.
 function insertHistory(object $pdo, string $role, string $message): bool {
     try {
+
+        date_default_timezone_set('Asia/Manila');
+        $date_time = new DateTime();
+        $created_at = $date_time->format('Y-m-d H:i:s');
+
         $insert_query = <<<'SQL'
-            INSERT INTO history (role, message)
-            VALUES (:role, :message);
+            INSERT INTO history (role, message, created_at)
+            VALUES (:role, :message, :created_at);
         SQL;
         
         $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':role', $role);
         $stmt->bindParam(':message', $message);
+        $stmt->bindParam(':created_at', $created_at);
 
         if ($stmt->execute()) {
             return true;
