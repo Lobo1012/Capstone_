@@ -202,7 +202,7 @@
                                 <div class="mb-2 mt-3 icheck-primary">
                                     <input type="checkbox" id="acceptTermsCheckbox" class="show toggle-password form-check-input" required>
                                     <label for="acceptTermsCheckbox" class="form-check-label">
-                                        <h6 class="mt-1">By clicking "Submit", you accept our <a class="text-primary termsAndCondition" style="cursor:pointer;">Terms of service.</a></h6>
+                                        <h6 class="mt-1">By clicking "Submit", you accept our <a class="text-primary termsAndCondition" style="cursor:pointer;">terms of service.</a></h6>
                                     </label>
                                 </div>
                             </div>
