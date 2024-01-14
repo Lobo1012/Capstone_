@@ -24,8 +24,8 @@
                 <div class="card shadow rounded-lg">
                     <div class="card-body"> 
                         <div class="text-center"> 
-                            <h5>Legend</h5>
-                            <h6><span class="badge bg-primary ml-2">Customer</span><span class="badge bg-success ml-2">Department</span><span class="badge bg-danger ml-2">School events</span></h6>
+                            <h4>Legend</h4>
+                            <h5><span class="badge bg-primary ml-2">Customer</span><span class="badge bg-success ml-2">Department</span><span class="badge bg-danger ml-2">School events</span></h5>
                         </div>
                         <div id="calendar"></div>
                     </div>
