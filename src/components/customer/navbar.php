@@ -16,63 +16,32 @@
         <div class="collapse navbar-collapse order-3 justify-content-md-center" id="navbarCollapse">
             <!-- Left navbar links -->
                 <ul class="navbar-nav ml-2">
-                    <?php if (isset($_GET['selected_venue'])): ?>
-                        <li class="nav-item active">
-                            <a href="../customer/home.php?venue_id=<?= htmlspecialchars($_GET['selected_venue']) ?>" class="nav-link">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="../customer/schedules.php?venue_id=<?= htmlspecialchars($_GET['selected_venue']) ?>" class="nav-link">Schedules</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="../customer/venues.php?venue_id=<?= htmlspecialchars($_GET['selected_venue']) ?>" class="nav-link">Venues</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My bookings</a>
-                            <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
-                                <!-- Use $_GET['selected_venue'] instead of $venue['venue_id'] in the URLs -->
-                                <li><a href="../customer/bookings_pending.php?venue_id=<?= htmlspecialchars($_GET['selected_venue']) ?>" class="dropdown-item">Pending</a></li>
-                                <li><a href="../customer/bookings.php?venue_id=<?= htmlspecialchars($_GET['selected_venue']) ?>" class="dropdown-item">Scheduled</a></li>
-                                <li><a href="../customer/bookings_ended.php?venue_id=<?= htmlspecialchars($_GET['selected_venue']) ?>" class="dropdown-item">Completed</a></li>
-                                <li><a href="../customer/bookings_cancelled.php?venue_id=<?= htmlspecialchars($_GET['selected_venue']) ?>" class="dropdown-item">Cancelled</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a id="dropdownSubMenu2" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My transactions</a>
-                            <ul aria-labelledby="dropdownSubMenu2" class="dropdown-menu border-0 shadow">
-                                <!-- Use $_GET['selected_venue'] instead of $venue['venue_id'] in the URLs -->
-                                <li><a href="../customer/transaction.php?venue_id=<?= htmlspecialchars($_GET['selected_venue']) ?>" class="dropdown-item">Paid</a></li>
-                                <li><a href="../customer/transaction_pending.php?venue_id=<?= htmlspecialchars($_GET['selected_venue']) ?>" class="dropdown-item">Pending</a></li>
-                                <li><a href="../customer/transaction_failed.php?venue_id=<?= htmlspecialchars($_GET['selected_venue']) ?>" class="dropdown-item">Failed</a></li>
-                            </ul>
-                        </li>
-                    <?php else: ?>
-                        <li class="nav-item active">
-                            <a href="../customer/home.php" class="nav-link">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="../customer/schedules.php" class="nav-link">Schedules</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="../customer/venues.php" class="nav-link">Venues</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My bookings</a>
-                            <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
-                                <li><a href="../customer/bookings_pending.php" class="dropdown-item">Pending</a></li>
-                                <li><a href="../customer/bookings.php" class="dropdown-item">Scheduled</a></li>
-                                <li><a href="../customer/bookings_ended.php" class="dropdown-item">Completed</a></li>
-                                <li><a href="../customer/bookings_cancelled.php" class="dropdown-item">Cancelled</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a id="dropdownSubMenu2" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My transactions</a>
-                            <ul aria-labelledby="dropdownSubMenu2" class="dropdown-menu border-0 shadow">
-                                <li><a href="../customer/transaction.php" class="dropdown-item">Paid</a></li>
-                                <li><a href="../customer/transaction_pending.php" class="dropdown-item">Pending</a></li>
-                                <li><a href="../customer/transaction_failed.php" class="dropdown-item">Failed</a></li>
-                            </ul>
-                        </li>
-                    <?php endif; ?>
+                    <li class="nav-item active">
+                        <a href="../customer/home.php" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../customer/schedules.php" class="nav-link">Schedules</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="../customer/venues.php" class="nav-link">Venues</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My bookings</a>
+                        <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
+                            <li><a href="../customer/bookings_pending.php" class="dropdown-item">Pending</a></li>
+                            <li><a href="../customer/bookings.php" class="dropdown-item">Scheduled</a></li>
+                            <li><a href="../customer/bookings_ended.php" class="dropdown-item">Completed</a></li>
+                            <li><a href="../customer/bookings_cancelled.php" class="dropdown-item">Cancelled</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a id="dropdownSubMenu2" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My transactions</a>
+                        <ul aria-labelledby="dropdownSubMenu2" class="dropdown-menu border-0 shadow">
+                            <li><a href="../customer/transaction.php" class="dropdown-item">Paid</a></li>
+                            <li><a href="../customer/transaction_pending.php" class="dropdown-item">Pending</a></li>
+                            <li><a href="../customer/transaction_failed.php" class="dropdown-item">Failed</a></li>
+                        </ul>
+                    </li>
                 </ul>
             </li>
         </ul>

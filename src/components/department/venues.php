@@ -13,6 +13,7 @@
                 </ol>
             </div>
         </div>
+        <p style="font-size: 1.2rem;">Please note that booking is only possible for venues that are currently showing as available.</p>
     </div>
 </section>
 
@@ -30,33 +31,19 @@
                         <div class="card rounded-lg shadow">
                             <img src="../uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['main_photo']) ?>" class="card-img-top rounded-top" width="500px" height="250px" alt="venues" />
                             <div class="card-body">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <h5 class="card-title"><?= htmlspecialchars($venue['venue_name']) ?></h5>
-                                    <?php
-                                        $status = htmlspecialchars($venue['status']);
-                                        $statusClass = '';
-
-                                        if ($venue['status'] === 'available') {
-                                            $statusClass = 'badge badge-success';
-                                        } elseif ($venue['status'] === 'not-available') {
-                                            $statusClass = 'badge badge-danger';
-                                        } elseif ($venue['status'] === 'under-maintenance') {
-                                            $statusClass = 'badge badge-warning';
-                                        }
-
-                                        echo '<p class="card-text ' . $statusClass . '">' . $status . '</p>';
-                                    ?>
-                                </div>
-                                
+                                <h5 class="card-title mb-2"><?= htmlspecialchars($venue['venue_name']) ?></h5>
                                 <p class="card-text">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?> per hour</p>
                                 
-                                <?php
-                                    if ($venue['status'] === 'not-available' || $venue['status'] === 'under-maintenance') {
-                                        echo '<button type="button" class="btn btn-primary" disabled>More details</button>';
-                                    } else {
-                                        echo '<a href="../department/details.php?venue_id=' . htmlspecialchars($venue['venue_id']) . '" type="button" class="btn btn-primary">More details</a>';
-                                    }
-                                ?>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <?php
+                                        if ($venue['status'] === 'not-available' || $venue['status'] === 'under-maintenance') {
+                                            echo '<button type="button" class="btn btn-primary" disabled>More details</button>';
+                                        } else {
+                                            echo '<a href="../department/details.php?venue_id=' . htmlspecialchars($venue['venue_id']) . '" type="button" class="btn btn-primary">More details</a>';
+                                        }
+                                        echo '<p class="card-text" style="font-size: 1rem;">' . htmlspecialchars($venue['status']) . '</p>';
+                                    ?>
+                                </div>
                             </div>
                         </div>
                     </div>
