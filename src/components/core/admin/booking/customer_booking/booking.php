@@ -490,10 +490,10 @@ function getRole($pdo, $customer_id) {
 }
 
 // Fetch customer event name.
-function getEventName(object $pdo, int $customer_id): ?string {
-    $stmt = $pdo->prepare('SELECT event_name FROM bookings WHERE customer_id = :customer_id');
+function getEventName(object $pdo, int $booking_id): ?string {
+    $stmt = $pdo->prepare('SELECT event_name FROM bookings WHERE booking_id = :booking_id');
 
-    $stmt->bindParam(':customer_id', $customer_id);
+    $stmt->bindParam(':booking_id', $booking_id);
 
     if ($stmt->execute()) {
         $result = $stmt->fetch(PDO::FETCH_ASSOC);

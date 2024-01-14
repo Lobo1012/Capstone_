@@ -12,10 +12,15 @@ if (isset($_GET["booking_id"])){
     $booking_id = $_GET["booking_id"];
     $customer_id = (int)$_SESSION['customer_id'];
     $customerBooking = getCustomerBookingsById($pdo, $booking_id);
+    $event_name = getEventName($pdo, $booking_id);
+    $email = getCustomerEmail($pdo, $customer_id);
+    $user = getCustomerName($pdo, $customer_id);
+    $payment_method = 'Walk-in Payment';
 
     $success = paypalPaymentSuccess($pdo, $booking_id);
             
             if ($success === true) {
+                include '../../../mail/send-paid-notification.php';
                 foreach ($customerBooking as $customerBooking) {
 
                     $venue_name = $customerBooking['venue_name']; 
@@ -30,8 +35,6 @@ if (isset($_GET["booking_id"])){
                         $notification_type = "Your Booking has been scheduled!";
                         $notification_message = "Your booking id number, ".$booking_id." has been paid successfully through Paypal.";
                         insertNotification($pdo, $customer_id, $notification_type, $notification_message);
-
-                        $user = getCustomerName($pdo, $customer_id);
                         // Insert admin notification into the database
                         $notif_type = "customer booking";
                         $notif_message = $user. ' ' . "booking id number, ".$booking_id." has been paid successfully through Paypal.";

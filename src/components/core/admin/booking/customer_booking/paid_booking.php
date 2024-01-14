@@ -12,13 +12,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $customer_id = (int)$_POST['customer_id'];
     $email = getCustomerEmail($pdo, $customer_id);
     $user = getCustomerName($pdo, $customer_id);
+    $event_name = getEventName($pdo, $booking_id);
 
     $customerBooking = getCustomerBookingsById($pdo, $booking_id);
-
+    $payment_method = 'Walk-in Payment';
     $success = paidWalkinBooking($pdo, $booking_id);
 
     if ($success === true) {
-        // include '../../../mail/send_receipt.php';
+        include '../../../mail/send-paid-notification.php';
         foreach ($customerBooking as $customerBooking) {
 
                     $venue_name = $customerBooking['venue_name']; 

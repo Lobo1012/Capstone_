@@ -18,9 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = updatePaymentMethod($pdo, $selected_payment, $id);
 
         if ($success === true) {
-            $customer_id = $id;
+            $booking_id = $id;
             $user = getCustomerName($pdo, $customer_id);
-            $event_name = getEventName($pdo, $customer_id);
+            $event_name = getEventName($pdo, $booking_id);
             
             // Customer notification.
             $notification_type = "Pending booking transaction";

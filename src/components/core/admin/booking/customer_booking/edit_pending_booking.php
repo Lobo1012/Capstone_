@@ -33,9 +33,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $success = updateCustomerBooking($pdo, $new_venue, $start_date, $end_date, $start_time, $end_time, $id, $total_days, $duration_hour, $venue_price, $total_price);
 
         if ($success === true) {
-            $customer_id = $id;
+            $booking_id = $id;
             $user = getCustomerName($pdo, $customer_id);
-            $event_name = getEventName($pdo, $customer_id);
+            $event_name = getEventName($pdo, $booking_id);
             
             // Customer notification.
             $notification_type = "Pending booking";
