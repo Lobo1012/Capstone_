@@ -21,7 +21,7 @@
         <!-- Display Schedules -->
         <?php if (isScheduleEmpty($pdo) === true): ?>
             <div class="container d-flex align-items-center justify-content-center" style="min-height: 50vh;">
-                <h6 class="text-muted text-center" style="font-size: 1.8rem;">No upcoming schedules at the moment. Book your event now!</h6>
+                <h4 class="text-muted text-center">No upcoming schedules at the moment. Book your event now!</h4>
             </div>
         <?php else: ?>
             <div class="col-lg-6 col-xl-8">

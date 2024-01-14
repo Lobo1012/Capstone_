@@ -13,14 +13,14 @@
                 </ol>
             </div>
         </div>
-        <p style="font-size: 1.2rem;">Please note that booking is only possible for venues that are currently showing as available.</p>
+        <h5 class="text-center text-danger">Please note that booking is only possible for venues that are currently showing as available.</h5>
     </div>
 </section>
 
 <!-- Display Venues -->
 <?php if (isVenueEmpty($pdo) === true): ?>
     <div class="container d-flex align-items-center justify-content-center" style="min-height: 75vh;">
-        <h6 class="text-muted text-center" style="font-size: 1.8rem;">There are no venues available at this time. Please check back later for updates.</h6>
+        <h4 class="text-muted text-center">There are no venues available at this time. Please check back later for updates.</h4>
     </div>
 <?php else: ?>
     <section class="content">
@@ -32,21 +32,23 @@
                             <img src="../uploads/venue/<?= htmlspecialchars($venue['venue_id']) . '/' . htmlspecialchars($venue['main_photo']) ?>" class="card-img-top rounded-top" width="500px" height="250px" alt="venues" />
                             <div class="card-body">                                    
                                 <h5 class="card-title mb-2"><?= htmlspecialchars($venue['venue_name']) ?></h5>
-                                <p class="card-text">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?> per hour</p>
-                                
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                <?php
-                                    if ($venue['status'] === 'not-available' || $venue['status'] === 'under-maintenance') {
-                                        echo '<button type="button" class="btn btn-primary" disabled>More details</button>';
-                                    } else {
-                                        if (isset($_GET['selected_venue'])) {
-                                            echo '<a href="../customer/details.php?venue_id=' . htmlspecialchars($venue['venue_id']) . '" type="button" class="btn btn-primary">More details</a>';
+                                <p class="card-text">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?> per hour</p>            
+                                <div class="mb-2">
+                                    <?php
+                                        if ($venue['status'] === 'not-available') {
+                                            echo  '<h5><span class="badge badge-secondary">' . htmlspecialchars($venue['status']) . '</span></h5>';
+                                        } else if ($venue['status'] === 'under-maintenance') {
+                                            echo  '<h5><span class="badge badge-warning">' . htmlspecialchars($venue['status']) . '</span></h5>';
                                         } else {
-                                            echo '<a href="../customer/details.php?venue_id=' . htmlspecialchars($venue['venue_id']) . '" type="button" class="btn btn-primary">More details</a>';
+                                            echo  '<h5><span class="badge badge-success">' . htmlspecialchars($venue['status']) . '</span></h5>';
                                         }
-                                    }
-                                    echo '<p class="card-text" style="font-size: 1rem;">' . htmlspecialchars($venue['status']) . '</p>';
-                                ?>
+
+                                        if ($venue['status'] === 'not-available' || $venue['status'] === 'under-maintenance') {
+                                            echo '<button type="button" class="btn btn-primary" disabled>More details</button>';
+                                        } else {
+                                            echo '<a href="../gallery/index.php?venue_id=' . htmlspecialchars($venue['venue_id']) . '" type="button" class="btn btn-primary">More details</a>';
+                                        }
+                                    ?>
                                 </div>
                             </div>
                         </div>

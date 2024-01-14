@@ -24,12 +24,12 @@
                 <div class="card shadow rounded-lg">
                     <div class="card-body">
                     <div class="text-center"> 
-                        <h5>Legend</h5>
-                        <h6 style="font-size: 1.2rem;">
+                        <h4>Legend</h4>
+                        <h5>
                             <span class="badge bg-primary ml-2">Customer</span>
                             <span class="badge bg-success ml-2">Department</span>
                             <span class="badge bg-danger ml-2">School events</span>
-                        </h6>
+                        </h5>
                     </div>
                         <div id="calendar"></div>
                     </div>
@@ -39,7 +39,7 @@
                         <h2 class="text-danger text-center font-weight-bolder">Notice before booking an event venue!</h2>
                         <p style="line-height:2;">
                             The booking of the venues shall be made one week before the said scheduled date and subject to CHANGE/CANCELLATION in case there will be an urgent activity of the university. 
-                            The requesting personnel/officials are hereby responsible for the cleanliness and orderliness after the conduct of the said activity.
+                            The requesting personel/officials are hereby responsible for the cleanliness and orderliness after the conduct of the said activity.
                         </p>
                         <p><strong>Please note:</strong></p>
                         <ul>

@@ -6,7 +6,7 @@
     <!-- Content with light text -->
     <div class="container d-flex align-items-center justify-content-center" style="min-height: 75vh; position: relative; z-index: 1;">
         <main role="main" class="inner cover text-center">
-            <h1 class="cover-heading text-light" style="font-size: 3.3rem; margin-top: 7rem;"><?= htmlspecialchars($page_title) ?></h1>
+            <h1 class="cover-heading text-light" style="font-size: 3.3rem;"><?= htmlspecialchars($page_title) ?></h1>
             <p class="lead text-light"><?= htmlspecialchars($page_hero) ?></p>
             <p class="lead mt-4">
                 <a href="./src/venue/index.php" class="btn btn-primary">Book Now</a>
