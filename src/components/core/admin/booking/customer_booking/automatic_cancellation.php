@@ -56,8 +56,7 @@ try {
             (CONCAT(start_date, ' ', start_time) >= :currentTimestamp - INTERVAL 30 MINUTE) 
             AND 
             (CONCAT(start_date, ' ', start_time) <= :currentTimestamp + INTERVAL 30 MINUTE)
-            OR
-            (CONCAT(start_date, ' ', start_time) < :currentTimestamp)";
+        ) LIMIT 0, 25;";
         
         $stmt = $pdo->prepare($sql);
         $stmt->bindParam(':currentTimestamp', $currentTimestamp, PDO::PARAM_STR);

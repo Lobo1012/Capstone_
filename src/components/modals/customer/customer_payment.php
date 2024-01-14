@@ -66,7 +66,7 @@
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
-                <h5 class="bold description">Do you want to confirm the payment of <span class="customerName"></span>?</h5>
+                <h5 class="bold description">Do you want to confirm the payment of <span class="customerName text-primary"></span>?</h5>
 
             </div>
 
@@ -76,6 +76,27 @@
                 <!-- Yes Button -->
                 <button class="btn btn-primary btn-sm" form="Paid-booking-form">Confirm</button>
             </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="notifyCustomerModal" tabindex="-1" role="dialog" aria-labelledby="DisapproveRequest" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h4 class="modal-title" id="DisapproveRequest">Notify Customer Payment</h4>
+        </div>
+        <div class="modal-body">
+            <h5 class="bold description">Do you want to notify <span class="customerName"></span> about his/her failed payment?</h5>
+                <form action="../components/core/admin/booking/customer_booking/admin/notify_customer.php" id="notify_customer" method="POST">
+                <input type="hidden" name="id" class="id">
+                <input type="hidden" name="customer_id" class="booker_id">
+                </form>
+            </div>
+        <div class="modal-footer">
+            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+            <button class="btn btn-primary btn-sm" form="notify_customer">Send</button>
+        </div>
         </div>
     </div>
 </div>
