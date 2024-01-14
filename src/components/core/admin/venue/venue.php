@@ -185,8 +185,7 @@ function updateVenue(
                 area = :area,
                 amenities = :amenities,
                 restrictions = :restrictions,
-                description = :desc,
-                status = :status
+                description = :desc
             WHERE venue_id = :id;
         SQL;
 
@@ -200,9 +199,22 @@ function updateVenue(
         $stmt->bindParam(':amenities', $amenities, PDO::PARAM_STR);
         $stmt->bindParam(':restrictions', $restrictions, PDO::PARAM_STR);
         $stmt->bindParam(':desc', $description, PDO::PARAM_STR);
-        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
+
+        // Update status if provided
+        if (!empty($status)) {
+            $update_status_query = <<<'SQL'
+                UPDATE venues 
+                SET status = :status 
+                WHERE venue_id = :id;
+            SQL;
+
+            $stmt_status = $pdo->prepare($update_status_query);
+            $stmt_status->bindValue(':id', $id, PDO::PARAM_INT);
+            $stmt_status->bindValue(':status', $status, PDO::PARAM_STR);
+            $stmt_status->execute();
+        }
 
         // Update main photo if provided
         if (!empty($main_photo['tmp_name']) && is_uploaded_file($main_photo['tmp_name'])) {

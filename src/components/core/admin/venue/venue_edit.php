@@ -19,14 +19,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $amenities = $_POST['amenities'];
     $restrictions = $_POST['restrictions'];
     $description = $_POST['description'];
-    $status = $_POST['status'];
     $main_photo = $_FILES['edit-main-photo'];
     $photo_1 = $_FILES['edit-photo-1'];
     $photo_2 = $_FILES['edit-photo-2'];
     $photo_3 = $_FILES['edit-photo-3'];
 
-    if (empty($status)) {
+    if (empty($_POST['status'])) {
         $status = null;
+    } else {
+        $status = $_POST['status'];
     }
     
     $error = venueEditValidator(
@@ -61,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $amenities, 
             $restrictions,
             $description, 
-            $status, 
+            ($status !== null) ? $status : '',
             $main_photo, 
             $photo_1, 
             $photo_2, 

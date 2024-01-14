@@ -7,7 +7,7 @@
 <!-- Display Venues -->
 <?php if (isVenueEmpty($pdo) === true): ?>
     <div class="container d-flex align-items-center justify-content-center" style="min-height: 75vh;">
-        <h6 class="text-muted text-center">There are no venues available at this time. Please check back later for updates.</h6>
+        <h6 class="text-muted text-center" style="font-size: 1.8rem;">There are no venues available at this time. Please check back later for updates.</h6>
     </div>
 <?php else: ?>
     <section class="content">
