@@ -557,6 +557,10 @@ function createBookingSchedule(
 ): bool {
     try {
         $pdo->beginTransaction();
+
+        date_default_timezone_set('Asia/Manila');
+        $date_time = new DateTime();
+        $created_at = $date_time->format('Y-m-d H:i:s');
             
         $payment_status = 'pending';
         $status = 'pending';
@@ -584,7 +588,8 @@ function createBookingSchedule(
                 paymentType,
                 paymentStatus,
                 book_ref_number,
-                qr_code
+                qr_code, 
+                transaction_date
             )
             VALUES (
                 :customer_id,
@@ -608,7 +613,8 @@ function createBookingSchedule(
                 :paymentType,
                 :paymentStatus,
                 :book_ref_number,
-                :qr_code
+                :qr_code, 
+                :transaction_date
             );
         SQL;
 
@@ -635,6 +641,7 @@ function createBookingSchedule(
         $booking_stmt->bindParam(':paymentStatus', $payment_status, PDO::PARAM_STR);
         $booking_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
         $booking_stmt->bindParam(':qr_code', $qrIDText, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':transaction_date', $created_at, PDO::PARAM_STR);
         $booking_stmt->execute();
         
         $schedule_insert = <<<'SQL'
@@ -650,7 +657,8 @@ function createBookingSchedule(
                 start_time,
                 end_time,
                 status,
-                role
+                role, 
+                date_scheduled
             )
             VALUES (
                 :book_id,
@@ -664,7 +672,8 @@ function createBookingSchedule(
                 :stime,
                 :etime,
                 :stat,
-                :event_role
+                :event_role, 
+                :date_scheduled
             );
         SQL;
 
@@ -681,6 +690,7 @@ function createBookingSchedule(
         $schedule_stmt->bindParam(':etime', $end_time, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':stat', $status, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':event_role', $role, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':date_scheduled', $created_at, PDO::PARAM_STR);
         $schedule_stmt->execute();
 
         $pdo->commit();
@@ -704,9 +714,18 @@ function updatePendingBooking(
     try {
         $pdo->beginTransaction();
 
+        date_default_timezone_set('Asia/Manila');
+        $date_time = new DateTime();
+        $updated_at = $date_time->format('Y-m-d H:i:s');
+
         $bookings_update = <<<'SQL'
             UPDATE bookings
-            SET venue_name = :newVenue, start_date = :dateStarted, end_date = :dateEnded, start_time = :startTime, end_time = :endTime
+            SET venue_name = :newVenue, 
+                start_date = :dateStarted, 
+                end_date = :dateEnded, 
+                start_time = :startTime, 
+                end_time = :endTime,
+                updated_at = : updated_at
             WHERE booking_id = :id;
         SQL;
 
@@ -716,12 +735,18 @@ function updatePendingBooking(
         $bookings_stmt->bindParam(':dateEnded', $date_ended, PDO::PARAM_STR);
         $bookings_stmt->bindParam(':startTime', $start_time, PDO::PARAM_STR);
         $bookings_stmt->bindParam(':endTime', $end_time, PDO::PARAM_STR);
+        $bookings_stmt->bindParam('updated_at', $updated_at, PDO::PARAM_STR);
         $bookings_stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $bookings_stmt->execute();
 
         $schedule_update = <<<'SQL'
             UPDATE schedule
-            SET venue_name = :newVenue, start_date = :dateStarted, end_date = :dateEnded, start_time = :startTime, end_time = :endTime
+            SET venue_name = :newVenue, 
+                start_date = :dateStarted, 
+                end_date = :dateEnded, 
+                start_time = :startTime, 
+                end_time = :endTime, 
+                updated_at = : updated_at
             WHERE booking_id = :id;
         SQL;
 
@@ -731,6 +756,7 @@ function updatePendingBooking(
         $schedule_stmt->bindParam(':dateEnded', $date_ended, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':startTime', $start_time, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':endTime', $end_time, PDO::PARAM_STR);
+        $bookings_stmt->bindParam('updated_at', $updated_at, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $schedule_stmt->execute();
 

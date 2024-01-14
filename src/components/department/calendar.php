@@ -144,6 +144,21 @@
                                 <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
                             </div>
 
+                            <!-- Time preparation option radio buttons -->
+                            <div class="form-group mt-2">
+                                <p class="text-info">Add 1 hour of preparation time to your booking.</p>
+                                <div class="form-check mb-1">
+                                    <input class="form-check-input" type="radio" name="prep-time" id="prep-time" value="1" required>
+                                    <label class="form-check-label" for="prep-time">Include 1 hour of preparation</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="prep-time" id="no-prep-time" value="0" required>
+                                    <label class="form-check-label" for="no-prep-time">No preparation time needed</label>
+                                </div>
+                            </div>
+
+                            <hr/>
+
                             <!-- Terms and condition -->
                             <div class="mb-2 icheck-primary">
                                 <input type="checkbox" id="acceptTermsCheckbox" class="show toggle-password form-check-input" required>

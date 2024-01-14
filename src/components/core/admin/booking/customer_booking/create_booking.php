@@ -27,6 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $venue_price = $_POST['venue_price'];
     $total_price = $_POST['total_price'];
     $payment_option = $_POST['payment_option'];
+    $prep_time = $_POST['prep-time'];
 
     // Formatted date and time.
     $date_started = (new DateTime($date_start))->format('Y-m-d');
@@ -50,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     // Paypal and walk-in payment options for booking.
     if ($payment_option === 'Paypal') {
-        $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time);
+        $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time);
 
         if ($error > 0) {
             redirectWithMessage('data_error', strval($error), '../../../../../customer/booking.php');
@@ -86,8 +87,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later.', '../../../../../customer/home.php');
             }
         }
-    } else{
-        $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time);
+    } else {
+        $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time);
 
         if ($error > 0) {
             redirectWithMessage('data_error', strval($error), '../../../../../customer/home.php');

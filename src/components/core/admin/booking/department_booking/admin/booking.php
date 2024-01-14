@@ -17,10 +17,20 @@ function updateDepartmentBooking(
     try {
         $pdo->beginTransaction();
 
+        date_default_timezone_set('Asia/Manila');
+        $date_time = new DateTime();
+        $created_at = $date_time->format('Y-m-d H:i:s');
+
         $booking_query = <<<'SQL'
             UPDATE bookings 
-            SET venue_name = :venue_name, start_date = :start_date, end_date = :end_date, 
-            start_time = :start_time, end_time = :end_time, total_days = :total_days, event_duration = :duration_hour 
+            SET venue_name = :venue_name, 
+                start_date = :start_date, 
+                end_date = :end_date, 
+                start_time = :start_time, 
+                end_time = :end_time, 
+                total_days = :total_days, 
+                event_duration = :duration_hour, 
+                transaction_date = :transaction_date
             WHERE booking_id = :id;
         SQL;
 
@@ -33,11 +43,17 @@ function updateDepartmentBooking(
         $booking_stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $booking_stmt->bindParam(':total_days', $total_days, PDO::PARAM_STR);
         $booking_stmt->bindParam(':duration_hour', $duration_hour, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':transaction_date', $created_at, PDO::PARAM_STR);
         $booking_stmt->execute();
 
         $schedule_query = <<<'SQL'
             UPDATE schedule 
-            SET venue_name = :venue_name, start_date = :start_date, end_date = :end_date, start_time = :start_time, end_time = :end_time  
+            SET venue_name = :venue_name, 
+                start_date = :start_date, 
+                end_date = :end_date, 
+                start_time = :start_time, 
+                end_time = :end_time, 
+                date_scheduled = :date_scheduled
             WHERE booking_id = :id;
         SQL;
 
@@ -47,6 +63,7 @@ function updateDepartmentBooking(
         $schedule_stmt->bindParam(':end_date', $end_date, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':date_scheduled', $created_at, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
         // Check both conditions for booking and schedule updates

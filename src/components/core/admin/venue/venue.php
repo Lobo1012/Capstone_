@@ -344,6 +344,22 @@ function displayVenueNames(object $pdo): array {
     }
 }
 
+// Fetch available venues.
+function displayAvailableVenue(object $pdo): array {
+    try {
+        $get_query = "SELECT * FROM venues WHERE status = 'available';";
+
+        $stmt = $pdo->prepare($get_query);
+
+        if ($stmt->execute()) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch venue data failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Delete venue.
 function deleteVenueName(object $pdo, int $id): bool {
     try {
@@ -435,7 +451,7 @@ function displayBookingVenue(object $pdo): void {
     $selectedVenueId = isset($_GET['selected_venue']) ? $_GET['selected_venue'] : null;
 
     // Check if $selectedVenueId is not set or empty, then don't display any options
-    foreach (displayVenueNames($pdo) as $venue) {
+    foreach (displayAvailableVenue($pdo) as $venue) {
         $venueName = htmlspecialchars(ucfirst($venue['venue_name']));
         $isSelected = ($venue['venue_id'] == $selectedVenueId);
 

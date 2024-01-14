@@ -217,10 +217,15 @@ function createBookingSchedule(
     string $total_days,
     string $duration_hour,
     string $reference_number,
-    string $qrIDText
+    string $qrIDText,
+    string $prep_time
 ): bool {
     try {
         $pdo->beginTransaction();
+
+        date_default_timezone_set('Asia/Manila');
+        $date_time = new DateTime();
+        $created_at = $date_time->format('Y-m-d H:i:s');
 
         $status = 'scheduled';
 
@@ -243,7 +248,9 @@ function createBookingSchedule(
                 status,
                 role,
                 book_ref_number,
-                qr_code
+                qr_code, 
+                transaction_date,
+                preparation_time
             )
             VALUES (
                 :department_id,
@@ -263,7 +270,9 @@ function createBookingSchedule(
                 :status,
                 :role,
                 :book_ref_number,
-                :qr_code
+                :qr_code, 
+                :transaction_date,
+                :preparation_time
             );
         SQL;
 
@@ -286,6 +295,8 @@ function createBookingSchedule(
         $booking_stmt->bindParam(':role', $role, PDO::PARAM_STR);
         $booking_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
         $booking_stmt->bindParam(':qr_code', $qrIDText, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':transaction_date', $created_at, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':preparation_time', $prep_time, PDO::PARAM_STR);
         $booking_stmt->execute();
         
         $schedule_insert_query = <<<'SQL'
@@ -301,7 +312,9 @@ function createBookingSchedule(
                 start_time,
                 end_time,
                 status,
-                role
+                role, 
+                date_scheduled,
+                preparation_time
             )
             VALUES (
                 :book_id,
@@ -315,7 +328,9 @@ function createBookingSchedule(
                 :stime,
                 :etime,
                 :stat,
-                :event_role
+                :event_role, 
+                :date_scheduled,
+                :preparation_time
             );
         SQL;
 
@@ -332,6 +347,8 @@ function createBookingSchedule(
         $schedule_stmt->bindParam(':etime', $end_time, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':stat', $status, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':event_role', $role, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':date_scheduled', $created_at, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':preparation_time', $prep_time, PDO::PARAM_STR);
         $schedule_stmt->execute();
 
         $pdo->commit();

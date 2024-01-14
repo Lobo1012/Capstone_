@@ -18,11 +18,23 @@ function updateCustomerBooking(
 ): bool {
     try {
         $pdo->beginTransaction();
+
+        date_default_timezone_set('Asia/Manila');
+        $date_time = new DateTime();
+        $created_at = $date_time->format('Y-m-d H:i:s');
+        
         $booking_query = <<<'SQL'
             UPDATE bookings 
-            SET venue_name = :venue_name, start_date = :start_date, end_date = :end_date, 
-            start_time = :start_time, end_time = :end_time, total_days = :total_days, 
-            event_duration = :duration_hour, venueTotal_fee = :venue_price, totalPaymentFee  = :total_price  
+            SET venue_name = :venue_name, 
+                start_date = :start_date, 
+                end_date = :end_date, 
+                start_time = :start_time, 
+                end_time = :end_time, 
+                total_days = :total_days, 
+                event_duration = :duration_hour, 
+                venueTotal_fee = :venue_price, 
+                totalPaymentFee  = :total_price ,
+                transaction_date = :transaction_date 
             WHERE booking_id = :id;
         SQL;
 
@@ -37,11 +49,17 @@ function updateCustomerBooking(
         $booking_stmt->bindParam(':duration_hour', $duration_hour, PDO::PARAM_STR);
         $booking_stmt->bindParam(':venue_price', $venue_price, PDO::PARAM_STR);
         $booking_stmt->bindParam(':total_price', $total_price, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':transaction_date', $created_at, PDO::PARAM_STR);
         $booking_stmt->execute();
 
         $schedule_query = <<<'SQL'
             UPDATE schedule 
-            SET venue_name = :venue_name, start_date = :start_date, end_date = :end_date, start_time = :start_time, end_time = :end_time  
+            SET venue_name = :venue_name, 
+                start_date = :start_date, 
+                end_date = :end_date, 
+                start_time = :start_time, 
+                end_time = :end_time, 
+                date_scheduled = :date_scheduled
             WHERE booking_id = :id;
         SQL;
 
@@ -51,6 +69,7 @@ function updateCustomerBooking(
         $schedule_stmt->bindParam(':end_date', $end_date, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':date_scheduled', $created_at, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
         // Check both conditions for booking and schedule updates

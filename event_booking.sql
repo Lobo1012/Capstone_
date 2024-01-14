@@ -168,7 +168,9 @@ CREATE TABLE bookings (
   payment_date TIMESTAMP NULL,
   book_ref_number VARCHAR(10) NOT NULL UNIQUE,
   qr_code VARCHAR(50) NOT NULL DEFAULT 'N/A',
-  transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP
+  transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP, 
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  preparation_time INT NULL
 );
 
 CREATE TABLE schedule (
@@ -186,7 +188,9 @@ CREATE TABLE schedule (
   end_time TIME NOT NULL,
   status ENUM('pending','unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL,
   role ENUM('department-head', 'outsider-renter', 'school') NOT NULL,
-  date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, 
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  preparation_time INT NULL
 );
 
 CREATE TABLE school_events (
@@ -204,7 +208,9 @@ CREATE TABLE school_events (
   role ENUM('school') DEFAULT 'school',
   status ENUM('unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL DEFAULT 'scheduled',
   book_ref_number VARCHAR(10) NOT NULL UNIQUE,
-  date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+  date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  preparation_time INT NULL
 );
 
 CREATE TABLE terms_and_conditions (

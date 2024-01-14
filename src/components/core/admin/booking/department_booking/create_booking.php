@@ -24,6 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $time_end = $_POST['end_time'];
     $duration_hour = $_POST['duration_hour'];
     $headcount = $_POST['number_of_attendees'];
+    $prep_time = $_POST['prep-time'];
 
     // Formatted date and time.
     $date_started = (new DateTime($date_start))->format('Y-m-d');
@@ -45,15 +46,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 	$file = $path . $qrIDText;
 	$text  = "$qrIDText";
     
-    $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time);
+    $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../../department/home.php');
     } else {
-        $success = createBookingSchedule($pdo, $department_id, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $reference_number, $qrIDText);
+        $success = createBookingSchedule($pdo, $department_id, $booking_id, $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $reference_number, $qrIDText, $prep_time);
         
         if ($success === true) {
-
             QRcode::png($text, $file, $ecc, $pixel_Size, $frame_Size);
             $cancellBooking = cancelCustomerUnpaidBookings( $pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time, $booking_id);
             
@@ -72,8 +72,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $role = 'Department';
                 $message = 'Department '. $user .' has created a booking. Event name: '. $event_name .'.';
                 insertHistory($pdo, $role, $message);
-                
-                redirectWithMessage('data_success', 'Your booking is successfully scheduled.', '../../../../../department/home.php');
+
+                if($prep_time === '1'){
+                    redirectWithMessage('data_success', 'Your booking is successfully scheduled with 1 hour preparation time.', '../../../../../department/home.php');
+                } else{
+                    redirectWithMessage('data_success', 'Your booking is successfully scheduled without preparation time.', '../../../../../department/home.php');
+                }
+
             } else {
                 redirectWithMessage('data_error', 'Cancel Conflicted Customers Unpaid Bookings Failed.', '../../../../../department/home.php');
             }

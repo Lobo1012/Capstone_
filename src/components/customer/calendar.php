@@ -198,6 +198,21 @@
 
                                 <hr/>
 
+                                <!-- Time preparation option radio buttons -->
+                                <div class="form-group mt-2">
+                                    <p class="text-info">Add 1 hour of free preparation time to your booking.</p>
+                                    <div class="form-check mb-1">
+                                        <input class="form-check-input" type="radio" name="prep-time" id="prep-time" value="prep-time" required>
+                                        <label class="form-check-label" for="prep-time">Include 1 hour of preparation</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="prep-time" id="no-prep-time" value="no-prep-time" required>
+                                        <label class="form-check-label" for="no-prep-time">No preparation time needed</label>
+                                    </div>
+                                </div>
+
+                                <hr/>
+
                                 <!-- Terms and condition -->
                                 <div class="mb-2 mt-3 icheck-primary">
                                     <input type="checkbox" id="acceptTermsCheckbox" class="show toggle-password form-check-input" required>
