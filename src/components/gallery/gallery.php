@@ -62,7 +62,7 @@
                     <i class="bi bi-telephone-fill"></i> Contact no: <?= htmlspecialchars($venueDetails['contact']) ?>
                 </h5>
                 <h5 class="mb-4">
-                    <i class="bi bi-tag-fill"></i> Price: <?= htmlspecialchars(number_format((float)$venueDetails['price'], 2, '.', ',')) ?> per hour
+                    <i class="bi bi-tag-fill"></i> Price: ₱<?= htmlspecialchars(number_format((float)$venueDetails['price'], 2, '.', ',')) ?> per hour
                 </h5>
                 <h5 class="mb-4">
                     <i class="bi bi-people-fill"></i> Capacity: <?= htmlspecialchars($venueDetails['capacity']) ?>
