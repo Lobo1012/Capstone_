@@ -117,6 +117,25 @@
                                 <label class="h6" for="duration_hour">Duration hour.</label>
                                 <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
                             </div>
+                            <!-- Preparation time -->
+                            <div class="mb-2">
+                                <label class="h6" for="prep_time">Preparation time <span class="text-primary">(Optional)</span></label>
+                                <select name="prep_time" class="form-select" style="width: 100%;" id="prep_time">
+                                    <option value="0">None</option>
+                                    <option value="1">1 hour</option>
+                                    <option value="2">2 hours</option>
+                                    <option value="3">3 hours</option>
+                                    <option value="4">4 hours</option>
+                                    <option value="5">5 hours</option>
+                                    <option value="6">6 hours</option>
+                                    <option value="7">7 hours</option>
+                                    <option value="8">8 hours</option>
+                                    <option value="9">9 hours</option>
+                                    <option value="10">10 hours</option>
+                                    <option value="11">11 hours</option>
+                                    <option value="12">12 hours</option>
+                                </select>
+                            </div>
 
                             <!-- Submit button -->
                             <div class="text-center mt-3">

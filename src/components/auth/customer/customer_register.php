@@ -60,14 +60,14 @@
                 </div>
 
                 <!-- Checkbox Password -->
-                <div class="custom-control custom-checkbox">
-                    <input type="checkbox" class="show toggle-password custom-control-input" id="toggle-password" style="cursor:pointer">
-                    <label class="custom-control-label" for="toggle-password">Show password</label>
+                <div class="icheck-primary mt-3">
+                    <input type="checkbox" class="show toggle-password form-check-input" id="toggle-password" style="cursor:pointer">
+                    <label class="form-check-label" for="toggle-password">Show password</label>
                 </div>
                 <hr>
                 <!-- Terms and condition -->
                 <div class="mb-2 icheck-primary">
-                    <input type="checkbox" id="acceptTermsCheckbox" class="show toggle-password form-check-input" required>
+                    <input type="checkbox" id="acceptTermsCheckbox" class="form-check-input" required>
                     <label for="acceptTermsCheckbox" class="form-check-label">
                         <h6 class="mt-1">By clicking "Register", you accept our <a class="text-primary termsAndCondition" style="cursor:pointer;">terms of service.</a></h6>
                     </label>

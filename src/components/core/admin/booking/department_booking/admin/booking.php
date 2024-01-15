@@ -63,7 +63,7 @@ function updateDepartmentBooking(
         $schedule_stmt->bindParam(':end_date', $end_date, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
-        $booking_stmt->bindParam(':date_scheduled', $created_at, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':date_scheduled', $created_at, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':id', $id, PDO::PARAM_INT);
 
         // Check both conditions for booking and schedule updates
