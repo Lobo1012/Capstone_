@@ -85,19 +85,19 @@
                         <label class="h6">Status</label>
                             <div class="row mb-4">
                                 <div class="col">
-                                    <div class="form-check">
+                                    <div class="icheck-primary">
                                         <input class="form-check-input" type="radio" name="status" id="available" value="available" checked>
                                         <label class="form-check-label" for="available">Available</label>
                                     </div>
                                 </div>
                             <div class="col">
-                                <div class="form-check">
+                                <div class="icheck-primary">
                                     <input class="form-check-input" type="radio" name="status" id="not-available" value="not-available">
                                     <label class="form-check-label" for="not-available">Not available</label>
                                 </div>
                             </div>
                             <div class="col">
-                                <div class="form-check">
+                                <div class="icheck-primary">
                                     <input class="form-check-input" type="radio" name="status" id="under-maintenance" value="under-maintenance">
                                     <label class="form-check-label" for="under-maintenance">Under maintenance</label>
                                 </div>

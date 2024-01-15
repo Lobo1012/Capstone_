@@ -40,9 +40,9 @@
                     </div>
 
                     <!-- Checkbox Password -->
-                    <div class="mt-2">
-                        <input type="checkbox" class="show toggle-password" id="toggle-password" style="cursor:pointer">
-                        <label class="h6" for="toggle-password">Show password</label>
+                    <div class="icheck-primary mt-3">
+                        <input type="checkbox" class="show-pass form-check-input" id="show-pass" style="cursor:pointer">
+                        <label class="form-check-label" for="show-pass">Show password</label>
                     </div>
                 </form>
             </div>
