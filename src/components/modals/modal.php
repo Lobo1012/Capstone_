@@ -15,6 +15,8 @@
                     <dd id="end" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Time </dt>
                     <dd id="time" class="col-sm-9 font-weight-normal"></dd>
+                    <dt class="col-sm-3">Preparation </dt>
+                    <dd id="prep-time" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Description </dt>
                     <dd id="description" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Status </dt>

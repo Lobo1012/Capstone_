@@ -20,8 +20,24 @@
                     <ul class="list-unstyled mb-0">
                         <li class="row d-flex flex-md-row py-4" style="display:flex;align-items:center">
                             <span class="flex-shrink-0 d-block mb-3 text-secondary col-md-6">
-                            <?= htmlspecialchars(date('F j - F j, h:i A', strtotime($schedule['start_date'] . ' ' . $schedule['start_time']))) . ' - ' . htmlspecialchars(date('h:i A', strtotime($schedule['end_date'] . ' ' . $schedule['end_time']))) ?>
+                             <?php
+                                                    $start_date = strtotime($schedule['start_date']);
+                                                    $end_date = strtotime($schedule['end_date']);
 
+                                                    echo date('M d', $start_date);
+
+                                                    if ($start_date === $end_date) {
+                                                        // If start date and end date are the same
+                                                        echo ', ' . date('Y', $start_date);
+                                                    } elseif (date('M Y', $start_date) === date('M Y', $end_date)) {
+                                                        // If start date and end date are in the same month
+                                                        echo ' - ' . date('d, Y', $end_date);
+                                                    } else {
+                                                        // If start date and end date are in different months
+                                                        echo ' - ' . date('M d, Y', $end_date);
+                                                    }
+                                                    ?> 
+                                                    (<?= date('g:i A', strtotime($schedule['start_time'])) . ' - ' . date('g:i A', strtotime($schedule['end_time'])) ?>)
                             </span>
                             <div class="col-md-6 border-left">
                                 <h4 class="ml-4" href="./src/calendar/index.php">

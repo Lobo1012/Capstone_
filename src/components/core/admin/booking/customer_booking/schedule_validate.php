@@ -12,7 +12,8 @@ function bookingScheduleValidate(
     string $date_started,
     string $date_ended,
     string $start_time,
-    string $end_time
+    string $end_time,
+    string $prep_time
 ): string {
     if ($error = validateBookingFields($event_name, $organization, $description, $venue_name)) {
         return $error;
@@ -20,43 +21,9 @@ function bookingScheduleValidate(
         return $error;
     } elseif ($error = validateBookingDescription($description)) {
         return $error;
+    } elseif ($error = validatePrepTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time)) {
+        return $error;
     } elseif ($error = validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time)) {
-        return $error;
-    } elseif ($error = validateEditBookingDate($date_started, $date_ended, $start_time, $end_time)) {
-        return $error;
-    }
-    return '';
-}
-
-function bookingOnlineValidate(
-    object $pdo,
-    string $event_name, 
-    string $organization, 
-    string $description, 
-    string $venue_name, 
-    string $event_started, 
-    string $event_ended,
-    string $reference_number
-): string {
-    if ($error = validateBookingFields($event_name, $organization, $description, $venue_name, $event_started, $event_ended)) {
-        return $error;
-    } elseif ($error = validateBookingOrganization($organization)) {
-        return $error;
-    } elseif ($error = validateBookingDescription($description)) {
-        return $error;
-    } elseif ($error = validateBookingTime($pdo, $event_started, $event_ended, $venue_name)) {
-        return $error;
-    } elseif ($error = validateReferenceNumber($pdo, $reference_number)) {
-        return $error;
-    }
-    return '';
-}
-
-function referenceNumberValidate(
-    object $pdo,
-    string $reference_number
-): string {
-    if ($error = validateReferenceNumber($pdo, $reference_number)) {
         return $error;
     }
     return '';
@@ -79,27 +46,7 @@ function validateBookingFields(
     return '';
 }
 
-function validateReferenceNumber(PDO $pdo, string $reference_number): string
-{   
-    if (empty($reference_number) 
-    ) {
-        return 'Reference number field is required when you selected GCash payment.';
-    }
-
-    $sql = "SELECT COUNT(*) FROM gcashPayment WHERE reference_number = ?";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([$reference_number]);
-
-    $exists = (int)$stmt->fetchColumn();
-
-    if ($exists > 0) {
-        return "Reference Number is already used";
-    }
-
-    return '';
-}
-
-// Schedule edit validator.
+// Department edit schedule validator.
 function scheduleEditValidate(
     object $pdo,
     int $booking_id,
@@ -109,7 +56,7 @@ function scheduleEditValidate(
 ): string {
     if ($error = checkIfDataChanged($pdo, $booking_id, $venue_name, $event_started, $event_ended)) {
         return $error;
-    }elseif ($error = validateBookingTime($pdo, $event_started, $event_ended, $venue_name)) {
+    } elseif ($error = validateBookingTime($pdo, $event_started, $event_ended, $venue_name)) {
         return $error;
     }
     return '';
@@ -129,7 +76,7 @@ function validateBookingOrganization(string $organization): string {
 function validateBookingDescription(string $description): string {
     if (strlen($description) < 5) {
         return 'Description is too short.';
-    } elseif (strlen($description) > 250) {
+    } elseif (strlen($description) > 500) {
         return 'Description is too long.';
     }
     return '';
@@ -137,10 +84,8 @@ function validateBookingDescription(string $description): string {
 
 // Validate the start and end datetimes.
 function validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time): string {
-    // Format input dates and times to match the database format
-
+    
     $status = 'scheduled';
-
     // Check for conflicts with existing events.
     $sql = "SELECT COUNT(*) AS count
             FROM schedule
@@ -167,7 +112,7 @@ function validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $sta
     return '';
 }
 
-// Validate if data changed.
+// Check if data changed.
 function checkIfDataChanged(object $pdo, int $booking_id, string $venue_name, string $event_started, string $event_ended): string {
     try {
         $get_query = 'SELECT * FROM schedule WHERE booking_id = :booking_id AND venue_name = :venue_name AND event_started = :event_started AND event_ended = :event_ended';
@@ -191,57 +136,45 @@ function checkIfDataChanged(object $pdo, int $booking_id, string $venue_name, st
     }
 }
 
-// Edit pending booking validator.
-function editPendingBookingValidator(
+// Validate the start and end datetimes.
+function validatePrepTime(
     object $pdo, 
-    string $new_venue, 
+    string $venue_name, 
     string $date_started, 
     string $date_ended, 
     string $start_time, 
-    string $end_time
+    string $end_time, 
+    string $prep_time
 ): string {
-    $venue_name = $new_venue;
+    $status = 'scheduled';
 
-    if ($error = validateNewVenue($new_venue)) {
-        return $error;
-    } elseif ($error = validateBookingTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time)) {
-        return $error;
-    } elseif ($error = validateEditBookingDate($date_started, $date_ended, $start_time, $end_time)) {
-        return $error;
+    // Adjust end_time if preparation time is included
+    if ($prep_time === '1') {
+        $start_time = date('H:i:s', strtotime($start_time) - 3600); // Adding 1 hour
     }
+
+    // Check for conflicts with existing events.
+    $get_query = "SELECT COUNT(*) AS count
+                FROM schedule
+                WHERE venue_name = :venue_name AND status = :status
+                AND ((start_date <= :end_date AND end_date >= :start_date)
+                    OR (start_date <= :start_date AND end_date >= :end_date))
+                AND ((TIME_FORMAT(TIMEDIFF(start_time, TIME_FORMAT(SEC_TO_TIME(preparation_time * 3600), '%H:%i:%s')), '%H:%i:%s') <= :end_time AND end_time >= :start_time)
+                    OR (TIME_FORMAT(TIMEDIFF(start_time, TIME_FORMAT(SEC_TO_TIME(preparation_time * 3600), '%H:%i:%s')), '%H:%i:%s') <= :start_time AND end_time >= :end_time))";
+
+    $stmt = $pdo->prepare($get_query);
+    $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+    $stmt->bindParam(':start_date', $date_started, PDO::PARAM_STR);
+    $stmt->bindParam(':end_date', $date_ended, PDO::PARAM_STR);
+    $stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
+    $stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+    $stmt->bindParam(':status', $status, PDO::PARAM_STR);
+    $stmt->execute();
+    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($result['count'] > 0) {
+        return 'Preparation Time conflict';
+    }
+
     return '';
-}
-
-// Validate edit new venue.
-function validateNewVenue(string $new_venue): string {
-    if (empty($new_venue)) {
-        return 'Venue is required.';
-    }
-    return '';
-}
-
-// Validate edit booking date and time range.
-function validateEditBookingDate(string $date_started, string $date_ended, string $start_time, string $end_time): string {
-    $start_date_time = new DateTime("$date_started $start_time");
-    $end_date_time = new DateTime("$date_ended $end_time");
-
-    // Check if the end date is after or equal to the start date.
-    if ($end_date_time >= $start_date_time) {
-        // Check if the end time is after the start time.
-        if ($end_date_time > $start_date_time) {
-            // Check if the booking time range is at least 1 hour.
-            $interval = $start_date_time->diff($end_date_time);
-            $hours = $interval->h + $interval->i / 60;
-
-            if ($hours >= 1) {
-                return '';
-            } else {
-                return 'The minimum booking time range should be 1 hour.';
-            }
-        } else {
-            return 'The end time should be after the start time.';
-        }
-    } else {
-        return "Please make sure the end date is after or equal to the start date.";
-    }
 }

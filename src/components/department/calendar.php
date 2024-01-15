@@ -146,7 +146,7 @@
 
                             <!-- Time preparation option radio buttons -->
                             <div class="form-group mt-2">
-                                <p class="text-info">Add 1 hour of preparation time to your booking.</p>
+                                <p class="text-info">Do you want to include 1 hour preparation time for your event?</p>
                                 <div class="form-check mb-1">
                                     <input class="form-check-input" type="radio" name="prep-time" id="prep-time" value="1" required>
                                     <label class="form-check-label" for="prep-time">Include 1 hour of preparation</label>

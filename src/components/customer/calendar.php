@@ -47,7 +47,7 @@
                             <li><strong>Schedule Conflicts:</strong>
                             <ul>
                                 <li>In case of conflicting bookings with other paid bookings for the same venue and schedule, your booking may be cancelled to prioritize confirmed reservations.</li>
-                                <li>If departments have booked the same venue and schedule with confirmed payments, your pending booking may be cancelled to fulfill their confirmed reservation.</li>
+                                <li>If departments have booked the same venue and schedule, your pending booking may be cancelled to fulfill their confirmed reservation.</li>
                             </ul>
                             </li>
                             <li><strong>Walk-in Payment Users:</strong>Please be advised that the school cashier's hours for walk-in payments are:</li>
@@ -59,7 +59,6 @@
                         <ul>
                             <li>We recommend completing your payment within 24 hours of booking to secure your preferred time slot.</li>
                             <li>If you anticipate delays in payment, consider choosing a less in-demand time slot or exploring alternate venues.</li>
-                            <li>Feel free to contact us if you have any questions or require assistance with the booking process.</li>
                         </ul>
                     </div>
                 </div>
@@ -200,13 +199,13 @@
 
                                 <!-- Time preparation option radio buttons -->
                                 <div class="form-group mt-2">
-                                    <p class="text-info">Add 1 hour of free preparation time to your booking.</p>
+                                    <p class="text-info">Do you want to include 1 hour of free preparation time for your event?</p>
                                     <div class="form-check mb-1">
-                                        <input class="form-check-input" type="radio" name="prep-time" id="prep-time" value="prep-time" required>
+                                        <input class="form-check-input" type="radio" name="prep-time" id="prep-time" value="1" required>
                                         <label class="form-check-label" for="prep-time">Include 1 hour of preparation</label>
                                     </div>
                                     <div class="form-check">
-                                        <input class="form-check-input" type="radio" name="prep-time" id="no-prep-time" value="no-prep-time" required>
+                                        <input class="form-check-input" type="radio" name="prep-time" id="no-prep-time" value="0" required>
                                         <label class="form-check-label" for="no-prep-time">No preparation time needed</label>
                                     </div>
                                 </div>
