@@ -103,22 +103,7 @@
                                 <div class="form-check">
                                     <input class="form-check-input" type="radio" name="status" id="under-maintenance" value="under-maintenance">
                                     <label class="form-check-label" for="under-maintenance">Under maintenance</label>
-                                <div class="icheck-primary">
-                                    <input class="form-check-input" type="radio" name="status" id="edit_available" value="available" <?= ($status === 'available') ? 'checked' : ''; ?>>
-                                    <label class="form-check-label" for="edit_available">Available</label>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="icheck-primary">
-                                    <input class="form-check-input" type="radio" name="status" id="edit_not-available" value="not-available" <?= ($status === 'not-available') ? 'checked' : ''; ?>>
-                                    <label class="form-check-label" for="edit_not-available">Not available</label>
-                                </div>
-                            </div>
-                            <div class="col">
-                                <div class="icheck-primary">
-                                    <input class="form-check-input" type="radio" name="status" id="edit_under-maintenance" value="under-maintenance" <?= ($status === 'under-maintenance') ? 'checked' : ''; ?>>
-                                    <label class="form-check-label" for="edit_under-maintenance">Under maintenance</label>
-                                </div>
+                                </div> 
                             </div>
                         </div>
                     </div>
