@@ -148,7 +148,7 @@ CREATE TABLE bookings (
   customer_id INT NULL,
   department_id INT NULL,
   event_name VARCHAR(50) NOT NULL,
-  organization VARCHAR(100) NOT NULL,
+  organization VARCHAR(100) NOT NULL DEFAULT 'N/A',
   description TEXT NOT NULL,
   event_type VARCHAR(50) NOT NULL,
   venue_name VARCHAR(50) NOT NULL,

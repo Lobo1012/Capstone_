@@ -81,8 +81,8 @@
 
                                 <!-- Organization input -->
                             <div class="mb-2">
-                                <label class="h6" for="organization">Organization</label>
-                                <input type="text" name="organization" class="form-control" id="organization" required>
+                                <label class="h6" for="organization">Organization <span class='text-muted'>(optional)</span></label>
+                                <input type="text" name="organization" class="form-control" id="organization" placeholder='None'>
                             </div>
 
                             <!-- Description textarea -->

@@ -6,7 +6,6 @@ declare(strict_types=1);
 function bookingScheduleValidate(
     object $pdo,
     string $event_name, 
-    string $organization, 
     string $description, 
     string $venue_name,
     string $date_started,
@@ -15,9 +14,7 @@ function bookingScheduleValidate(
     string $end_time,
     string $prep_time
 ): string {
-    if ($error = validateBookingFields($event_name, $organization, $description, $venue_name)) {
-        return $error;
-    } elseif ($error = validateBookingOrganization($organization)) {
+    if ($error = validateBookingFields($event_name, $description, $venue_name)) {
         return $error;
     } elseif ($error = validateBookingDescription($description)) {
         return $error;
@@ -32,12 +29,10 @@ function bookingScheduleValidate(
 // Validate input fields.
 function validateBookingFields(
     string $event_name,
-    string $organization,
     string $description,
     string $venue_name
 ): string {
     if (empty($event_name) ||
-        empty($organization) ||
         empty($description) ||
         empty($venue_name)
     ) {
@@ -58,16 +53,6 @@ function scheduleEditValidate(
         return $error;
     } elseif ($error = validateBookingTime($pdo, $event_started, $event_ended, $venue_name)) {
         return $error;
-    }
-    return '';
-}
-
-// Validate the organization input.
-function validateBookingOrganization(string $organization): string {
-    if (strlen($organization) < 2) {
-        return 'Organization is too short.';
-    } elseif (strlen($organization) > 100) {
-        return 'Organization is too long.';
     }
     return '';
 }

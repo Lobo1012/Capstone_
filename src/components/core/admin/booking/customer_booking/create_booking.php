@@ -12,7 +12,7 @@ require '../../../../../../vendor/phpqrcode/qrlib.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $customer_id = (int)$_SESSION['customer_id'];
     $booking_id = getBookingId($pdo);
-    $organization = $_POST['organization'];
+    $organization = $_POST['organization'] ? $_POST['organization'] : 'N/A';
     $venue_name = $_POST['venue_name'];
     $event_name = $_POST['event_name'];
     $event_type = $_POST['event_type'];
@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     // Paypal and walk-in payment options for booking.
     if ($payment_option === 'Paypal') {
-        $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time);
+        $error = bookingScheduleValidate($pdo, $event_name, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time);
 
         if ($error > 0) {
             redirectWithMessage('data_error', strval($error), '../../../../../customer/booking.php');
@@ -88,7 +88,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     } else {
-        $error = bookingScheduleValidate($pdo, $event_name, $organization, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time);
+        $error = bookingScheduleValidate($pdo, $event_name, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time);
 
         if ($error > 0) {
             redirectWithMessage('data_error', strval($error), '../../../../../customer/home.php');
