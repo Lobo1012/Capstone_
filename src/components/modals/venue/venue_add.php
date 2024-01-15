@@ -86,7 +86,7 @@
                             <div class="row mb-4">
                                 <div class="col">
                                     <div class="icheck-primary">
-                                        <input class="form-check-input" type="radio" name="status" id="available" value="available" checked>
+                                        <input class="form-check-input" type="radio" name="status" id="available" value="available">
                                         <label class="form-check-label" for="available">Available</label>
                                     </div>
                                 </div>
