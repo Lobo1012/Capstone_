@@ -20,6 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $time_start = $_POST['start_time'];
     $time_end = $_POST['end_time'];
     $duration_hour = $_POST['duration_hour'];
+    $prep_time = $_POST['prep_time'];
 
     // Formatted date and time.
     $date_started = (new DateTime($date_start))->format('Y-m-d');
@@ -31,12 +32,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $reference_number = generate_reference_number($pdo);
     $admin = $_SESSION['username'];
     
-    $error = schoolEventValidate($pdo, $event_name, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time);
+    $error = schoolEventValidate($pdo, $event_name, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../../admin/calendar.php');
     } else {
-        $success = createSchoolEvent($pdo, $school_event_id, $event_name, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $total_days, $duration_hour, $reference_number);
+        $success = createSchoolEvent($pdo, $school_event_id, $event_name, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $total_days, $duration_hour, $reference_number, $prep_time);
         
         if ($success === true) {
             // Admin notification.
@@ -48,8 +49,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $role = 'Admin';
             $message = $admin .' has added a school event. Event name: '. $event_name .'.';
             insertHistory($pdo, $role, $message);
+
+            if($prep_time !== '0'){
+                redirectWithMessage('data_success', 'School event is added successfully with '. $prep_time .' hour/s preparation time.', '../../../../../admin/calendar.php');
+            } else{
+                redirectWithMessage('data_success', 'School event is added successfully with no preparation time.', '../../../../../admin/calendar.php');
+            }
             
-            redirectWithMessage('data_success', 'School event is added successfully!', '../../../../../admin/calendar.php');
         } else {
             redirectWithMessage('data_error', 'School event add failed.', '../../../../../admin/calendar.php');
         }
