@@ -65,32 +65,32 @@
         <!-- Venue details -->
         <div class="row">
             <div class="col-sm-12 col-md-6">
-                <h5 class="mb-4">
+                <p class="mb-4">
                     <i class="bi bi-geo-alt-fill"></i> Location: <?= htmlspecialchars($venueDetails['location']) ?>
-                </h5>
-                <h5 class="mb-4">
+                </p>
+                <p class="mb-4">
                     <i class="bi bi-telephone-fill"></i> Contact no: <?= htmlspecialchars($venueDetails['contact']) ?>
-                </h5>
-                <h5 class="mb-4">
+                </p>
+                <p class="mb-4">
                     <i class="bi bi-tag-fill"></i> Price: <?= htmlspecialchars(number_format((float)$venueDetails['price'], 2, '.', ',')) ?> per hour
-                </h5>
-                <h5 class="mb-4">
+                </p>
+                <p class="mb-4">
                     <i class="bi bi-people-fill"></i> Capacity: <?= htmlspecialchars($venueDetails['capacity']) ?>
-                </h5>
+                </p>
             </div>
             <div class="col">
-                <h5 class="mb-4">
+                <p class="mb-4">
                     <i class="bi bi-rulers"></i> Area: <?= htmlspecialchars($venueDetails['area']) ?>
-                </h5>
-                <h5 class="mb-4">
+                </p>
+                <p class="mb-4">
                     <i class="bi bi-x-diamond-fill"></i> Amenities: <?= htmlspecialchars($venueDetails['amenities']) ?>
-                </h5>
-                <h5 class="mb-4">
+                </p>
+                <p class="mb-4">
                     <i class="bi bi-exclamation-triangle-fill"></i> Restrictions: <?= htmlspecialchars($venueDetails['restrictions']) ?>
-                </h5>
-                <h5 class="mb-4">
+                </p>
+                <p class="mb-4">
                     <i class="bi bi-question-circle-fill"></i> Description: <?= htmlspecialchars($venueDetails['description']) ?>
-                </h5>
+                </p>
             </div>
         </div>
 
