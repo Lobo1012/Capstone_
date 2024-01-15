@@ -12,9 +12,9 @@ function bookingScheduleValidate(
     string $start_time,
     string $end_time
 ): string {
-    if ($error = validateBookingTime($pdo, $new_venue, $start_date, $end_date, $start_time, $end_time)) {
+    if ($error = validateBookingTime($pdo, $id, $new_venue, $start_date, $end_date, $start_time, $end_time)) {
         return $error;
-    } else if ($error = validateBookingTime($pdo, $id, $new_venue, $start_date, $end_date, $start_time, $end_time)) {
+    } else if ($error = checkIfDataChanged($pdo, $id, $new_venue, $start_date, $end_date, $start_time, $end_time)) {
         return $error;
     }
     return '';
@@ -74,14 +74,14 @@ function validateBookingDescription(string $description): string {
 }
 
 // Validate the start and end datetimes.
-function validateBookingTime($pdo, $new_venue, $start_date, $end_date, $start_time, $end_time): string {
+function validateBookingTime($pdo, $id, $new_venue, $start_date, $end_date, $start_time, $end_time): string {
     // Format input dates and times to match the database format
 
     $status = 'scheduled';
     // Check for conflicts with existing events.
     $sql = "SELECT COUNT(*) AS count
             FROM schedule
-            WHERE venue_name = :venue_name AND status = :status
+            WHERE venue_name = :venue_name AND status = :status AND school_event_id != :id
             AND ((start_date <= :end_date AND end_date >= :start_date)
                 OR (start_date <= :start_date AND end_date >= :end_date))
             AND ((start_time <= :end_time AND end_time >= :start_time)
@@ -94,6 +94,7 @@ function validateBookingTime($pdo, $new_venue, $start_date, $end_date, $start_ti
     $stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
     $stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
     $stmt->bindParam(':status', $status, PDO::PARAM_STR);
+    $stmt->bindParam(':id', $id, PDO::PARAM_INT);
     $stmt->execute();
     $result = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -107,11 +108,11 @@ function validateBookingTime($pdo, $new_venue, $start_date, $end_date, $start_ti
 // Check if data changed.
 function checkIfDataChanged(object $pdo, int $id, string $new_venue, string $start_date, string $end_date, string $start_time, string $end_time): string {
     try {
-        $get_query = 'SELECT * FROM schedule WHERE booking_id = :booking_id AND venue_name = :venue_name 
+        $get_query = 'SELECT * FROM schedule WHERE school_event_id = :id AND venue_name = :venue_name 
         AND start_date = :start_date AND end_date = :end_date AND start_time = :start_time AND end_time = :end_time';
 
         $currentSchedule = $pdo->prepare($get_query);
-        $currentSchedule->bindParam(':booking_id', $id, PDO::PARAM_INT);
+        $currentSchedule->bindParam(':id', $id, PDO::PARAM_INT);
         $currentSchedule->bindParam(':venue_name', $new_venue, PDO::PARAM_STR);
         $currentSchedule->bindParam(':start_date', $start_date, PDO::PARAM_STR);
         $currentSchedule->bindParam(':end_date', $end_date, PDO::PARAM_STR);
@@ -122,7 +123,7 @@ function checkIfDataChanged(object $pdo, int $id, string $new_venue, string $sta
         $current_booking_schedule = $currentSchedule->fetchAll();
 
         if (count($current_booking_schedule) > 0) {
-            return 'No changes made to department booking ID number: ' . $id . '.';
+            return 'No changes made to customer booking ID number: ' . $id . '.';
         } else {
             return '';
         }
