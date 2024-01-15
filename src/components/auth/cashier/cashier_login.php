@@ -17,9 +17,9 @@
                     </div>
 
                     <!-- Checkbox Password -->
-                    <div class="custom-control custom-checkbox">
-                        <input type="checkbox" class="show toggle-password custom-control-input" id="toggle-password" style="cursor:pointer">
-                        <label class="custom-control-label" for="toggle-password">Show password</label>
+                    <div class="icheck-primary mt-3">
+                        <input type="checkbox" class="show toggle-password form-check-input" id="toggle-password" style="cursor:pointer">
+                        <label class="form-check-label" for="toggle-password">Show password</label>
                     </div>
                     <!-- Forgot password link -->
                     <div class="forgot mt-2" style="margin-top: 5px;">

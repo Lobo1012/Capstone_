@@ -46,10 +46,11 @@
                     </div>
 
                     <!-- Checkbox Password -->
-                    <div class="mt-2">
-                        <input type="checkbox" class="show toggle-password" id="toggle-password" style="cursor:pointer">
-                        <label for="toggle-password">Show password</label>
+                    <div class="icheck-primary mt-3">
+                        <input type="checkbox" class="show toggle-password form-check-input" id="toggle-password" style="cursor:pointer">
+                        <label class="form-check-label" for="toggle-password">Show password</label>
                     </div>
+                    
 
                     <!-- Register button -->
                     <div class="text-center mt-2 mb-2">

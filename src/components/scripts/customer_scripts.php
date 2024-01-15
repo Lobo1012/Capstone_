@@ -33,6 +33,7 @@
 <script src="../dist/js/bootstrapselect4.min.js"></script>
 <script src="../dist/js/modal.min.js"></script>
 <script src="../dist/js/disable_pastdates.min.js"></script>
+<script src="../dist/js/request_venue.min.js"></script>
 <script src="../dist/js/form_validation.min.js"></script>
 <script src="../dist/js/app.min.js"></script>
 <script src="../dist/js/index.min.js"></script>
