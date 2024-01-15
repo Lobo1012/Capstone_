@@ -56,6 +56,7 @@ function venueEditValidator(
     string $amenities, 
     string $restrictions, 
     string $description, 
+    string $status, 
     array $main_photo, 
     array $photo_1, 
     array $photo_2, 
@@ -73,6 +74,7 @@ function venueEditValidator(
         $amenities, 
         $restrictions, 
         $description, 
+        $status, 
         $main_photo, 
         $photo_1, 
         $photo_2, 
@@ -244,6 +246,7 @@ function validateNoChanges(
     string $amenities, 
     string $restrictions, 
     string $description, 
+    string $status, 
     array $main_photo, 
     array $photo_1, 
     array $photo_2, 
@@ -268,6 +271,7 @@ function validateNoChanges(
             $venue_['amenities'] === $amenities &&
             $venue_['restrictions'] === $restrictions &&
             $venue_['description'] === $description &&
+            $venue_['status'] === $status &&
             empty($main_photo['name']) &&
             empty($photo_1['name']) &&
             empty($photo_2['name']) &&
