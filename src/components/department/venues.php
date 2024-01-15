@@ -46,7 +46,7 @@
                                         if ($venue['status'] === 'not-available' || $venue['status'] === 'under-maintenance') {
                                             echo '<button type="button" class="btn btn-primary" disabled>More details</button>';
                                         } else {
-                                            echo '<a href="../gallery/index.php?venue_id=' . htmlspecialchars($venue['venue_id']) . '" type="button" class="btn btn-primary">More details</a>';
+                                            echo '<a href="../../src/department/details.php?venue_id=' . htmlspecialchars($venue['venue_id']) . '" type="button" class="btn btn-primary">More details</a>';
                                         }
                                     ?>
                                 </div>
