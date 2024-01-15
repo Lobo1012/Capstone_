@@ -232,19 +232,3 @@
         </div>
     </div>
 </section>
-
-<script>
-    // JavaScript to update the venue rate input when a venue is selected
-    document.addEventListener('DOMContentLoaded', function () {
-        var selectedOption = document.getElementById('request_venue').options[document.getElementById('request_venue').selectedIndex];
-        var venuePrice = selectedOption.getAttribute('data-price');
-        document.getElementById('venue_price').value = venuePrice;
-    });
-
-    // Add event listener for changes in the venue select
-    document.getElementById('request_venue').addEventListener('change', function() {
-        var selectedOption = this.options[this.selectedIndex];
-        var venuePrice = selectedOption.getAttribute('data-price');
-        document.getElementById('venue_price').value = venuePrice;
-    });
-</script>
