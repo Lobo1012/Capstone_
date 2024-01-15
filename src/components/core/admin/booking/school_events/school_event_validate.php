@@ -11,11 +11,14 @@ function schoolEventValidate(
     string $date_started, 
     string $date_ended, 
     string $start_time, 
-    string $end_time
+    string $end_time,
+    string $prep_time
 ): string {
     if ($error = validateSchoolEventFields($event_name, $description, $venue_name)) {
         return $error;
     } elseif ($error = validateSchoolEventDescription($description)) {
+        return $error;
+    } elseif ($error = validatePrepTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time)) {
         return $error;
     } elseif ($error = validateSchoolEventTime($pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time)) {
         return $error;
@@ -127,4 +130,77 @@ function checkIfDataChanged(object $pdo, int $school_event_id, string $venue_nam
     } catch (Exception $e) {
         throw new Exception('Check school event data failed. Error: ' . $e->getMessage());
     }
+}
+
+// Validate the start and end datetimes.
+function validatePrepTime(
+    object $pdo, 
+    string $venue_name, 
+    string $date_started, 
+    string $date_ended, 
+    string $start_time, 
+    string $end_time, 
+    string $prep_time
+): string {
+    $status = 'scheduled';
+
+    // Adjust end_time if preparation time is included
+    if ($prep_time !== '0') {
+        $total_seconds = $prep_time * 3600;
+        $new_prep_time = date('H:i:s', $total_seconds);
+
+        // Convert $start_time to seconds and subtract $total_seconds
+        $new_start_time_seconds = strtotime($start_time) - strtotime($new_prep_time);
+
+        // Format the result back into 'H:i:s'
+        $new_start_time = date('H:i:s', $new_start_time_seconds);
+
+            // Check for conflicts with existing events.
+        $get_query = "SELECT COUNT(*) AS count
+        FROM schedule
+        WHERE venue_name = :venue_name AND status = :status
+        AND ((start_date <= :end_date AND end_date >= :start_date)
+            OR (start_date <= :start_date AND end_date >= :end_date))
+        AND ((TIME_FORMAT(TIMEDIFF(start_time, TIME_FORMAT(SEC_TO_TIME(preparation_time * 3600), '%H:%i:%s')), '%H:%i:%s') <= :end_time AND end_time >= :start_time)
+            OR (TIME_FORMAT(TIMEDIFF(start_time, TIME_FORMAT(SEC_TO_TIME(preparation_time * 3600), '%H:%i:%s')), '%H:%i:%s') <= :start_time AND end_time >= :end_time))";
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt->bindParam(':start_date', $date_started, PDO::PARAM_STR);
+        $stmt->bindParam(':end_date', $date_ended, PDO::PARAM_STR);
+        $stmt->bindParam(':start_time', $new_start_time, PDO::PARAM_STR);
+        $stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $stmt->execute();
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($result['count'] > 0) {
+            return 'Preparation Time conflict';
+        }
+        return '';
+    } else{// Check for conflicts with existing events.
+        $get_query = "SELECT COUNT(*) AS count
+                    FROM schedule
+                    WHERE venue_name = :venue_name AND status = :status
+                    AND ((start_date <= :end_date AND end_date >= :start_date)
+                        OR (start_date <= :start_date AND end_date >= :end_date))
+                    AND ((TIME_FORMAT(TIMEDIFF(start_time, TIME_FORMAT(SEC_TO_TIME(preparation_time * 3600), '%H:%i:%s')), '%H:%i:%s') <= :end_time AND end_time >= :start_time)
+                        OR (TIME_FORMAT(TIMEDIFF(start_time, TIME_FORMAT(SEC_TO_TIME(preparation_time * 3600), '%H:%i:%s')), '%H:%i:%s') <= :start_time AND end_time >= :end_time))";
+    
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':venue_name', $venue_name, PDO::PARAM_STR);
+        $stmt->bindParam(':start_date', $date_started, PDO::PARAM_STR);
+        $stmt->bindParam(':end_date', $date_ended, PDO::PARAM_STR);
+        $stmt->bindParam(':start_time', $start_time, PDO::PARAM_STR);
+        $stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
+        $stmt->bindParam(':status', $status, PDO::PARAM_STR);
+        $stmt->execute();
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+        if ($result['count'] > 0) {
+            return 'Preparation Time conflict';
+        }
+        return '';
+    }
+    return '';
 }

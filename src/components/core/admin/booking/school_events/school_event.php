@@ -30,7 +30,8 @@ function createSchoolEvent(
     string $end_time, 
     string $total_days, 
     string $duration_hour, 
-    string $reference_number
+    string $reference_number,
+    string $prep_time
 ): bool {
 
     try {
@@ -52,7 +53,8 @@ function createSchoolEvent(
                 end_time,
                 total_days,
                 event_duration,
-                book_ref_number
+                book_ref_number,
+                preparation_time
             )
             VALUES (
                 :school_event_id,
@@ -66,7 +68,8 @@ function createSchoolEvent(
                 :end_time,
                 :total_days,
                 :duration_hour,
-                :book_ref_number
+                :book_ref_number,
+                :preparation_time
             );
         SQL;
 
@@ -83,6 +86,7 @@ function createSchoolEvent(
         $school_event_stmt->bindParam(':total_days', $total_days, PDO::PARAM_STR);
         $school_event_stmt->bindParam(':duration_hour', $duration_hour, PDO::PARAM_STR);
         $school_event_stmt->bindParam(':book_ref_number', $reference_number, PDO::PARAM_STR);
+        $school_event_stmt->bindParam(':preparation_time', $prep_time, PDO::PARAM_STR);
         $school_event_stmt->execute();
         
         $schedule_insert = <<<'SQL'
@@ -97,7 +101,8 @@ function createSchoolEvent(
                 start_time,
                 end_time,
                 status,
-                role
+                role,
+                preparation_time
             )
             VALUES (
                 :school_event_id,
@@ -110,7 +115,8 @@ function createSchoolEvent(
                 :start_time,
                 :end_time,
                 :status,
-                :role
+                :role,
+                :preparation_time
             );
         SQL;
 
@@ -126,6 +132,7 @@ function createSchoolEvent(
         $schedule_stmt->bindParam(':end_time', $end_time, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':status', $status, PDO::PARAM_STR);
         $schedule_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $schedule_stmt->bindParam(':preparation_time', $prep_time, PDO::PARAM_STR);
         $schedule_stmt->execute();
 
         $pdo->commit();
