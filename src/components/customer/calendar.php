@@ -200,11 +200,11 @@
                                 <!-- Time preparation option radio buttons -->
                                 <div class="form-group mt-2">
                                     <p class="text-info">Do you want to include 1 hour of free preparation time for your event?</p>
-                                    <div class="form-check mb-1">
+                                    <div class="icheck-primary mb-1">
                                         <input class="form-check-input" type="radio" name="prep-time" id="prep-time" value="1" required>
                                         <label class="form-check-label" for="prep-time">Include 1 hour of preparation</label>
                                     </div>
-                                    <div class="form-check">
+                                    <div class="icheck-primary">
                                         <input class="form-check-input" type="radio" name="prep-time" id="no-prep-time" value="0" required>
                                         <label class="form-check-label" for="no-prep-time">No preparation time needed</label>
                                     </div>
