@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             if ($success === true) {
                 $notification_type = "Booking Cancelled";
-                $notification_message = "Your booking id number, ".$booking_id." has been cancelled.";
+                $notification_message = "Your booking id number, ".$booking_id." has been cancelled by you.";
                 insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
                 $user = getCustomerName($pdo, $customer_id);
