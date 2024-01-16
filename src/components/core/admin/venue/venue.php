@@ -443,6 +443,6 @@ function displayBookingVenue(object $pdo): void {
         $venueName = htmlspecialchars(ucfirst($venue['venue_name']));
         $isSelected = ($venue['venue_id'] == $selectedVenueId);
 
-        echo '<option value="' . $venueName . '" data-price="' . htmlspecialchars($venue['price']) . '" ' . ($isSelected ? 'selected' : '') . '>' . $venueName . '</option>';
+        echo '<option value="' . $venueName . '" data-price="' . htmlspecialchars($venue['price']) . '" data-max="' . htmlspecialchars($venue['capacity']) . '" ' . ($isSelected ? 'selected' : '') . '>' . $venueName . '</option>';
     }
 }

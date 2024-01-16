@@ -55,11 +55,6 @@
                                 <li>Monday - Friday: 7:00 AM to 5:00 PM</li>
                             </ul>
                         </ul>
-                        <p><strong>Tips for a Smooth Booking Experience:</strong></p>
-                        <ul>
-                            <li>We recommend completing your payment within 24 hours of booking to secure your preferred time slot.</li>
-                            <li>If you anticipate delays in payment, consider choosing a less in-demand time slot or exploring alternate venues.</li>
-                        </ul>
                     </div>
                 </div>
             </div>
@@ -123,7 +118,7 @@
                             <!-- No of attendees -->
                             <div class="input-control mb-2">
                                 <label class="h6" for="number_of_attendees">No. of attendees</label>
-                                <input type="number" name="number_of_attendees" class="form-control" id="number_of_attendees" min="<?//php echo $venue_capacity; ?>" max="<?//php echo $venue_capacity; ?>">
+                                <input type="number" name="number_of_attendees" class="form-control" id="number_of_attendees">
                                 <div class="error"></div>
                             </div>
 
