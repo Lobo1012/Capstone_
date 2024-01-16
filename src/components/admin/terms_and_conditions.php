@@ -22,27 +22,43 @@
     </div>
 </section>
 
-<!-- Customize terms and condition -->
+<!-- Bookings content -->
 <section class="content">
-        <div class="container-fluid">
-                    <div class="card shadow h-100 rounded-lg">
-                        <div class="card-body">
-                            <div class="form-group row">
-                                <button type="button" class="btn btn-primary btn-sm" id="addTerms"><i class="bi bi-plus-lg"></i>Add T&C</button>
-                            </div>
-                            <hr>
-                            <!-- Term #1 -->
-                            <div class="form-group row">
-                                <div class="col-sm-12">
-                                    <label for="term-1" class="col-sm-2 col-form-label"><?='Title';?></label>
-                                    <textarea id="term-1" name="term-1" class="form-control" rows="4" readonly><?= htmlspecialchars($terms['term_1']) ?></textarea>
-                                    <!-- Update button -->
-                                    <div class="text-center mt-2 mb-2">
-                                        <button class="btn btn-primary editTerms" data-id="<?= 1; ?>" title="Edit T&C"><i class="bi bi-pen-fill"></i></button>
-                                    </div>
-                                </div>
-                            </div>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <!-- Add button -->
+                        <div class="form-group row">
+                            <button type="button" class="btn btn-primary btn-sm" id="addTerms"><i class="bi bi-plus-lg"></i>Add T&C</button>
                         </div>
+
+                        <!-- Data table -->
+                        <table id="example" class="table">
+                            <thead>
+                                <tr>
+                                    <th><h6>Title</h6></th>
+                                    <th><h6>Description</h6></th>
+                                    <th><h6>Action</h6></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <?php foreach ($terms_data as $term): ?>
+                                    <tr>
+                                        <td><p class="small"><?= $term['title'] ?></td>
+                                        <td><p class="small"><?= $term['description'] ?></p></td>
+                                        <td>
+                                            <button class="btn btn-primary btn-sm editTerms" data-id="<?= strval($term['id']) ?>" title="Edit"><i class="bi bi-pen-fill"></i></button>
+                                            <button class="btn btn-danger btn-sm deleteTerms" data-id="<?= strval($term['id']) ?>" title="Delete"><i class="bi bi-trash-fill"></i></button>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
 </section>

@@ -2,38 +2,46 @@
 
 declare(strict_types=1);
 
-// Function to handle updating terms and conditions
-function updateTermsAndConditions(
-    object $pdo,
-    string $term_1,
-    string $term_2,
-    string $term_3,
-    string $term_4,
-    string $term_5,
-    string $term_6
-): bool {
+// Create customer terms and conditions
+function createCustomerTerms(object $pdo, string $title, string $description): bool {
     try {
-        $id = 1;
+        $role = 'customer';
 
+        $insert_query = <<<'SQL'
+            INSERT INTO terms_and_conditions (title, description, role)
+            VALUES (:title, :description, :role);
+        SQL;
+
+        $stmt = $pdo->prepare($insert_query);
+        $stmt->bindParam(':title', $title, PDO::PARAM_STR);
+        $stmt->bindParam(':description', $description, PDO::PARAM_STR);
+        $stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $stmt->execute();
+
+        return true;
+    } catch (Exception $e) {
+        throw new Exception('Create customer terms and conditions failed. Error: ' . $e->getMessage());
+    } 
+}
+
+// Update customer terms and conditions
+function updateCustomerTerms(object $pdo, string $title, string $description, int $id): bool {
+    try {
         $update_query = <<<'SQL'
             UPDATE terms_and_conditions
-            SET term_1 = :term_1, term_2 = :term_2, term_3 = :term_3, term_4 = :term_4, term_5 = :term_5, term_6 = :term_6
+            SET title = :title, description = :description
             WHERE id = :id;
         SQL;
 
         $stmt = $pdo->prepare($update_query);
-        $stmt->bindParam(':term_1', $term_1, PDO::PARAM_STR);
-        $stmt->bindParam(':term_2', $term_2, PDO::PARAM_STR);
-        $stmt->bindParam(':term_3', $term_3, PDO::PARAM_STR);
-        $stmt->bindParam(':term_4', $term_4, PDO::PARAM_STR);
-        $stmt->bindParam(':term_5', $term_5, PDO::PARAM_STR);
-        $stmt->bindParam(':term_6', $term_6, PDO::PARAM_STR);
+        $stmt->bindParam(':title', $title, PDO::PARAM_STR);
+        $stmt->bindParam(':description', $description, PDO::PARAM_STR);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
 
         return true;
     } catch (Exception $e) {
-        throw new Exception('Updating terms and conditions data failed. Error: ' . $e->getMessage());
+        throw new Exception('Updating customer terms and conditions failed. Error: ' . $e->getMessage());
     } 
 }
 
@@ -54,6 +62,20 @@ function fetchTermsAndConditionsData(object $pdo): array {
         return $terms_data;
     } catch (Exception $e) {
         throw new Exception('Fetch terms and conditons data failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Fetch all terms from the database.
+function getAllTerms(object $pdo): array {
+    try {
+        $get_query = 'SELECT * FROM terms_and_conditions;';
+        
+        $stmt = $pdo->query($get_query);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        return $rows;
+    } catch (Exception $e) {
+        throw new Exception('Failed to fetch terms. Error: ' . $e->getMessage());
     }
 }
 
