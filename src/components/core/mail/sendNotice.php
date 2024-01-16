@@ -43,7 +43,7 @@ $mail->isHTML(true);// Set email format to HTML
     $bodyContent .= "<br>";
     $bodyContent .= "<p>Dear $user,</p>";
     $bodyContent .= "<br>";
-    $bodyContent .= "<p>This is to inform you that your booking for the <b>{$venue_name}</b> venue on <b>{$original_date}</b> may be affected due to an upcoming school event.</p>";
+    $bodyContent .= "<p>This is to inform you that your event <b>$event_name</b> on <b>$original_date</b> may be affected due to an upcoming school event.</p>";
     $bodyContent .= "<br>";
     $bodyContent .= "<p>While we haven't finalized the new schedule yet, we are proactively reaching out to inform you of the potential change.</p>";
     $bodyContent .= "<br>";
