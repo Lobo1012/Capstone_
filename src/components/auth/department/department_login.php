@@ -7,14 +7,14 @@
                     <!-- Email input -->
                     <div class="input-control mb-2">
                         <label class="h6" for="email">Email</label>
-                        <input type="text" name="department-email" id="email" class="form-control">
+                        <input type="text" name="department-email" id="evsu_email" class="form-control">
                         <div class="error"></div>
                     </div>
 
                     <!-- Password input -->
                     <div class="input-control mb-2">
                         <label class="h6" for="password">Password</label>
-                        <input type="password" class="form-control password" name="department-password" id="password">
+                        <input type="password" class="form-control password" name="department-password" id="evsu_password">
                         <div class="error"></div>
                     </div>
                     
