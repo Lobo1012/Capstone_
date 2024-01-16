@@ -23,7 +23,8 @@
                     <div class="form-group">
                         <label class="h6" for="description">Description</label>
                         <div class="mb-2">
-                            <textarea type="text" name="description" class="form-control mt-2" id="description" rows="6" placeholder="Up to 1,000 characters."></textarea>
+                            <textarea type="text" name="description" class="form-control mt-2" id="description" rows="6" maxlength="1000"></textarea>
+                            <h6 class="text-primary mt-1" id='remainingD'></h6>
                         </div>
                     </div>
                 </form>
@@ -58,7 +59,7 @@
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="title">Title</label>
-                                <input type="text" name="title" class="form-control term_title" id='title' >
+                                <input type="text" name="title" class="form-control term_title" id='edit_title' >
                             </div>
                         </div>
                     </div>
@@ -67,7 +68,8 @@
                     <div class="form-group">
                         <label class="h6" for="description">Description</label>
                         <div class="mb-2">
-                            <textarea type="text" name="description" class="form-control mt-2 term_description" rows="6" id='description' ></textarea>
+                            <textarea type="text" name="description" class="form-control mt-2 term_description" rows="6" id='edit_description' maxlength="1000"></textarea>
+                            <h6 class="text-primary mt-1" id='remainingE'></h6>
                         </div>
                     </div>
                 </form>
