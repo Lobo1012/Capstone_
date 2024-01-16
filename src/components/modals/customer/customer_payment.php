@@ -109,19 +109,14 @@
         </div>
         <div class="modal-body">
             <h5 class="bold description">Do you want to notify <span class="customerName text-primary"></span> about their booking to reschedule due to an upcoming school event?</h5>
-            <form action="../components/core/admin/booking/customer_booking/admin/notify_reschedule.php" id="notify_customer" method="POST">
+            <form action="../components/core/admin/booking/customer_booking/admin/notify_reschedule.php" id="notif_resched" method="POST">
                 <input type="hidden" name="id" class="id">
                 <input type="hidden" name="customer_id" class="booker_id">
-                <label class="h6" for="reason">Message:</label>
-                <div class="mb-2">
-                    <textarea type="text" name="message" class="form-control mt-2" placeholder="Please provide details about the reschedule, including the new date and any apologies for inconvenience." maxlength="200"></textarea>
-                    <h6 class="text-primary mt-1" id='remainingC'></h6>
-                </div>
             </form>
         </div>
         <div class="modal-footer">
             <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-            <button class="btn btn-primary btn-sm" form="notify_customer">Send Notification</button>
+            <button class="btn btn-primary btn-sm" form="notif_resched">Send Notification</button>
         </div>
         </div>
     </div>

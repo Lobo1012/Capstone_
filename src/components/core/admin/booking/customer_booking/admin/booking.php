@@ -226,6 +226,40 @@ function getEventName(object $pdo, int $id): ?string {
     }
 }
 
+function getFormattedDateAndTimeRange(object $pdo, int $id): ?string {
+    try {
+        $stmt = $pdo->prepare('SELECT start_date, end_date, start_time, end_time FROM bookings WHERE booking_id = :id');
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+        if ($result) {
+            $startDate = DateTime::createFromFormat('Y-m-d H:i:s', $result['start_date'] . ' ' . $result['start_time']);
+            $endDate = DateTime::createFromFormat('Y-m-d H:i:s', $result['end_date'] . ' ' . $result['end_time']);
+    
+            $formattedStartDate = $startDate->format('M d');
+            $formattedEndDate = $endDate->format('M d, Y');
+    
+            $formattedRange = $formattedStartDate;
+            if ($startDate->format('Y-m-d') === $endDate->format('Y-m-d')) {
+            $formattedRange .= ', ' . $startDate->format('Y');
+            } elseif ($startDate->format('Y-m') === $endDate->format('Y-m')) {
+            $formattedRange .= ' - ' . $formattedEndDate;
+            } else {
+            $formattedRange .= ' - ' . $formattedEndDate;
+            }
+    
+            $formattedRange .= ' ' . $startDate->format('g:iA') . ' to ' . $endDate->format('g:iA');
+            return $formattedRange;
+        } else {
+            return null;
+        }
+        } catch (Exception $e) {
+        throw new Exception('Fetch booking date and time range failed. Error: ' . $e->getMessage());
+        }
+    }
+
+
 // Function to insert Customer notification into the database
 function insertNotification($pdo, $customer_id, $notification_type, $notification_message) {
     date_default_timezone_set('Asia/Manila');

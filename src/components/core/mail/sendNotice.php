@@ -31,7 +31,7 @@ $mail->AddCC($email, $user);
 
 $mail->isHTML(true);// Set email format to HTML
 
-$bodyContent = "<!DOCTYPE html>";
+    $bodyContent = "<!DOCTYPE html>";
     $bodyContent .= "<html>";
     $bodyContent .= "<head>";
     $bodyContent .= "<meta charset='utf-8'>";
@@ -43,39 +43,24 @@ $bodyContent = "<!DOCTYPE html>";
     $bodyContent .= "<br>";
     $bodyContent .= "<p>Dear $user,</p>";
     $bodyContent .= "<br>";
-    $bodyContent .= "We would like to inform you that your event '$event_name' has been rescheduled.";
+    $bodyContent .= "<p>This is to inform you that your booking for the <b>{$venue_name}</b> venue on <b>{$original_date}</b> may be affected due to an upcoming school event.</p>";
     $bodyContent .= "<br>";
+    $bodyContent .= "<p>While we haven't finalized the new schedule yet, we are proactively reaching out to inform you of the potential change.</p>";
     $bodyContent .= "<br>";
-    $bodyContent .= "New Event Details:";
+    $bodyContent .= "<p>We understand that this may cause some uncertainty, and we apologize for any inconvenience it may bring.</p>";
     $bodyContent .= "<br>";
-    $bodyContent .= "Start Date: $formattedStartDate";
+    $bodyContent .= "<p>We are diligently working to secure an alternative date and time for your booking. We will prioritize finding a suitable option and ensure you are informed as soon as the new schedule is confirmed.</p>";
     $bodyContent .= "<br>";
-    $bodyContent .= "End Date: $formattedEndDate";
+    $bodyContent .= "<p>In the meantime, if you have any questions or concerns, please do not hesitate to contact us.</p>";
     $bodyContent .= "<br>";
-    $bodyContent .= "Start Time: $formattedStartTime";
-    $bodyContent .= "<br>";
-    $bodyContent .= "End Time: $formattedEndTime";
-    $bodyContent .= "<br>";
-    $bodyContent .= "<p>We apologize for any inconvenience caused by this change.</p>";
-    $bodyContent .= "<br>";
-    $bodyContent .= "<p>If this new date and time are not convenient for you, please feel free to contact us to discuss alternative options. We are committed to working with you to find a suitable solution.</p>";
-    $bodyContent .= "<br>";
-    $bodyContent .= "<p>Thank you for your patience and understanding.</p>";
-    $bodyContent .= "<br>";
-    $bodyContent .= "<p><strong>Responsibilities and Conditions:</strong></p>";
-    $bodyContent .= "<p><strong>Booking Party Responsibilities:</strong> The requesting party is responsible for:</p>";
-    $bodyContent .= "<ul>";
-    $bodyContent .= "<li>Ensuring compliance with all university policies and regulations.</li>";
-    $bodyContent .= "<li>Maintaining the cleanliness and orderliness of the venue during and after the event.</li>";
-    $bodyContent .= "</ul>";
-    $bodyContent .= "<p><strong>Security and Safety:</strong> The requesting party is responsible for ensuring the safety and security of attendees during the event.</p>";
+    $bodyContent .= "<p>We appreciate your understanding and patience.</p>";
     $bodyContent .= "<br>";
     $bodyContent .= "<p>Regards,</p>";
     $bodyContent .= "<p>EverdevTeam</p>";
     $bodyContent .= "</body>";
     $bodyContent .= "</html>";
 
-    $mail->Subject = "Event Rescheduled - EverdevTeam";
+    $mail->Subject = "Notice for Reschedule - EverdevTeam";
     $mail->Body = $bodyContent;
     $mail->AltBody = "This is the plain text version of the email content";
 
