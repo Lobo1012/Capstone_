@@ -3,17 +3,19 @@
     <div class="card shadow rounded-lg">
         <div class="card-body rounded-lg">
             <h3 class="text-gray-900 text-center mt-2 mb-4">Sign In</h3>
-                <form action="../components/core/auth/department/department_login.php" id="login-form" method="post" autocomplete="on">
+                <form action="../components/core/auth/department/department_login.php" id="evsu-form" method="post" autocomplete="on">
                     <!-- Email input -->
-                    <div class="mb-2">
+                    <div class="input-control mb-2">
                         <label class="h6" for="email">Email</label>
                         <input type="text" name="department-email" id="email" class="form-control">
+                        <div class="error"></div>
                     </div>
 
                     <!-- Password input -->
-                    <div class="mb-2">
+                    <div class="input-control mb-2">
                         <label class="h6" for="password">Password</label>
                         <input type="password" class="form-control password" name="department-password" id="password">
+                        <div class="error"></div>
                     </div>
                     
                     <!-- Checkbox Password -->
@@ -29,7 +31,7 @@
                     
                     <!-- Login button -->
                     <div class="text-center mt-2 mb-2 h6">
-                        <button class="btn btn-block btn-primary">Login</button>
+                        <button type="submit" class="btn btn-block btn-primary">Login</button>
                     </div>
                 </form>
             </div>

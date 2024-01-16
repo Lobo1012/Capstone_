@@ -29,6 +29,8 @@
 <script src="https://cdn.jsdelivr.net/npm/bs-custom-file-input/dist/bs-custom-file-input.min.js"></script>
 
 <!-- Load Custom Minified JS -->
+<script defer src="../dist/js/validation_departmentBook.js"></script>
+<script src="../dist/js/text_limit.js"></script>
 <script src="../dist/js/bootstrapselect4.min.js"></script>
 <script src="../dist/js/modal.min.js"></script>
 <script src="../dist/js/disable_pastdates.min.js"></script>
@@ -41,6 +43,5 @@
 <script src="../dist/js/schedule.min.js"></script>
 <script src="../dist/js/toggle_password.min.js"></script>
 <script src="../dist/js/form.min.js"></script>
-<script src="../dist/js/show_pass.js"></script>
 <script src="../dist/js/notifications/department_notifications.min.js"></script>
 <script src="../dist/js/department_imagepreview.min.js"></script>

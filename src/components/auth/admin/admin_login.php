@@ -3,17 +3,19 @@
     <div class="card shadow rounded-lg">
         <div class="card-body rounded-lg">
             <h3 class="text-gray-900 text-center mt-2 mb-4">Sign In</h3>
-                <form action="../components/core/auth/admin/admin_login.php" method="post" autocomplete="off">
+                <form action="../components/core/auth/admin/admin_login.php" id="admin-form" method="post" autocomplete="off">
                     <!-- Username input -->
-                    <div class="mb-2">
+                    <div class="input-control mb-2">
                         <label class="h6" for="email">Username</label>
                         <input type="text" class="form-control" name="admin-username" id="username">
+                        <div class="error"></div>
                     </div>
 
                     <!-- Password input -->
-                    <div class="mb-2">
+                    <div class="input-control mb-2">
                         <label class="h6" for="password">Password</label>
                         <input type="password" class="form-control password" name="admin-password" id="password">
+                        <div class="error"></div>
                     </div>
 
                     <!-- Checkbox Password -->
@@ -29,7 +31,7 @@
                     
                     <!-- Login button -->
                     <div class="text-center mt-2 mb-2 h6">
-                        <button class="btn btn-block btn-primary">Login</button>
+                        <button type="submit" class="btn btn-block btn-primary">Login</button>
                     </div>
                 </form>
             </div>

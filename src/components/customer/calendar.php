@@ -74,9 +74,10 @@
                             <input type="hidden" class="id" name="id">
 
                             <!-- Event name input -->
-                            <div class="mb-2">
+                            <div class="input-control mb-2">
                                 <label class="h6" for="event">Event name</label>
-                                <input type="text" name="event_name" class="form-control" id="event" required>
+                                <input type="text" name="event_name" class="form-control" id="event">
+                                <div class="error"></div>
                             </div>
 
                                 <!-- Organization input -->
@@ -86,56 +87,59 @@
                             </div>
 
                             <!-- Description textarea -->
-                            <div class="form-group">
+                            <div class="text-control">
                                 <label class="h6" for="description">Description</label>
-                                <textarea type="text" name="description" class="form-control" id="description" required></textarea>
+                                <textarea type="text" name="description" class="form-control" id="description" maxlength="200"></textarea>
+                                <h6 class="text-primary mt-1" id='remainingC'></h6>
+                                <div class="error"></div>
                             </div>
 
                             <!-- Event type select -->
                             <div class="row">
                                 <div class="col">
-                                    <div class="mb-2">
+                                    <div class="select-control mb-2">
                                         <label class="h6" for="event_type">Event type</label>
-                                        <select name="event_type" class="form-control" style="width: 100%;" id="event_type" required>
+                                        <select name="event_type" class="form-control" style="width: 100%;" id="event_type">
                                             <option selected disabled value="">Event type</option>
                                             <?= displayEventTypeOptions($pdo) ?>
                                         </select>
+                                        <div class="error"></div>
                                     </div>
                                 </div>
 
                                 <!-- Venue select -->
                                 <div class="col">
-                                    <div class="mb-2">
+                                    <div class="select-control mb-2">
                                         <label class="h6" for="request_venue">Select venue</label>
-                                        <select name="venue_name" class="form-control" style="width: 100%;" id="request_venue" required>
+                                        <select name="venue_name" class="form-control" style="width: 100%;" id="request_venue">
                                             <option selected disabled value="">Choose Venue</option>
                                             <?= displayBookingVenue($pdo) ?>
                                         </select>
+                                        <div class="error"></div>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- No of attendees -->
-                            <div class="mb-2">
+                            <div class="input-control mb-2">
                                 <label class="h6" for="number_of_attendees">No. of attendees</label>
-                                <input type="number" name="number_of_attendees" class="form-control" id="number_of_attendees" min="<?//php echo $venue_capacity; ?>" max="<?//php echo $venue_capacity; ?>" required>
+                                <input type="number" name="number_of_attendees" class="form-control" id="number_of_attendees" min="<?//php echo $venue_capacity; ?>" max="<?//php echo $venue_capacity; ?>">
+                                <div class="error"></div>
                             </div>
 
                             <!-- Date started -->
-                            <div class="mb-2">
+                            <div class="input-control mb-2">
                                 <label class="h6" for="date-start">Start date</label>
-                                <div class="input-group" id="date_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                    <input name="date_started" type="date" id="date-start" class="form-control" data-td-target="#event_started" required/>
+                                    <input name="date_started" type="date" id="date-start" class="form-control" data-td-target="#event_started"/>
+                                    <div class="error"></div>
                                 </div>
-                            </div>
 
                             <!-- Event ended -->
-                            <div class="mb-2">
+                            <div class="input-control mb-2">
                                 <label class="h6" for="date-end">End date</label>
-                                <div class="input-group" id="date_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
-                                    <input  name="date_ended" type="date" id="date-end" class="form-control" data-td-target="#event_ended" required/>
+                                    <input  name="date_ended" type="date" id="date-end" class="form-control" data-td-target="#event_ended"/>
+                                    <div class="error"></div>
                                 </div>
-                            </div>
 
                             <!-- No of days input -->
                             <div class="mb-2">
@@ -146,17 +150,19 @@
                             <div class="row">
                                 <!-- Time started -->
                                 <div class="col">
-                                    <div class="mb-2">
+                                    <div class="input-control mb-2">
                                         <label class="h6" for="start_time">Start time</label>
-                                        <input type="time" name="start_time" id="start_time" class="form-control" required/>
+                                        <input type="time" name="start_time" id="start_time" class="form-control"/>
+                                        <div class="error"></div>
                                     </div>
                                 </div>
 
                                 <!-- Time ended -->
                                 <div class="col">
-                                    <div class="mb-2">
+                                    <div class="input-control mb-2">
                                         <label class="h6" for="end_time">End time</label>
-                                        <input type="time" name="end_time" id="end_time" class="form-control" oninput="validateBookingDuration()" required/>
+                                        <input type="time" name="end_time" id="end_time" class="form-control" oninput="validateBookingDuration()"/>
+                                        <div class="error"></div>
                                     </div>
                                 </div>      
                             </div>

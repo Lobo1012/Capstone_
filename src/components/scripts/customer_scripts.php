@@ -30,6 +30,8 @@
 
 
 <!-- Load Custom Minified JS -->
+<script defer src="../dist/js/validation_customerBook.js"></script>
+<script src="../dist/js/text_limit.js"></script>
 <script src="../dist/js/bootstrapselect4.min.js"></script>
 <script src="../dist/js/modal.min.js"></script>
 <script src="../dist/js/disable_pastdates.min.js"></script>

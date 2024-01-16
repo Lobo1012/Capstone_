@@ -6,15 +6,17 @@
             
             <form action="../components/core/auth/customer/customer_login.php" id="login-form" method="post" autocomplete="on">
                 <!-- Email input -->
-                <div class="mb-2">
+                <div class="input-control mb-2">
                     <label class="h6" for="email">Email</label>
-                    <input type="email" class="form-control" name="login-email" id="email" required>
+                    <input type="email" class="form-control" name="login-email" id="email">
+                    <div class="error"></div>
                 </div>
 
                 <!-- Password input -->
-                <div class="mb-2">
+                <div class="input-control mb-2">
                     <label class="h6" for="password">Password</label>
-                    <input type="password" class="form-control password" name="login-password" id="password" required>
+                    <input type="password" class="form-control password" name="login-password" id="password">
+                    <div class="error"></div>
                 </div>
 
                 <!-- Checkbox Password -->
@@ -30,7 +32,7 @@
                 
                 <!-- Login button -->
                 <div class="text-center mt-2 mb-2 h6">
-                    <button class="btn btn-block btn-primary">Login</button>
+                    <button type="submit" class="btn btn-block btn-primary">Login</button>
                 </div>
             </form>
 

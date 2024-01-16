@@ -14,6 +14,7 @@
 
     <!-- Minified Css -->
     <link rel="stylesheet" href="../dist/style/index.min.css">
+    <link rel="stylesheet" href="../dist/style/validation.css">
     <link rel="stylesheet" href="../dist/style/check.min.css">
     <link rel="stylesheet" href="../dist/style/otp.min.css">
     <link rel="stylesheet" href="../dist/style/sweetalert.min.css">

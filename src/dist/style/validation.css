@@ -1,0 +1,54 @@
+.input-control.success input {
+    border-color: #86efac;
+    outline: 0;
+    box-shadow: 0 0 0 0.20rem rgba(34, 197, 94, 0.20);
+}
+
+.input-control.error input {
+    border-color: #fca5a5;
+    outline: 0;
+    box-shadow: 0 0 0 0.20rem rgba(239, 68, 68, 0.20);
+}
+
+.input-control .error {
+    color: #ef4444;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+}
+
+.select-control.success select {
+    border-color: #86efac;
+    outline: 0;
+    box-shadow: 0 0 0 0.20rem rgba(34, 197, 94, 0.20);
+}
+
+.select-control.error select {
+    border-color: #fca5a5;
+    outline: 0;
+    box-shadow: 0 0 0 0.20rem rgba(239, 68, 68, 0.20);
+}
+
+.select-control .error {
+    color: #ef4444;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+}
+
+.text-control.success textarea {
+    border-color: #86efac;
+    outline: 0;
+    box-shadow: 0 0 0 0.20rem rgba(34, 197, 94, 0.20);
+}
+
+.text-control.error textarea {
+    border-color: #fca5a5;
+    outline: 0;
+    box-shadow: 0 0 0 0.20rem rgba(239, 68, 68, 0.20);
+}
+
+
+.text-control .error {
+    color: #ef4444;
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+}
