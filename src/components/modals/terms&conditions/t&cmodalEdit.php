@@ -88,14 +88,15 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="DeleteVenue"><b>Confirm delete term and condition</b></h4>
+                <h4 class="modal-title" id="DeleteVenue"><b>Delete term and conditions</b></h4>
             </div>
 
             <div class="modal-body">
-                <form action="./components/core/admin/terms_and_conditions/customer_terms_delete.php" id="venue_delete" method="POST">
-                    <input type="text" name="id" class="id">
+                <form action="../components/core/admin/terms_and_conditions/customer_terms_delete.php" id="venue_delete" method="POST">
+                    <input type="hidden" name="id" class="id">
                 </form>
-                <h5 class="bold description">Are you sure you want to delete this term and condition?</h5>
+
+                <h5 class="bold description">Are you sure you want to delete this term and conditions?</h5>
             </div>
             
             <div class="modal-footer">

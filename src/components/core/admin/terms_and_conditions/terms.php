@@ -5,17 +5,14 @@ declare(strict_types=1);
 // Create customer terms and conditions
 function createCustomerTerms(object $pdo, string $title, string $description): bool {
     try {
-        $role = 'customer';
-
         $insert_query = <<<'SQL'
-            INSERT INTO terms_and_conditions (title, description, role)
-            VALUES (:title, :description, :role);
+            INSERT INTO terms_and_conditions (title, description)
+            VALUES (:title, :description);
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
         $stmt->bindParam(':title', $title, PDO::PARAM_STR);
         $stmt->bindParam(':description', $description, PDO::PARAM_STR);
-        $stmt->bindParam(':role', $role, PDO::PARAM_STR);
         $stmt->execute();
 
         return true;
@@ -43,6 +40,24 @@ function updateCustomerTerms(object $pdo, string $title, string $description, in
     } catch (Exception $e) {
         throw new Exception('Updating customer terms and conditions failed. Error: ' . $e->getMessage());
     } 
+}
+
+// Delete customer terms and conditions
+function deleteCustomerTerms(object $pdo, int $id): bool {
+    try {
+        $get_query = 'DELETE FROM terms_and_conditions WHERE id = :id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return true;
+        }
+        return false;
+    } catch (Exception $e) {
+        throw new Exception('Delete terms and conditions failed. Error: ' . $e->getMessage());
+    }
 }
 
 // Fetch terms and conditions data.
