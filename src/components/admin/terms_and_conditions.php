@@ -8,7 +8,7 @@
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item">
-                        <p class="small"><a href="../admin/home.php">Home</p></a>
+                        <p class="small"><a href="../admin/home.php">Home</a></p>
                     </li>
                     <li class="breadcrumb-item">
                         <p class="small"><i class="bi bi-chevron-right"></i></p>
@@ -28,13 +28,13 @@
         <div class="row">
             <div class="col-12">
                 <div class="card shadow">
-                    <div class="card-body">
-                        <!-- Add button -->
-                        <div class="form-group row">
-                            <button type="button" class="btn btn-primary btn-sm" id="addTerms"><i class="bi bi-plus-lg"></i>Add T&C</button>
-                        </div>
+                    <div class="card-header">
+                        <h3 class="card-title"></h3>
+                        <button type="button" class="btn btn-primary btn-sm" id="addTerms"><i class="bi bi-plus-lg"></i> Add T&C</button>
+                    </div>
 
                         <!-- Data table -->
+                    <div class="card-body">
                         <table id="example" class="table">
                             <thead>
                                 <tr>

@@ -20,10 +20,10 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.all.min.js"></script>
 
 <!-- Load Custom Minified JS -->
-<script defer src="../dist/js/validation_register.js"></script>
-<script defer src="../dist/js/validation_login.js"></script>
-<script defer src="../dist/js/validation_evsu.js"></script>
-<script defer src="../dist/js/validation_admin.js"></script>
+<script defer src="../dist/js/validation_register.min.js"></script>
+<script defer src="../dist/js/validation_login.min.js"></script>
+<script defer src="../dist/js/validation_evsu.min.js"></script>
+<script defer src="../dist/js/validation_admin.min.js"></script>
 <script src="../dist/js/modal.min.js"></script>
 <script src="../dist/js/app.min.js"></script>
 <script src="../dist/js/index.min.js"></script>

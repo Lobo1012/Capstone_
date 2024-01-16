@@ -14,8 +14,8 @@
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.0/dist/sweetalert2.all.min.js"></script>
 
 <!-- Load Custom Minified JS -->
-<script src="../dist/js/modal.js"></script>
-<script src="../dist/js/app.js"></script>
-<script src="../dist/js/index.js"></script>
-<script src="../dist/js/schedule.js"></script>
-<script src="../dist/js/notifications/customer_notifications.js"></script>
+<script src="../dist/js/modal.min.js"></script>
+<script src="../dist/js/app.min.js"></script>
+<script src="../dist/js/index.min.js"></script>
+<script src="../dist/js/schedule.min.js"></script>
+<script src="../dist/js/notifications/customer_notifications.min.js"></script>
