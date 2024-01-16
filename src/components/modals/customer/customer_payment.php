@@ -121,7 +121,8 @@
                     <div class="form-group">
                     <label class="h6" for="reason">Reason:</label>
                     <div class="mb-2">
-                        <textarea type="text" name="message" class="form-control mt-2" placeholder="Please specify the reason for Cancellation."></textarea>
+                        <textarea type="text" name="message" class="form-control mt-2" placeholder="Please specify the reason for Cancellation." maxlength="200"></textarea>
+                        <h6 class="text-primary mt-1" id='remainingC'></h6>
                     </div>
                 </div>
                 </form>
