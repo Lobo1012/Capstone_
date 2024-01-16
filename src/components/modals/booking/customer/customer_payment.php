@@ -133,7 +133,7 @@
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="Cancelled-booking-form">Cancel</button>
+                <button class="btn btn-danger btn-sm" form="Cancelled-booking-form">Confirm</button>
             </div>
         </div>
     </div>
