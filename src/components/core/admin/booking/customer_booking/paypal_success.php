@@ -15,12 +15,11 @@ if (isset($_GET["booking_id"])){
     $event_name = getEventName($pdo, $booking_id);
     $email = getCustomerEmail($pdo, $customer_id);
     $user = getCustomerName($pdo, $customer_id);
-    $payment_method = 'Walk-in Payment';
+    $payment_method = 'Paypal';
 
     $success = paypalPaymentSuccess($pdo, $booking_id);
             
             if ($success === true) {
-                include '../../../mail/send-paid-notification.php';
                 foreach ($customerBooking as $customerBooking) {
 
                     $venue_name = $customerBooking['venue_name']; 
@@ -28,7 +27,12 @@ if (isset($_GET["booking_id"])){
                     $date_ended = $customerBooking['end_date']; 
                     $start_time = $customerBooking['start_time']; 
                     $end_time = $customerBooking['end_time'];
-                    
+                    $reference = $customerBooking['book_ref_number'];
+                    $duration = $customerBooking['event_duration'];
+                    $venueprice = $customerBooking['venueTotal_fee'];
+                    $amount = $customerBooking['totalPaymentFee'];
+
+                    include '../../../mail/send-paid-notification.php';
                     $cancellBooking = cancelCustomerUnpaidBookings( $pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time, $booking_id);
                     
                     if ($cancellBooking === true) {

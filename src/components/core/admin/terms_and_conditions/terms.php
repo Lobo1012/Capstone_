@@ -56,3 +56,22 @@ function fetchTermsAndConditionsData(object $pdo): array {
         throw new Exception('Fetch terms and conditons data failed. Error: ' . $e->getMessage());
     }
 }
+
+// Fetch terms row from the database.
+function getTermsRow(object $pdo, int $id): string {
+    try {
+        $get_query = 'SELECT * FROM terms_and_conditions WHERE id = :id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $row = $stmt->fetch();
+
+        if ($row) {
+            return json_encode($row);
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('get terms query failed. Error: ' . $e->getMessage());
+    }
+}
