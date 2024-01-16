@@ -2,34 +2,31 @@
 
 declare(strict_types=1);
 
-// Validator for edit terms and conditions.
-function editTermsAndConditionsValidator(
-    object $pdo, 
-    string $term_1, 
-    string $term_2, 
-    string $term_3, 
-    string $term_4, 
-    string $term_5, 
-    string $term_6
-): string {
-    if ($error = validateNoChanges($pdo, $term_1, $term_2, $term_3, $term_4, $term_5, $term_6)) {
+// Validator for crate terms and conditions.
+function createTermsValidator(string $title, string $description): string {
+   if ($error = validateTerms($title, $description)) {
         return $error;
-    } elseif ($error = validateTerms($term_1, $term_2, $term_3, $term_4, $term_5, $term_6)) {
+    } elseif ($error = limitCharacters($description)) {
+        return $error;
+    }
+    return '';
+}
+
+// Validator for edit terms and conditions.
+function editTermsValidator(object $pdo, string $title, string $description, int $id): string {
+    if ($error = validateNoChanges($pdo, $title, $description, $id)) {
+        return $error;
+    } elseif ($error = validateTerms($title, $description)) {
+        return $error;
+    } elseif ($error = limitCharacters($description)) {
         return $error;
     }
     return '';
 }
 
 // Validates the terms and conditions input fields.
-function validateTerms(
-    string $term_1, 
-    string $term_2, 
-    string $term_3, 
-    string $term_4, 
-    string $term_5, 
-    string $term_6
-): string {
-    $terms = [$term_1, $term_2, $term_3, $term_4, $term_5, $term_6];
+function validateTerms(string $title, string $description): string {
+    $terms = [$title, $description];
 
     foreach ($terms as $index => $term) {
 
@@ -43,34 +40,31 @@ function validateTerms(
     return '';
 }
 
-// Validate terms and conditions input changes.
-function validateNoChanges(
-    object $pdo, 
-    string $term_1, 
-    string $term_2, 
-    string $term_3, 
-    string $term_4, 
-    string $term_5, 
-    string $term_6
-): string {
-    try {
-        $id = 1;
+// Limit the description 1000 characters.
+function limitCharacters(string $description): string {
+    if (strlen($description) > 1000) {
+        return 'Description should not exceed 1000 characters.';
+    }
+    return '';
+}
 
+// Validate terms and conditions input changes.
+function validateNoChanges(object $pdo, string $title, string $description, int $id): string {
+    try {
         $get_query = 'SELECT * FROM terms_and_conditions WHERE id = :id;';
         
         $stmt = $pdo->prepare($get_query);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT );
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         $stmt->execute();
         $result = $stmt->fetch();
 
-        if (
-            $result['term_1'] === $term_1 &&
-            $result['term_2'] === $term_2 &&
-            $result['term_3'] === $term_3 &&
-            $result['term_4'] === $term_4 &&
-            $result['term_5'] === $term_5 &&
-            $result['term_6'] === $term_6
-        ) {
+        // Trim both input and fetched data before comparison
+        $title = trim($title);
+        $description = trim($description);
+        $resultTitle = trim($result['title']);
+        $resultDescription = trim($result['description']);
+
+        if ($resultTitle === $title && $resultDescription === $description) {
             return 'No changes were made.';
         }
         return '';

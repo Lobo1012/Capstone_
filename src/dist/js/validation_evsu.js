@@ -1,6 +1,6 @@
 const evsuform = document.getElementById('evsu-form');
-const evsuemail = document.getElementById('email');
-const evsupassword = document.getElementById('password');
+const evsuemail = document.getElementById('evsu_email');
+const evsupassword = document.getElementById('evsu_password');
 
 evsuemail.addEventListener('input', () => {
     evsuEm();
@@ -49,6 +49,7 @@ const evsuEm = () => {
         success(evsuemail);
     }
 };
+
 
 const evsuPass = () => {
     const evsupasswordValue = evsupassword.value.trim();
