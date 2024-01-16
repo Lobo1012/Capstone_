@@ -33,6 +33,7 @@
                                     <th><h6>Event name</h6></th>
                                     <th><h6>Venue name</h6></th>
                                     <th><h6>Booked by</h6></th>
+                                    <th><h6>Phone no.</h6></th>
                                     <th><h6>Booking status</h6></th>
                                     <th><h6>Action</h6></th>
                                 </tr>
@@ -49,7 +50,7 @@
 
                                             <td><p class="small"><?=$booking['venue_name']?></p></td>
                                             <td><p class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></p></td>
-
+                                            <td><p class="small"><?=$booking['phone']?></td>
                                             <?php if ($status === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
                                             <?php elseif ($status === 'scheduled'): ?>
@@ -69,7 +70,7 @@
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <!-- <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a> -->
                                                     <button class="btn btn-primary btn-sm editCustomerSchedulebtn" data-id="<?= $booking_id ?>" title="Edit schedule"><i class="bi bi-pen-fill"></i></button>
-                                                    <!-- <button class="btn btn-warning btn-sm showCancelCustomerBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-send-fill" title="Notify Customer"></i></button> -->
+                                                    <button class="btn btn-warning btn-sm sendNotifCustomerBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-send-fill" title="Notify Customer"></i></button>
                                                 <?php elseif ($status === 'ongoing'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <!-- <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a> -->

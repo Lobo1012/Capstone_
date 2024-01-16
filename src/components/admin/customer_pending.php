@@ -33,6 +33,7 @@
                                     <th><h6>Event name</h6></th>
                                     <th><h6>Venue name</h6></th>
                                     <th><h6>Booked by</h6></th>
+                                    <th><h6>Phone no.</h6></th>
                                     <th><h6>Booking status</h6></th>
                                     <th><h6>Action</h6></th>
                                 </tr>
@@ -49,7 +50,7 @@
 
                                             <td><p class="small"><?=$booking['venue_name']?></p></td>
                                             <td><p class="small"><?=$booking['first_name']?> <?=$booking['last_name']?></p></td>
-
+                                            <td><p class="small"><?=$booking['phone']?></td>
                                             <?php if ($status === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($status)) ?></span></p></td>
                                             <?php elseif ($status === 'scheduled'): ?>

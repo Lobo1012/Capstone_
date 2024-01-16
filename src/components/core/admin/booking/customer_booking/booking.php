@@ -57,7 +57,7 @@ function getCustomerBookings(object $pdo): array {
     $role = 'outsider-renter';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customers.phone  
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
         WHERE bookings.role = :role;';
@@ -80,7 +80,7 @@ function getAllCustomerScheduledBookings(object $pdo): array {
     $status = 'scheduled';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customers.phone  
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
         WHERE bookings.role = :role AND bookings.status = :status; ';
@@ -104,7 +104,7 @@ function getAllCustomerPendingBookings(object $pdo): array {
     $status = 'pending';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customers.phone  
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
         WHERE bookings.role = :role AND bookings.status = :status; ';
@@ -128,7 +128,7 @@ function getAllCustomerEndedBookings(object $pdo): array {
     $status = 'ended';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customers.phone  
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
         WHERE bookings.role = :role AND bookings.status = :status; ';
@@ -152,7 +152,7 @@ function getAllCustomerOngoingBookings(object $pdo): array {
     $status = 'ongoing';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customers.phone  
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
         WHERE bookings.role = :role AND bookings.status = :status; ';
@@ -177,7 +177,7 @@ function getAllCustomerCancelledBookings(object $pdo): array {
     $status = 'Cancelled';
     
     try {
-        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name  
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name, customers.phone  
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
         WHERE bookings.role = :role AND bookings.status = :status; ';
@@ -312,7 +312,7 @@ function getCustomerPendingPayments(object $pdo): array {
     // $paymentStatus = 'pending';
     
     try {
-        $get_query = "SELECT bookings.*, customers.first_name, customers.last_name  
+        $get_query = "SELECT bookings.*, customers.first_name, customers.last_name, customers.phone  
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
         WHERE bookings.role = :role AND bookings.paymentStatus IN ('pending', 'To be followed')";
@@ -336,7 +336,7 @@ function getCustomerFailedPayments(object $pdo): array {
     $paymentStatus = 'failed';
     
     try {
-        $get_query = "SELECT bookings.*, customers.first_name, customers.last_name  
+        $get_query = "SELECT bookings.*, customers.first_name, customers.last_name, customers.phone  
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
         WHERE bookings.role = :role AND bookings.paymentStatus = :paymentStatus";
