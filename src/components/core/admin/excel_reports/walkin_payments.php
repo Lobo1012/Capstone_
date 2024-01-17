@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../../../database/conn.php';
 
 $sql = "SELECT bookings.booking_id, customers.first_name, customers.last_name,
             bookings.event_name, bookings.venue_name, bookings.event_duration, 
-            bookings.venueTotal_fee, bookings.totalEquipmentFee, bookings.totalPaymentFee,
+            bookings.venueTotal_fee, bookings.totalPaymentFee,
             bookings.paymentType, bookings.paymentStatus, bookings.transaction_date
             FROM bookings
             INNER JOIN customers ON bookings.customer_id = customers.customer_id
@@ -33,7 +33,6 @@ if ($stmt->rowCount() > 0) {
         "Venue",
         "Event Duration (hr/s)",
         "Venue Fee",
-        "Equipment Fee",
         "Total Payment Fee",
         "Payment Type",
         "Payment Status",

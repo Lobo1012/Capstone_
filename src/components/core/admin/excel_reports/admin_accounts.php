@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../functions/admin_session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 
 $sql = "SELECT admin_id, username,
-        email, phone, status, created_at, updated_at
+        email, phone, created_at, updated_at
         FROM admin";
 
 $stmt = $pdo->query($sql);
@@ -26,7 +26,6 @@ if ($stmt->rowCount() > 0) {
         "Username",
         "Email",
         "Phone",
-        "Status",
         "Time Created",
         "Time Updated"
     ));

@@ -5,7 +5,7 @@ require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
 
 $sql = "SELECT customer_id, first_name, last_name,
-        email, phone, address, status, created_at
+        email, phone, address, created_at
         FROM customers";
 
 $stmt = $pdo->query($sql);
@@ -28,7 +28,6 @@ if ($stmt->rowCount() > 0) {
         "Email",
         "Phone",
         "Address",
-        "Status",
         "Time Created"
     ));
 

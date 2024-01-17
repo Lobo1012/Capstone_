@@ -4,9 +4,9 @@ require_once __DIR__ . '/../../functions/session.php';
 require_once __DIR__ . '/../../functions/redirect.php';
 require_once __DIR__ . '/../../../../database/conn.php';
 
-$sql = "SELECT approver_id, first_name, last_name,
-        email, phone, status, created_at
-        FROM approvers";
+$sql = "SELECT cashier_id, first_name, last_name,
+        email, phone, created_at
+        FROM cashiers";
 
 $stmt = $pdo->query($sql);
 
@@ -27,7 +27,6 @@ if ($stmt->rowCount() > 0) {
         "Last Name",
         "Email",
         "Phone",
-        "Status",
         "Time Created"
     ));
 
