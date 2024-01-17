@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $amenities = $_POST['amenities'];
     $restrictions = $_POST['restrictions'];
     $description = $_POST['description'];
-    $status = $_POST['status'];
+    $status = isset($_POST['status']) ? $_POST['status'] : '';
     $main_photo = $_FILES['edit-main-photo'];
     $photo_1 = $_FILES['edit-photo-1'];
     $photo_2 = $_FILES['edit-photo-2'];
