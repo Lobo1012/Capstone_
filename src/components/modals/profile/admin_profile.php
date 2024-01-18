@@ -37,22 +37,32 @@
                             <!-- Id -->
                             <input type="hidden" name="id" class="id">
 
-                            <!-- First Name and Last Name-->
                             <div class="mb-3 row">
+                                <!-- First Name -->
                                 <div class="col-md-6">
                                     <label class="h6" for="first-name-profile">First Name</label>
                                     <input type="text" name="first-name" class="form-control" id="first-name-profile">
                                 </div>
+
+                                <!-- Middle Initial -->
+                                <div class="col-md-6">
+                                    <label class="h6" for="middle-initial-profile">M. I.</label>
+                                    <input type="text" name="middle-initial" class="form-control" id="middle-initial-profile">
+                                </div>
+                            </div>
+
+                            <div class="mb-3 row">
+                                <!-- Last Name -->
                                 <div class="col-md-6">
                                     <label class="h6" for="last-name-profile">Last Name</label>
                                     <input type="text" name="last-name" class="form-control" id="last-name-profile">
                                 </div>
-                            </div>
 
-                            <!-- Username -->
-                            <div class="mb-3">
-                                <label class="h6" for="username-profile">Username</label>
-                                <input type="text" name="username" class="form-control" id="username-profile">
+                                <!-- Username -->
+                                <div class="col-md-6">
+                                    <label class="h6" for="username-profile">Username</label>
+                                    <input type="text" name="username" class="form-control" id="username-profile">
+                                </div>
                             </div>
 
                             <!-- Email -->

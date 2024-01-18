@@ -70,32 +70,37 @@
                                                 <div class="modal-body">
                                                     <dl class="row h6">
                                                         <dt class="col-sm-3">First Name</dt>
-                                                        <dd id="first-name-detail" class="col-sm-9 font-weight-normal">
+                                                        <dd class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars($admin['first_name']) ?>
                                                         </dd>
 
+                                                        <dt class="col-sm-3">M. I.</dt>
+                                                        <dd class="col-sm-9 font-weight-normal">
+                                                            <?= htmlspecialchars($admin['middle_initial']) ?>
+                                                        </dd>
+
                                                         <dt class="col-sm-3">Last Name</dt>
-                                                        <dd id="last-name-detail" class="col-sm-9 font-weight-normal">
+                                                        <dd class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars($admin['last_name']) ?>
                                                         </dd>
 
                                                         <dt class="col-sm-3">Username</dt>
-                                                        <dd id="username-detail" class="col-sm-9 font-weight-normal">
+                                                        <dd class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars($admin['username']) ?>
                                                         </dd>
 
                                                         <dt class="col-sm-3">Email</dt>
-                                                        <dd id="email-detail" class="col-sm-9 font-weight-normal">
+                                                        <dd class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars($admin['email']) ?>
                                                         </dd>
 
-                                                        <dt class="col-sm-3">Contact</dt>
-                                                        <dd id="phone-detail" class="col-sm-9 font-weight-normal">
+                                                        <dt class="col-sm-3">Phone Number</dt>
+                                                        <dt class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars($admin['phone']) ?>
                                                         </dd>
 
                                                         <dt class="col-sm-3">Role</dt>
-                                                        <dd id="role-detail" class="col-sm-9 font-weight-normal">
+                                                        <dd class="col-sm-9 font-weight-normal">
                                                             <?= htmlspecialchars(ucfirst($admin['role'])) ?>
                                                         </dd>
                                                     </dl>

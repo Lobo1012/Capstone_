@@ -18,6 +18,16 @@
                             </div>
                         </div>
 
+                        <!-- Middle Initial -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="middle-initial">M. I.</label>
+                                <input type="text" class="form-control" name="register-middle-initial" id="middle-initial" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
                         <!-- Last Name -->
                         <div class="col">
                             <div class="mb-2">
@@ -25,9 +35,6 @@
                                 <input type="text" class="form-control" name="register-last-name" id="last-name" required>
                             </div>
                         </div>
-                    </div>
-
-                    <div class="row">
                         <!-- Username -->
                         <div class="col">
                             <div class="mb-2">
@@ -35,7 +42,9 @@
                                 <input type="text" class="form-control" name="register-username" id="username" required>
                             </div>
                         </div>
+                    </div>
 
+                    <div class="row">
                         <!-- Email -->
                         <div class="col">
                             <div class="mb-2">
@@ -43,12 +52,14 @@
                                 <input type="email" class="form-control" name="register-email" id="email" required>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Phone Number -->
-                    <div class="mb-2">
-                        <label class="h6" for="phone">Phone Number</label>
-                        <input type="number" class="form-control" name="register-phone" id="phone" required>
+                        <!-- Phone Number -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="phone">Phone Number</label>
+                                <input type="number" class="form-control" name="register-phone" id="phone" required>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Password -->

@@ -11,22 +11,40 @@
                     <!-- Id -->
                     <input type="hidden" name="id" class="id">
 
-                    <!-- First Name -->
-                    <div class="form-group">
-                        <label class="h6" for="first-name-edit">First Name</label>
-                        <input type="text" name="first-name" id="first-name-edit" class="form-control">
+                    <div class="row">
+                        <!-- First Name -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="first-name-edit">First Name</label>
+                                <input type="text" name="first-name" id="first-name-edit" class="form-control">
+                            </div>
+                        </div>
+
+                        <!-- Middle Initial -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="middle-initial-edit">M. I.</label>
+                                <input type="text" name="middle-initial" id="middle-initial-edit" class="form-control">
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Last Name -->
-                    <div class="form-group">
-                        <label class="h6" for="last-name-edit">Last Name</label>
-                        <input type="text" name="last-name" id="last-name-edit" class="form-control">
-                    </div>
+                    <div class="row">
+                        <!-- last Name -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="last-name-edit">Last Name</label>
+                                <input type="text" name="last-name" id="last-name-edit" class="form-control">
+                            </div>
+                        </div>
 
-                    <!-- Username -->
-                    <div class="form-group">
-                        <label class="h6" for="username-edit">Username</label>
-                        <input type="text" name="username" id="username-edit" class="form-control">
+                        <!-- Username -->
+                        <div class="col">
+                            <div class="mb-2">
+                                <label class="h6" for="username-edit">Username</label>
+                                <input type="text" name="username" id="username-edit" class="form-control">
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Email -->
