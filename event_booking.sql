@@ -2,6 +2,8 @@ SET time_zone = '+08:00';
 
 CREATE TABLE admin (
   admin_id INT AUTO_INCREMENT PRIMARY KEY,
+  first_name VARCHAR(60) NOT NULL, 
+  last_name VARCHAR(60) NOT NULL, 
   username VARCHAR(60) UNIQUE NOT NULL,
   email VARCHAR(254) UNIQUE NOT NULL,
   phone VARCHAR(40) UNIQUE NOT NULL,
@@ -237,8 +239,8 @@ ALTER TABLE `schedule`
 ADD CONSTRAINT FK_SchoolEventID
 FOREIGN KEY (`school_event_id`) REFERENCES `school_events`(`school_event_id`);
 
-INSERT INTO `admin` (`admin_id`, `username`, `email`, `phone`, `password`) 
-VALUES (1, 'admin', 'judealexes.ramas@evsu.edu.ph', '09224689057', '$2y$12$6rXLZAVlHFA73vnWh380DeM5yeUnn7u1aOnqLkzwmg0XkaYHiJmmi');
+INSERT INTO `admin` (`admin_id`, `first_name`, `last_name`, `username`, `email`, `phone`, `password`) 
+VALUES (1, 'Jude Alexes', 'Ramas', 'admin', 'judealexes.ramas@evsu.edu.ph', '09224689057', '$2y$12$6rXLZAVlHFA73vnWh380DeM5yeUnn7u1aOnqLkzwmg0XkaYHiJmmi');
 
 INSERT INTO `page` (`page_id`, `brand`, `title`, `hero`, `about`, `brand_photo`, `about_photo_a`, `about_photo_b`)
 VALUES (1, 'Venue Booking', 'Book a Venue and Schedule efficiently', 'Streamline your event planning. Book spaces with ease and manage events efficiently.', "Say goodbye to booking chaos and hello to streamlined event planning! This system is your one-stop shop for securing the perfect space for any school activity or external event. Whether you're a department hosting a workshop, a club planning a fundraiser, or an external organization looking for a unique venue, we cater to all your needs. For school departments: Enjoy free and effortless booking through our user-friendly platform. Find available spaces, reserve instantly, and manage event details seamlessly. No more juggling phone calls or wading through emails; all the power is in your hands. For external event organizers: We offer a convenient and accessible booking experience with both online and walk-in options. Secure your desired space with our fast and secure GCash online payment gateway. Simply enter your GCash reference number and GCash transaction screenshots during checkout for verification. Enjoy a familiar and efficient process designed to make booking your event a breeze!", 'N/A', 'N/A', 'N/A');

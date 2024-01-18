@@ -5,6 +5,9 @@
             <div class="modal-header">
                 <h4 class="modal-title"><b>Admin Profile</b></h4>
             </div>
+            <div class="modal-body">
+                <p class="text-muted"><span class="text-danger">*</span> Please enter your real full name. It will be displayed in system-generated reports.</p>
+            </div>
 
             <div class="modal-body">
                 <form action="../components/core/admin/profile/admin_profile.php" class="form-horizontal" id="profile-form" method="POST" autocomplete="on" enctype="multipart/form-data">
@@ -33,6 +36,18 @@
                         <div class="col-md-6">
                             <!-- Id -->
                             <input type="hidden" name="id" class="id">
+
+                            <!-- First Name and Last Name-->
+                            <div class="mb-3 row">
+                                <div class="col-md-6">
+                                    <label class="h6" for="first-name-profile">First Name</label>
+                                    <input type="text" name="first-name" class="form-control" id="first-name-profile">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="h6" for="last-name-profile">Last Name</label>
+                                    <input type="text" name="last-name" class="form-control" id="last-name-profile">
+                                </div>
+                            </div>
 
                             <!-- Username -->
                             <div class="mb-3">
