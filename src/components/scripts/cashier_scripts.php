@@ -40,9 +40,10 @@
 <script src="../dist/js/custom_theme.min.js"></script>
 <script src="../dist/js/datatable.min.js"></script>
 <script src="../dist/js/schedule.min.js"></script>
-<script src="../dist/js/toggle_password.min.js"></>
+<script src="../dist/js/toggle_password.min.js"></script>
 <script src="../dist/js/form.min.js"></script>
 <script src="../dist/js/show_pass.min.js"></script>
 <script src="../dist/js/apexchart.min.js"></script>
 <script src="../dist/js/notifications/cashier_notifications.min.js"></script>
 <script src="../dist/js/cashier_imagepreview.min.js"></script>
+<script src="../dist/js/profiles.js"></script>

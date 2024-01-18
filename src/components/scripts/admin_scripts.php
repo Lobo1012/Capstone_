@@ -52,3 +52,4 @@
 <script src="../dist/js/apexchart.min.js"></script>
 <script src="../dist/js/notifications/admin_notifications.min.js"></script>
 <script src="../dist/js/admin_imagepreview.min.js"></script>
+<script src="../dist/js/profiles.js"></script>

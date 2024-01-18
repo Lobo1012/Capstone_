@@ -79,30 +79,6 @@ function departmentProfileValidator(
     return '';
 }
 
-// Validates the approver profile information.
-function approverProfileValidator(
-    object $pdo,
-    string $firstname,
-    string $lastname,
-    string $email,
-    string $phone,
-    array $photo,
-    int $id
-): string {
-    if ($error = validateApproverNoChanges($pdo, $firstname, $lastname, $email, $phone, $photo, $id)) {
-        return $error;
-    } elseif ($error = validateFullName($firstname, $lastname)) {
-        return $error;
-    } elseif ($error = validateApproverEmail($pdo, $email, $id)) {
-        return $error;
-    } elseif ($error = validateApproverPhone($pdo, $phone, $id)) {
-        return $error;
-    } elseif ($error = validatePhoto($photo)) {
-        return $error;
-    }
-    return '';
-}
-
 // Validates the cashier profile information.
 function cashierProfileValidator(
     object $pdo,
@@ -171,7 +147,7 @@ function validateAdminEmail(object $pdo, string $email, int $id): string {
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Update failed email already in use.';
+                return 'Email is already in use by another admin.';
             }
             return '';
         } catch (Exception $e) {
@@ -194,7 +170,7 @@ function validateCustomerEmail(object $pdo, string $email, int $id): string {
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Update failed email already in use.';
+                return 'Email is already in use by another user.';
             }
             return '';
         } catch (Exception $e) {
@@ -219,36 +195,11 @@ function validateDepartmentEmail(object $pdo, string $email, int $id): string {
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Update failed email already in use.';
+                return 'Email is already in use by another department.';
             }
             return '';
         } catch (Exception $e) {
             throw new Exception('Department email validate failed. Error: ' . $e->getMessage());
-        }
-    }
-}
-
-// Validate the Approver email address input.
-function validateApproverEmail(object $pdo, string $email, int $id): string {
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        return 'Please enter a valid email.';
-    } elseif (strpos($email, 'evsu.edu.ph') === false) {
-        return 'Use EVSU email only.';
-    } else {
-        try {
-            $fetch_query = 'SELECT * FROM approvers WHERE email = :email AND approver_id != :id;';
-
-            $stmt = $pdo->prepare($fetch_query);
-            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-            $stmt->execute();
-
-            if ($stmt->rowCount() > 0) {
-                return 'Update failed email already in use.';
-            }
-            return '';
-        } catch (Exception $e) {
-            throw new Exception('Approver email validate failed. Error: ' . $e->getMessage());
         }
     }
 }
@@ -269,7 +220,7 @@ function validateCashierEmail(object $pdo, string $email, int $id): string {
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Update failed email already in use.';
+                return 'Email is already in use by another cashier.';
             }
             return '';
         } catch (Exception $e) {
@@ -351,32 +302,6 @@ function validateDepartmentPhone(object $pdo, string $phone, int $id): string {
             return '';
         } catch (Exception $e) {
             throw new Exception('Department phone validate failed. Error: ' . $e->getMessage());
-        }
-    }
-    return '';
-}
-
-// Validate the Approver phone input.
-function validateApproverPhone(object $pdo, string $phone, int $id): string {
-    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits.';
-    } elseif (!preg_match('@^\d+$@', $phone)) {
-        return 'Phone number can only contain digits.';
-    } else {
-        try {
-            $fetch_query = 'SELECT * FROM approvers WHERE phone = :phone AND approver_id != :id;';
-
-            $stmt = $pdo->prepare($fetch_query);
-            $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
-            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-            $stmt->execute();
-
-            if ($stmt->rowCount() > 0) {
-                return 'Update failed phone is already in use.';
-            }
-            return '';
-        } catch (Exception $e) {
-            throw new Exception('Approver phone validate failed. Error: ' . $e->getMessage());
         }
     }
     return '';
@@ -541,39 +466,6 @@ function validateDepartmentNoChanges(
         return '';
     } catch (Exception $e) {
         throw new Exception('Validate department data changes failed. Error: ' . $e->getMessage());
-    }
-}
-
-// Validate approver profile input changes.
-function validateApproverNoChanges(
-    object $pdo,
-    string $firstname,
-    string $lastname,
-    string $email,
-    string $phone,
-    array $photo,
-    int $id
-): string {
-    try {
-        $get_query = 'SELECT * FROM approvers WHERE approver_id = :id;';
-        
-        $stmt = $pdo->prepare($get_query);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT );
-        $stmt->execute();
-        $approver = $stmt->fetch();
-
-        if (
-            $approver['first_name'] === $firstname &&
-            $approver['last_name'] === $lastname &&
-            $approver['email'] === $email &&
-            $approver['phone'] === $phone &&
-            empty($photo['name'])
-        ) {
-            return 'No changes were made.';
-        }
-        return '';
-    } catch (Exception $e) {
-        throw new Exception('Validate approver data changes failed. Error: ' . $e->getMessage());
     }
 }
 

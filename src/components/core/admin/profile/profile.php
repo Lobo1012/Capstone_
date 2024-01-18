@@ -205,73 +205,6 @@ function departmentProfileUpdate(
     }
 }
 
-// Update a approver's profile information in the database.
-function approverProfileUpdate(
-    object $pdo,
-    string $firstname,
-    string $lastname,
-    string $email,
-    string $phone, 
-    array $photo,
-    int $id
-): bool {
-    try {
-        $pdo->beginTransaction();
-
-        // Update the approver's information
-        $update_query = <<<'SQL'
-            UPDATE approvers
-            SET first_name = :firstname, last_name = :lastname, email = :email, phone = :phone
-            WHERE approver_id = :id;
-        SQL;
-
-        $stmt = $pdo->prepare($update_query);
-        $stmt->bindParam(':firstname', $firstname, PDO::PARAM_STR);
-        $stmt->bindParam(':lastname', $lastname, PDO::PARAM_STR);
-        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
-        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
-        $stmt->execute();
-
-        // Check if the photo was uploaded successfully
-        if (!empty($photo['tmp_name']) && is_uploaded_file($photo['tmp_name'])) {
-            $upload_folder = '../../../../uploads/approver';
-            $approver_folder = $upload_folder . '/' . $id;
-
-            if (!file_exists($approver_folder)) {
-                mkdir($approver_folder, 0755, true);
-            }
-
-            $file_extension = pathinfo($photo['name'], PATHINFO_EXTENSION);
-            $unique_name = uniqid() . '.' . $file_extension;
-            $image_path = $approver_folder . '/' . $unique_name;
-
-            if (move_uploaded_file($photo['tmp_name'], $image_path)) {
-                // Update the approver's photo file name in the database
-                $update_photo_query = <<<'SQL'
-                    UPDATE approvers
-                    SET photo = :photo
-                    WHERE approver_id = :id;
-                SQL;
-
-                $stmt = $pdo->prepare($update_photo_query);
-                $stmt->bindValue(':id', $id, PDO::PARAM_INT);
-                $stmt->bindValue(':photo', $unique_name, PDO::PARAM_STR);
-                $stmt->execute();
-            } else {
-                $pdo->rollBack();
-                return false; // Photo upload failed
-            }
-        }
-
-        $pdo->commit();
-        return true; // Successful update
-    } catch (Exception $e) {
-        $pdo->rollBack();
-        throw new Exception('Update approver profile failed. Error: ' . $e->getMessage());
-    }
-}
-
 // Update cashier's profile information in the database.
 function cashierProfileUpdate(
     object $pdo,
@@ -396,26 +329,6 @@ function fetchDepartmentData(object $pdo): array {
         return $departmentData;
     } catch (Exception $e) {
         throw new Exception('Fetch department data failed. Error: ' . $e->getMessage());
-    }
-}
-
-// Function to return an associative array with approver IDs as keys
-function fetchApproverData(object $pdo): array {
-    try {
-        $get_query = 'SELECT * FROM approvers;';
-        
-        $stmt = $pdo->prepare($get_query);
-        $stmt->execute();
-
-        $approverData = [];
-
-        while ($approver = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            $approverData[$approver['approver_id']] = $approver;
-        }
-
-        return $approverData;
-    } catch (Exception $e) {
-        throw new Exception('Fetch approver data failed. Error: ' . $e->getMessage());
     }
 }
 

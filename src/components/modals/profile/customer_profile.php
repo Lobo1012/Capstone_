@@ -1,75 +1,78 @@
-<!-- Customer form profile modal -->
-<div class="modal fade" id="customer">
+<!-- Customer Profile Modal -->
+<div class="modal fade customer-modal" id="customer">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>My profile</b></h4>
+                <h4 class="modal-title"><b>Personal Information</b></h4>
             </div>
 
             <div class="modal-body">
                 <form action="../components/core/admin/profile/customer_profile.php" class="form-horizontal" id="profile-form" method="POST" autocomplete="on" enctype="multipart/form-data">
-                    <!-- Hidden Id -->
-                    <input type="hidden" name="id" class="id">
-
                     <div class="row">
-                        <!-- First name input -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label class="h6" for="firstname-profile">First name</label>
+                        <!-- Profile photo on the left -->
+                        <div class="col-md-6 text-center">
+                            <div class="user-profile" style="cursor: pointer;" onclick="triggerFileInput('customer-modal')">
+                                <div class="user-avatar" style="width: 220px; height: 220px; overflow: hidden; position: relative; border-radius: 50%; margin: auto;">
+                                    <?php if ($customer && $customer['photo'] !== 'N/A'): ?>
+                                        <img src="../../src/uploads/customer/<?= htmlspecialchars(strval($customer['customer_id'])) . '/' . htmlspecialchars($customer['photo']) ?>" class="img-fluid img-thumbnail img-circle profile-image" alt="Profile" style="width: 100%; height: 100%;">
+                                    <?php else: ?>
+                                        <img src="../../src/assets/image/profile.jpg" class="img-fluid img-thumbnail img-circle profile-image" style="opacity: .8; width: 100%; height: 100%;" alt="brand">
+                                    <?php endif; ?>
+                                    
+                                    <!-- Camera icon -->
+                                    <label for="photo" class="file-upload text-light" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);">
+                                        <i class="bi bi-camera-fill"></i>
+                                        <input type="file" name="photo" class="photo-input" onchange="displaySelectedImage('customer-modal')" style="display: none;">
+                                    </label>
+                                </div>
+                                <p class="text-muted mt-2">Upload photo by clicking profile picture.</p>
+                            </div>
+                        </div>
+
+                        <!-- Input fields on the right -->
+                        <div class="col-md-6">
+                            <!-- Id -->
+                            <input type="hidden" name="id" class="id">
+
+                            <!-- First name -->
+                            <div class="mb-3">
+                                <label class="h6" for="firstname-profile">First Name</label>
                                 <input type="text" name="firstname" class="form-control" id="firstname-profile">
                             </div>
-                        </div>
-
-                        <!-- Last name input -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label class="h6" for="lastname-profile">Last name</label>
+                            
+                            <!-- Last name -->
+                            <div class="mb-3">
+                                <label class="h6" for="lastname-profile">Last Name</label>
                                 <input type="text" name="lastname" class="form-control" id="lastname-profile">
                             </div>
-                        </div>
-                    </div>
 
-                    <div class="row">
-                        <!-- Email input -->
-                        <div class="col">
-                            <div class="mb-2">
+                            <!-- Email -->
+                            <div class="mb-3">
                                 <label class="h6" for="email-profile">Email</label>
                                 <input type="email" name="email" class="form-control" id="email-profile">
                             </div>
-                        </div>
 
-                        <!-- Phone number input -->
-                        <div class="col">
-                            <div class="mb-2">
-                                <label class="h6" for="phone-profile">Phone number</label>
+                            <!-- Phone number -->
+                            <div class="mb-3">
+                                <label class="h6" for="phone-profile">Phone Number</label>
                                 <input type="number" name="phone" class="form-control" id="phone-profile">
                             </div>
-                        </div>
-                    </div>
 
-                    <!-- Address input -->
-                    <div class="form-group">
-                        <label class="h6" for="address-profile">Address</label>
-                        <input type="text" name="address" class="form-control" id="address-profile">
-                    </div>
-
-                    <!-- Profile photo file -->
-                    <div class="form-group">
-                        <label class="h6" for="photo-profile">Profile photo</label>
-                        <div class="custom-file">
-                            <input type="file" name="photo" class="custom-file-input" id="customer-photo">
-                            <label class="custom-file-label" for="photo">Select a photo</label>
+                            <!-- Address -->
+                            <div class="mb-3">
+                                <label class="h6" for="address-profile">Address</label>
+                                <input type="text" name="address" class="form-control" id="address-profile">
+                            </div>
                         </div>
-                        <div id="preview-container-customer" class="preview-container"></div>
                     </div>
                 </form>
             </div>
             
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                <!-- Update button -->
-                <button class="btn btn-primary btn-sm" form="profile-form">Update</button>
+                <button class="btn btn-secondary btn-sm pull-left" data-dismiss="modal">Close</button>
+                <!-- Save button -->
+                <button class="btn btn-primary btn-sm" form="profile-form">Save Changes</button>
             </div>
         </div>
     </div>

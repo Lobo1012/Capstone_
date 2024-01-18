@@ -45,3 +45,4 @@
 <script src="../dist/js/form.min.js"></script>
 <script src="../dist/js/notifications/department_notifications.min.js"></script>
 <script src="../dist/js/department_imagepreview.min.js"></script>
+<script src="../dist/js/profiles.js"></script>
