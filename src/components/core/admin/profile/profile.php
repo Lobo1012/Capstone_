@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 // Updates the admin profile in the database and uploads the profile photo, if provided.
 function adminProfileUpdate(
-    object $pdo,
-    string $username,
-    string $email,
-    string $phone,
-    array $photo,
+    object $pdo, 
+    string $first_name, 
+    string $middle_initial, 
+    string $last_name, 
+    string $username, 
+    string $email, 
+    string $phone, 
+    array $photo, 
     int $id
 ): bool {
     try {
@@ -17,11 +20,19 @@ function adminProfileUpdate(
         // Update the admin's information
         $update_query = <<<'SQL'
             UPDATE admin
-            SET username = :username, email = :email, phone = :phone
+            SET first_name = :first_name, 
+                middle_initial = :middle_initial, 
+                last_name = :last_name, 
+                username = :username, 
+                email = :email, 
+                phone = :phone
             WHERE admin_id = :id;
         SQL;
 
         $stmt = $pdo->prepare($update_query);
+        $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
+        $stmt->bindParam(':middle_initial', $middle_initial, PDO::PARAM_STR);
+        $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
         $stmt->bindParam(':username', $username, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
@@ -84,7 +95,11 @@ function customerProfileUpdate(
         // Update the admin's information
         $update_query = <<<'SQL'
             UPDATE customers
-            SET first_name = :firstname, last_name = :lastname, email = :email, phone = :phone, address = :address
+            SET first_name = :firstname, 
+                last_name = :lastname, 
+                email = :email, 
+                phone = :phone, 
+                address = :address
             WHERE customer_id = :id;
         SQL;
 
@@ -153,7 +168,11 @@ function departmentProfileUpdate(
         // Update the department's information
         $update_query = <<<'SQL'
             UPDATE department_users
-            SET first_name = :firstname, last_name = :lastname, email = :email, phone = :phone, department_name = :department
+            SET first_name = :firstname, 
+                last_name = :lastname, 
+                email = :email, 
+                phone = :phone, 
+                department_name = :department
             WHERE department_id = :id;
         SQL;
 
@@ -221,7 +240,10 @@ function cashierProfileUpdate(
         // Update the cashier's information
         $update_query = <<<'SQL'
             UPDATE cashiers
-            SET first_name = :firstname, last_name = :lastname, email = :email, phone = :phone
+            SET first_name = :firstname, 
+                last_name = :lastname, 
+                email = :email, 
+                phone = :phone
             WHERE cashier_id = :id;
         SQL;
 

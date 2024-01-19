@@ -10,19 +10,22 @@ require_once __DIR__ . '/profile.php';
 // Admin profile update handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)$_POST['id'];
+    $first_name = $_POST['first-name'];
+    $middle_initial = $_POST['middle-initial'];
+    $last_name = $_POST['last-name'];
     $username = $_POST['username'];
     $email = $_POST['email'];
     $phone = $_POST['phone'];
     $photo = $_FILES['photo'];
 
     // Validate update inputs
-    $error = adminProfileValidator($pdo, $username, $email, $phone, $photo, $id);
+    $error = adminProfileValidator($pdo, $first_name, $middle_initial, $last_name, $username, $email, $phone, $photo, $id);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/home.php');
     } else {
         // Update admin profile
-        $success = adminProfileUpdate($pdo, $username, $email, $phone, $photo, $id);
+        $success = adminProfileUpdate($pdo, $first_name, $middle_initial, $last_name, $username, $email, $phone, $photo, $id);
     
         if ($success === true) {
             // History

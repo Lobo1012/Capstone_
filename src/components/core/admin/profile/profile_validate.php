@@ -4,14 +4,19 @@ declare(strict_types=1);
 
 // Validates the admin profile information.
 function adminProfileValidator(
-    object $pdo,
-    string $username,
-    string $email,
-    string $phone,
-    array $photo,
+    object $pdo, 
+    string $first_name, 
+    string $middle_initial, 
+    string $last_name, 
+    string $username, 
+    string $email, 
+    string $phone, 
+    array $photo, 
     int $id
 ): string {
-    if ($error = validateAdminNoChanges($pdo, $username, $email, $phone, $photo, $id)) {
+    if ($error = validateAdminNoChanges($pdo, $first_name, $middle_initial, $last_name, $username, $email, $phone, $photo, $id)) {
+        return $error;
+    } elseif ($error = validateAdminFullName($first_name, $middle_initial, $last_name)) {
         return $error;
     } elseif ($error = validateUsername($username)) {
         return $error;
@@ -109,6 +114,24 @@ function validateUsername(string $username): string {
         return 'Username is too short.';
     } elseif (strlen($username) > 50) {
         return 'Username is too long.';
+    }
+    return '';
+}
+
+// Validate register full name
+function validateAdminFullName(string $first_name, string $middle_initial, string $last_name): string {
+    if (strlen($first_name) < 2) {
+        return 'First name is too short.';
+    } elseif (strlen($first_name) > 100) {
+        return 'First name is too long.';
+    } elseif (strlen($middle_initial) <= 0) {
+        return 'Middle initial is too short.';
+    } elseif (strlen($middle_initial) > 10) {
+        return 'Middle initial is too long.';
+    } elseif (strlen($last_name) < 2) {
+        return 'Last name is too short.';
+    } elseif (strlen($last_name) > 100) {
+        return 'Last name is too long.';
     }
     return '';
 }
@@ -370,11 +393,14 @@ function validatePhoto(array $photo): string {
 
 // Validate admin profile input changes.
 function validateAdminNoChanges(
-    object $pdo,
-    string $username,
-    string $email,
-    string $phone,
-    array $photo,
+    object $pdo, 
+    string $first_name, 
+    string $middle_initial, 
+    string $last_name,
+    string $username, 
+    string $email, 
+    string $phone, 
+    array $photo, 
     int $id
 ): string {
     try {
@@ -386,6 +412,9 @@ function validateAdminNoChanges(
         $admin = $stmt->fetch();
 
         if (
+            $admin['first_name'] === $first_name &&
+            $admin['middle_initial'] === $middle_initial &&
+            $admin['last_name'] === $last_name &&
             $admin['username'] === $username &&
             $admin['email'] === $email &&
             $admin['phone'] === $phone &&
