@@ -3,7 +3,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="DeleteCashier"><b>Delete cashier account</b></h4>
+                <h4 class="modal-title" id="DeleteCashier"><b>Delete Cashier Account</b></h4>
             </div>
 
             <div class="modal-body">
@@ -14,10 +14,10 @@
             </div>
                 
             <div class="modal-footer">
-                <!-- No button -->
+                <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="delete-form">Delete</button>
+                <!-- Delete Button -->
+                <button class="btn btn-danger btn-sm" form="delete-form">Delete Account</button>
             </div>
         </div>
     </div>

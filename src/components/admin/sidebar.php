@@ -31,7 +31,7 @@
         <li class="nav-item">
           <a href="#" class="nav-link">
             <i class="nav-icon bi bi-person-fill-gear"></i>
-            <p class="ml-2 h6">Manage accounts<i class="bi bi-chevron-left right"></i></p>
+            <p class="ml-2 h6">Manage Accounts<i class="bi bi-chevron-left right"></i></p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
@@ -158,7 +158,7 @@
         <li class="nav-item">
           <a href="../admin/eventTypes.php" class="nav-link">
             <i class="nav-icon bi bi-collection-fill"></i>
-            <p class="ml-2 h6">Event types</p>
+            <p class="ml-2 h6">Event Types</p>
           </a>
         </li>
         <li class="nav-item">
@@ -170,13 +170,13 @@
         <li class="nav-item">
           <a href="../admin/manage_venue.php" class="nav-link">
             <i class="nav-icon bi bi-building-fill"></i>
-            <p class="ml-2 h6">Manage venues</p>
+            <p class="ml-2 h6">Manage Venues</p>
           </a>
         </li>
 
         <!-- History -->
         <li class="nav-header">
-          <p class="h6">Activity logs</p>
+          <p class="h6">Activity Logs</p>
         </li>
         <li class="nav-item">
           <a href="../admin/history.php" class="nav-link">
@@ -192,13 +192,13 @@
           <li class="nav-item">
             <a href="../admin/pages.php" class="nav-link">
               <i class="nav-icon bi bi-stack"></i>
-              <p class="ml-2 h6">Customize page</p>
+              <p class="ml-2 h6">Customize Page</p>
             </a>
           </li>
           <li class="nav-item">
             <a href="../admin/terms_and_conditions.php" class="nav-link">
               <i class="nav-icon  bi bi-file-earmark-check-fill"></i>
-              <p class="ml-2 h6">Terms and conditions</p>
+              <p class="ml-2 h6">Terms and Conditions</p>
             </a>
           </li>
           <li class="nav-item">

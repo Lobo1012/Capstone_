@@ -9,17 +9,17 @@
             <!-- Details -->
             <div class="modal-body">
                 <dl class="row h6">
-                    <dt class="col-sm-3">Event name</dt>
+                    <dt class="col-sm-3">Event Name</dt>
                     <dd id="display_eventName" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Venue</dt>
                     <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Start date</dt>
+                    <dt class="col-sm-3">Start Date</dt>
                     <dd id="display_sdate" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">End date</dt>
+                    <dt class="col-sm-3">End Date</dt>
                     <dd id="display_edate" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Time</dt>
                     <dd id="display_time" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event duration (Hr/s)</dt>
+                    <dt class="col-sm-3">Event Duration (Hr/s)</dt>
                     <dd id="display_duration" class="col-sm-9 font-weight-normal"></dd>
                     <dt class="col-sm-3">Status</dt>
                     <dd id="display_booking_status" class="col-sm-9 font-weight-normal"></dd>
@@ -137,7 +137,7 @@
                         <!-- Event name -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="event">Event name</label>
+                                <label class="h6" for="event">Event Name</label>
                                 <input type="text" name="event_name" class="form-control" id="edit_eventName" >
                             </div>
                         </div>
@@ -145,7 +145,7 @@
                         <!-- Current venue -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="event">Current venue</label>
+                                <label class="h6" for="event">Current Venue</label>
                                 <input type="text" name="current_venue" class="form-control" id="edit_venue" readonly>
                             </div>
                         </div>
@@ -153,7 +153,7 @@
 
                     <!-- New venue -->
                     <div class="mb-2">
-                        <label class="h6" for="request_venue">Change venue</label>
+                        <label class="h6" for="request_venue">Change Venue</label>
                         <select name="new_venue" class="form-select"style="width: 100%;" id="request_venue" required>
                             <option selected disabled value="">Choose Venue</option>
                             <?= displayVenueOptions($pdo) ?>
@@ -164,7 +164,7 @@
                         <!-- Date started -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="date-start">Start date</label>
+                                <label class="h6" for="date-start">Start Date</label>
                                 <div class="input-group" id="date_started" data-td-target-input="nearest" data-td-target-toggle="nearest">
                                     <input type="date" name="start_date" id="date-start" class="form-control" data-td-target="#event_started" />
                                 </div>
@@ -174,7 +174,7 @@
                         <!-- Date ended -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="date-end">End date</label>
+                                <label class="h6" for="date-end">End Date</label>
                                 <div class="input-group" id="date_ended" data-td-target-input="nearest" data-td-target-toggle="nearest">
                                     <input type="date" name="end_date" id="date-end" class="form-control" data-td-target="#event_ended" />
                                 </div>
@@ -186,7 +186,7 @@
                         <!-- Start time -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="start_time">Start time</label>
+                                <label class="h6" for="start_time">Start Time</label>
                                 <input type="time" name="start_time" id="start_time" class="form-control"/>
                             </div>
                         </div>
@@ -194,7 +194,7 @@
                         <!-- End time -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="end_time">End time</label>
+                                <label class="h6" for="end_time">End Time</label>
                                 <input type="time" name="end_time" id="end_time" class="form-control"/>
                             </div>
                         </div>
@@ -204,7 +204,7 @@
                         <!-- No of days -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="total_days">No. of days</label>
+                                <label class="h6" for="total_days">No. of Days</label>
                                 <input type="text" name="total_days" class="form-control" id="total_days" readonly>
                             </div>
                         </div>
@@ -212,7 +212,7 @@
                         <div class="col"> 
                             <!-- Duration /hour input -->
                             <div class="mb-2">
-                                <label class="h6" for="duration_hour">Duration hour.</label>
+                                <label class="h6" for="duration_hour">Duration Hour.</label>
                                 <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
                             </div>
                         </div>
@@ -224,7 +224,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Update button -->
-                <button class="btn btn-primary btn-sm" form="edit-booking">Update</button>
+                <button class="btn btn-primary btn-sm" form="edit-booking">Save Changes</button>
             </div>
         </div>
     </div>

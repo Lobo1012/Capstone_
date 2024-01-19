@@ -4,7 +4,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Paidbooking"><b>Paid booking</b></h4>
+                <h4 class="modal-title" id="Paidbooking"><b>Confirm Paid Booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -15,14 +15,14 @@
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
-                <h5 class="bold description">Do you want to mark as 'Paid' this booking?</h5>
+                <h5 class="bold description">Are you sure you want to mark this booking as 'Paid'?</h5>
             </div>
 
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
-                <button class="btn btn-primary btn-sm" form="Paid-booking-form">Paid</button>
+                <button class="btn btn-primary btn-sm" form="Paid-booking-form">Confirm</button>
             </div>
         </div>
     </div>

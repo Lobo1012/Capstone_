@@ -106,10 +106,10 @@
 
             <div class="dropdown-menu">
                 <button class="dropdown-item mt-1 customer profile-btn-hover" data-id="<?= $_SESSION['customer_id'] ?>">
-                    <i class="drop-icon bi bi-person-fill mr-2"></i>Edit profile
+                    <i class="drop-icon bi bi-person-fill mr-2"></i>Edit Profile
                 </button>
                 <button class="dropdown-item mt-1 customerChangePass profile-btn-hover" data-id="<?= $_SESSION['customer_id'] ?>">
-                    <i class="drop-icon bi bi-key-fill mr-2"></i>Change password
+                    <i class="drop-icon bi bi-key-fill mr-2"></i>Change Password
                 </button>
                 <button class="dropdown-item mt-1 mb-1 logout profile-logout-hover">
                     <i class="drop-icon bi bi-power mr-2"></i>Logout

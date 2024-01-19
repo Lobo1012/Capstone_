@@ -3,7 +3,7 @@
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Change password</b></h4>
+                <h4 class="modal-title"><b>Change Password</b></h4>
             </div>
 
             <div class="modal-body">
@@ -15,7 +15,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="current-pass">Current password</label>
+                                <label class="h6" for="current-pass">Current Password</label>
                                 <input type="password" class="form-control password" name="register-password" id="password" required>
                             </div>
                         </div>
@@ -25,7 +25,7 @@
                         <!-- New password input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="new-pass">New password</label>
+                                <label class="h6" for="new-pass">New Password</label>
                                 <input type="password" class="form-control password" name="new-pass" id="new-pass" required>
                             </div>
                         </div>
@@ -33,7 +33,7 @@
                         <!-- Re-type new password input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="retype-new-pass">Re-type new password</label>
+                                <label class="h6" for="retype-new-pass">Re-type New Password</label>
                                 <input type="password" class="form-control password" name="retype-new-pass" id="retype-new-pass" required>
                             </div>
                         </div>
@@ -51,7 +51,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Change password button -->
-                <button class="btn btn-primary btn-sm" form="change-pass-form">Update</button>
+                <button class="btn btn-primary btn-sm" form="change-pass-form">Save Changes</button>
             </div>
         </div>
     </div>

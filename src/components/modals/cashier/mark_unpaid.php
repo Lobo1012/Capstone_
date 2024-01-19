@@ -4,7 +4,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Unpaidbooking"><b>Unpaid booking</b></h4>
+                <h4 class="modal-title" id="Unpaidbooking"><b>Confirm Unpaid Booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -15,14 +15,14 @@
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
-                <h5 class="bold description">Do you want to mark as 'Unpaid' this booking?</h5>
+                <h5 class="bold description">Are you sure you want to mark this booking as 'Unpaid'?</h5>
             </div>
 
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="Unpaid-booking-form">Unpaid</button>
+                <!-- Unpaid Button -->
+                <button class="btn btn-danger btn-sm" form="Unpaid-booking-form">Confirm</button>
             </div>
         </div>
     </div>
