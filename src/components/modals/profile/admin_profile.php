@@ -5,9 +5,12 @@
             <div class="modal-header">
                 <h4 class="modal-title"><b>Admin Profile</b></h4>
             </div>
-            <div class="modal-body">
-                <p class="text-muted"><span class="text-danger">*</span> Please enter your real full name. It will be displayed in system-generated reports.</p>
-            </div>
+
+            <?php if ($_SESSION['admin_id'] === 1): ?>
+                <div class="modal-body">
+                    <p class="text-muted"><span class="text-danger">*</span> Please enter your real full name, as it will be displayed in system-generated reports.</p>
+                </div>
+            <?php endif; ?>
 
             <div class="modal-body">
                 <form action="../components/core/admin/profile/admin_profile.php" class="form-horizontal" id="profile-form" method="POST" autocomplete="on" enctype="multipart/form-data">

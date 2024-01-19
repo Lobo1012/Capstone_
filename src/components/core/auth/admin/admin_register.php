@@ -7,20 +7,23 @@ require_once __DIR__ . '/../../admin/history/history.php';
 require_once __DIR__ . '/admin_validate.php';
 require_once __DIR__ . '/admin.php';
 
-// Admin register form handler
+// Create Admin form handler
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $first_name = $_POST['register-first-name'];
+    $middle_initial = $_POST['register-middle-initial'];
+    $last_name = $_POST['register-last-name'];
     $username = $_POST['register-username'];
     $email = $_POST['register-email'];
     $phone = $_POST['register-phone'];
     $password = $_POST['register-password'];
     $reenter_password = $_POST['reenter-password'];
 
-    $error = adminRegisterValidator($pdo, $username, $email, $phone, $password, $reenter_password);
+    $error = adminRegisterValidator($pdo, $first_name, $middle_initial, $last_name, $username, $email, $phone, $password, $reenter_password);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/admin-account.php');
     } else {
-        $success = adminRegister($pdo, $username, $email, $phone, $password);
+        $success = adminRegister($pdo, $first_name, $middle_initial, $last_name, $username, $email, $phone, $password);
 
         if ($success === true) {
             // Notification

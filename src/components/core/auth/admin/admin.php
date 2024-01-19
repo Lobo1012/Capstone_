@@ -5,6 +5,9 @@ declare(strict_types=1);
 // Admin register.
 function adminRegister(
     object $pdo, 
+    string $first_name, 
+    string $middle_initial, 
+    string $last_name, 
     string $username,
     string $email,
     string $phone,
@@ -14,11 +17,14 @@ function adminRegister(
         $hash = password_hash($password, PASSWORD_BCRYPT, ['cost' => 12]);
         
         $insert_query = <<<'SQL'
-            INSERT INTO admin (username, email, phone, password)
-            VALUES (:username, :email, :phone, :password);
+            INSERT INTO admin (first_name, middle_initial, last_name, username, email, phone, password)
+            VALUES (:first_name, :middle_initial, :last_name, :username, :email, :phone, :password);
         SQL;
 
         $stmt = $pdo->prepare($insert_query);
+        $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
+        $stmt->bindParam(':middle_initial', $middle_initial, PDO::PARAM_STR);
+        $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
         $stmt->bindParam(':username', $username, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
@@ -29,7 +35,7 @@ function adminRegister(
         }
         return false;
     } catch (Exception $e) {
-        throw new Exception('Validate admin register failed. Error: ' . $e->getMessage());
+        throw new Exception('Validate create admin failed. Error: ' . $e->getMessage());
     }
 }
 

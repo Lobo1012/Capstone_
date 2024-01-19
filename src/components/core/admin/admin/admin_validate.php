@@ -3,15 +3,44 @@
 declare(strict_types=1);
 
 // Validator for edit admin
-function editAdminValidator(object $pdo, string $username, string $email, string $phone, int $admin_id): string {
-    if ($error = validateUsername($pdo, $username, $admin_id)) {
+function editAdminValidator(
+    object $pdo, 
+    string $first_name, 
+    string $middle_initial, 
+    string $last_name, 
+    string $username, 
+    string $email, 
+    string $phone, 
+    int $admin_id
+): string {
+    if ($error = checkIfDataChanged($pdo, $first_name, $middle_initial, $last_name, $username, $email, $phone, $admin_id)) {
+        return $error;
+    } elseif ($error = validateFullName($first_name, $middle_initial, $last_name)) {
+        return $error;
+    } if ($error = validateUsername($pdo, $username, $admin_id)) {
         return $error;
     } elseif ($error = validateEmail($pdo, $email, $admin_id)) {
         return $error;
     } elseif ($error = validatePhone($pdo, $phone, $admin_id)) {
         return $error;
-    } elseif ($error = checkIfDataChanged($pdo, $username, $email, $phone, $admin_id)) {
-        return $error;
+    }
+    return '';
+}
+
+// Validate register full name
+function validateFullName(string $first_name, string $middle_initial, string $last_name): string {
+    if (strlen($first_name) < 2) {
+        return 'First name is too short.';
+    } elseif (strlen($first_name) > 100) {
+        return 'First name is too long.';
+    } elseif (strlen($middle_initial) <= 0) {
+        return 'Middle initial is too short.';
+    } elseif (strlen($middle_initial) > 10) {
+        return 'Middle initial is too long.';
+    } elseif (strlen($last_name) < 2) {
+        return 'Last name is too short.';
+    } elseif (strlen($last_name) > 100) {
+        return 'Last name is too long.';
     }
     return '';
 }
@@ -53,7 +82,7 @@ function validateEmail(object $pdo, string $email, int $admin_id): string {
             $stmt->execute();
 
             if ($stmt->rowCount() > 0) {
-                return 'Admin ID "' . $admin_id . '" email update failed: already in use.';
+                return 'Email is already in use by another admin.';
             }
             return '';
         } catch (Exception $e) {
@@ -88,7 +117,16 @@ function validatePhone(object $pdo, string $phone, int $admin_id): string {
 }
 
 // Checks if the data of an admin with the given ID has been modified.
-function checkIfDataChanged(object $pdo, string $username, string $email, string $phone, int $admin_id): string {
+function checkIfDataChanged(
+    object $pdo, 
+    string $first_name, 
+    string $middle_initial, 
+    string $last_name, 
+    string $username, 
+    string $email, 
+    string $phone, 
+    int $admin_id
+): string {
     try {
         $get_query = 'SELECT * FROM admin WHERE admin_id = :id';
         $current_admin_data = $pdo->prepare($get_query);
@@ -97,6 +135,9 @@ function checkIfDataChanged(object $pdo, string $username, string $email, string
         $current_admin = $current_admin_data->fetch();
 
         if (
+            $current_admin['first_name'] === $first_name &&
+            $current_admin['middle_initial'] === $middle_initial &&
+            $current_admin['last_name'] === $last_name &&
             $current_admin['username'] === $username &&
             $current_admin['email'] === $email &&
             $current_admin['phone'] === $phone

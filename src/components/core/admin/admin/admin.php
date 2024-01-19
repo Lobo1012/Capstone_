@@ -38,15 +38,32 @@ function getAdminRow(object $pdo, int $admin_id): string {
 }
 
 // Update admin data from the database.
-function updateAdmin(object $pdo, string $username, string $email, string $phone, int $admin_id): bool {
+function updateAdmin(
+    object $pdo, 
+    string $first_name,
+    string $middle_initial,
+    string $last_name, 
+    string $username, 
+    string $email, 
+    string $phone, 
+    int $admin_id
+): bool {
     try {
         $update_query = <<<'SQL'
             UPDATE admin
-            SET username = :username, email = :email, phone = :phone
+            SET first_name = :first_name, 
+                middle_initial = :middle_initial, 
+                last_name = :last_name, 
+                username = :username, 
+                email = :email, 
+                phone = :phone
             WHERE admin_id = :id;
         SQL;
 
         $stmt = $pdo->prepare($update_query);
+        $stmt->bindParam(':first_name', $first_name, PDO::PARAM_STR);
+        $stmt->bindParam(':middle_initial', $middle_initial, PDO::PARAM_STR);
+        $stmt->bindParam(':last_name', $last_name, PDO::PARAM_STR);
         $stmt->bindParam(':username', $username, PDO::PARAM_STR);
         $stmt->bindParam(':email', $email, PDO::PARAM_STR);
         $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);

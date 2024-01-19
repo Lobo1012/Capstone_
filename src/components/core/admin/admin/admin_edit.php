@@ -10,16 +10,19 @@ require_once __DIR__ . '/admin.php';
 // Edit admin account handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $admin_id = (int)$_POST['id'];
+    $first_name = $_POST['first-name'];
+    $middle_initial = $_POST['middle-initial'];
+    $last_name = $_POST['last-name'];
     $username = $_POST['username'];
     $email = $_POST['email'];
     $phone = $_POST['phone'];
 
-    $error = editAdminValidator($pdo, $username, $email, $phone, $admin_id);
+    $error = editAdminValidator($pdo, $first_name, $middle_initial, $last_name, $username, $email, $phone, $admin_id);
 
     if ($error > 0) {
         redirectWithMessage('data_error', strval($error), '../../../../admin/admin-account.php');
     } else {
-        $success = updateAdmin($pdo, $username, $email, $phone, $admin_id);
+        $success = updateAdmin($pdo, $first_name, $middle_initial, $last_name, $username, $email, $phone, $admin_id);
 
         if ($success === true) {
             // History

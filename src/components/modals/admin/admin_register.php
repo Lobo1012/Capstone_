@@ -35,6 +35,7 @@
                                 <input type="text" class="form-control" name="register-last-name" id="last-name" required>
                             </div>
                         </div>
+                        
                         <!-- Username -->
                         <div class="col">
                             <div class="mb-2">

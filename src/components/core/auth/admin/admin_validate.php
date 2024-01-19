@@ -5,6 +5,9 @@ declare(strict_types=1);
 // Register validator
 function adminRegisterValidator(
     object $pdo,
+    string $first_name, 
+    string $middle_initial, 
+    string $last_name,
     string $username,
     string $email, 
     string $phone, 
@@ -12,6 +15,8 @@ function adminRegisterValidator(
     $reenter_password
 ): string {
     if ($error = validateRegisterInputs($username, $email, $phone, $password)) {
+        return $error;
+    } elseif ($error = validateRegisterFullName($first_name, $middle_initial, $last_name)) {
         return $error;
     } elseif ($error = validateRegisterUsername($pdo, $username)) {
         return $error;
@@ -34,6 +39,24 @@ function validateRegisterInputs(string $username, string $email, string $phone, 
         empty($password)
     ) {
         return 'All fields are required.';
+    }
+    return '';
+}
+
+// Validate register full name
+function validateRegisterFullName(string $first_name, string $middle_initial, string $last_name): string {
+    if (strlen($first_name) < 2) {
+        return 'First name is too short.';
+    } elseif (strlen($first_name) > 100) {
+        return 'First name is too long.';
+    } elseif (strlen($middle_initial) <= 0) {
+        return 'Middle initial is too short.';
+    } elseif (strlen($middle_initial) > 10) {
+        return 'Middle initial is too long.';
+    } elseif (strlen($last_name) < 2) {
+        return 'Last name is too short.';
+    } elseif (strlen($last_name) > 100) {
+        return 'Last name is too long.';
     }
     return '';
 }
