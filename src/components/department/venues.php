@@ -1,10 +1,11 @@
-<!-- Calendar header -->
+<!-- Venues Header -->
 <section class="content-header">
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
                 <h3 class="m-0">Venues</h3>
             </div>
+
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../department/home.php"><p class="small">Home</p></a></li>
@@ -13,16 +14,21 @@
                 </ol>
             </div>
         </div>
-        <h5 class="text-center text-danger">Please note that booking is only possible for venues that are currently showing as available.</h5>
     </div>
 </section>
 
-<!-- Display Venues -->
+<!-- Venues Content -->
 <?php if (isVenueEmpty($pdo) === true): ?>
-    <div class="container d-flex align-items-center justify-content-center" style="min-height: 75vh;">
+    <div class="container d-flex align-items-center justify-content-center" style="min-height: 50vh;">
         <h4 class="text-muted text-center">There are no venues available at this time. Please check back later for updates.</h4>
     </div>
 <?php else: ?>
+    <section class="content-header">
+        <div class="container">
+            <h5 class="text-center text-danger">Please note that booking is only possible for venues that are currently showing as available.</h5>
+        </div>
+    </section>
+
     <section class="content">
         <div class="container">
             <div class="row">
