@@ -9,36 +9,49 @@
             <!-- Details -->
             <div class="modal-body">
                 <dl class="row h6">
-                    <dt class="col-sm-3">Date booked: </dt>
+                    <dt class="col-sm-3">Date Booked</dt>
                     <dd id="display_transactionDate" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Reference Number: </dt>
+
+                    <dt class="col-sm-3">Reference Number</dt>
                     <dd id="display_referenceID" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Customer Name: </dt>
+
+                    <dt class="col-sm-3">Customer Name</dt>
                     <dd id="display_customerName" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Name: </dt>
+
+                    <dt class="col-sm-3">Event Name</dt>
                     <dd id="display_eventName" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Venue: </dt>
+
+                    <dt class="col-sm-3">Venue</dt>
                     <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Start Date: </dt>
+
+                    <dt class="col-sm-3">Event Start Date</dt>
                     <dd id="display_event_started" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event End Date: </dt>
+
+                    <dt class="col-sm-3">Event End Date</dt>
                     <dd id="display_event_ended" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event Time: </dt>
+
+                    <dt class="col-sm-3">Event Time</dt>
                     <dd id="display_time" class="col-sm-9 font-weight-normal"></dd>
-                    <!--Event Duration -->
-                    <dt class="col-sm-3">Event Duration (Hr/s): </dt>
+
+                    <dt class="col-sm-3">Event Duration (Hr/s)</dt>
                     <dd id="display_venueDuration" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Venue Total: </dt>
+
+                    <dt class="col-sm-3">Venue Total</dt>
                     <dd id="display_venueTotal" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Booking Status: </dt>
+
+                    <dt class="col-sm-3">Booking Status</dt>
                     <dd id="display_booking_status" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Payment Status: </dt>
+
+                    <dt class="col-sm-3">Payment Status</dt>
                     <dd id="display_payment_status" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Payment Type: </dt>
+
+                    <dt class="col-sm-3">Payment Type</dt>
                     <dd id="display_payment_type" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Total Amount: </dt>
+
+                    <dt class="col-sm-3">Total Amount</dt>
                     <dd class="col-sm-9 font-weight-normal totalPayment"></dd>
-                    <dt class="col-sm-3">Date paid: </dt>
+
+                    <dt class="col-sm-3">Date paid</dt>
                     <dd id="display_paymentDate" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
             </div>
@@ -51,124 +64,143 @@
     </div>
 </div>
 
-<div class="modal fade" id="GcashConfirmModal" tabindex="-1" role="dialog" aria-labelledby="Paidbooking"
-    aria-hidden="true">
+<!-- Confirm GCash Payment Modal -->
+<div class="modal fade" id="GcashConfirmModal" tabindex="-1" role="dialog" aria-labelledby="Paidbooking" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-        <div class="modal-header">
-            <h4 class="modal-title" id="Paidbooking"><b>Confirm GCash Payment</b></h4>
-        </div>
+            <div class="modal-header">
+                <h4 class="modal-title" id="Paidbooking"><b>Confirm GCash Payment</b></h4>
+            </div>
 
-        <div class="modal-body">
-            <form action="../components/core/admin/booking/customer/gcash_payment.php" id="Paid-booking-form" method="POST">
-                <!-- Hidden Id -->
-                <input type="hidden" name="paid_id" class="id" >
-                <input type="hidden" name="customer_id" class="booker_id">
-            </form>
-            <h5 class="bold description">Are you sure you want to confirm this Gcash payment and Set the status of this GCash Payment as 'Paid'?</h5>
-            <h6 class="bold description mt-4">Please double-check the reference number below.</h6>
-            <h6>Reference number: <span id="reference_number" class="font-weight-bold text-primary"></span></h6>
-            <h6>Sender: <span id="sender" class="font-weight-bold text-default"></span></h6>
-            <div class="screenshot"></div>
-            <h6 class="mt-2 font-weight-bold text-center text-muted">GCash Payment Screenshot</h6>
-        </div>
+            <div class="modal-body">
+                <form action="../components/core/admin/booking/customer/gcash_payment.php" id="Paid-booking-form" method="POST">
+                    <!-- Hidden ID -->
+                    <input type="hidden" name="paid_id" class="id" >
+
+                    <!-- Booker ID -->
+                    <input type="hidden" name="customer_id" class="booker_id">
+                </form>
+
+                <h5 class="bold description">Confirm GCash payment and set status to "Paid"?</h5>
+
+                <h6 class="bold description mt-4">Please double-check the reference number below.</h6>
+
+                <h6><strong>Reference Number</strong> <span id="reference_number" class="font-weight-bold text-primary"></span></h6>
+
+                <h6><strong>Sender</strong> <span id="sender" class="font-weight-bold text-default"></span></h6>
+
+                <div class="screenshot"></div>
+
+                <h6 class="mt-2 font-weight-bold text-center text-muted">GCash Payment Screenshot</h6>
+            </div>
+
             <div class="modal-footer">
+                <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <!-- Confirm buttono -->
                 <button class="btn btn-primary btn-sm" form="Paid-booking-form">Confirm</button>
             </div>
         </div>
     </div>
 </div>
 
-
 <!-- Unpaid customer booking-->
-<div class="modal fade" id="UndoGcashPaidModal" tabindex="-1" role="dialog" aria-labelledby="Unpaidbooking"
-    aria-hidden="true">
+<div class="modal fade" id="UndoGcashPaidModal" tabindex="-1" role="dialog" aria-labelledby="Unpaidbooking" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Unpaidbooking"><b>Undo Paid GCash Payment</b></h4>
+                <h4 class="modal-title" id="Unpaidbooking"><b>Confirm Unpaid GCash Payment</b></h4>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/booking/customer/undo_booking.php"
-                    id="Unpaid-booking-form" method="POST">
-                    <!-- Hidden Id -->
+                <form action="../components/core/admin/booking/customer/undo_booking.php" id="Unpaid-booking-form" method="POST">
+                    <!-- Hidden ID -->
                     <input type="hidden" name="unpaid_id" class="id" >
+
+                    <!-- Hidden Booker ID -->
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
-                <h5 class="bold description">Do you want to undo status 'Paid' in this GCash Payment?</h5>
+                <h5 class="bold description">Mark this GCash payment as unpaid?</h5>
             </div>
 
             <div class="modal-footer">
-                <!-- No button -->
+                <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="Unpaid-booking-form">Undo</button>
+                <!-- Confirm Button -->
+                <button class="btn btn-danger btn-sm" form="Unpaid-booking-form">Confirm</button>
             </div>
         </div>
     </div>
 </div>
 
+<!-- Failed GCash Payment Modal -->
 <div class="modal fade" id="markFailedModal" tabindex="-1" role="dialog" aria-labelledby="MarkFailed" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-        <div class="modal-header">
-            <h4 class="modal-title" id="MarkFailed">Failed GCash Payment</h4>
-        </div>
-        <div class="modal-body">
-            <h5 class="bold description">Do you want to set the status 'Failed' of this GCash payment?</h5>
+            <div class="modal-header">
+                <h4 class="modal-title" id="MarkFailed">Confirm Failed GCash Payment</h4>
+            </div>
+            
+            <div class="modal-body">
+                <h5 class="bold description">Do you want to set the status of this GCash payment to "Failed"?</h5>
+
                 <form action="../components/core/admin/booking/customer/failed_payment.php" id="failed-form" method="POST">
-                <div class="form-group">
-                    <label class="h6" for="reason2">Reason:</label>
-                    <div class="mb-2 icheck-primary">
-                        <input class="form-check-input" type="radio" id="gcashPaymentFailed" name="reason2" value="gcashPaymentFailed" required>
+                    <div class="form-group">
+                        <label class="h6" for="reason2">Reason</label>
+                        <div class="mb-2 icheck-primary">
+                            <input class="form-check-input" type="radio" id="gcashPaymentFailed" name="reason2" value="gcashPaymentFailed" required>
                         <label class="form-check-label" for="gcashPaymentFailed">Customers GCash payment failed.<span class="text-muted">There is no valid proff that the customer pay via GCash and his/her entered reference number is not valid.</span></label>
                     </div>
+
                     <div class="mb-2 icheck-primary">
                         <input class="form-check-input" type="radio" id="other_reason2" name="reason2" value="other2" required>
-                        <label class="form-check-label" for="other_reason2">Other reason (Please specify):</label>
+                        <label class="form-check-label" for="other_reason2">Other Reason (Please Specify)</label>
                         <textarea type="text" name="message2" class="form-control mt-2" id="message2" placeholder="Please specify the reason for Failure." disabled></textarea>
                     </div>
                 </div>
+
                 <input type="hidden" name="failed_id" class="id">
                 <input type="hidden" name="customer_id" class="booker_id">
                 </form>
             </div>
-        <div class="modal-footer">
-            <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-            <button class="btn btn-danger btn-sm" form="failed-form">Confirm</button>
-        </div>
+
+            <div class="modal-footer">
+                <!-- Close button -->
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
+                <!-- Confirm buttoon -->
+                <button class="btn btn-danger btn-sm" form="failed-form">Confirm</button>
+            </div>
         </div>
     </div>
 </div>
 
-<!-- Unpaid customer booking-->
+<!-- Unpaid Customer Booking Modal -->
 <div class="modal fade" id="UndoFailedModal" tabindex="-1" role="dialog" aria-labelledby="UndoFailed"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="UndoFailed"><b>Undo Failed Payment</b></h4>
+                <h4 class="modal-title" id="UndoFailed"><b>Confirm Undo Failed Payment</b></h4>
             </div>
 
             <div class="modal-body">
-                <form action="../components/core/admin/booking/customer/undo_failed.php"
-                    id="undoFailed-form" method="POST">
-                    <!-- Hidden Id -->
+                <form action="../components/core/admin/booking/customer/undo_failed.php" id="undoFailed-form" method="POST">
+                    <!-- Hidden ID -->
                     <input type="hidden" name="undo_id" class="id" >
+
+                    <!-- Hidden Booker ID -->
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
-                <h5 class="bold description">Do you want to undo the status 'Failed' in this GCash Payment?</h5>
+                <h5 class="bold description">Mark this GCash payment as not failed?</h5>
             </div>
 
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="undoFailed-form">Undo</button>
+                <button class="btn btn-danger btn-sm" form="undoFailed-form">Confirm</button>
             </div>
         </div>
     </div>
