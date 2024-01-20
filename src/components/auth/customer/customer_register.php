@@ -9,7 +9,7 @@
                     <!-- First name input-->
                     <div class="col">
                         <div class="input-control mb-2">
-                            <label class="h6" for="firstname">First name</label>
+                            <label class="h6" for="firstname">First Name</label>
                             <input type="text" class="form-control" name="register-first-name" id="firstname">
                             <div class="error"></div>
                         </div>
@@ -18,7 +18,7 @@
                     <!-- Last name input -->
                     <div class="col">
                         <div class="input-control mb-2">
-                            <label class="h6" for="lastname">Last name</label>
+                            <label class="h6" for="lastname">Last Name</label>
                             <input type="text" class="form-control" name="register-last-name" id="lastname">
                             <div class="error"></div>
                         </div>
@@ -38,7 +38,7 @@
                     <!-- Phone input -->
                     <div class="col">
                         <div class="input-control mb-2">
-                            <label class="h6" for="phone">Contact number</label>
+                            <label class="h6" for="phone">Phone Number</label>
                             <input type="text" class="form-control" name="register-phone" id="phone">
                             <div class="error"></div>
                         </div>
@@ -61,7 +61,7 @@
 
                 <!-- Re-enter Password Input -->
                 <div class="input-control mb-2">
-                    <label class="h6" for="reenter-password">Re-enter password</label>
+                    <label class="h6" for="reenter-password">Re-enter Password</label>
                     <input type="password" class="form-control password" name="reenter-password" id="reenter-password">
                     <div class="error"></div>
                 </div>
