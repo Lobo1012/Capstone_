@@ -1,4 +1,4 @@
-<!-- Customer event book form -->
+<!-- Edit Booking Modal -->
 <div class="modal fade" id="deptbookEditModal">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -11,8 +11,8 @@
                     <!-- Hidden ID -->
                     <input type="hidden" class="id" name="equipment_id">
 
-                    <!-- Event name input -->
                     <div class="row">
+                        <!-- Event Name -->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="eventName">Event Name</label>
@@ -20,7 +20,7 @@
                             </div>
                         </div>
 
-                        <!-- venue input -->
+                        <!-- Venue -->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="venueName">Venue</label>
@@ -28,7 +28,8 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Equipments multiple select -->
+
+                    <!-- Equipments -->
                     <div class="form-group">
                         <label class="h6" for="equipments">Equipments</label>
                         <input type="text" name="venue_name" class="form-control" id="equipments" readonly>
@@ -39,8 +40,8 @@
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                <!-- book button -->
-                <button class="btn btn-primary btn-sm" form="bookedit-form">Update</button>
+                <!-- Save button -->
+                <button class="btn btn-primary btn-sm" form="bookedit-form">Save Changes</button>
             </div>
         </div>
     </div>

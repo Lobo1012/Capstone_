@@ -1,42 +1,50 @@
-<!-- View Data -->
+<!-- Booking Details -->
 <div class="modal fade" id="displayCustomerBookingSchedule">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title"><b>Booking details</b></h4>
+                <h4 class="modal-title"><b>Booking Details</b></h4>
             </div>
-
-            <!-- Details -->
+            
             <div class="modal-body">
                 <dl class="row h6">
                     <dt class="col-sm-3">Reference Number</dt>
                     <dd id="display_referenceID" class="col-sm-9 font-weight-normal"></dd>
-                    <!-- <dt class="col-sm-3">Transaction Date: </dt>
-                    <dd id="display_transactionDate" class="col-sm-9 font-weight-normal"></dd> -->
-                    <dt class="col-sm-3">Customer name</dt>
+
+                    <dt class="col-sm-3">Customer Name</dt>
                     <dd id="display_customerName" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Event name</dt>
+
+                    <dt class="col-sm-3">Event Name</dt>
                     <dd id="display_eventName" class="col-sm-9 font-weight-normal"></dd>
+
                     <dt class="col-sm-3">Venue</dt>
                     <dd id="display_venue" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Start date</dt>
+
+                    <dt class="col-sm-3">Start Date</dt>
                     <dd id="start" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">End date</dt>
+
+                    <dt class="col-sm-3">End Date</dt>
                     <dd id="end" class="col-sm-9 font-weight-normal"></dd>
+
                     <dt class="col-sm-3">Time</dt>
                     <dd id="time" class="col-sm-9 font-weight-normal"></dd>
-                    <!--Event Duration -->
-                    <dt class="col-sm-3">Event duration (Hr/s)</dt>
+
+                    <dt class="col-sm-3">Event Duration (Hr/s)</dt>
                     <dd id="display_venueDuration" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Venue total</dt>
+
+                    <dt class="col-sm-3">Venue Total</dt>
                     <dd id="display_venueTotal" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Booking status</dt>
+
+                    <dt class="col-sm-3">Booking Status</dt>
                     <dd id="display_booking_status" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Payment status</dt>
+
+                    <dt class="col-sm-3">Payment Status</dt>
                     <dd id="display_payment_status" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Payment type</dt>
+
+                    <dt class="col-sm-3">Payment Type</dt>
                     <dd id="display_payment_type" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Total amount</dt>
+
+                    <dt class="col-sm-3">Total Amount</dt>
                     <dd id="display_totalAmount" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
             </div>
@@ -49,13 +57,13 @@
     </div>
 </div>
 
-<!-- Paid customer booking-->
+<!-- Paid Booking Modal -->
 <div class="modal fade" id="CustomerPaidModal" tabindex="-1" role="dialog" aria-labelledby="Paidbooking"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Paidbooking"><b>Paid Booking</b></h4>
+                <h4 class="modal-title" id="Paidbooking"><b>Confirm Paid Booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -72,20 +80,20 @@
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-primary btn-sm" form="Paid-booking-form">Paid</button>
+                <!-- Confirm Button -->
+                <button class="btn btn-primary btn-sm" form="Paid-booking-form">Confirm</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Unpaid customer booking-->
+<!-- Unpaid  booking Modal -->
 <div class="modal fade" id="CustomerUnpaidModal" tabindex="-1" role="dialog" aria-labelledby="Unpaidbooking"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Unpaidbooking"><b>Unpaid Booking</b></h4>
+                <h4 class="modal-title" id="Unpaidbooking"><b>Confirm Unpaid Booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -102,20 +110,20 @@
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="Unpaid-booking-form">Unpaid</button>
+                <!-- Confirm Button -->
+                <button class="btn btn-danger btn-sm" form="Unpaid-booking-form">Confirm</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Cancelled customer booking-->
+<!-- Cancel Booking Modal -->
 <div class="modal fade" id="CustomerBookingCancel" tabindex="-1" role="dialog" aria-labelledby="Cancelledbooking"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Cancelledbooking"><b>Cancel Booking</b></h4>
+                <h4 class="modal-title" id="Cancelledbooking"><b>Confirm Cancel Booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -132,28 +140,32 @@
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
+                <!-- Confirm Button -->
                 <button class="btn btn-danger btn-sm" form="Cancelled-booking-form">Confirm</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Delete customer booking-->
+<!-- Delete Booking Modal -->
 <div class="modal fade" id="CustomerDeleteBookingModal" tabindex="-1" role="dialog" aria-labelledby="deletebooking"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="deletebooking"><b>Delete Booking</b></h4>
+                <h4 class="modal-title" id="deletebooking"><b>Confirm Delete Booking</b></h4>
             </div>
 
             <div class="modal-body">
                 <form action="../components/core/admin/booking/customer/delete_booking.php"
                     id="delete-booking-form" method="POST">
-                    <!-- Hidden Id -->
+                    <!-- Hidden ID -->
                     <input type="hidden" name="delete_id" class="id" >
+
+                    <!-- Hidden Request ID -->
                     <input type="hidden" name="req_id" class="request_id" >
+
+                    <!-- Hidden Booker ID -->
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
@@ -164,26 +176,28 @@
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="delete-booking-form">Delete</button>
+                <button class="btn btn-danger btn-sm" form="delete-booking-form">Confirm</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Scheduled customer booking-->
+<!-- Scheduled Booking Modal -->
 <div class="modal fade" id="customerSchedModal" tabindex="-1" role="dialog" aria-labelledby="Scheduledbooking"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Scheduledbooking"><b>Schedule Booking</b></h4>
+                <h4 class="modal-title" id="Scheduledbooking"><b>Confirm Schedule Booking</b></h4>
             </div>
 
             <div class="modal-body">
                 <form action="../components/core/admin/booking/customer/schedule_booking.php"
                     id="Scheduled-booking-form" method="POST">
-                    <!-- Hidden Id -->
+                    <!-- Hidden ID -->
                     <input type="hidden" name="schedule_id" class="id" >
+
+                    <!-- HIdden Booker ID -->
                     <input type="hidden" name="customer_id" class="booker_id">
                 </form>
 
@@ -193,20 +207,20 @@
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-primary btn-sm" form="Scheduled-booking-form">Schedule</button>
+                <!-- Confirm Button -->
+                <button class="btn btn-primary btn-sm" form="Scheduled-booking-form">Confirm</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Unschedule customer booking-->
+<!-- Unschedule Booking Modal -->
 <div class="modal fade" id="customerUnSchedModal" tabindex="-1" role="dialog" aria-labelledby="Unschedulebooking"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="Unschedulebooking"><b>Unschedule Booking</b></h4>
+                <h4 class="modal-title" id="Unschedulebooking"><b>Confirm Unschedule Booking</b></h4>
             </div>
 
             <div class="modal-body">
@@ -223,14 +237,14 @@
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Yes Button -->
-                <button class="btn btn-danger btn-sm" form="Unschedule-booking-form">Unschedule</button>
+                <!-- Confirm Button -->
+                <button class="btn btn-danger btn-sm" form="Unschedule-booking-form">Confirm</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Customer edit booking form -->
+<!-- Customer Edit Booking Modal -->
 <div class="modal fade" id="editCustomerSched">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -246,8 +260,8 @@
                     <input type="hidden" name="customer_id" class="booker_id">
                     <input type="hidden" name="equipment_price" class="edit_equipmentTotal">
 
-                    <!-- Event name input -->
                     <div class="row">
+                        <!-- Event Name -->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="edit_eventName">Event Name</label>
@@ -255,7 +269,7 @@
                             </div>
                         </div>
 
-                        <!-- Organization input -->
+                        <!-- Organization -->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="edit_venue">Venue</label>
@@ -285,8 +299,8 @@
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                <!-- Request button -->
-                <button class="btn btn-primary btn-sm" form="editBooking">Update</button>
+                <!-- Save button -->
+                <button class="btn btn-primary btn-sm" form="editBooking">Save Changes</button>
             </div>
         </div>
     </div>
