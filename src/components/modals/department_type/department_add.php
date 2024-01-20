@@ -20,7 +20,7 @@
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Create button -->
-                <button name="addeventType" class="btn btn-primary btn-sm" form="dept_create">Create Department</button>
+                <button name="addeventType" class="btn btn-primary btn-sm" form="dept_create">Create</button>
             </div>
         </div>
     </div>

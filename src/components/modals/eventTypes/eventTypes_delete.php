@@ -1,9 +1,9 @@
-<!-- Delete Event type-->
+<!-- Delete Event Type Modal -->
 <div class="modal fade" id="deleteEvent_typemodal" tabindex="-1" role="dialog" aria-labelledby="DeleteeventType" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="deleteEvent_type"><b>Delete event type</b></h4>
+                <h4 class="modal-title" id="deleteEvent_type"><b>Delete Event Type</b></h4>
             </div>
 
             <div class="modal-body">
