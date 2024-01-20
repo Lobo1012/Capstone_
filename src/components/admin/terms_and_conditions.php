@@ -3,7 +3,7 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Terms and conditions</h3>
+                <h3>Terms and Conditions</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -14,7 +14,7 @@
                         <p class="small"><i class="bi bi-chevron-right"></i></p>
                     </li>
                     <li class="breadcrumb-item active">
-                        <p class="small">Terms and conditions</p>
+                        <p class="small">Terms and Conditions</p>
                     </li>
                 </ol>
             </div>
@@ -33,7 +33,6 @@
                         <button type="button" class="btn btn-primary btn-sm" id="addTerms"><i class="bi bi-plus-lg"></i> Add T&C</button>
                     </div>
 
-                        <!-- Data table -->
                     <div class="card-body">
                         <table id="example" class="table">
                             <thead>

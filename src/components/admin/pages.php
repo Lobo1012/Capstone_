@@ -3,8 +3,9 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Customize page</h3>
+                <h3>Customize Page</h3>
             </div>
+
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item">
@@ -14,7 +15,7 @@
                         <p class="small"><i class="bi bi-chevron-right"></i></p>
                     </li>
                     <li class="breadcrumb-item active">
-                        <p class="small">Customize page</p>
+                        <p class="small">Customize Page</p>
                     </li>
                 </ol>
             </div>
@@ -42,7 +43,7 @@
                                     </div>
                                     <!-- Brand logo file -->
                                     <label for="logo" class="file-upload btn btn-primary btn-sm shadow">
-                                        <i class="bi bi-cloud-arrow-up-fill"></i> Select a logo
+                                        <i class="bi bi-cloud-arrow-up-fill"></i> Select a Logo
                                         <input type="file" name="logo" id="logo">
                                     </label>
                                 </div>
@@ -54,12 +55,12 @@
                     <div class="card shadow h-100 rounded-lg">
                         <div class="card-body">
                             <div class="form-group row">
-                                <h4 class="text-primary">Customize page</h4>
+                                <h4 class="text-primary">Customize Page</h4>
                             </div>
                             <hr>
                             <!-- Brand name input -->
                             <div class="form-group row">
-                                <label for="brand-name" class="col-sm-2 col-form-label">Brand name</label>
+                                <label for="brand-name" class="col-sm-2 col-form-label">Brand Name</label>
                                 <div class="col-sm-10">
                                     <input type="text" name="brand-name" class="form-control" id="brand-name" 
                                         value="<?= htmlspecialchars($page_brand) ?>">
@@ -97,7 +98,7 @@
                                 <!-- Photo A -->
                                 <div class="col">
                                     <div class="mb-2">
-                                        <label class="h6" for="about-photo-a">About photo a</label>
+                                        <label class="h6" for="about-photo-a">About Photo A</label>
                                         <div class="custom-file">
                                             <input type="file" name="about-photo-a" class="custom-file-input"
                                                 id="main-photo">
@@ -110,7 +111,7 @@
                                 <!-- Photo B -->
                                 <div class="col">
                                     <div class="mb-2">
-                                        <label class="h6" for="about-photo-b">About photo b</label>
+                                        <label class="h6" for="about-photo-b">About Photo B</label>
                                         <div class="custom-file">
                                             <input type="file" name="about-photo-b" class="custom-file-input"
                                                 id="photo-1">
@@ -123,7 +124,7 @@
 
                             <!-- Update button -->
                             <div class="text-center mt-2 mb-2">
-                                <button type="submit" class="btn btn-block btn-primary">Update</button>
+                                <button type="submit" class="btn btn-block btn-primary">Save Changes</button>
                             </div>
                         </div>
                     </div>

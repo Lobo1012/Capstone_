@@ -3,13 +3,14 @@
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Manage venue</h3>
+                <h3>Manage Venue</h3>
             </div>
+
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
-                    <li class="breadcrumb-item active"><p class="small">Manage venue</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Manage Venue</p></li>
                 </ol>
             </div>
         </div>
@@ -26,13 +27,14 @@
                         <h3 class="card-title"></h3>
                         <button type="button" class="btn btn-primary btn-sm" id="addVenueBtn"><i class="bi bi-plus-lg"></i> Add venue</button>
                     </div>
+
                     <div class="card-body">
                         <table id="example" class="table">
                             <thead>
                                 <tr>
                                     <th><h6>Id</h6></th>
-                                    <th><h6>Venue name</h6></th>
-                                    <th><h6>Price per hour</h6></th>
+                                    <th><h6>Venue Name</h6></th>
+                                    <th><h6>Price Per Hour</h6></th>
                                     <th><h6>Status</h6></th>
                                     <th><h6>Actions</h6></th>
                                 </tr>
@@ -70,7 +72,7 @@
                                         <div class="modal-dialog">
                                             <div class="modal-content">
                                                 <div class="modal-header">
-                                                    <h4 class="modal-title"><b>Venue details</b></h4>
+                                                    <h4 class="modal-title"><b>Venue Details</b></h4>
                                                 </div>
 
                                                 <div class="modal-body">
@@ -133,13 +135,13 @@
                                                         </button>
                                                     </div>
                                                     <dl class="row h6 mt-4">
-                                                        <dt class="col-sm-3 mb-3">Venue name</dt>
+                                                        <dt class="col-sm-3 mb-3">Venue Name</dt>
                                                         <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['venue_name']) ?></dd>
                                                         <dt class="col-sm-3 mb-3">Location</dt>
                                                         <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['location']) ?></dd>
                                                         <dt class="col-sm-3 mb-3">Contact</dt>
                                                         <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['contact']) ?></dd>
-                                                        <dt class="col-sm-3 mb-3">Price per hour</dt>
+                                                        <dt class="col-sm-3 mb-3">Price Per Hour</dt>
                                                         <dd class="col-sm-9 font-weight-normal mb-3">₱<?= htmlspecialchars(number_format((float)$venue['price'], 2, '.', ',')) ?></dd>
                                                         <dt class="col-sm-3 mb-3">Capacity</dt>
                                                         <dd class="col-sm-9 font-weight-normal mb-3"><?= htmlspecialchars($venue['capacity']) ?></dd>
