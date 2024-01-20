@@ -1,4 +1,4 @@
-<!-- Add customer terms -->
+<!-- Add Terms and Conditions Modal -->
 <div class="modal fade" id="addTermsModal" tabindex="-1" role="dialog" aria-labelledby="AddTermsCard"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -33,14 +33,14 @@
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Submit Button -->
-                <button class="btn btn-primary btn-sm" form="add-customer-terms">Submit</button>
+                <!-- Create Button -->
+                <button class="btn btn-primary btn-sm" form="add-customer-terms">Create</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Update customer terms -->
+<!-- Update Terms and Conditions Modal -->
 <div class="modal fade" id="displayEditTermsModal" tabindex="-1" role="dialog" aria-labelledby="AddTermsCard"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -78,19 +78,19 @@
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Update Button -->
-                <button class="btn btn-primary btn-sm" form="editTermsForm">Update</button>
+                <!-- Save Button -->
+                <button class="btn btn-primary btn-sm" form="editTermsForm">Save Changes</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Delete customer terms -->
+<!-- Delete Terms and Conditions Modal -->
 <div class="modal fade" id="deleteTermsModal" tabindex="-1" role="dialog" aria-labelledby="DeleteVenue" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="DeleteVenue"><b>Delete term and conditions</b></h4>
+                <h4 class="modal-title" id="DeleteVenue"><b>Delete Term and Conditions</b></h4>
             </div>
 
             <div class="modal-body">

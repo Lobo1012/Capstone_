@@ -1,3 +1,4 @@
+<!-- Terms and Conditions Modal -->
 <div class="modal fade" id="termsAndConditionsModal">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
