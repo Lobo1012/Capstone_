@@ -1,9 +1,9 @@
-<!-- Delete Venue-->
+<!-- Delete Venue Modal -->
 <div class="modal fade" id="deleteVenuemodal" tabindex="-1" role="dialog" aria-labelledby="DeleteVenue" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="DeleteVenue"><b>Delete venue</b></h4>
+                <h4 class="modal-title" id="DeleteVenue"><b>Confirm Delete Venue</b></h4>
             </div>
 
             <div class="modal-body">

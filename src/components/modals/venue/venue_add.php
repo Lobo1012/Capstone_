@@ -1,9 +1,9 @@
-<!-- Add venue -->
+<!-- Add Venue Modal -->
 <div class="modal fade" id="addVenuemodal" tabindex="-1" role="dialog" aria-labelledby="AddVenue" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="AddVenue"><b>Add venue</b></h4>
+                <h4 class="modal-title" id="AddVenue"><b>Add Venue</b></h4>
             </div>
 
             <div class="modal-body">
@@ -12,7 +12,7 @@
                         <!-- Venue name input-->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="venue_name">Venue name (required)</label>
+                                <label class="h6" for="venue_name">Venue Name (Required)</label>
                                 <input type="text" name="venue_name" class="form-control" id="venue_name" required>
                             </div>
                         </div>
@@ -20,7 +20,7 @@
                         <!-- Address input-->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="venue_address">Location (required)</label>
+                                <label class="h6" for="venue_address">Location (Required)</label>
                                 <input type="text" name="address" class="form-control" id="venue_address" required>
                             </div>
                         </div>
@@ -30,7 +30,7 @@
                         <!-- Phone number input-->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="venue_phone">Contact (required)</label>
+                                <label class="h6" for="venue_phone">Contact (Required)</label>
                                 <input type="number" name="phone" class="form-control" id="venue_phone" required>
                             </div>
                         </div>
@@ -38,7 +38,7 @@
                         <!-- Price/hour input -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="venue_price">Price per hour (required)</label>
+                                <label class="h6" for="venue_price">Price Per Hour (Required)</label>
                                 <input type="number" name="price" class="form-control" id="venue_price" required>
                             </div>
                         </div>
@@ -93,13 +93,13 @@
                             <div class="col">
                                 <div class="icheck-primary">
                                     <input class="form-check-input" type="radio" name="status" id="not-available" value="not-available">
-                                    <label class="form-check-label" for="not-available">Not available</label>
+                                    <label class="form-check-label" for="not-available">Not Available</label>
                                 </div>
                             </div>
                             <div class="col">
                                 <div class="icheck-primary">
                                     <input class="form-check-input" type="radio" name="status" id="under-maintenance" value="under-maintenance">
-                                    <label class="form-check-label" for="under-maintenance">Under maintenance</label>
+                                    <label class="form-check-label" for="under-maintenance">Under Maintenance</label>
                                 </div>
                             </div>
                         </div>
@@ -109,7 +109,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="main-photo">Main photo (Required)</label>
+                                <label class="h6" for="main-photo">Main Photo (Required)</label>
                                     <div class="custom-file">
                                         <input type="file" name="main-photo" class="custom-file-input" id="main-photo" required>
                                         <label class="custom-file-label" for="main-photo">Choose Main Photo</label>

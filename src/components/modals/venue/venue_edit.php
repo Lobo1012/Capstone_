@@ -1,9 +1,9 @@
-<!--Edit Venue -->
+<!--Edit Venue Modal -->
 <div class="modal fade" id="editVenuemodal" tabindex="-1" role="dialog" aria-labelledby="editVenue" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="editVenue"><b>Edit venue</b></h4>
+                <h4 class="modal-title" id="editVenue"><b>Edit Venue</b></h4>
             </div>
 
             <div class="modal-body">
@@ -96,13 +96,13 @@
                             <div class="col">
                                 <div class="icheck-primary">
                                     <input class="form-check-input" type="radio" name="status" id="edit_not-available" value="not-available">
-                                    <label class="form-check-label" for="edit_not-available">Not available</label>
+                                    <label class="form-check-label" for="edit_not-available">Not Available</label>
                                 </div>
                             </div>
                             <div class="col">
                                 <div class="icheck-primary">
                                     <input class="form-check-input" type="radio" name="status" id="edit_under-maintenance" value="under-maintenance">
-                                    <label class="form-check-label" for="edit_under-maintenance">Under maintenance</label>
+                                    <label class="form-check-label" for="edit_under-maintenance">Under Maintenance</label>
                                 </div> 
                             </div>
                         </div>
@@ -112,7 +112,7 @@
                     <div class="row">
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="edit-main-photo">Main Photo (required)</label>
+                                <label class="h6" for="edit-main-photo">Main Photo</label>
                                     <div class="custom-file">
                                         <input type="file" name="edit-main-photo" class="custom-file-input" id="edit-main-photo">
                                         <label class="custom-file-label" for="edit-main-photo">Choose Main Photo</label>
@@ -165,8 +165,8 @@
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Update button -->
-                <button class="btn btn-primary btn-sm" form="edit-form">Update</button>
+                <!-- Save button -->
+                <button class="btn btn-primary btn-sm" form="edit-form">Save Changes</button>
             </div>
         </div>
     </div>
