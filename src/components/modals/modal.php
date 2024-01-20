@@ -1,24 +1,31 @@
-<!-- Event-View -->
+<!-- Event Details Modal -->
 <div class="modal fade" id="modal-default">
     <div class="modal-dialog modal-m">
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="event-name"></h4>
             </div>
+
             <div class="modal-body">
                 <dl class="row h6">
                     <dt class="col-sm-3">Venue </dt>
                     <dd id="venue" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">Start date </dt>
+
+                    <dt class="col-sm-3">Start Date </dt>
                     <dd id="start" class="col-sm-9 font-weight-normal"></dd>
-                    <dt class="col-sm-3">End date </dt>
+
+                    <dt class="col-sm-3">End Date </dt>
                     <dd id="end" class="col-sm-9 font-weight-normal"></dd>
+
                     <dt class="col-sm-3">Time </dt>
                     <dd id="time" class="col-sm-9 font-weight-normal"></dd>
+
                     <dt class="col-sm-3">Preparation </dt>
                     <dd id="prep-time" class="col-sm-9 font-weight-normal"></dd>
+
                     <dt class="col-sm-3">Description </dt>
                     <dd id="description" class="col-sm-9 font-weight-normal"></dd>
+
                     <dt class="col-sm-3">Status </dt>
                     <dd id="status" class="col-sm-9 font-weight-normal"></dd>
                 </dl>
