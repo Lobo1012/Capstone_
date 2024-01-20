@@ -1,9 +1,9 @@
-<!-- Department account edit -->
+<!-- Edit Department Account Modal -->
 <div class="modal fade" id="editDepartment" tabindex="-1" role="dialog" aria-labelledby="EditDepartment" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="EditDepartment"><b>Edit department account</b></h4>
+                <h4 class="modal-title" id="EditDepartment"><b>Edit Department Account</b></h4>
             </div>
 
             <div class="modal-body">
@@ -31,7 +31,7 @@
 
                     <!-- Phone Number -->
                     <div class="form-group">
-                        <label class="h6" for="_phone_">Contact Number</label>
+                        <label class="h6" for="_phone_">Phone Number</label>
                         <input type="number" name="contact" id="_phone_" class="form-control">
                     </div>
 
@@ -46,8 +46,8 @@
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Update button -->
-                <button class="btn btn-primary btn-sm" form="edit-form">Update</button>
+                <!-- Save button -->
+                <button class="btn btn-primary btn-sm" form="edit-form">Save Changes</button>
             </div>
         </div>
     </div>

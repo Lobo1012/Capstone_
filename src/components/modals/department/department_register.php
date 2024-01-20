@@ -1,42 +1,42 @@
-<!-- Department account register -->
+<!-- Create Department Account Modal -->
 <div class="modal fade" id="addDepartment" tabindex="-1" role="dialog" aria-labelledby="AddDepartment"
     aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h4 class="modal-title" id="AddDepartment"><b>Add department account</b></h4>
+                <h4 class="modal-title" id="AddDepartment"><b>Create Department Account</b></h4>
             </div>
 
             <div class="modal-body">
                 <form action="../components/core/auth/department/department_register.php" id="register-form" method="post" autocomplete="off">
                     <div class="row">
-                        <!-- First name input -->
+                        <!-- First Name -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="firstname">First name</label>
+                                <label class="h6" for="firstname">First Name</label>
                                 <input type="text" class="form-control" name="register-first-name" id="firstname" required>
                             </div>
                         </div>
 
-                        <!-- Last name input -->
+                        <!-- Last Name -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="lastname">Last name</label>
+                                <label class="h6" for="lastname">Last Name</label>
                                 <input type="text" class="form-control" name="register-last-name" id="lastname" required>
                             </div>
                         </div>
                     </div>
 
                     <div class="row">
-                        <!-- Phone Input -->
+                        <!-- Phone Number -->
                         <div class="col">
                             <div class="mb-2">
-                                <label class="h6" for="phone">Contact number</label>
+                                <label class="h6" for="phone">Phone Number</label>
                                 <input type="number" class="form-control" name="register-phone" id="phone" required>
                             </div>
                         </div>
 
-                        <!-- Email input -->
+                        <!-- Email -->
                         <div class="col">
                             <div class="mb-2">
                                 <label class="h6" for="email">Email</label>
@@ -45,7 +45,7 @@
                         </div>
                     </div>
 
-                    <!-- Select Department -->
+                    <!-- Department -->
                     <div class="mb-2">
                         <label class="h6" for="department">Department</label>
                         <select name="register-dept_name" class="form-control" id="department" required>
@@ -54,15 +54,15 @@
                         </select>
                     </div>
 
-                    <!-- Password Input -->
+                    <!-- Password -->
                     <div class="mb-2">
                         <label class="h6" for="password">Password</label>
                         <input type="password" class="form-control password" name="register-password" id="password" required>
                     </div>
 
-                    <!-- Re-enter Password Input -->
+                    <!-- Re-enter Password-->
                     <div class="mb-2">
-                        <label class="h6" for="reenter-password">Re-enter password</label>
+                        <label class="h6" for="reenter-password">Re-nter Password</label>
                         <input type="password" class="form-control password" name="reenter-password" id="reenter-password" required>
                     </div>
 
@@ -72,10 +72,9 @@
                         <label class="form-check-label" for="toggle-password">Show password</label>
                     </div>
                     
-
-                    <!-- Register button -->
+                    <!-- Create button -->
                     <div class="text-center mt-2 mb-2">
-                        <button class="btn btn-block btn-primary">Register</button>
+                        <button class="btn btn-block btn-primary">Create Department</button>
                     </div>
                 </form>
             </div>
