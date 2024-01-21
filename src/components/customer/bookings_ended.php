@@ -1,22 +1,23 @@
-<!-- Requests header -->
+<!--Completed Bookings Header -->
 <section class="content-header">
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Completed bookings</h3>
+                <h3>Completed Bookings</h3>
             </div>
+
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></p></i></li>
-                    <li class="breadcrumb-item active"><p class="small">Completed bookings</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Completed Bookings</p></li>
                 </ol>
             </div>
         </div>
     </div>
 </section>
     
-<!-- Requests content -->
+<!--Completed Bookings Content -->
 <section class="content">
     <div class="container">
         <div class="row">
@@ -37,33 +38,34 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                <?php foreach (getCustomerEndedBookings($pdo) as $booking): ?>
+                                    <?php foreach (getCustomerEndedBookings($pdo) as $booking): ?>
                                         <tr>
                                             <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
-                                            <?php $booking_id = $booking['booking_id'];?>
-                                            <?php $customer_id = $booking['customer_id'];?>
-                                            <?php $status = $booking['status'];?>
+                                            
+                                            <?php $booking_id = $booking['booking_id'] ?>
+                                            <?php $customer_id = $booking['customer_id'] ?>
+                                            <?php $status = $booking['status'] ?>
+
                                             <td><p class="small"><?= htmlspecialchars($booking['book_ref_number']) ?></p></td>
-                                            <!-- <td><p class="small"><?//=$booking['event_name']?></td> -->
                                             <td><p class="small"><?=$booking['venue_name']?></p></td>
                                             <td>
                                                 <p class="small">
                                                     <?php
-                                                    $start_date = strtotime($booking['start_date']);
-                                                    $end_date = strtotime($booking['end_date']);
+                                                        $start_date = strtotime($booking['start_date']);
+                                                        $end_date = strtotime($booking['end_date']);
 
-                                                    echo date('M d', $start_date);
+                                                        echo date('M d', $start_date);
 
-                                                    if ($start_date === $end_date) {
-                                                        // If start date and end date are the same
-                                                        echo ', ' . date('Y', $start_date);
-                                                    } elseif (date('M Y', $start_date) === date('M Y', $end_date)) {
-                                                        // If start date and end date are in the same month
-                                                        echo ' - ' . date('d, Y', $end_date);
-                                                    } else {
-                                                        // If start date and end date are in different months
-                                                        echo ' - ' . date('M d, Y', $end_date);
-                                                    }
+                                                        if ($start_date === $end_date) {
+                                                            // If start date and end date are the same
+                                                            echo ', ' . date('Y', $start_date);
+                                                        } elseif (date('M Y', $start_date) === date('M Y', $end_date)) {
+                                                            // If start date and end date are in the same month
+                                                            echo ' - ' . date('d, Y', $end_date);
+                                                        } else {
+                                                            // If start date and end date are in different months
+                                                            echo ' - ' . date('M d, Y', $end_date);
+                                                        }
                                                     ?>
                                                 </p>
                                             </td>
@@ -91,15 +93,14 @@
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php elseif ($status === 'scheduled'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                    <!-- <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/customerContract.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Contract PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a> -->
                                                 <?php elseif ($status === 'ongoing'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php elseif ($status === 'ended'): ?>
                                                     <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
 
-                                                <!-- Qrcode -->
-                                                <button class="btn btn-primary btn-sm showQrcodeCustomer" title="qrcode"><i class="bi bi-qr-code"></i></button>
+                                                <!-- QR Code Button -->
+                                                <button class="btn btn-primary btn-sm showQrcodeCustomer" title="QR Code"><i class="bi bi-qr-code"></i></button>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

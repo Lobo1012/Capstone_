@@ -5,7 +5,7 @@
     </div>
 <?php else: ?>
     <section class="content-header">
-        <div class="container">
+        <div class="container my-2">
             <h5 class="text-center text-danger">Please note that booking is only possible for venues that are currently showing as available.</h5>
         </div>
     </section>

@@ -1,7 +1,7 @@
 <!-- Venues Header -->
 <section class="content-header">
     <div class="container">
-        <div class="row mb-2">
+        <div class="row">
             <div class="col-sm-6">
                 <h3 class="m-0">Venues</h3>
             </div>
@@ -23,11 +23,9 @@
         <h4 class="text-muted text-center">There are no venues available at this time. Please check back later for updates.</h4>
     </div>
 <?php else: ?>
-    <section class="content-header">
-        <div class="container">
-            <h5 class="text-center text-danger">Please note that booking is only possible for venues that are currently showing as available.</h5>
-        </div>
-    </section>
+    <div class="container" style="margin: -1rem auto 1.4rem;">
+        <h5 class="text-center text-danger">Please note that booking is only possible for venues that are currently showing as available.</h5>
+    </div>
 
     <section class="content">
         <div class="container">

@@ -1,22 +1,23 @@
-<!-- Requests header -->
+<!-- Paid Payments Header -->
 <section class="content-header">
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Paid payments</h3>
+                <h3>Paid Payments</h3>
             </div>
+
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></p></i></li>
-                    <li class="breadcrumb-item active"><p class="small">Paid transactions</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Paid Payments</p></li>
                 </ol>
             </div>
         </div>
     </div>
 </section>
     
-<!-- Requests content -->
+<!-- Paid Payments Content -->
 <section class="content">
     <div class="container">
         <div class="row">
@@ -27,13 +28,10 @@
                             <table id="example" class="table">
                                 <thead>
                                     <tr>
-                                        <th><h6>Transaction date</h6></th>
-                                        <!-- <th><h6>Venue Fee</h6></th>
-                                        <th><h6>Equipment Fee</h6></th> -->
-                                        <th><h6>Total amount</h6></th>
-                                        <th><h6>Payment method</h6></th>
-                                        <!-- <th><h6>Reference Number</h6></th> -->
-                                        <th><h6>Payment status</h6></th>
+                                        <th><h6>Transaction Date</h6></th>
+                                        <th><h6>Total Amount</h6></th>
+                                        <th><h6>Payment Method</h6></th>
+                                        <th><h6>Payment Status</h6></th>
                                         <th><h6>Action</h6></th>
                                     </tr>
                                 </thead>
@@ -49,15 +47,9 @@
                                                 $paymentStatus = $booking['paymentStatus'];
                                                 $paymentType = $booking['paymentType']; $paymentText = htmlspecialchars(($paymentType === 'Cash') ? 'Cash (Walk-in)' : $paymentType);
                                             ?>
-
-                                            <?php foreach (getCustomerRequestById( $pdo, $booking_id)as $request): ?>
-                                                <!-- <td><p class="small">₱<?//= htmlspecialchars(number_format($request['venueTotal_fee'], 2, '.', ',')) ?></p></td>
-                                                <td><p class="small">₱<?//= htmlspecialchars(number_format($request['totalEquipmentFee'], 2, '.', ',')) ?></p></td> -->
-                                            <?php endforeach; ?>
                                             
                                             <td class="small">₱<?= htmlspecialchars(number_format($booking['totalPaymentFee'], 2, '.', ',')) ?></td>
                                             <td><p class="small"><?= $paymentText ?></p></td>
-                                            <!-- <td><p class="small"><?//= getReferenceNumber($pdo, $booking_id) ?: 'N/A'; ?></td> -->
 
                                             <?php if ($paymentStatus === 'pending'): ?>
                                                 <td><p class="small"><span class="badge badge-warning"><?= htmlspecialchars(ucfirst($paymentStatus)) ?></span></p></td>

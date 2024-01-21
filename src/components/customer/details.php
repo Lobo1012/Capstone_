@@ -1,22 +1,23 @@
-<!-- Calendar header -->
+<!-- Venue Details header -->
 <section class="content-header">
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3 class="m-0">Venue details</h3>
+                <h3 class="m-0">Venue Details</h3>
             </div>
+
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../customer/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
-                    <li class="breadcrumb-item active"><p class="small">Venue details</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Venue Details</p></li>
                 </ol>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Venue details -->
+<!-- Venue Details Content -->
 <section class="content">
     <div class="container">
         <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
@@ -26,7 +27,7 @@
                 <?php endfor; ?>
             </ol>
 
-            <!-- Venue photos -->
+            <!-- Venue Photos -->
             <?php if (isset($_GET['venue_id'])): ?>
                 <?php $venueId = $_GET['venue_id'] ?>
                 <?php $venueDetails = getVenueDetails($pdo, $venueId) ?>
@@ -53,23 +54,24 @@
                 <span aria-hidden="true"><i class="bi bi-chevron-left text-dark"></i></span>
                 <span class="sr-only">Previous</span>
             </button>
+
             <button class="carousel-control-next" type="button" data-target="#carouselExampleIndicators" data-slide="next">
                 <span aria-hidden="true"><i class="bi bi-chevron-right text-dark"></i></span>
                 <span class="sr-only">Next</span>
             </button>
         </div>
 
-        <!-- Venue name -->
+        <!-- Venue Name -->
         <h1 class="mt-4 mb-4"><?= htmlspecialchars($venueDetails['venue_name']) ?></h1>
 
-        <!-- Venue details -->
+        <!-- Venue Details -->
         <div class="row">
             <div class="col-sm-12 col-md-6">
                 <p class="mb-4">
                     <i class="bi bi-geo-alt-fill"></i> Location: <?= htmlspecialchars($venueDetails['location']) ?>
                 </p>
                 <p class="mb-4">
-                    <i class="bi bi-telephone-fill"></i> Contact no: <?= htmlspecialchars($venueDetails['contact']) ?>
+                    <i class="bi bi-telephone-fill"></i> Contact No.: <?= htmlspecialchars($venueDetails['contact']) ?>
                 </p>
                 <p class="mb-4">
                     <i class="bi bi-tag-fill"></i> Price: <?= htmlspecialchars(number_format((float)$venueDetails['price'], 2, '.', ',')) ?> per hour
@@ -78,6 +80,7 @@
                     <i class="bi bi-people-fill"></i> Capacity: <?= htmlspecialchars($venueDetails['capacity']) ?>
                 </p>
             </div>
+
             <div class="col">
                 <p class="mb-4">
                     <i class="bi bi-rulers"></i> Area: <?= htmlspecialchars($venueDetails['area']) ?>
@@ -94,7 +97,7 @@
             </div>
         </div>
 
-        <!-- Book now button -->
+        <!-- Book Now Button -->
         <div>
             <?php
                 if (isset($_SESSION['customer_id'])) {
