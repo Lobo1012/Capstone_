@@ -1,38 +1,40 @@
-<!-- Bookings header -->
+<!-- Customer Failed Payments Header -->
 <section class="content-header">
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
                 <h3>Customer Failed Payments</h3>
             </div>
+
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
-                    <li class="breadcrumb-item active"><p class="small">Failed Payments</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Customer Failed Payments</p></li>
                 </ol>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Bookings content -->
+<!-- Customer Failed Payments Content -->
 <section class="content">
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
                 <div class="card shadow">
                     <div class="card-header">
-                    <a href="../components/core/admin/excel_reports/failed_payments.php" title="Failed Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export</a>
+                        <a href="../components/core/admin/excel_reports/failed_payments.php" title="Failed Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export</a>
                     </div>
+
                     <div class="card-body">
-                    <table id="example" class="table">
+                        <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th><h6>ID</h6></th>
-                                    <th><h6>Reference no.</h6></th>
-                                    <th><h6>Total amount</h6></th>
-                                    <th><h6>Booked by</h6></th>
+                                    <th><h6>Id</h6></th>
+                                    <th><h6>Reference No.</h6></th>
+                                    <th><h6>Total Amount</h6></th>
+                                    <th><h6>Booked By</h6></th>
                                     <th><h6>Status</h6></th>
                                     <th><h6>Action</h6></th>
                                 </tr>

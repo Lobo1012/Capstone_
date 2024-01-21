@@ -20,61 +20,64 @@
 <!-- Dashboard cards content -->
 <section class="content">
     <div class="container-fluid">
-        <!-- Events -->
         <div class="row">
-            <!-- User accounts -->
+            <!-- PayPal Payments -->
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-primary shadow">
                     <div class="inner">
                         <h3><?=getTotalPaypalPayment($pdo)?></h3>
-                        <p class="small">Paypal payments</p>
+                        <p class="small">PayPal Payments</p>
                     </div>
                     <div class="icon">  
                         <i class="bi bi-paypal"></i>
                     </div>
-                    <a href="../cashier/paypal.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../cashier/paypal.php" class="small-box-footer small">More Info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
-            <!-- Schedules -->
+
+            <!-- Paid Bookings -->
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-success shadow">
                     <div class="inner">
                         <h3><?=getTotalpaid($pdo)?></h3>
-                        <p class="small">Paid bookings</p>
+                        <p class="small">Paid Bookings</p>
                     </div>
                     <div class="icon">
                         <i class="bi bi-clipboard2-check-fill"></i>
                     </div>
-                    <a href="#paid" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="#paid" class="small-box-footer small">More Info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
+
+            <!-- Pending Payments -->
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-warning shadow">
                     <div class="inner">
                         <h3><?=getTotalpendingPayment($pdo)?></h3>
-                        <p class="small">Pending payments</p>
+                        <p class="small">Pending Payments</p>
                     </div>
                     <div class="icon">
                         <i class="nav-icon bi bi-hourglass-split"></i>
                     </div>
-                    <a href="../cashier/walk-in.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../cashier/walk-in.php" class="small-box-footer small">More Info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
-            <!-- Approved -->
+
+            <!-- Walk-In Payments -->
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-danger shadow">
                     <div class="inner">
                         <h3><?=getTotalWalkinPayment($pdo)?></h3>
-                        <p class="small">Walk-in payments</p>
+                        <p class="small">Walk-In Payments</p>
                     </div>
                     <div class="icon">
                         <i class="bi bi-person-walking"></i>
                     </div>
-                    <a href="../cashier/paid-walkin.php" class="small-box-footer small">More info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../cashier/paid-walkin.php" class="small-box-footer small">More Info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
 
-            <!-- ApexChart Js Total Profit Per month-->
+            <!-- ApexChart Js Total Profit Per Month -->
             <div class="col-lg-12">
                 <div class="card shadow">
                     <div class="card-header">
@@ -89,12 +92,13 @@
         </div>
     </div>
 </section>
-<!-- Bookings header -->
+
+<!-- Customer Paid Bookings -->
 <section class="content-header" id="paid">
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Customer paid bookings</h3>
+                <h3>Customer Paid Bookings</h3>
             </div>
         </div>
     </div>
@@ -109,15 +113,16 @@
                     <div class="card-header">
                         <a href="../components/core/admin/excel_reports/paid_bookings.php" title="Paid Bookings Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export</a>
                     </div>
+
                     <div class="card-body">
-                    <table id="example" class="table">
+                        <table id="example" class="table">
                             <thead>
                                 <tr>
-                                    <th><h6>ID</h6></th>
-                                    <th><h6>Event name</h6></th>
-                                    <th><h6>Total amount</h6></th>
-                                    <th><h6>Booked by</h6></th>
-                                    <th><h6>Payment status</h6></th>
+                                    <th><h6>Id</h6></th>
+                                    <th><h6>Event Name</h6></th>
+                                    <th><h6>Total Amount</h6></th>
+                                    <th><h6>Booked By</h6></th>
+                                    <th><h6>Payment Status</h6></th>
                                     <th><h6>Action</h6></th>
                                 </tr>
                             </thead>
