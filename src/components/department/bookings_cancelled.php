@@ -1,22 +1,23 @@
-<!-- Requests header -->
+<!-- Cancelled Bookings Header -->
 <section class="content-header">
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Cancelled bookings</h3>
+                <h3>Cancelled Bookings</h3>
             </div>
+
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../department/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></p></i></li>
-                    <li class="breadcrumb-item active"><p class="small">Cancelled bookings</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Cancelled Bookings</p></li>
                 </ol>
             </div>
         </div>
     </div>
 </section>
     
-<!-- Requests content -->
+<!-- Cancelled Bookings Content -->
 <section class="content">
     <div class="container">
         <div class="row">
@@ -37,15 +38,16 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                <?php foreach (getDepartmentCancelledBookings($pdo) as $booking): ?>
+                                    <?php foreach (getDepartmentCancelledBookings($pdo) as $booking): ?>
                                         <tr>
                                             <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
-                                            <?php $booking_id = $booking['booking_id'];?>
-                                            <?php $customer_id = $booking['customer_id'];?>
-                                            <?php $status = $booking['status'];?>
+
+                                            <?php $booking_id = $booking['booking_id'] ?>
+                                            <?php $customer_id = $booking['customer_id'] ?>
+                                            <?php $status = $booking['status'] ?>
+
                                             <td><p class="small"><?= htmlspecialchars($booking['book_ref_number']) ?></p></td>
-                                            <!-- <td><p class="small"><?//=$booking['event_name']?></td> -->
-                                            <td><p class="small"><?=$booking['venue_name']?></p></td>
+                                            <td><p class="small"><?=$booking['venue_name'] ?></p></td>
                                             <td>
                                                 <p class="small">
                                                     <?php

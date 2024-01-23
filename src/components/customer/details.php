@@ -71,7 +71,7 @@
                     <i class="bi bi-geo-alt-fill"></i> Location: <?= htmlspecialchars($venueDetails['location']) ?>
                 </p>
                 <p class="mb-4">
-                    <i class="bi bi-telephone-fill"></i> Contact No.: <?= htmlspecialchars($venueDetails['contact']) ?>
+                    <i class="bi bi-telephone-fill"></i> Contact No: <?= htmlspecialchars($venueDetails['contact']) ?>
                 </p>
                 <p class="mb-4">
                     <i class="bi bi-tag-fill"></i> Price: <?= htmlspecialchars(number_format((float)$venueDetails['price'], 2, '.', ',')) ?> per hour
@@ -101,9 +101,9 @@
         <div>
             <?php
                 if (isset($_SESSION['customer_id'])) {
-                    echo '<a href="../../src/customer/home.php?selected_venue='. $venueId .'" class="btn btn-primary">Book this venue</a>';
+                    echo '<a href="../../src/customer/home.php?selected_venue='. $venueId .'" class="btn btn-primary">Book this Venue</a>';
                 } else {
-                    echo '<a href="../../src/customer/index.php?selected_venue='. $venueId .'" class="btn btn-primary">Book this venue</a>';
+                    echo '<a href="../../src/customer/index.php?selected_venue='. $venueId .'" class="btn btn-primary">Book this Venue</a>';
                 }
             ?>
         </div>

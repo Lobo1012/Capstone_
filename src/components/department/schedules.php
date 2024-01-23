@@ -1,4 +1,4 @@
-<!-- Schedule header -->
+<!-- Upcoming Events Header -->
 <section class="content-header">
     <div class="container">
         <div class="row mb-2">
@@ -17,7 +17,7 @@
     </div>
 </section>
 
-<!-- Schedules Content -->
+<!-- Upcoming Events Content -->
 <?php if (isScheduleEmpty($pdo) === true): ?>
     <div class="container d-flex align-items-center justify-content-center" style="min-height: 50vh;">
         <h4 class="text-muted text-center">No upcoming schedules at the moment. <a href="./venues.php">Book your event now</a>!</h4>

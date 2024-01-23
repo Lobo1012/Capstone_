@@ -1,22 +1,23 @@
-<!-- Requests header -->
+<!-- Scheduled Bookings Header -->
 <section class="content-header">
     <div class="container">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Scheduled bookings</h3>
+                <h3>Scheduled Bookings</h3>
             </div>
+
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../department/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></p></i></li>
-                    <li class="breadcrumb-item active"><p class="small">Scheduled bookings</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Scheduled Bookings</p></li>
                 </ol>
             </div>
         </div>
     </div>
 </section>
     
-<!-- Requests content -->
+<!-- Scheduled Bookings Content -->
 <section class="content">
     <div class="container">
         <div class="row">
@@ -40,12 +41,13 @@
                                     <?php foreach (getDepartmentScheduledBookings($pdo) as $booking): ?>
                                         <tr>
                                             <td><p class="small"><?= htmlspecialchars($booking['booking_id']) ?></p></td>
-                                            <?php $booking_id = $booking['booking_id'];?>
-                                            <?php $customer_id = $booking['customer_id'];?>
-                                            <?php $status = $booking['status'];?>
+
+                                            <?php $booking_id = $booking['booking_id'] ?>
+                                            <?php $customer_id = $booking['customer_id'] ?>
+                                            <?php $status = $booking['status'] ?>
+
                                             <td><p class="small"><?= htmlspecialchars($booking['book_ref_number']) ?></p></td>
-                                            <!-- <td><p class="small"><?//=$booking['event_name']?></td> -->
-                                            <td><p class="small"><?=$booking['venue_name']?></p></td>
+                                            <td><p class="small"><?= $booking['venue_name'] ?></p></td>
                                             <td>
                                                 <p class="small">
                                                     <?php
@@ -101,17 +103,17 @@
                                                     <button class="btn btn-secondary btn-sm deptbook-details" data-id="<?= $booking_id ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php endif; ?>
 
-                                                <!-- Qrcode button -->
+                                                <!-- QR Code Button -->
                                                 <button class="btn btn-primary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $booking['booking_id'] ?>" title="QR Code"><i class="bi bi-qr-code"></i></button>
                                             </td>
                                         </tr>
 
-                                                                            <!-- Customer -->
+                                        <!--QR Code Modal -->
                                         <div class="modal fade" id="detailsModal<?= $booking['booking_id'] ?>">
                                             <div class="modal-dialog">
                                                 <div class="modal-content">
                                                     <div class="modal-header">
-                                                        <h4 class="modal-title"><b>Qr Code</b></h4>
+                                                        <h4 class="modal-title"><b>QR Code</b></h4>
                                                     </div>
 
                                                     <div class="modal-body text-center">

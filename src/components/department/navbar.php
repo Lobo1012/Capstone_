@@ -4,6 +4,7 @@
         <button class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
             <i class="bi bi-list"></i>
         </button>
+
         <a href="../department/home.php" class="navbar-brand">
             <?php if ($page_photo !== 'N/A'): ?>
                 <img src="../uploads/brand/<?= 1 . '/' . htmlspecialchars($page_photo) ?>" class="brand-image img-circle elevation-3" style="opacity: .8" alt="brand">
@@ -19,12 +20,15 @@
                     <li class="nav-item active">
                         <a href="../department/home.php" class="nav-link">Home</a>
                     </li>
+
                     <li class="nav-item">
                         <a href="../department/schedules.php" class="nav-link">Schedules</a>
                     </li>
+
                     <li class="nav-item">
                         <a href="../department/venues.php" class="nav-link">Venues</a>
                     </li>
+                    
                     <li class="nav-item dropdown">
                         <a id="dropdownSubMenu1" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="nav-link dropdown-toggle">My Bookings</a>
                         <ul aria-labelledby="dropdownSubMenu1" class="dropdown-menu border-0 shadow">
