@@ -15,6 +15,21 @@ function displayBookings(object $pdo): array {
     }
 }
 
+// Fetch venue Id.
+function getVenueIdbyName($pdo, $venue_name) {
+    $stmt = $pdo->prepare("SELECT venue_id FROM venues WHERE venue_name = :venue_name");
+
+    $stmt->bindParam(':venue_name', $venue_name);
+    $stmt->execute();
+    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($result === null) {
+        return 0;
+    } else {
+        return $result['venue_id'];
+    }
+}
+
 // Fetch department bookings by ID.
 function getDepartmentBookingById(object $pdo): array {
     $department_id = $_SESSION['department_id'];
@@ -218,7 +233,8 @@ function createBookingSchedule(
     string $duration_hour,
     string $reference_number,
     string $qrIDText,
-    string $prep_time
+    string $prep_time,
+    string $venue_id
 ): bool {
     try {
         $pdo->beginTransaction();
@@ -250,7 +266,8 @@ function createBookingSchedule(
                 book_ref_number,
                 qr_code, 
                 transaction_date,
-                preparation_time
+                preparation_time,
+                venue_id
             )
             VALUES (
                 :department_id,
@@ -272,7 +289,8 @@ function createBookingSchedule(
                 :book_ref_number,
                 :qr_code, 
                 :transaction_date,
-                :preparation_time
+                :preparation_time,
+                :venue_id
             );
         SQL;
 
@@ -297,6 +315,7 @@ function createBookingSchedule(
         $booking_stmt->bindParam(':qr_code', $qrIDText, PDO::PARAM_STR);
         $booking_stmt->bindParam(':transaction_date', $created_at, PDO::PARAM_STR);
         $booking_stmt->bindParam(':preparation_time', $prep_time, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':venue_id', $venue_id, PDO::PARAM_STR);
         $booking_stmt->execute();
         
         $schedule_insert_query = <<<'SQL'

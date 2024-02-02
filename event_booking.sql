@@ -173,7 +173,8 @@ CREATE TABLE bookings (
   qr_code VARCHAR(50) NOT NULL DEFAULT 'N/A',
   transaction_date TIMESTAMP NULL DEFAULT CURRENT_TIMESTAMP, 
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  preparation_time INT NULL
+  preparation_time INT NULL,
+  venue_id INT NULL
 );
 
 CREATE TABLE schedule (

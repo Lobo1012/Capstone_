@@ -14,6 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $booking_id = getBookingId($pdo);
     $organization = $_POST['organization'] ? $_POST['organization'] : 'N/A';
     $venue_name = $_POST['venue_name'];
+    $venue_id = getVenueIdbyName($pdo, $venue_name);
     $event_name = $_POST['event_name'];
     $event_type = $_POST['event_type'];
     $description = $_POST['description'];
@@ -57,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirectWithMessage('data_error', strval($error), '../../../../../customer/booking.php');
         } else {
             // Booking with Paypal payment method.
-            $success = createBookingSchedule($pdo, $customer_id, $booking_id,  $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $venue_price, $total_price, $payment_option, $reference_number, $qrIDText, $prep_time);
+            $success = createBookingSchedule($pdo, $customer_id, $booking_id,  $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $venue_price, $total_price, $payment_option, $reference_number, $qrIDText, $prep_time, $venue_id);
             
             if ($success === true) {
 
@@ -94,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             redirectWithMessage('data_error', strval($error), '../../../../../customer/home.php');
         } else {
             // Booking with walk-in payment method.
-            $success = createBookingSchedule($pdo, $customer_id, $booking_id,  $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $venue_price, $total_price, $payment_option, $reference_number, $qrIDText, $prep_time);
+            $success = createBookingSchedule($pdo, $customer_id, $booking_id,  $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $venue_price, $total_price, $payment_option, $reference_number, $qrIDText, $prep_time, $venue_id);
             
             if ($success === true) {
                 QRcode::png($text, $file, $ecc, $pixel_Size, $frame_Size);

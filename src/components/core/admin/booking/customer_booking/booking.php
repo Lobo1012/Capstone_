@@ -531,6 +531,21 @@ function getBookingId($pdo) {
     }
 }
 
+// Fetch venue Id.
+function getVenueIdbyName($pdo, $venue_name) {
+    $stmt = $pdo->prepare("SELECT venue_id FROM venues WHERE venue_name = :venue_name");
+
+    $stmt->bindParam(':venue_name', $venue_name);
+    $stmt->execute();
+    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($result === null) {
+        return 0;
+    } else {
+        return $result['venue_id'];
+    }
+}
+
 // Create customer booking schedule.
 function createBookingSchedule(
     object $pdo,
@@ -554,7 +569,8 @@ function createBookingSchedule(
     string $payment_option,
     string $reference_number,
     string $qrIDText,
-    string $prep_time
+    string $prep_time,
+    string $venue_id
 ): bool {
     try {
         $pdo->beginTransaction();
@@ -591,7 +607,8 @@ function createBookingSchedule(
                 book_ref_number,
                 qr_code, 
                 transaction_date,
-                preparation_time
+                preparation_time,
+                venue_id
             )
             VALUES (
                 :customer_id,
@@ -617,7 +634,8 @@ function createBookingSchedule(
                 :book_ref_number,
                 :qr_code, 
                 :transaction_date,
-                :preparation_time
+                :preparation_time,
+                :venue_id
             );
         SQL;
 
@@ -646,6 +664,7 @@ function createBookingSchedule(
         $booking_stmt->bindParam(':qr_code', $qrIDText, PDO::PARAM_STR);
         $booking_stmt->bindParam(':transaction_date', $created_at, PDO::PARAM_STR);
         $booking_stmt->bindParam(':preparation_time', $prep_time, PDO::PARAM_STR);
+        $booking_stmt->bindParam(':venue_id', $venue_id, PDO::PARAM_STR);
         $booking_stmt->execute();
         
         $schedule_insert = <<<'SQL'
@@ -805,7 +824,7 @@ function getCustomerScheduledBookings(object $pdo): array {
             FROM bookings b
             JOIN schedule s ON b.booking_id = s.booking_id
             WHERE b.customer_id = :customer_id
-              AND (b.status = 'scheduled' OR b.status = 'ongoing');
+            AND (b.status = 'scheduled' OR b.status = 'ongoing');
         SQL;
 
         $customer_id = $_SESSION['customer_id'];
@@ -830,7 +849,7 @@ function getCustomerPendingBookings(object $pdo): array {
             FROM bookings b
             JOIN schedule s ON b.booking_id = s.booking_id
             WHERE b.customer_id = :customer_id
-              AND b.status = 'pending';
+            AND b.status = 'pending';
         SQL;
 
         $customer_id = $_SESSION['customer_id'];
@@ -854,7 +873,7 @@ function getCustomerEndedBookings(object $pdo): array {
             FROM bookings b
             JOIN schedule s ON b.booking_id = s.booking_id
             WHERE b.customer_id = :customer_id
-              AND b.status = 'ended';
+            AND b.status = 'ended';
         SQL;
 
         $customer_id = $_SESSION['customer_id'];
@@ -879,7 +898,7 @@ function getCustomerCancelledBookings(object $pdo): array {
             FROM bookings b
             JOIN schedule s ON b.booking_id = s.booking_id
             WHERE b.customer_id = :customer_id
-              AND b.status = 'cancelled';
+            AND b.status = 'cancelled';
         SQL;
 
         $customer_id = $_SESSION['customer_id'];
@@ -904,7 +923,7 @@ function getCustomerPaidPaymentBookings(object $pdo): array {
             FROM bookings b
             JOIN schedule s ON b.booking_id = s.booking_id
             WHERE b.customer_id = :customer_id
-              AND b.paymentStatus = 'paid';
+            AND b.paymentStatus = 'paid';
         SQL;
 
         $customer_id = $_SESSION['customer_id'];
@@ -929,7 +948,7 @@ function getCustomerPendingPaymentBookings(object $pdo): array {
             FROM bookings b
             JOIN schedule s ON b.booking_id = s.booking_id
             WHERE b.customer_id = :customer_id
-              AND b.paymentStatus = 'pending';
+            AND b.paymentStatus = 'pending';
         SQL;
 
         $customer_id = $_SESSION['customer_id'];
@@ -954,7 +973,7 @@ function getCustomerFailedPaymentBookings(object $pdo): array {
             FROM bookings b
             JOIN schedule s ON b.booking_id = s.booking_id
             WHERE b.customer_id = :customer_id
-              AND b.paymentStatus = 'failed';
+            AND b.paymentStatus = 'failed';
         SQL;
 
         $customer_id = $_SESSION['customer_id'];
