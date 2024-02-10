@@ -157,19 +157,37 @@
                                 <input type="text" name="duration_hour" class="form-control" id="totalDuration" readonly>
                             </div>
 
-                            <!-- Time preparation option radio buttons -->
-                            <div class="form-group mt-2">
-                                <p class="text-info">Do you want to include 1 hour preparation time for your event?</p>
-                                <div class="icheck-primary mb-1">
-                                    <input class="form-check-input" type="radio" name="prep-time" id="prep-time" value="1" required>
-                                    <label class="form-check-label" for="prep-time">Include 1 hour of preparation</label>
+                            <!-- Time preparation -->
+                            <div class="mb-2">
+                                <label class="h6" for="prep_time">Preparation Time <span class="text-primary">(Optional)</span></label>
+                                    <select name="prep-time" class="form-select" style="width: 100%;" id="prep-time">
+                                        <option value="0">None</option>
+                                        <option value="1">1 Hour</option>
+                                        <option value="2">2 Hours</option>
+                                        <option value="3">3 Hours</option>
+                                        <option value="4">4 Hours</option>
+                                        <option value="5">5 Hours</option>
+                                        <option value="6">6 Hours</option>
+                                        <option value="7">7 Hours</option>
+                                        <option value="8">8 Hours</option>
+                                        <option value="9">9 Hours</option>
+                                        <option value="10">10 Hours</option>
+                                        <option value="11">11 Hours</option>
+                                        <option value="12">12 Hours</option>
+                                        <option value="13">13 Hours</option>
+                                        <option value="14">14 Hours</option>
+                                        <option value="15">15 Hours</option>
+                                        <option value="16">16 Hours</option>
+                                        <option value="17">17 Hours</option>
+                                        <option value="18">18 Hours</option>
+                                        <option value="19">19 Hours</option>
+                                        <option value="20">20 Hours</option>
+                                        <option value="21">21 Hours</option>
+                                        <option value="22">22 Hours</option>
+                                        <option value="23">23 Hours</option>
+                                        <option value="24">24 Hours</option>
+                                    </select>
                                 </div>
-                                <div class="icheck-primary">
-                                    <input class="form-check-input" type="radio" name="prep-time" id="no-prep-time" value="0" required>
-                                    <label class="form-check-label" for="no-prep-time">No preparation time needed</label>
-                                </div>
-                            </div>
-
                             <hr/>
 
                             <!-- Terms and Conditions -->
