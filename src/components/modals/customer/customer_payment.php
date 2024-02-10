@@ -113,8 +113,8 @@
             <div class="modal-footer">
                 <!-- Close button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Notify button -->
-                <button class="btn btn-primary btn-sm" form="notify_customer">Notify Customer</button>
+                <!-- Yes Button -->
+                <button class="btn btn-danger btn-sm" form="Cancelled-booking-form">Confirm</button>
             </div>
         </div>
     </div>

@@ -39,8 +39,8 @@
             <div class="modal-footer">
                 <!-- Close button -->
                 <button type="button" class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
-                <!-- Cancel Button -->
-                <a href="" class="btn btn-danger btn-sm">Cancel Now</a>
+                <!-- Yes Button -->
+                <a href="" class="btn btn-danger btn-sm">Confirm</a>
             </div>
         </div>
     </div>

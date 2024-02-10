@@ -89,7 +89,7 @@
             <div class="modal-footer">
                 <!-- No button -->
                 <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
-                <!-- Confirm Button -->
+                <!-- Yes Button -->
                 <button class="btn btn-danger btn-sm" form="Cancelled-booking-form">Confirm</button>
             </div>
         </div>

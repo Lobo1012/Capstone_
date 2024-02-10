@@ -16,7 +16,7 @@
 
                         foreach ($terms_data as $term) {
                             echo '<p><b>'. htmlspecialchars($term['title']) .'</b></p>';
-                            echo '<p style="text-indent: 20px;">'. htmlspecialchars($term['description']) .'</p>';
+                            echo '<p>'. htmlspecialchars($term['description']) .'</p>';
                         }
                     }
                 ?>
