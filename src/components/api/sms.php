@@ -10,7 +10,7 @@ use Infobip\Model\SmsTextualMessage;
 $BASE_URL = "rg4zll.api.infobip.com";
 $API_KEY = "22528c478606f87462f904ed6d2b2600-148f1db2-1f92-4b23-a779-e3786e61a9f2";
 
-$SENDER = "Everdev";
+$SENDER = "InfoSMS";
 $RECIPIENT = $contact;
 
 $MESSAGE_TEXT = "Dear $user,\n\nYour event $event_name on $original_date may be affected due to a school event.\nWe're working on a new schedule and will update you soon.\n\nQuestions? Please contact us. \n\nRegards,\nEverdevTeam";
