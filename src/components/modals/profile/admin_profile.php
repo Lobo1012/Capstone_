@@ -77,7 +77,7 @@
                             <!-- Phone number -->
                             <div class="mb-3">
                                 <label class="h6" for="phone-profile">Phone Number</label>
-                                <input type="number" name="phone" class="form-control" id="phone-profile" maxlength="11">
+                                <input type="number" name="phone" class="form-control" id="phone-profile">
                             </div>
                         </div>
                     </div>
@@ -86,7 +86,7 @@
             
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-secondary btn-sm pull-left" data-dismiss="modal">Close</button>
+                <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Save button -->
                 <button class="btn btn-primary btn-sm" form="profile-form">Save Changes</button>
             </div>

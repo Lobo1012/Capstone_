@@ -30,7 +30,7 @@
                 
             <div class="modal-footer">
                 <!-- No button -->
-                <button class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+                <button class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
                 <!-- Save Button -->
                 <button class="btn btn-primary btn-sm" form="update_form">Save Changes</button>
             </div>

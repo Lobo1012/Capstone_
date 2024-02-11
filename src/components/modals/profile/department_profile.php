@@ -70,7 +70,7 @@
             
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-secondary btn-sm pull-left" data-dismiss="modal">Close</button>
+                <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Save button -->
                 <button class="btn btn-primary btn-sm" form="profile-form">Save Changes</button>
             </div>

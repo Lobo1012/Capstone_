@@ -254,8 +254,8 @@ function validateCashierEmail(object $pdo, string $email, int $id): string {
 
 // Validate the Admin phone input.
 function validateAdminPhone(object $pdo, string $phone, int $id): string {
-    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits.';
+    if (strlen(preg_replace('@\D@', '', $phone)) != 12) {
+        return 'Phone number must be 12 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
         return 'Phone number can only contain digits.';
     } else {
@@ -280,8 +280,8 @@ function validateAdminPhone(object $pdo, string $phone, int $id): string {
 
 // Validate the Customer phone input.
 function validateCustomerPhone(object $pdo, string $phone, int $id): string {
-    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits.';
+    if (strlen(preg_replace('@\D@', '', $phone)) != 12) {
+        return 'Phone number must be 12 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
         return 'Phone number can only contain digits.';
     } else {
@@ -306,8 +306,8 @@ function validateCustomerPhone(object $pdo, string $phone, int $id): string {
 
 // Validate the Department phone input.
 function validateDepartmentPhone(object $pdo, string $phone, int $id): string {
-    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits.';
+    if (strlen(preg_replace('@\D@', '', $phone)) != 12) {
+        return 'Phone number must be 12 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
         return 'Phone number can only contain digits.';
     } else {
@@ -332,8 +332,8 @@ function validateDepartmentPhone(object $pdo, string $phone, int $id): string {
 
 // Validate the Cashier phone input.
 function validateCashierPhone(object $pdo, string $phone, int $id): string {
-    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits.';
+    if (strlen(preg_replace('@\D@', '', $phone)) != 12) {
+        return 'Phone number must be 12 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
         return 'Phone number can only contain digits.';
     } else {

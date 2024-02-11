@@ -14,10 +14,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $event_name = getEventName($pdo, $id);
     $original_date = getFormattedDateAndTimeRange($pdo, $id);
     $email = getCustomerEmail($pdo, $customer_id);
+    $contact = getCustomerContact($pdo, $customer_id);
     $user = getCustomerName($pdo, $customer_id);
     // $type = 'scheduled';
 
+    // Email
     include '../../../../mail/sendNotice.php';
+    // sms
+    include '../../../../../api/sms.php';
         // History
         
         redirectWithMessage('data_success', 'Customer "'. $user .'" has been notified successfully!', '../../../../../../admin/customer-scheduled-bookings.php');
