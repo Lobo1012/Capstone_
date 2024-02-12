@@ -1345,7 +1345,7 @@ function paypalPaymentSuccess(PDO $pdo, int $booking_id): bool {
             return false;
         }
     } catch (Exception $e) {
-        throw new Exception('Paypal failed. Error: ' . $e->getMessage());
+        throw new Exception('Failed. Error: ' . $e->getMessage());
     }
 }
 

@@ -88,6 +88,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later.', '../../../../../customer/home.php');
             }
         }
+    } else if ($payment_option === 'Maya') {
+        $error = bookingScheduleValidate($pdo, $event_name, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time);
+
+        if ($error > 0) {
+            redirectWithMessage('data_error', strval($error), '../../../../../customer/booking.php');
+        } else {
+            // Booking with Maya payment method.
+            $success = createBookingSchedule($pdo, $customer_id, $booking_id,  $event_name, $organization, $description, $event_type, $venue_name, $date_started, $date_ended, $start_time, $end_time, $role, $headcount, $total_days, $duration_hour, $venue_price, $total_price, $payment_option, $reference_number, $qrIDText, $prep_time, $venue_id);
+            
+            if ($success === true) {
+
+                QRcode::png($text, $file, $ecc, $pixel_Size, $frame_Size);
+                // Customer notification.
+                $notification_type = "You've selected Maya payment.";
+                $notification_message = "You have to complete this payment 30 minutes before your event starts. Failure to complete the payment within this timeframe will result in cancellation of your booking.";
+                insertNotification($pdo, $customer_id, $notification_type, $notification_message);
+
+                // Admin notification.
+                $notif_type = 'Customer booking';
+                $notif_message = $user. ' ' . 'Selected Maya payment for his/her booking. Event name: '. $event_name .'.';
+                insertAdminNotification($pdo, $notif_type, $notif_message);
+
+                // Cashier notification.
+                $notification_type = 'Customer payment';
+                $notification_message = $user. ' ' . 'Selected Maya payment for his/her booking. Event name: '. $event_name .'.';
+                insertCashierNotification($pdo, $notification_type, $notification_message);
+
+                // History.
+                $role = 'Customer';
+                $message = 'Customer '. $user .' has selected Maya payment for their booking. Event name: '. $event_name .'.';
+                insertHistory($pdo, $role, $message);
+                
+                redirectWithMessage('data_success', 'You selected Maya payment. Please pay the exact amount.', "../../../../../customer/maya_checkout.php?booking_id=$booking_id");
+            } else {
+                redirectWithMessage('data_error', 'We were unable to schedule your booking. Please try again later.', '../../../../../customer/home.php');
+            }
+        }
     } else {
         $error = bookingScheduleValidate($pdo, $event_name, $description, $venue_name, $date_started, $date_ended, $start_time, $end_time, $prep_time);
 

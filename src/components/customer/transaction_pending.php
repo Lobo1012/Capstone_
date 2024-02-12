@@ -75,7 +75,10 @@
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                     <button class="btn btn-primary btn-sm changePaymentMethod" data-id="<?= $booking_id ?>" title="Change Payment Method"><i class="bi bi-pen-fill"></i></button>
                                                     <a href="paypal_checkout.php?booking_id=<?= $booking_id; ?>" class="btn btn-warning btn-sm"><i class="bi bi-paypal" title="Pay Now With Paypal"></i></a>
-
+                                                    <?php elseif (($paymentStatus === 'pending')&&($paymentType === 'Maya')): ?>
+                                                    <button class="btn btn-secondary btn-sm transaction" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
+                                                    <button class="btn btn-primary btn-sm changePaymentMethod" data-id="<?= $booking_id ?>" title="Change Payment Method"><i class="bi bi-pen-fill"></i></button>
+                                                    <a href="maya_checkout.php?booking_id=<?= $booking_id; ?>" class="btn btn-success btn-sm" title="Pay Now With Maya">Maya</a>        
                                                 <?php elseif ($paymentStatus === 'processing'): ?>
                                                     <button class="btn btn-secondary btn-sm transaction" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <?php elseif ($paymentStatus === 'unverified'): ?>

@@ -12,6 +12,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)$_POST['id'];
     $customer_id = (int)$_SESSION['customer_id'];
     $new_venue = $_POST['new_venue'];
+    $venue_name = $new_venue;
+    $venue_id = getVenueIdbyName($pdo, $venue_name);
     $date_start = $_POST['date_started'];
     $date_end = $_POST['date_ended'];
     $time_start = $_POST['start_time'];
