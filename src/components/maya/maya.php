@@ -53,7 +53,7 @@
                                         <form action="../components/api/maya.php" method="POST">
                                             <input type="hidden" value='<?= $payment_details['totalPaymentFee']; ?>' name='total_payment'>
                                             <input type="hidden" value='<?= $payment_details['booking_id']; ?>' name='payment_id'>
-                                            <button class="text-center text-warning" type="submit">Checkout</button>
+                                            <button class="btn btn-block btn-primary" type="submit">Checkout</button>
                                         </form>
                                     </div> 
                                 <?php

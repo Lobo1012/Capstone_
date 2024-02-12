@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Email
     include '../../../../mail/sendNotice.php';
     // sms
-    include '../../../../../api/sms.php';
+    include '../../../../../api/reschedule.php';
         // History
         
         redirectWithMessage('data_success', 'Customer "'. $user .'" has been notified successfully!', '../../../../../../admin/customer-scheduled-bookings.php');
