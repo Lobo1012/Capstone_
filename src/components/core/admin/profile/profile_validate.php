@@ -84,6 +84,33 @@ function departmentProfileValidator(
     return '';
 }
 
+// Validates the office profile information.
+function officeProfileValidator(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone,
+    string $office,
+    array $photo,
+    int $id
+): string {
+    if ($error = validateOfficeNoChanges($pdo, $firstname, $lastname, $email, $phone, $office, $photo, $id)) {
+        return $error;
+    } elseif ($error = validateFullName($firstname, $lastname)) {
+        return $error;
+    } elseif ($error = validateOfficeEmail($pdo, $email, $id)) {
+        return $error;
+    } elseif ($error = validateOfficePhone($pdo, $phone, $id)) {
+        return $error;
+    } elseif ($error = validateofficeName($office)) {
+        return $error;
+    } elseif ($error = validatePhoto($photo)) {
+        return $error;
+    }
+    return '';
+}
+
 // Validates the cashier profile information.
 function cashierProfileValidator(
     object $pdo,
@@ -227,6 +254,31 @@ function validateDepartmentEmail(object $pdo, string $email, int $id): string {
     }
 }
 
+// Validate the office email address input.
+function validateOfficeEmail(object $pdo, string $email, int $id): string {
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        return 'Please enter a valid email.';
+    } elseif (strpos($email, 'evsu.edu.ph') === false) {
+        return 'Use EVSU email only.';
+    } else {
+        try {
+            $fetch_query = 'SELECT * FROM office_users WHERE email = :email AND office_id != :id;';
+
+            $stmt = $pdo->prepare($fetch_query);
+            $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+
+            if ($stmt->rowCount() > 0) {
+                return 'Email is already in use by another office.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Office email validate failed. Error: ' . $e->getMessage());
+        }
+    }
+}
+
 // Validate the Cashier email address input.
 function validateCashierEmail(object $pdo, string $email, int $id): string {
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -325,6 +377,32 @@ function validateDepartmentPhone(object $pdo, string $phone, int $id): string {
             return '';
         } catch (Exception $e) {
             throw new Exception('Department phone validate failed. Error: ' . $e->getMessage());
+        }
+    }
+    return '';
+}
+
+// Validate the office phone input.
+function validateOfficePhone(object $pdo, string $phone, int $id): string {
+    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
+        return 'Phone number must be 11 digits.';
+    } elseif (!preg_match('@^\d+$@', $phone)) {
+        return 'Phone number can only contain digits.';
+    } else {
+        try {
+            $fetch_query = 'SELECT * FROM office_users WHERE phone = :phone AND office_id != :id;';
+
+            $stmt = $pdo->prepare($fetch_query);
+            $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+            $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+            $stmt->execute();
+
+            if ($stmt->rowCount() > 0) {
+                return 'Update failed phone is already in use.';
+            }
+            return '';
+        } catch (Exception $e) {
+            throw new Exception('Office phone validate failed. Error: ' . $e->getMessage());
         }
     }
     return '';
@@ -495,6 +573,41 @@ function validateDepartmentNoChanges(
         return '';
     } catch (Exception $e) {
         throw new Exception('Validate department data changes failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Validate office profile input changes.
+function validateOfficeNoChanges(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone,
+    string $office,
+    array $photo,
+    int $id
+): string {
+    try {
+        $get_query = 'SELECT * FROM office_users WHERE office_id = :id;';
+        
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT );
+        $stmt->execute();
+        $dept_user = $stmt->fetch();
+
+        if (
+            $dept_user['first_name'] === $firstname &&
+            $dept_user['last_name'] === $lastname &&
+            $dept_user['email'] === $email &&
+            $dept_user['phone'] === $phone &&
+            $dept_user['office_name'] === $office &&
+            empty($photo['name'])
+        ) {
+            return 'No changes were made.';
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Validate office data changes failed. Error: ' . $e->getMessage());
     }
 }
 

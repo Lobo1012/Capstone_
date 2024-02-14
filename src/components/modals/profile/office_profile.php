@@ -1,0 +1,79 @@
+<!-- Office Profile Modal -->
+<div class="modal fade office-modal" id="office">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title"><b>Personal Information</b></h4>
+            </div>
+
+            <div class="modal-body">
+                <form action="../components/core/admin/profile/office_profile.php" class="form-horizontal" id="profile-form" method="POST" autocomplete="on" enctype="multipart/form-data">
+                    <div class="row">
+                        <!-- Profile photo on the left -->
+                        <div class="col-md-6 text-center">
+                            <div class="user-profile" style="cursor: pointer;" onclick="triggerFileInput('office-modal')">
+                                <div class="user-avatar" style="width: 220px; height: 220px; overflow: hidden; position: relative; border-radius: 50%; margin: auto;">
+                                    <?php if ($office && $office['photo'] !== 'N/A'): ?>
+                                        <img src="../../src/uploads/office/<?= htmlspecialchars(strval($office['office_id'])) . '/' . htmlspecialchars($office['photo']) ?>" class="img-fluid img-thumbnail img-circle profile-image" alt="Profile" style="width: 100%; height: 100%;">
+                                    <?php else: ?>
+                                        <img src="../../src/assets/image/profile.jpg" class="img-fluid img-thumbnail img-circle profile-image" style="opacity: .8; width: 100%; height: 100%;" alt="brand">
+                                    <?php endif; ?>
+                                    
+                                    <!-- Camera icon -->
+                                    <label for="photo" class="file-upload text-light" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);">
+                                        <i class="bi bi-camera-fill"></i>
+                                        <input type="file" name="photo" class="photo-input" onchange="displaySelectedImage('office-modal')" style="display: none;">
+                                    </label>
+                                </div>
+                                <p class="text-muted mt-2">Upload photo by clicking profile picture.</p>
+                            </div>
+                        </div>
+
+                        <!-- Input fields on the right -->
+                        <div class="col-md-6">
+                            <!-- Id -->
+                            <input type="hidden" name="id" class="id">
+
+                            <!-- First name -->
+                            <div class="mb-3">
+                                <label class="h6" for="firstname-profile">First Name</label>
+                                <input type="text" name="firstname" class="form-control" id="firstname-profile">
+                            </div>
+                            
+                            <!-- Last name -->
+                            <div class="mb-3">
+                                <label class="h6" for="lastname-profile">Last Name</label>
+                                <input type="text" name="lastname" class="form-control" id="lastname-profile">
+                            </div>
+
+                            <!-- Email -->
+                            <div class="mb-3">
+                                <label class="h6" for="email-profile">Email</label>
+                                <input type="email" name="email" class="form-control" id="email-profile">
+                            </div>
+
+                            <!-- Phone number -->
+                            <div class="mb-3">
+                                <label class="h6" for="phone-profile">Phone Number</label>
+                                <input type="number" name="phone" class="form-control" id="phone-profile">
+                            </div>
+
+                            <!-- Office -->
+                            <div class="mb-3">
+                                <label class="h6" for="office-profile">Office</label>
+                                <input type="text" name="office" class="form-control" id="office-profile">
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="modal-footer">
+                <!-- Close button -->
+                <button class="btn btn-secondary btn-sm pull-left" data-dismiss="modal">Close</button>
+                <!-- Save button -->
+                <button class="btn btn-primary btn-sm" form="profile-form">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>

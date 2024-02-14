@@ -22,6 +22,7 @@
                     <li class="nav-item mb-2"><a href="./src/admin/index.php" class="nav-link p-0 text-muted" target="_blank">Admin</a></li>
                     <li class="nav-item mb-2"><a href="./src/cashier/index.php" class="nav-link p-0 text-muted" target="_blank">Cashier</a></li>
                     <li class="nav-item mb-2"><a href="./src/department/index.php" class="nav-link p-0 text-muted" target="_blank">Department</a></li>
+                    <li class="nav-item mb-2"><a href="./src/office/index.php" class="nav-link p-0 text-muted" target="_blank">Office</a></li>
                 </ul>
             </div>
 

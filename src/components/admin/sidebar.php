@@ -53,6 +53,12 @@
               </a>
             </li>
             <li class="nav-item">
+              <a href="../admin/office-account.php" class="nav-link">
+                <i class="nav-icon bi bi-person-fill"></i>
+                <p class="ml-2 h6">Offices</p>
+              </a>
+            </li>
+            <li class="nav-item">
               <a href="../admin/customer-account.php" class="nav-link">
                 <i class="nav-icon bi bi-people-fill"></i>
                 <p class="ml-2 h6">Customers</p>
@@ -91,6 +97,38 @@
             </li>
             <li class="nav-item">
               <a href="../admin/dept-ended-events.php" class="nav-link">
+                <i class="nav-icon bi bi-check-square-fill"></i>
+                <p class="ml-2 h6">Ended</p>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">
+            <i class="nav-icon bi bi-person-fill"></i>
+            <p class="ml-2 h6">Offices<i class="bi bi-chevron-left right"></i></p>
+          </a>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a href="../admin/office_book.php" class="nav-link">
+                <i class="nav-icon bi bi-calendar-check-fill"></i>
+                <p class="ml-2 h6">Scheduled</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/office-ongoing-events.php" class="nav-link">
+                <i class="nav-icon bi bi-calendar-minus-fill"></i>
+                <p class="ml-2 h6">Ongoing</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/office-cancelled-events.php" class="nav-link">
+                <i class="nav-icon bi bi-calendar-x-fill"></i>
+                <p class="ml-2 h6">Cancelled</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/office-ended-events.php" class="nav-link">
                 <i class="nav-icon bi bi-check-square-fill"></i>
                 <p class="ml-2 h6">Ended</p>
               </a>
@@ -165,6 +203,12 @@
           <a href="../admin/department.php" class="nav-link">
             <i class="nav-icon bi bi-diagram-3-fill"></i>
             <p class="ml-2 h6">Departments</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="../admin/office.php" class="nav-link">
+            <i class="nav-icon bi bi-diagram-3-fill align-middle"></i>
+            <p class="ml-2 h6">Offices</p>
           </a>
         </li>
         <li class="nav-item">

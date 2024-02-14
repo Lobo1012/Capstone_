@@ -224,6 +224,79 @@ function departmentProfileUpdate(
     }
 }
 
+// Update a office's profile information in the database.
+function officeProfileUpdate(
+    object $pdo,
+    string $firstname,
+    string $lastname,
+    string $email,
+    string $phone,
+    string $office,
+    array $photo,
+    int $id
+): bool {
+    try {
+        $pdo->beginTransaction();
+
+        // Update the office's information
+        $update_query = <<<'SQL'
+            UPDATE office_users
+            SET first_name = :firstname, 
+                last_name = :lastname, 
+                email = :email, 
+                phone = :phone, 
+                office_name = :office
+            WHERE office_id = :id;
+        SQL;
+
+        $stmt = $pdo->prepare($update_query);
+        $stmt->bindParam(':firstname', $firstname, PDO::PARAM_STR);
+        $stmt->bindParam(':lastname', $lastname, PDO::PARAM_STR);
+        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
+        $stmt->bindParam(':phone', $phone, PDO::PARAM_STR);
+        $stmt->bindParam(':office', $office, PDO::PARAM_STR);
+        $stmt->bindParam(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        // Check if the photo was uploaded successfully
+        if (!empty($photo['tmp_name']) && is_uploaded_file($photo['tmp_name'])) {
+            $upload_folder = '../../../../uploads/office';
+            $office_folder = $upload_folder . '/' . $id;
+
+            if (!file_exists($office_folder)) {
+                mkdir($office_folder, 0755, true);
+            }
+
+            $file_extension = pathinfo($photo['name'], PATHINFO_EXTENSION);
+            $unique_name = uniqid() . '.' . $file_extension;
+            $image_path = $office_folder . '/' . $unique_name;
+
+            if (move_uploaded_file($photo['tmp_name'], $image_path)) {
+                // Update the office's photo file name in the database
+                $update_photo_query = <<<'SQL'
+                    UPDATE office_users
+                    SET photo = :photo
+                    WHERE office_id = :id;
+                SQL;
+
+                $stmt = $pdo->prepare($update_photo_query);
+                $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+                $stmt->bindValue(':photo', $unique_name, PDO::PARAM_STR);
+                $stmt->execute();
+            } else {
+                $pdo->rollBack();
+                return false; // Photo upload failed
+            }
+        }
+
+        $pdo->commit();
+        return true; // Successful update
+    } catch (Exception $e) {
+        $pdo->rollBack();
+        throw new Exception('Update office profile failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Update cashier's profile information in the database.
 function cashierProfileUpdate(
     object $pdo,
@@ -354,6 +427,26 @@ function fetchDepartmentData(object $pdo): array {
     }
 }
 
+// Function to return an associative array with office IDs as keys
+function fetchOfficeData(object $pdo): array {
+    try {
+        $get_query = 'SELECT * FROM office_users;';
+        
+        $stmt = $pdo->prepare($get_query);
+        $stmt->execute();
+
+        $officeData = [];
+
+        while ($office = $stmt->fetch(PDO::FETCH_ASSOC)) {
+            $officeData[$office['office_id']] = $office;
+        }
+
+        return $officeData;
+    } catch (Exception $e) {
+        throw new Exception('Fetch office data failed. Error: ' . $e->getMessage());
+    }
+}
+
 // Function to return an associative array with cashier IDs as keys
 function fetchCashierData(object $pdo): array {
     try {
@@ -409,5 +502,24 @@ function fetchDeptNotification(object $pdo, int $dept_notif_id): array
         return [];
     } catch (Exception $e) {
         throw new Exception('Fetch department Notification failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Office fetch Notification.
+function fetchOfficeNotification(object $pdo, int $dept_notif_id): array
+{
+    try {
+        $get_query = 'SELECT * FROM notifications WHERE office_id = ? ORDER BY created_at DESC LIMIT 3;';
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(1, $dept_notif_id);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            return $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Fetch office Notification failed. Error: ' . $e->getMessage());
     }
 }

@@ -7,7 +7,12 @@
                     <div class="card-body">
                         <div class="text-center"> 
                             <h4>Legend</h4>
-                            <h5><span class="badge bg-primary ml-2">Customer</span><span class="badge bg-success ml-2">Department</span><span class="badge bg-danger ml-2">School events</span></h6>
+                            <h5>
+                                <span class="badge bg-primary ml-2">Customer</span>
+                                <span class="badge bg-success ml-2">Department</span>
+                                <span class="badge bg-success ml-2">Office</span>
+                                <span class="badge bg-danger ml-2">School events</span>
+                            </h6>
                         </div>
                         <div id="calendar"></div>
                     </div>

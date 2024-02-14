@@ -1,0 +1,105 @@
+<!-- Venue Details Header -->
+<section class="content-header">
+    <div class="container">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h3 class="m-0">Venue Details</h3>
+            </div>
+
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="../office/home.php"><p class="small">Home</p></a></li>
+                    <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
+                    <li class="breadcrumb-item active"><p class="small">Venue details</p></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Venue Details Content -->
+<section class="content">
+    <div class="container">
+        <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+            <ol class="carousel-indicators">
+                <?php for ($i = 0; $i < 4; $i++): ?>
+                    <li data-target="#carouselExampleIndicators" data-slide-to="<?= $i ?>" <?= ($i === 0) ? 'class="active"' : '' ?>></li>
+                <?php endfor; ?>
+            </ol>
+
+            <!-- Venue photos -->
+            <?php if (isset($_GET['venue_id'])): ?>
+                <?php $venueId = $_GET['venue_id'] ?>
+                <?php $venueDetails = getVenueDetails($pdo, $venueId) ?>
+                <?php if ($venueDetails): ?>
+                    <div class="carousel-inner rounded-lg">
+                        <?php foreach (['main_photo', 'photo_1', 'photo_2', 'photo_3'] as $key => $photo): ?>
+                            <?php $photoPath = "../uploads/venue/{$venueId}/{$venueDetails[$photo]}" ?>
+                            <div class="carousel-item shadow <?= ($key === 0) ? 'active' : '' ?>">
+                                <?php if ($venueDetails[$photo] !== 'N/A'): ?>
+                                    <img src="<?= htmlspecialchars($photoPath) ?>" class="img-fluid mt-1 rounded-lg" alt="Venue">
+                                <?php else: ?>
+                                    <?= 'empty' ?>
+                                <?php endif; ?>
+                                <div class="carousel-caption d-none d-md-block">
+                                    <h5><?= ucfirst($photo) ?></h5>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            <?php endif; ?>
+
+            <button class="carousel-control-prev" type="button" data-target="#carouselExampleIndicators" data-slide="prev">
+                <span aria-hidden="true"><i class="bi bi-chevron-left text-dark"></i></span>
+                <span class="sr-only">Previous</span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-target="#carouselExampleIndicators" data-slide="next">
+                <span aria-hidden="true"><i class="bi bi-chevron-right text-dark"></i></span>
+                <span class="sr-only">Next</span>
+            </button>
+        </div>
+
+        <!-- Venue Name -->
+        <h1 class="mt-4 mb-4"><?= htmlspecialchars($venueDetails['venue_name']) ?></h1>
+        
+        <!-- Venue Details -->
+        <div class="row">
+            <div class="col-sm-12 col-md-6">
+                <p class="mb-4">
+                    <i class="bi bi-geo-alt-fill"></i> Location: <?= htmlspecialchars($venueDetails['location']) ?>
+                </p>
+                <p class="mb-4">
+                    <i class="bi bi-telephone-fill"></i> Contact No: <?= htmlspecialchars($venueDetails['contact']) ?>
+                </p>
+                <p class="mb-4">
+                    <i class="bi bi-tag-fill"></i> Price: <?= htmlspecialchars(number_format((float)$venueDetails['price'], 2, '.', ',')) ?> per hour
+                </p>
+                <p class="mb-4">
+                    <i class="bi bi-people-fill"></i> Capacity: <?= htmlspecialchars($venueDetails['capacity']) ?>
+                </p>
+            </div>
+
+            <div class="col">
+                <p class="mb-4">
+                    <i class="bi bi-rulers"></i> Area: <?= htmlspecialchars($venueDetails['area']) ?>
+                </p>
+                <p class="mb-4">
+                    <i class="bi bi-x-diamond-fill"></i> Amenities: <?= htmlspecialchars($venueDetails['amenities']) ?>
+                </p>
+                <p class="mb-4">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Restrictions: <?= htmlspecialchars($venueDetails['restrictions']) ?>
+                </p>
+                <p class="mb-4">
+                    <i class="bi bi-question-circle-fill"></i> Description: <?= htmlspecialchars($venueDetails['description']) ?>
+                </p>
+            </div>
+        </div>
+
+        <!-- Book Now Button -->
+        <div>
+            <a href="../../src/office/home.php?selected_venue=<?= $venueId ?>" class="btn btn-primary">Book this Venue</a>
+        </div>
+    </div>
+</section>
