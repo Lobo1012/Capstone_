@@ -1309,6 +1309,27 @@ function getCustomerEmail(object $pdo, int $customer_id): string {
     }
 }
 
+// Get customer contact number
+function getCustomerContact(object $pdo, int $customer_id): string {
+    try {
+        $get_query = 'SELECT phone FROM customers WHERE customer_id = :customer_id;';
+
+        $stmt = $pdo->prepare($get_query);
+        $stmt->bindParam(':customer_id', $customer_id);
+
+        if ($stmt->execute()) {
+            $customer = $stmt->fetch(PDO::FETCH_ASSOC);
+
+            if ($customer) {
+                return $customer['phone'];
+            }
+        }
+        return '';
+    } catch (Exception $e) {
+        throw new Exception('Get customer phone failed. Error: ' . $e->getMessage());
+    }
+}
+
 
 function paypalPaymentSuccess(PDO $pdo, int $booking_id): bool {
 

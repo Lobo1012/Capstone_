@@ -11,6 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $booking_id = (int)$_POST['paid_id'];
     $customer_id = (int)$_POST['customer_id'];
     $email = getCustomerEmail($pdo, $customer_id);
+    $contact = getCustomerContact($pdo, $customer_id);
     $user = getCustomerName($pdo, $customer_id);
     $event_name = getEventName($pdo, $booking_id);
 
@@ -31,8 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $venueprice = $customerBooking['venueTotal_fee'];
                     $amount = $customerBooking['totalPaymentFee'];
                     
-                    
                     include '../../../mail/send-paid-notification.php';
+                    include '../../../../api/paid_notif.php';
                     $cancellBooking = cancelCustomerUnpaidBookings( $pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time, $booking_id);
                     
                     if ($cancellBooking === true) {

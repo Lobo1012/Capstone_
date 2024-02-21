@@ -14,6 +14,7 @@ if (isset($_GET["booking_id"])){
     $customerBooking = getCustomerBookingsById($pdo, $booking_id);
     $event_name = getEventName($pdo, $booking_id);
     $email = getCustomerEmail($pdo, $customer_id);
+    $contact = getCustomerContact($pdo, $customer_id);
     $user = getCustomerName($pdo, $customer_id);
     $payment_method = 'Paypal';
 
@@ -33,6 +34,7 @@ if (isset($_GET["booking_id"])){
                     $amount = $customerBooking['totalPaymentFee'];
 
                     include '../../../mail/send-paid-notification.php';
+                    include '../../../../api/paid_notif.php';
                     $cancellBooking = cancelCustomerUnpaidBookings( $pdo, $venue_name, $date_started, $date_ended, $start_time, $end_time, $booking_id);
                     
                     if ($cancellBooking === true) {
