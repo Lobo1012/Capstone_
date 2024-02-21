@@ -79,6 +79,7 @@ CREATE TABLE notifications (
   notification_id INT AUTO_INCREMENT PRIMARY KEY,
   customer_id INT NULL,
   department_id INT NULL,
+  office_id INT NULL,
   notification_type VARCHAR(50) NOT NULL,
   notification_message TEXT NOT NULL,
   is_viewed TINYINT(1) NOT NULL DEFAULT 0,
@@ -163,7 +164,7 @@ CREATE TABLE page (
 
 CREATE TABLE history (
   history_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
-  role ENUM('Admin', 'Approver', 'Cashier' ,'Department', 'Customer') NOT NULL,
+  role ENUM('Admin', 'Approver', 'Cashier' ,'Department', 'Office', 'Customer') NOT NULL,
   message VARCHAR(255) NOT NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
@@ -172,6 +173,7 @@ CREATE TABLE bookings (
   booking_id INT AUTO_INCREMENT PRIMARY KEY NOT NULL,
   customer_id INT NULL,
   department_id INT NULL,
+  office_id INT NULL,
   event_name VARCHAR(50) NOT NULL,
   organization VARCHAR(100) NOT NULL DEFAULT 'N/A',
   description TEXT NOT NULL,
@@ -185,7 +187,7 @@ CREATE TABLE bookings (
   event_duration VARCHAR(50) NOT NULL,
   headcount INT NULL,
   status ENUM('pending','unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL,
-  role ENUM('department-head', 'outsider-renter') NOT NULL,
+  role ENUM('department-head', 'office-head', 'outsider-renter') NOT NULL,
   venueTotal_fee DECIMAL(10,2),
   totalPaymentFee DECIMAL(10,2),
   paymentType ENUM('Cash', 'GCash', 'N/A', 'Paypal') NOT NULL DEFAULT 'N/A',
@@ -213,7 +215,7 @@ CREATE TABLE schedule (
   start_time TIME NOT NULL,
   end_time TIME NOT NULL,
   status ENUM('pending','unscheduled','scheduled','cancelled', 'ongoing', 'ended') NOT NULL,
-  role ENUM('department-head', 'outsider-renter', 'school') NOT NULL,
+  role ENUM('department-head', 'office-head','outsider-renter', 'school') NOT NULL,
   date_scheduled TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, 
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   preparation_time INT NULL
@@ -254,6 +256,10 @@ FOREIGN KEY (`customer_id`) REFERENCES `customers`(`customer_id`);
 ALTER TABLE `bookings`
 ADD CONSTRAINT FK_DepartmentBookings
 FOREIGN KEY (`department_id`) REFERENCES `department_users`(`department_id`);
+
+ALTER TABLE `bookings`
+ADD CONSTRAINT FK_OfficeBookings
+FOREIGN KEY (`office_id`) REFERENCES `office_users`(`office_id`);
 
 ALTER TABLE `schedule`
 ADD CONSTRAINT FK_BookingID
