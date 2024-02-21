@@ -54,7 +54,7 @@
             </li>
             <li class="nav-item">
               <a href="../admin/office-account.php" class="nav-link">
-                <i class="nav-icon bi bi-person-fill"></i>
+                <i class="nav-icon bi bi-person-check-fill"></i>
                 <p class="ml-2 h6">Offices</p>
               </a>
             </li>
@@ -207,7 +207,7 @@
         </li>
         <li class="nav-item">
           <a href="../admin/office.php" class="nav-link">
-            <i class="nav-icon bi bi-diagram-3-fill align-middle"></i>
+            <i class="nav-icon bi bi-person-check-fill"></i>
             <p class="ml-2 h6">Offices</p>
           </a>
         </li>
