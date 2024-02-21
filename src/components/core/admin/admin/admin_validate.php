@@ -93,8 +93,8 @@ function validateEmail(object $pdo, string $email, int $admin_id): string {
 
 // Validates the admin phone number.
 function validatePhone(object $pdo, string $phone, int $admin_id): string {
-    if (strlen(preg_replace('@\D@', '', $phone)) != 12) {
-        return 'Phone number must be 12 digits.';
+    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
+        return 'Phone number must be 11 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
         return 'Phone number can only contain digits.';
     } else {

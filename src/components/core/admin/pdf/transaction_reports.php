@@ -1,0 +1,153 @@
+<?php
+require_once __DIR__ . '/../../../../database/conn.php';
+require_once __DIR__ . '/../../functions/session.php';
+require_once __DIR__ . '/../../functions/redirect.php';
+
+require_once('../../../../../vendor/tecnickcom/tcpdf/tcpdf.php');
+
+$sql = "SELECT bookings.*, customers.first_name, customers.last_name, customers.email, customers.phone, customers.address
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        WHERE bookings.role = 'outsider-renter'";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
+
+// Extend the TCPDF class to create custom Header and Footer
+class MYPDF extends TCPDF {
+    //Page header
+    public function Header() {
+        // Logo
+        $image_file = '../../../../assets/image/evsu-2.png';
+        $this->Image($image_file, 39, 10, 20, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+
+        // Set font
+        $this->SetFont('helvetica', 'B', 12);
+
+        // Title
+        $this->MultiCell(90, 9, "REPUBLIC OF THE PHILIPPINES\nEASTERN VISAYAS STATE UNIVERSITY\nOrmoc Campus", 0, 'C');
+    }
+
+    // Page footer
+    public function Footer() {
+        // Position at 15 mm from bottom
+        $this->SetY(-15);
+        // Set font
+        $this->SetFont('helvetica', 'I', 8);
+        // Page number
+        $this->Cell(0, 10, 'Page '.$this->getAliasNumPage().'/'.$this->getAliasNbPages(), 0, false, 'C', 0, '', 0, false, 'T', 'M');
+    }
+}
+
+// create new PDF document
+$pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
+
+// set document information
+$pdf->SetCreator(PDF_CREATOR);
+$pdf->SetAuthor('EVERDEV');
+$pdf->SetTitle('Transaction-Report');
+$pdf->SetSubject('Transaction-Report');
+$pdf->SetKeywords('TCPDF, PDF, example, test, guide');
+
+// set default header data
+$pdf->SetHeaderData(PDF_HEADER_LOGO, PDF_HEADER_LOGO_WIDTH, PDF_HEADER_TITLE, PDF_HEADER_STRING);
+
+// set header and footer fonts
+$pdf->setHeaderFont(Array(PDF_FONT_NAME_MAIN, '', PDF_FONT_SIZE_MAIN));
+$pdf->setFooterFont(Array(PDF_FONT_NAME_DATA, '', PDF_FONT_SIZE_DATA));
+
+// set default monospaced font
+$pdf->SetDefaultMonospacedFont(PDF_FONT_MONOSPACED);
+
+// set margins
+$pdf->SetMargins(PDF_MARGIN_LEFT, PDF_MARGIN_TOP, PDF_MARGIN_RIGHT);
+$pdf->SetHeaderMargin(PDF_MARGIN_HEADER);
+$pdf->SetFooterMargin(PDF_MARGIN_FOOTER);
+
+// set auto page breaks
+$pdf->SetAutoPageBreak(TRUE, PDF_MARGIN_BOTTOM);
+
+// set image scale factor
+$pdf->setImageScale(PDF_IMAGE_SCALE_RATIO);
+
+// ---------------------------------------------------------
+
+// set font
+$pdf->SetFont('helvetica', '', 9);
+
+// add a page
+$pdf->AddPage();
+
+// set cell padding
+// $pdf->setCellPaddings(1, 1, 1, 1);
+
+// set cell margins
+// $pdf->setCellMargins(1, 1, 1, 1);
+
+// set color for background
+$pdf->SetFillColor(255, 255, 127);
+
+
+$currentDate = date("F j, Y g:i A"); // Get the current date and time
+$pdf->Cell(35, 10, '', 0, 0);
+$pdf->Cell(155, 10, '', 0, 1);
+$pdf->SetFont('helvetica', 'B', 12);
+$pdf->Cell(0, 10, 'CUSTOMER BOOKINGS REPORT', 0, 1, 'C');
+
+// set font
+$pdf->SetFont('helvetica', 'B', 9);
+$pdf->Cell(0, 10, 'Date: ' . $currentDate, 0, 1, 'R'); // Display the current date
+$pdf->Cell(28,10,"Booking Ref. No.",1,0,'C');
+$pdf->Cell(30,10,"Renter name",1,0,'C');
+$pdf->Cell(30,10,"Event Name",1,0,'C');
+$pdf->Cell(40,10,"Event Date",1,0,'C');
+$pdf->Cell(30,10,"Venue",1,0,'C');
+$pdf->Cell(23,10,"Status",1,1,'C');
+
+while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {         
+    $stime = date('h:i A', strtotime($row['start_time']));
+    $etime = date('h:i A', strtotime($row['end_time']));
+    $time = $stime . ' - ' . $etime;
+
+    $start_date = strtotime($row['start_date']);
+    $end_date = strtotime($row['end_date']);
+    // $date = $start_date . ' - ' . $end_date;
+
+    $date = date('M d', $start_date);
+
+    if ($start_date === $end_date) {
+        // If start date and end date are the same
+        $date .= ', ' . date('Y', $start_date);
+    } elseif (date('M Y', $start_date) === date('M Y', $end_date)) {
+        // If start date and end date are in the same month
+        $date .= ' - ' . date('d, Y', $end_date);
+    } else {
+        // If start date and end date are in different months
+        $date .= ' - ' . date('M d, Y', $end_date);
+    }
+    // set font
+    $pdf->SetFont('helvetica', '', 9);
+
+    // $pdf->SetFont("Arial","B",10);
+    $pdf->Cell(28,10,$row['book_ref_number'],1,0,'C');
+    $pdf->Cell(30,10,$row['first_name'] . ' ' . $row['last_name'],1,0,'C');
+    $pdf->Cell(30,10,$row['event_name'],1,0,'C');
+    $pdf->Cell(40,10,$date,1,0,'C');
+    $pdf->Cell(30,10,$row['venue_name'],1,0,'C');       
+    $pdf->Cell(23,10,$row['status'],1,1,'C');   
+}
+$pdf->Cell(35, 10, '', 0, 0);
+$pdf->Cell(155, 10, '', 0, 1);
+$pdf->SetFont('helvetica', '', 12);
+$content = "
+    <p style=\"line-height: 1; \">Prepared by:</p>
+    <p style=\"line-height: 0.5; text-decoration: underline; \"><strong>IGP HEAD NAME</strong></p>
+    <p style=\"line-height: 0.5; \">Head, Income Generating Project</p>
+";
+
+
+$pdf->writeHTML($content, true, 0, true, 0);
+
+$pdf->Output('transaction-Report.pdf', 'I');
+exit;  // Ensure no further output after download
+?>
