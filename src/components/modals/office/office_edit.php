@@ -8,7 +8,7 @@
 
             <div class="modal-body">
                 <form action="../components/core/admin/office/office_edit.php" id="edit-form" method="POST">
-                    <!-- Hiddent ID -->
+                    <!-- Hidden ID -->
                     <input type="hidden" name="id" class="id">
 
                     <!-- First name -->
@@ -33,12 +33,6 @@
                     <div class="form-group">
                         <label class="h6" for="_phone_">Phone Number</label>
                         <input type="number" name="contact" id="_phone_" class="form-control">
-                    </div>
-
-                    <!-- Office Name -->
-                    <div class="form-group">
-                        <label class="h6" for="_office_name_">Office Name</label>
-                        <input type="text" name="office_name" id="_office_name_" class="form-control">
                     </div>
                 </form>
             </div>

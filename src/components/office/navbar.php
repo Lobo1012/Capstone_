@@ -89,11 +89,7 @@
                             $params["httponly"]
                         );
                     }
-
-                    // Destroy the session
                     session_destroy();
-
-                    // Redirect to login page after destroying the session
                     header("Location: ./index.php");
                     exit();
                 }

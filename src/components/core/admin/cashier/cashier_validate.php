@@ -59,8 +59,8 @@ function validateEmail(object $pdo, string $email, int $cashier_id): string {
 
 // Validates the cashier phone number.
 function validatePhone(object $pdo, string $phone, int $cashier_id): string {
-    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits.';
+    if (strlen(preg_replace('@\D@', '', $phone)) != 12) {
+        return 'Phone number must have a country code or 12 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
         return 'Phone number can only contain digits.';
     } else {

@@ -9,7 +9,7 @@ require_once __DIR__ . '/office.php';
 
 // Edit office type handler.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $id = $_POST['office-id'];
+    $id = $_POST['office_id'];
     $office_name = $_POST['office'];
     
     $error = officeTypeEditValidator($pdo, $office_name, $id);

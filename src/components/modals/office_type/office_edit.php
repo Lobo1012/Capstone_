@@ -9,12 +9,12 @@
             <div class="modal-body">
                 <form action="../components/core/admin/office_type/office_edit.php" id="edit-form" method="POST">
                     <!-- Hidden ID -->
-                    <input type="hidden" name="dept-id" class="id">
+                    <input type="hidden" name="office_id" class="id">
 
                     <!-- Office -->
                     <div class="form-group">
-                        <label class="h6" for="dept-name">Office</label>
-                        <input type="text" name="office" id="dept-name" class="form-control">
+                        <label class="h6" for="officeType">Office</label>
+                        <input type="text" name="office" id="officeType" class="form-control">
                     </div>
                 </form>
             </div>

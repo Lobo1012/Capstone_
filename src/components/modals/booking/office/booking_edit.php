@@ -9,7 +9,7 @@
             <div class="modal-body">
                 <form action="../components/core/admin/booking/office/booking_edit.php" class="form-horizontal" id="bookedit-form" method="POST" autocomplete="on">
                     <!-- Hidden ID -->
-                    <input type="hidden" class="id" name="equipment_id">
+                    <input type="hidden" class="id" name="id">
 
                     <div class="row">
                         <!-- Event Name -->

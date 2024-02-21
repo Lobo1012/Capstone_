@@ -90,8 +90,8 @@ function validateRegisterEmail(object $pdo, string $email): string {
 
 // Validate register phone.
 function validateRegisterPhone(object $pdo, string $phone): string {
-    if (strlen(preg_replace('@\D@', '', $phone)) != 11) {
-        return 'Phone number must be 11 digits.';
+    if (strlen(preg_replace('@\D@', '', $phone)) != 12) {
+        return 'Phone number must have a country code or 12 digits.';
     } elseif (!preg_match('@^\d+$@', $phone)) {
         return 'Phone number can only contain digits.';
     } else {

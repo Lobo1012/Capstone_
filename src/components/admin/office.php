@@ -24,8 +24,9 @@
                 <div class="card shadow">
                     <div class="card-header">
                         <h3 class="card-title"></h3>
-                        <button type="button" class="btn btn-primary btn-sm" id="addOfficeBtn"><i class="bi bi-plus-lg"></i> Add office</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="AddOfficeBtn"><i class="bi bi-plus-lg"></i> Add office</button>
                     </div>
+                    
                     
                     <div class="card-body">
                         <table id="example" class="table">

@@ -57,12 +57,6 @@
                                 <label class="h6" for="phone-profile">Phone Number</label>
                                 <input type="number" name="phone" class="form-control" id="phone-profile">
                             </div>
-
-                            <!-- Office -->
-                            <div class="mb-3">
-                                <label class="h6" for="office-profile">Office</label>
-                                <input type="text" name="office" class="form-control" id="office-profile">
-                            </div>
                         </div>
                     </div>
                 </form>
@@ -70,7 +64,7 @@
             
             <div class="modal-footer">
                 <!-- Close button -->
-                <button class="btn btn-secondary btn-sm pull-left" data-dismiss="modal">Close</button>
+                <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
                 <!-- Save button -->
                 <button class="btn btn-primary btn-sm" form="profile-form">Save Changes</button>
             </div>
