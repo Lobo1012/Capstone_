@@ -1,4 +1,4 @@
-# Capstone\_
+# Capstone
 
 Creating the evsu_venue_reservation Database
 
@@ -30,3 +30,27 @@ Password: !s2b+%Sc
 
 Email: jamesreid123@personal.example.com
 Password: James@2024
+
+# Maya Account
+
+pk-Z0OSzLvIcOI2UIvDhdTGVVfRSSeiGStnceqwUE7n0Ah
+
+E-wallet Test Account  Username: 09193890579
+Password: Password@1
+OTP: 123456
+You sent
+TEST BANK ACCOUNT MAYA
+
+Account Number: 4012001037167778
+Expiry Date: 12/2027
+CSC/CVV : 990
+
+# Infobip SMS
+Note!!
+
+Registered no in infobip ( 5 max recipients or contact number )
+
+639084915344
+638619602740
+
+These are ready for testing, only these number can receive the message!!
