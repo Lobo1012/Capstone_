@@ -100,10 +100,33 @@
                                                 <?php endif; ?>
 
                                                 <!-- QR Code Button -->
-                                                <button class="btn btn-primary btn-sm showQrcodeCustomer" title="QR Code"><i class="bi bi-qr-code"></i></button>
+                                                <button class="btn btn-primary btn-sm" data-toggle="modal" data-target="#detailsModal<?= $booking['booking_id'] ?>" title="QR Code"><i class="bi bi-qr-code"></i></button>
                                             </td>
                                         </tr>
-                                    <?php endforeach; ?>
+                                        <!-- QR Code Modal -->
+                                        <div class="modal fade" id="detailsModal<?= $booking['booking_id'] ?>">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h4 class="modal-title"><b>QR Code</b></h4>
+                                                        </div>
+
+                                                        <div class="modal-body text-center">
+                                                            <?php if ($booking['qr_code'] !== 'N/A'): ?>
+                                                                <img src="../../src/uploads/qrcodes/<?= $booking['qr_code'] ?>" class="img-fluid img-thumbnail mt-3" width="40%" height="40%" style="cursor:pointer;" alt="QR Code">
+                                                            <?php else: ?>
+                                                                <?= 'empty' ?>
+                                                            <?php endif; ?>
+                                                        </div>
+
+                                                        <div class="modal-footer">
+                                                            <button class="btn btn-default btn-sm pull-left" data-dismiss="modal">Close</button>
+                                                            <a href="../../src/uploads/qrcodes/<?= $booking['qr_code'] ?>" download="<?= $booking['qr_code'] ?>" class="btn btn-primary btn-sm">Download QR</a>                     
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        <?php endforeach; ?>
                                 </tbody>
                             </table>
                         </div>
