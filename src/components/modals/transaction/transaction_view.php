@@ -114,6 +114,12 @@
                             <input class="form-check-input" type="radio" name="payment_option" id="payment_option2" value="Paypal">
                             <label class="form-check-label" for="payment_option2">PayPal</label>
                         </div>
+
+                        <!-- Maya -->
+                        <div class="mb-2 icheck-primary">
+                            <input class="form-check-input" type="radio" name="payment_option" id="payment_option3" value="Maya">
+                            <label class="form-check-label" for="payment_option3">Maya</label>
+                        </div>
                     </div>
                 </form>
             </div>

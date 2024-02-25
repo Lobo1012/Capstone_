@@ -19,10 +19,10 @@ class MYPDF extends TCPDF {
     public function Header() {
         // Logo
         $image_file = '../../../../assets/image/evsu-2.png';
-        $this->Image($image_file, 39, 10, 20, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
+        $this->Image($image_file, 43, 8, 18, '', 'PNG', '', 'T', false, 300, '', false, false, 0, false, false, false);
 
         // Set font
-        $this->SetFont('helvetica', 'B', 12);
+        $this->SetFont('helvetica', 'B', 10);
 
         // Title
         $this->MultiCell(90, 9, "REPUBLIC OF THE PHILIPPINES\nEASTERN VISAYAS STATE UNIVERSITY\nOrmoc Campus", 0, 'C');
@@ -89,20 +89,20 @@ $pdf->SetFillColor(255, 255, 127);
 
 
 $currentDate = date("F j, Y g:i A"); // Get the current date and time
-$pdf->Cell(35, 10, '', 0, 0);
+
 $pdf->Cell(155, 10, '', 0, 1);
-$pdf->SetFont('helvetica', 'B', 12);
+$pdf->SetFont('helvetica', 'B', 10);
 $pdf->Cell(0, 10, 'CUSTOMER BOOKINGS REPORT', 0, 1, 'C');
 
 // set font
 $pdf->SetFont('helvetica', 'B', 9);
 $pdf->Cell(0, 10, 'Date: ' . $currentDate, 0, 1, 'R'); // Display the current date
-$pdf->Cell(28,10,"Booking Ref. No.",1,0,'C');
-$pdf->Cell(30,10,"Renter name",1,0,'C');
-$pdf->Cell(30,10,"Event Name",1,0,'C');
-$pdf->Cell(40,10,"Event Date",1,0,'C');
-$pdf->Cell(30,10,"Venue",1,0,'C');
-$pdf->Cell(23,10,"Status",1,1,'C');
+$pdf->Cell(25,6,"Reference No.",1,0,'C');
+$pdf->Cell(35,6,"Renter name",1,0,'C');
+$pdf->Cell(30,6,"Event Name",1,0,'C');
+$pdf->Cell(35,6,"Event Date",1,0,'C');
+$pdf->Cell(33,6,"Venue",1,0,'C');
+$pdf->Cell(23,6,"Status",1,1,'C');
 
 while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {         
     $stime = date('h:i A', strtotime($row['start_time']));
@@ -125,22 +125,25 @@ while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         // If start date and end date are in different months
         $date .= ' - ' . date('M d, Y', $end_date);
     }
+
+    $eventName = strlen($row['event_name']) > 15 ? substr($row['event_name'], 0, 15) . '...' : $row['event_name'];
+
     // set font
     $pdf->SetFont('helvetica', '', 9);
 
     // $pdf->SetFont("Arial","B",10);
-    $pdf->Cell(28,10,$row['book_ref_number'],1,0,'C');
-    $pdf->Cell(30,10,$row['first_name'] . ' ' . $row['last_name'],1,0,'C');
-    $pdf->Cell(30,10,$row['event_name'],1,0,'C');
-    $pdf->Cell(40,10,$date,1,0,'C');
-    $pdf->Cell(30,10,$row['venue_name'],1,0,'C');       
-    $pdf->Cell(23,10,$row['status'],1,1,'C');   
+    $pdf->Cell(25,5,$row['book_ref_number'],1,0,'C');
+    $pdf->Cell(35,5,$row['first_name'] . ' ' . $row['last_name'],1,0,'C');
+    $pdf->Cell(30,5,$eventName,1,0,'C');
+    $pdf->Cell(35,5,$date,1,0,'C');
+    $pdf->Cell(33,5,$row['venue_name'],1,0,'C');       
+    $pdf->Cell(23,5,$row['status'],1,1,'C');   
 }
 $pdf->Cell(35, 10, '', 0, 0);
 $pdf->Cell(155, 10, '', 0, 1);
-$pdf->SetFont('helvetica', '', 12);
+$pdf->SetFont('helvetica', '', 10);
 $content = "
-    <p style=\"line-height: 1; \">Prepared by:</p>
+    <p style=\"line-height: 3.5; \">Prepared by:</p>
     <p style=\"line-height: 0.5; text-decoration: underline; \"><strong>IGP HEAD NAME</strong></p>
     <p style=\"line-height: 0.5; \">Head, Income Generating Project</p>
 ";
