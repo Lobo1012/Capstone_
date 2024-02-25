@@ -8,7 +8,7 @@ $revenueData = array_fill_keys($months, 0);
 
 try {
     // Fetch data for customers
-    $customerQuery = 'SELECT DATE_FORMAT(transaction_date, "%b") AS month, COUNT(*) AS customer_count FROM bookings WHERE customer_id IS NOT NULL GROUP BY DATE_FORMAT(transaction_date, "%b")';
+    $customerQuery = 'SELECT DATE_FORMAT(CONCAT(start_date," ", start_time), "%b") AS month, COUNT(*) AS customer_count FROM bookings WHERE customer_id IS NOT NULL GROUP BY DATE_FORMAT(CONCAT(start_date," ", start_time), "%b")';
     $customerStmt = $pdo->query($customerQuery);
     $customerDataFetched = $customerStmt->fetchAll(PDO::FETCH_ASSOC);
 
@@ -18,7 +18,7 @@ try {
     }
 
     // Fetch data for departments
-    $departmentQuery = 'SELECT DATE_FORMAT(transaction_date, "%b") AS month, COUNT(*) AS department_count FROM bookings WHERE department_id IS NOT NULL GROUP BY DATE_FORMAT(transaction_date, "%b")';
+    $departmentQuery = 'SELECT DATE_FORMAT(CONCAT(start_date," ", start_time), "%b") AS month, COUNT(*) AS department_count FROM bookings WHERE department_id IS NOT NULL GROUP BY DATE_FORMAT(CONCAT(start_date," ", start_time), "%b")';
     $departmentStmt = $pdo->query($departmentQuery);
     $departmentDataFetched = $departmentStmt->fetchAll(PDO::FETCH_ASSOC);
 
