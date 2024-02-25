@@ -80,34 +80,24 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title" id="cancellationReason">Booking Cancellation Notice</h4>
-
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
             </div>
 
             <div class="modal-body">
-                <h4 class="text-center text-danger">Your booking has been cancelled.</h4>
-                <p><strong>Reason for Cancellation</strong></p>
-
-                <ul class="list-unstyled">
-                    <li><strong>Booking Cancelled by You</strong> No further action is needed.</li>
-
-                    <li><strong>Payment Deadline</strong> All bookings must be paid 30 minutes before the event starts. Your booking may be cancelled because of unpaid payment.</li>
-
-                    <li><strong>School Event Priority</strong> We prioritize these events to ensure optimal space utilization.</li>
-
-                    <li><strong>Schedule Conflict with Paid Booking</strong> We prioritize confirmed reservations.</li>
-
-                    <li><strong>Department Event Conflict</strong> Pending bookings may be cancelled as per our policy.</li>
-                </ul>
-
-                <p class="text-center">We sincerely apologize for any inconvenience this may cause.</p>
-            </div>
-
+                <h4 class="text-danger">Your booking has been cancelled.</h4>
+                    <h5>Booking Cancelled by You</h5> 
+                    <p>No further action is needed.</p>
+                    <h5>Payment Deadline</h5> 
+                    <p>All bookings must be paid 30 minutes before the event starts. Your booking may be cancelled because of unpaid payment.</p>
+                    <h5>School Event Priority</h5> 
+                    <p>We prioritize these events to ensure optimal space utilization.</p>
+                    <h5>Schedule Conflict with Paid Booking</h5> 
+                    <p>We prioritize confirmed reservations.</p>
+                    <h5>Department Event Conflict</h5>
+                    <p>Pending bookings may be cancelled as per our policy.</p>
+                </div>
             <div class="modal-footer">
                 <!-- Close button -->
-                <button type="button" class="btn btn-primary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Close</button>
             </div>
         </div>
     </div>

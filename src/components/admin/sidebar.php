@@ -105,7 +105,7 @@
         </li>
         <li class="nav-item">
           <a href="#" class="nav-link">
-            <i class="nav-icon bi bi-person-fill"></i>
+          <i class="nav-icon bi bi-person-check-fill"></i>
             <p class="ml-2 h6">Offices<i class="bi bi-chevron-left right"></i></p>
           </a>
           <ul class="nav nav-treeview">
@@ -229,6 +229,17 @@
           </a>
         </li>
 
+        <!-- Settings -->
+        <li class="nav-header">
+          <p class="h6">Generate Reports</p>
+        </li>
+          <li class="nav-item">
+            <a href="../admin/reports.php" class="nav-link">
+            <i class="nav-icon bi bi-graph-up-arrow"></i>
+              <p class="ml-2 h6">Reports</p>
+            </a>
+          </li>
+        </li>
         <!-- Settings -->
         <li class="nav-header">
           <p class="h6">Settings</p>

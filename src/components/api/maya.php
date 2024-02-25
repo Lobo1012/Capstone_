@@ -24,7 +24,7 @@ if ($totalPayment !== null) {
         'redirectUrl' => [
             'success' => "http://localhost/capstone_/src/components/core/admin/booking/customer_booking/maya_success.php?booking_id=$payment_id",
             'failure' => "http://localhost/capstone_/src/components/api/failed.php?id=$payment_id",
-            'cancel' => "http://localhost/capstone_/src/components/api/cancelled.php?id=$payment_id"
+            'cancel' => "http://localhost/capstone_/src/components/core/admin/booking/customer_booking/cancell_payment.php?booking_id=$payment_id"
         ],
         'requestReferenceNumber' => $requestReferenceNumber, // Include the requestReferenceNumber
     ];
@@ -34,7 +34,7 @@ if ($totalPayment !== null) {
             'body' => json_encode($requestData),
             'headers' => [
                 'accept' => 'application/json',
-                'authorization' => 'Basic ' . base64_encode('pk-Z0OSzLvIcOI2UIvDhdTGVVfRSSeiGStnceqwUE7n0Ah' . ':' . 'sk-X8qolYjy62kIzEbr0QRK1h4b4KDVHaNcwMYk39jInSl'), // Replace with your actual authorization header
+                'authorization' => 'Basic cGstWjBPU3pMdkljT0kyVUl2RGhkVEdWVmZSU1NlaUdTdG5jZXF3VUU3bjBBaDpzay1YOHFvbFlqeTYya0l6RWJyMFFSSzFoNGI0S0RWSGFOY3dNWWszOWpJblNs', // Replace with your actual authorization header
                 'content-type' => 'application/json',
             ],
         ]);
