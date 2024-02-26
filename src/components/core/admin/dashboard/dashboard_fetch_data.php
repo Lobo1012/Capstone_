@@ -188,6 +188,29 @@ function getTotalPaypalPayment(PDO $pdo): int {
 }
 
 // Total gcash dashboard display.
+function getTotalMayaPayment(PDO $pdo): int {
+    try {
+        $totalMayaQuery = <<<SQL
+            SELECT
+                (SELECT COUNT(*) FROM bookings WHERE paymentType = 'Maya') 
+                AS total_Maya
+        SQL;
+
+        $stmt = $pdo->prepare($totalMayaQuery);
+        $stmt->execute();
+
+        if ($stmt->rowCount() > 0) {
+            $row = $stmt->fetch();
+            return $row['total_Maya'];
+        }
+
+        return 0;
+    } catch (PDOException $e) {
+        throw new Exception('Retrieving total Maya payment failed. Error: ' . $e->getMessage());
+    }
+}
+
+// Total gcash dashboard display.
 function getTotalWalkinPayment(PDO $pdo): int {
     try {
         $totalCashQuery = <<<SQL

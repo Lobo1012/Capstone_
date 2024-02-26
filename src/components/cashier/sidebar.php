@@ -58,6 +58,32 @@
                         </li>
                     </ul>
                 </li>
+                <!-- maya -->
+                <li class="nav-item">
+                    <!-- maya Payments -->
+                    <a href="#" class="nav-link">
+                        <i class="nav-icon bi bi-wallet2"></i>
+                        <p class="ml-2 h6">Maya Payments<i class="bi bi-chevron-left right"></i></p>
+                    </a>
+
+                    <!-- Pending -->
+                    <ul class="nav nav-treeview">
+                        <li class="nav-item">
+                            <a href="maya.php" class="nav-link">
+                                <i class="nav-icon bi bi-hourglass-split"></i>
+                                <p class="ml-2 h6">Pending</p>
+                            </a>
+                        </li>
+
+                        <!-- Paid -->
+                        <li class="nav-item">
+                            <a href="paid-maya.php" class="nav-link">
+                                <i class="nav-icon bi bi-cash-coin"></i>
+                                <p class="ml-2 h6">Paid</p>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
 
                 <!-- Walk-In -->
                 <li class="nav-item">

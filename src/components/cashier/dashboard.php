@@ -21,19 +21,7 @@
 <section class="content">
     <div class="container-fluid">
         <div class="row">
-            <!-- PayPal Payments -->
-            <div class="col-lg-3 col-6">
-                <div class="small-box bg-gradient-primary shadow">
-                    <div class="inner">
-                        <h3><?=getTotalPaypalPayment($pdo)?></h3>
-                        <p class="small">PayPal Payments</p>
-                    </div>
-                    <div class="icon">  
-                        <i class="bi bi-paypal"></i>
-                    </div>
-                    <a href="../cashier/paypal.php" class="small-box-footer small">More Info <i class="bi bi-arrow-right-circle-fill"></i></a>
-                </div>
-            </div>
+            
 
             <!-- Paid Bookings -->
             <div class="col-lg-3 col-6">
@@ -53,13 +41,27 @@
             <div class="col-lg-3 col-6">
                 <div class="small-box bg-gradient-warning shadow">
                     <div class="inner">
-                        <h3><?=getTotalpendingPayment($pdo)?></h3>
-                        <p class="small">Pending Payments</p>
+                        <h3><?=getTotalMayaPayment($pdo)?></h3>
+                        <p class="small">Maya Payments</p>
                     </div>
                     <div class="icon">
-                        <i class="nav-icon bi bi-hourglass-split"></i>
+                        <i class="nav-icon bi bi-wallet2"></i>
                     </div>
-                    <a href="../cashier/walk-in.php" class="small-box-footer small">More Info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                    <a href="../cashier/maya.php" class="small-box-footer small">More Info <i class="bi bi-arrow-right-circle-fill"></i></a>
+                </div>
+            </div>
+            
+            <!-- PayPal Payments -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-gradient-primary shadow">
+                    <div class="inner">
+                        <h3><?=getTotalPaypalPayment($pdo)?></h3>
+                        <p class="small">Paypal Payments</p>
+                    </div>
+                    <div class="icon">  
+                        <i class="bi bi-paypal"></i>
+                    </div>
+                    <a href="../cashier/paypal.php" class="small-box-footer small">More Info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
 
