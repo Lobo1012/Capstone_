@@ -105,15 +105,36 @@ $pdf->Cell(25,6,"Paid Via.",1,0,'C');
 $pdf->Cell(25,6,"Date Paid",1,0,'C');
 $pdf->Cell(20,6,"Status",1,1,'C');
 
-while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {         
+$rowCount = 0; // Initialize row count
+while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+    // Check if row count exceeds the limit
+    if ($rowCount >= 35) {
+        // Add a new page
+        $pdf->AddPage();
+        
+        // Print the table header again
+        $pdf->SetFont('helvetica', 'B', 9);
+        $pdf->Cell(0, 10, '', 0, 1, 'R'); // Display the current date
+        $pdf->Cell(25,6,"Reference No.",1,0,'C');
+        $pdf->Cell(31,6,"Renter name",1,0,'C');
+        $pdf->Cell(30,6,"Event Name",1,0,'C');
+        $pdf->Cell(25, 6, 'Amount Paid', 1, 0, 'C');
+        $pdf->Cell(25,6,"Paid Via.",1,0,'C');
+        $pdf->Cell(25,6,"Date Paid",1,0,'C');
+        $pdf->Cell(20,6,"Status",1,1,'C');
+        
+        // Reset row count
+        $rowCount = 0;
+    }
+    
     $stime = date('h:i A', strtotime($row['start_time']));
     $etime = date('h:i A', strtotime($row['end_time']));
     $time = $stime . ' - ' . $etime;
 
     $start_date = strtotime($row['start_date']);
-    $pay_date = strtotime($row['payment_date']);
     $end_date = strtotime($row['end_date']);
     // $date = $start_date . ' - ' . $end_date;
+
     $payment_date = date('M d, Y', $start_date);
     $date = date('M d', $start_date);
 
@@ -140,10 +161,12 @@ while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
     $pdf->Cell(25, 5, $row['totalPaymentFee'],1,0,'C');  
     $pdf->Cell(25,5,$row['paymentType'],1,0,'C');  
     $pdf->Cell(25,5,$payment_date,1,0,'C');
-    $pdf->Cell(20,5,$row['paymentStatus'],1,1,'C');   
+    $pdf->Cell(20,5,$row['paymentStatus'],1,1,'C');    
+
+    $rowCount++; // Increment row count
 }
-$pdf->Cell(35, 10, '', 0, 0);
-$pdf->Cell(155, 10, '', 0, 1);
+$pdf->Cell(35, 5, '', 0, 0);
+$pdf->Cell(155, 5, '', 0, 1);
 $pdf->SetFont('helvetica', '', 10);
 $content = "
     <p style=\"line-height: 3.5; \">Prepared by:</p>

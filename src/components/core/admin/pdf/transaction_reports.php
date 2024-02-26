@@ -90,7 +90,7 @@ $pdf->SetFillColor(255, 255, 127);
 
 $currentDate = date("F j, Y g:i A"); // Get the current date and time
 
-$pdf->Cell(155, 10, '', 0, 1);
+$pdf->Cell(155, 5, '', 0, 1);
 $pdf->SetFont('helvetica', 'B', 10);
 $pdf->Cell(0, 10, 'CUSTOMER BOOKINGS REPORT', 0, 1, 'C');
 
@@ -104,7 +104,27 @@ $pdf->Cell(35,6,"Event Date",1,0,'C');
 $pdf->Cell(33,6,"Venue",1,0,'C');
 $pdf->Cell(23,6,"Status",1,1,'C');
 
-while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {         
+$rowCount = 0; // Initialize row count
+while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+    // Check if row count exceeds the limit
+    if ($rowCount >= 35) {
+        // Add a new page
+        $pdf->AddPage();
+        
+        // Print the table header again
+        $pdf->SetFont('helvetica', 'B', 9);
+        $pdf->Cell(0, 10, '', 0, 1, 'R'); // Display the current date
+        $pdf->Cell(25,6,"Reference No.",1,0,'C');
+        $pdf->Cell(35,6,"Renter name",1,0,'C');
+        $pdf->Cell(30,6,"Event Name",1,0,'C');
+        $pdf->Cell(35,6,"Event Date",1,0,'C');
+        $pdf->Cell(33,6,"Venue",1,0,'C');
+        $pdf->Cell(23,6,"Status",1,1,'C');
+        
+        // Reset row count
+        $rowCount = 0;
+    }
+    
     $stime = date('h:i A', strtotime($row['start_time']));
     $etime = date('h:i A', strtotime($row['end_time']));
     $time = $stime . ' - ' . $etime;
@@ -138,9 +158,11 @@ while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
     $pdf->Cell(35,5,$date,1,0,'C');
     $pdf->Cell(33,5,$row['venue_name'],1,0,'C');       
     $pdf->Cell(23,5,$row['status'],1,1,'C');   
+
+    $rowCount++; // Increment row count
 }
-$pdf->Cell(35, 10, '', 0, 0);
-$pdf->Cell(155, 10, '', 0, 1);
+$pdf->Cell(35, 5, '', 0, 0);
+$pdf->Cell(155, 5, '', 0, 1);
 $pdf->SetFont('helvetica', '', 10);
 $content = "
     <p style=\"line-height: 3.5; \">Prepared by:</p>
