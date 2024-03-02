@@ -1,30 +1,31 @@
-<!-- Customer Paid Paypal Payments Header -->
+<!-- Customer Paid Maya Payments Header -->
 <section class="content-header">
     <div class="container-fluid">
         <div class="row mb-2">
             <div class="col-sm-6">
-                <h3>Customer Paid Paypal Payments</h3>
+                <h3>Customer Paid Maya Payments</h3>
             </div>
 
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
                     <li class="breadcrumb-item"><a href="../admin/home.php"><p class="small">Home</p></a></li>
                     <li class="breadcrumb-item"><p class="small"><i class="bi bi-chevron-right"></i></p></li>
-                    <li class="breadcrumb-item active"><p class="small">Customer Paid Paypal Payments</p></li>
+                    <li class="breadcrumb-item active"><p class="small">Customer Paid Maya Payments</p></li>
                 </ol>
             </div>
         </div>
     </div>
 </section>
 
-<!-- Customer Paid Paypal Payments Content -->
+<!-- Customer Paid Maya Payments Content -->
 <section class="content">
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
                 <div class="card shadow">
                     <div class="card-header">
-                        <a href="../components/core/admin/excel_reports/paypal_payments.php" title="Paypal Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export</a>
+                        <a href="../components/core/admin/excel_reports/Maya_payments.php" title="Maya Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
+                        <a href="../components/core/admin/pdf/maya_paid.php" title="Maya Payments PDF" class="btn btn-danger btn-sm"><i class="bi bi-file-earmark-pdf-fill"></i></a>
                     </div>
 
                     <div class="card-body">
@@ -40,7 +41,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach (getCustomerPaypalPaid($pdo) as $booking): ?>
+                                <?php foreach (getCustomerMayaPaid($pdo) as $booking): ?>
                                     <tr>
                                         <?php
                                             $booking_id = $booking['booking_id'];

@@ -279,9 +279,63 @@ function getCustomerPaypalPayments(object $pdo): array {
     }
 }
 
+// Fetch customer GCash payments.
+function getCustomerMayaPayments(object $pdo): array {
+    $role = 'outsider-renter';
+    $paymentType = 'Maya';
+    $paymentStatus = 'pending';
+    
+    try {
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        WHERE bookings.role = :role AND bookings.paymentType = :paymentType
+        AND paymentStatus = :paymentStatus;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':paymentType', $paymentType, PDO::PARAM_STR);
+        $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+
 function getCustomerPaypalPaid(object $pdo): array {
     $role = 'outsider-renter';
     $paymentType = 'Paypal';
+    $paymentStatus = 'paid';
+    
+    try {
+        $get_query = 'SELECT bookings.*, customers.first_name, customers.last_name
+        FROM bookings
+        INNER JOIN customers ON bookings.customer_id = customers.customer_id
+        WHERE bookings.role = :role AND bookings.paymentType = :paymentType
+        AND paymentStatus = :paymentStatus;';
+    
+        $get_stmt = $pdo->prepare($get_query);
+        $get_stmt->bindParam(':role', $role, PDO::PARAM_STR);
+        $get_stmt->bindParam(':paymentType', $paymentType, PDO::PARAM_STR);
+        $get_stmt->bindParam(':paymentStatus', $paymentStatus, PDO::PARAM_STR);
+        $get_success = $get_stmt->execute();
+
+        if ($get_success) {
+            return $get_stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+        return [];
+    } catch (Exception $e) {
+        throw new Exception('Get customer booking failed. Error: ' . $e->getMessage());
+    }
+}
+function getCustomerMayaPaid(object $pdo): array {
+    $role = 'outsider-renter';
+    $paymentType = 'Maya';
     $paymentStatus = 'paid';
     
     try {

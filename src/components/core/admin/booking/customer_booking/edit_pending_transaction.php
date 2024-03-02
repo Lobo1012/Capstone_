@@ -11,6 +11,7 @@ require_once __DIR__ . '/booking.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int)$_POST['id'];
     $selected_payment = $_POST['payment_option'];
+    $customer_id = (int)$_SESSION['customer_id'];
 
     if (empty($selected_payment)) {
         redirectWithMessage('data_error', 'Payment method cannot be empty.', '../../../../../customer/transaction_pending.php');
