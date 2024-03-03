@@ -80,32 +80,6 @@
                     <a href="../admin/customer-account.php" class="small-box-footer small">More Info <i class="bi bi-arrow-right-circle-fill"></i></a>
                 </div>
             </div>
-
-            <!-- ApexChart Js Total Profit Per month-->
-            <div class="col-lg-6">
-                <div class="card shadow">
-                    <div class="card-header"></div>
-
-                    <div class="card-body">
-                        <div class="position-relative mb-4">
-                            <div id="books"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ApexChart Js Total Profit Per month-->
-            <div class="col-lg-6">
-                <div class="card shadow">
-                    <div class="card-header"></div>
-
-                    <div class="card-body">
-                        <div class="position-relative mb-4">
-                            <div id="profit"></div>
-                        </div>
-                    </div>
-                </div>
-            </div> 
             
             <!-- ApexChart Js Total Book in Specific Venue-->
             <!-- <div class="col-lg-6">
@@ -119,6 +93,64 @@
                     </div>
                 </div>
             </div>  -->
+        </div>
+    </div>
+</section>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                    <div class="card-header">Filter</div>
+                    <div class="card-body">
+                        <form action="" id="filter-form">
+                            <div class="row align-items-end">
+                                <div class="col-lg-4 col-md-6 col-sm-12 col-xs-12">
+                                    <div class="form-group">
+                                        <label for="year" class="control-label">Choose Year</label>
+                                        <?php
+                                        // Get the current year
+                                        $currentYear = date('Y');
+                                        ?>
+                                        <select class="form-control form-control-sm rounded-0" name="year" id="year" required="required">
+                                            <?php
+                                            // Loop through years from 2020 to the current year
+                                            for ($year = 2020; $year <= $currentYear; $year++) {
+                                                // Set the selected attribute for the current year
+                                                $selected = ($year == $currentYear) ? 'selected' : '';
+                                                echo "<option value=\"$year\" $selected>$year</option>";
+                                            }
+                                            ?>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <button class="btn btn-sm btn-flat btn-primary"><i class="bi bi-filter"></i></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+            </div>
+            <!-- ApexChart Js Total Profit Per month-->
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <div class="position-relative mb-4">
+                            <div id="books"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ApexChart Js Total Profit Per month-->
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <div class="position-relative mb-4">
+                            <div id="profit"></div>
+                        </div>
+                    </div>
+                </div>
+            </div> 
         </div>
     </div>
 </section>
