@@ -233,12 +233,32 @@
         <li class="nav-header">
           <p class="h6">Generate Reports</p>
         </li>
-          <li class="nav-item">
-            <a href="../admin/reports.php" class="nav-link">
+        <li class="nav-item">
+          <a href="#" class="nav-link">
             <i class="nav-icon bi bi-graph-up-arrow"></i>
-              <p class="ml-2 h6">Reports</p>
-            </a>
-          </li>
+            <p class="ml-2 h6">Booking Reports<i class="bi bi-chevron-left right"></i></p>
+          </a>
+          <ul class="nav nav-treeview">
+            
+            <li class="nav-item">
+              <a href="../admin/department-account.php" class="nav-link">
+                <i class="nav-icon bi bi-person-fill"></i>
+                <p class="ml-2 h6">Departments</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/office-account.php" class="nav-link">
+                <i class="nav-icon bi bi-person-check-fill"></i>
+                <p class="ml-2 h6">Offices</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="../admin/customer-account.php" class="nav-link">
+                <i class="nav-icon bi bi-people-fill"></i>
+                <p class="ml-2 h6">Customers</p>
+              </a>
+            </li>
+          </ul>
         </li>
         <!-- Settings -->
         <li class="nav-header">

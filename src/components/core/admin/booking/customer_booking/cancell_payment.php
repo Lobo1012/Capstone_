@@ -16,7 +16,7 @@ if (isset($_GET["booking_id"])){
             
             if ($success === true) {
                 $notification_type = "Payment Cancelled";
-                $notification_message = "Your booking id number, ".$booking_id." has been cancelled. This is due to your cancellation of paypal payment.";
+                $notification_message = "Your booking id number, ".$booking_id." has been cancelled. This is due to your cancellation of online payment.";
                 insertNotification($pdo, $customer_id, $notification_type, $notification_message);
 
                 $user = getCustomerName($pdo, $customer_id);
