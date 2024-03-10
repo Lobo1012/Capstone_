@@ -1,6 +1,6 @@
 <?php
 
-$title = 'History';
+$title = 'Office Booking Reports';
 
 require_once __DIR__ . "/../database/conn.php";
 require_once __DIR__ . "/../components/core/functions/admin_session.php";
@@ -14,7 +14,7 @@ require_once __DIR__ . "/../components/admin/header.php";
 require_once __DIR__ . "/../components/admin/wrapper_open.php";
 require_once __DIR__ . "/../components/admin/navbar.php";
 require_once __DIR__ . "/../components/admin/sidebar.php";
-require_once __DIR__ . "/../components/admin/customer_reports.php";
+require_once __DIR__ . "/../components/admin/office_reports.php";
 require_once __DIR__ . "/../components/modals/profile/admin_profile.php";
 require_once __DIR__ . "/../components/modals/change_password/admin_change_pass.php";
 require_once __DIR__ . "/../components/modals/backup/backup.php";
