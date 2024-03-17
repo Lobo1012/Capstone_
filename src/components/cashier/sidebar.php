@@ -132,6 +132,16 @@
                         <p class="ml-2 h6">Calendar</p>
                     </a>
                 </li>
+                <!-- Reports -->
+                <li class="nav-header">
+                <p class="h6">Generate Reports</p>
+                </li>
+                <li class="nav-item">
+                    <a href="payment_reports.php" class="nav-link">
+                        <i class="nav-icon bi bi-graph-up-arrow"></i>
+                        <p class="ml-2 h6">Payment Reports</p>
+                    </a>
+                </li>
             </ul>
         </nav>
     </div>
