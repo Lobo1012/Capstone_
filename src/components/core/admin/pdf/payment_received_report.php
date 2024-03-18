@@ -5,13 +5,32 @@ require_once __DIR__ . '/../../functions/redirect.php';
 
 require_once('../../../../../vendor/tecnickcom/tcpdf/tcpdf.php');
 
-$sql = "SELECT bookings.*, customers.first_name, customers.last_name, customers.email, customers.phone, customers.address
-        FROM bookings
-        INNER JOIN customers ON bookings.customer_id = customers.customer_id
-        WHERE bookings.role = 'outsider-renter' AND bookings.paymentStatus = 'paid'";
+$cashier_name = strtoupper($_SESSION['cashier_name']);
+if (isset($_GET["date_from"]) && isset($_GET["date_to"]) && isset($_GET["paymentMethod"])) {
+    $date_from = $_GET['date_from'];
+    $date_to = $_GET['date_to'];
+    $selectedPaymentMethod = $_GET['paymentMethod'];
 
-$stmt = $pdo->prepare($sql);
-$stmt->execute();
+    $sql = "SELECT bookings.*, customers.first_name, customers.last_name, customers.email, customers.phone, customers.address
+            FROM bookings
+            INNER JOIN customers ON bookings.customer_id = customers.customer_id
+            WHERE bookings.role = 'outsider-renter' AND bookings.paymentStatus = 'paid'";
+
+    $params = [];
+
+    if (!empty($date_from) && !empty($date_to)) {
+        $sql .= ' AND CONCAT(start_date, " ", start_time) >= :date_from AND CONCAT(end_date, " ", end_time) <= :date_to';
+        $params[':date_from'] = $date_from;
+        $params[':date_to'] = $date_to;
+    }
+
+    if (!empty($selectedPaymentMethod)) {
+        $sql .= ' AND paymentType = :paymentType';
+        $params[':paymentType'] = $selectedPaymentMethod;
+    }
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
 
 // Extend the TCPDF class to create custom Header and Footer
 class MYPDF extends TCPDF {
@@ -45,8 +64,8 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
 $pdf->SetAuthor('EVERDEV');
-$pdf->SetTitle('Transaction-Report');
-$pdf->SetSubject('Transaction-Report');
+$pdf->SetTitle('Payment Received');
+$pdf->SetSubject('Payment Received');
 $pdf->SetKeywords('TCPDF, PDF, example, test, guide');
 
 // set default header data
@@ -92,18 +111,17 @@ $currentDate = date("F j, Y g:i A"); // Get the current date and time
 
 $pdf->Cell(155, 10, '', 0, 1);
 $pdf->SetFont('helvetica', 'B', 10);
-$pdf->Cell(0, 10, 'PAID BOOKINGS REPORT', 0, 1, 'C');
+$pdf->Cell(0, 10, 'PAYMENT RECEIVED REPORT', 0, 1, 'C');
 
 // set font
 $pdf->SetFont('helvetica', 'B', 9);
 $pdf->Cell(0, 10, 'Date: ' . $currentDate, 0, 1, 'R'); // Display the current date
 $pdf->Cell(25,6,"Reference No.",1,0,'C');
-$pdf->Cell(31,6,"Renter name",1,0,'C');
-$pdf->Cell(30,6,"Event Name",1,0,'C');
+$pdf->Cell(36,6,"Renter name",1,0,'C');
+$pdf->Cell(45,6,"Event Name",1,0,'C');
 $pdf->Cell(25, 6, 'Amount Paid', 1, 0, 'C');
 $pdf->Cell(25,6,"Paid Via.",1,0,'C');
-$pdf->Cell(25,6,"Date Paid",1,0,'C');
-$pdf->Cell(20,6,"Status",1,1,'C');
+$pdf->Cell(25,6,"Date Paid",1,1,'C');
 
 $rowCount = 0; // Initialize row count
 while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
@@ -116,12 +134,11 @@ while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $pdf->SetFont('helvetica', 'B', 9);
         $pdf->Cell(0, 10, '', 0, 1, 'R'); // Display the current date
         $pdf->Cell(25,6,"Reference No.",1,0,'C');
-        $pdf->Cell(31,6,"Renter name",1,0,'C');
-        $pdf->Cell(30,6,"Event Name",1,0,'C');
+        $pdf->Cell(36,6,"Renter name",1,0,'C');
+        $pdf->Cell(45,6,"Event Name",1,0,'C');
         $pdf->Cell(25, 6, 'Amount Paid', 1, 0, 'C');
         $pdf->Cell(25,6,"Paid Via.",1,0,'C');
-        $pdf->Cell(25,6,"Date Paid",1,0,'C');
-        $pdf->Cell(20,6,"Status",1,1,'C');
+        $pdf->Cell(25,6,"Date Paid",1,1,'C');
         
         // Reset row count
         $rowCount = 0;
@@ -149,19 +166,18 @@ while($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
         $date .= ' - ' . date('M d, Y', $end_date);
     }
 
-    $eventName = strlen($row['event_name']) > 15 ? substr($row['event_name'], 0, 15) . '...' : $row['event_name'];
+    $eventName = strlen($row['event_name']) > 20 ? substr($row['event_name'], 0, 20) . '...' : $row['event_name'];
 
     // set font
     $pdf->SetFont('helvetica', '', 9);
 
     // $pdf->SetFont("Arial","B",10);
     $pdf->Cell(25,5,$row['book_ref_number'],1,0,'C');
-    $pdf->Cell(31,5,$row['first_name'] . ' ' . $row['last_name'],1,0,'C');
-    $pdf->Cell(30,5,$eventName,1,0,'C');
+    $pdf->Cell(36,5,$row['first_name'] . ' ' . $row['last_name'],1,0,'C');
+    $pdf->Cell(45,5,$eventName,1,0,'C');
     $pdf->Cell(25, 5, $row['totalPaymentFee'],1,0,'C');  
     $pdf->Cell(25,5,$row['paymentType'],1,0,'C');  
-    $pdf->Cell(25,5,$payment_date,1,0,'C');
-    $pdf->Cell(20,5,$row['paymentStatus'],1,1,'C');    
+    $pdf->Cell(25,5,$payment_date,1,1,'C'); 
 
     $rowCount++; // Increment row count
 }
@@ -170,13 +186,14 @@ $pdf->Cell(155, 5, '', 0, 1);
 $pdf->SetFont('helvetica', '', 10);
 $content = "
     <p style=\"line-height: 3.5; \">Prepared by:</p>
-    <p style=\"line-height: 0.5; text-decoration: underline; \"><strong>CASHIER NAME</strong></p>
+    <p style=\"line-height: 0.5; text-decoration: underline; \"><strong>$cashier_name</strong></p>
     <p style=\"line-height: 0.5; \">Cashier</p>
 ";
 
 
 $pdf->writeHTML($content, true, 0, true, 0);
 
-$pdf->Output('transaction-Report.pdf', 'I');
+$pdf->Output('Payment-Received-Report-'.$currentDate.'.pdf', 'D');
 exit;  // Ensure no further output after download
+}
 ?>

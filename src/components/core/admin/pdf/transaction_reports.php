@@ -5,6 +5,7 @@ require_once __DIR__ . '/../../functions/redirect.php';
 
 require_once('../../../../../vendor/tecnickcom/tcpdf/tcpdf.php');
 
+$cashier_name = strtoupper($_SESSION['cashier_name']);
 $sql = "SELECT bookings.*, customers.first_name, customers.last_name, customers.email, customers.phone, customers.address
         FROM bookings
         INNER JOIN customers ON bookings.customer_id = customers.customer_id
@@ -166,8 +167,8 @@ $pdf->Cell(155, 5, '', 0, 1);
 $pdf->SetFont('helvetica', '', 10);
 $content = "
     <p style=\"line-height: 3.5; \">Prepared by:</p>
-    <p style=\"line-height: 0.5; text-decoration: underline; \"><strong>IGP HEAD NAME</strong></p>
-    <p style=\"line-height: 0.5; \">Head, Income Generating Project</p>
+    <p style=\"line-height: 0.5; text-decoration: underline; \"><strong>$cashier_name</strong></p>
+    <p style=\"line-height: 0.5; \">Cashier</p>
 ";
 
 

@@ -23,24 +23,39 @@
             <div class="col-12">
                 <div class="card shadow">
                     <div class="card-header">
+                    <?php 
+                                    $date_from = !empty($_GET['date_from']) ? $_GET['date_from'] : '';
+                                    $date_to = !empty($_GET['date_to']) ? $_GET['date_to'] : '';
+                                    $selectedStatus = !empty($_GET['status']) ? $_GET['status'] : '';
+                                ?>
                         <form action="" id="filter-form">
                             <h4>Date Range</h4>
+                            <div class="d-flex justify-content-between  mb-2">
+                            <?php if (empty($date_from) || empty($date_to)) { ?>
+                                <span class="text-muted">(All Dates)</span>
+                            <?php } else { ?>
+                                <span class="text-muted">From <?php echo date('M d Y', strtotime($date_from)); ?>
+                                to <?php echo date('M d Y', strtotime($date_to)); ?></span>
+                            <?php } ?>
+
+                            <span class="text-muted">Booking Status: <?php echo !empty($selectedStatus) ? ucfirst($selectedStatus) : 'All'; ?></span>
+                            </div>
                             <div class="row align-items-end">
                                 <div class="col-lg-2 col-md-6 col-sm-12 col-xs-12">
                                     <div class="form-group">
-                                        <label for="date-from" class="control-label">From</label>
-                                        <input type="date" class="form-control form-control-sm rounded-0" name="date-from" id="date-from" required="required">
+                                        <label for="date_from" class="control-label">From</label>
+                                        <input type="date" class="form-control form-control-sm rounded-0" name="date_from" id="date_from" required="required">
                                     </div>
                                 </div>
                                 <div class="col-lg-2 col-md-6 col-sm-12 col-xs-12">
                                     <div class="form-group">
-                                        <label for="date-to" class="control-label">Until</label>
-                                        <input type="date" class="form-control form-control-sm rounded-0" name="date-to" id="date-to" required="required">
+                                        <label for="date_to" class="control-label">Until</label>
+                                        <input type="date" class="form-control form-control-sm rounded-0" name="date_to" id="date_to" required="required">
                                     </div>
                                 </div>
                                 <div class="col-lg-2 col-md-6 col-sm-12 col-xs-12">
                                     <div class="form-group">
-                                        <label for="status" class="control-label">Status</label>
+                                        <label for="status" class="control-label">Booking Status</label>
                                         <select class="form-control form-control-sm rounded-0" name="status" id="status" >
                                             <option value="">Select Status</option>
                                             <option value="ongoing">Ongoing</option>
@@ -58,6 +73,9 @@
                                 </div>
                             </div>
                         </form>
+                        <a href="../components/core/admin/pdf/customer_bookings.php?date_from=<?= urlencode($date_from); ?>&date_to=<?= urlencode($date_to); ?>&paymentMethod=<?= urlencode($selectedPaymentMethod); ?>" title="Maya Payments PDF" class="btn btn-danger btn-sm"><i class="bi bi-file-earmark-pdf-fill"></i> Export PDF</a>
+                    
+                    </div>
                     </div>
 
                     <div class="card-body">
