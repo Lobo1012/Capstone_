@@ -5,14 +5,32 @@ require_once __DIR__ . '/../../functions/redirect.php';
 
 require_once('../../../../../vendor/tecnickcom/tcpdf/tcpdf.php');
 
-$cashier_name = strtoupper($_SESSION['cashier_name']);
-$sql = "SELECT bookings.*, customers.first_name, customers.last_name, customers.email, customers.phone, customers.address
-        FROM bookings
-        INNER JOIN customers ON bookings.customer_id = customers.customer_id
-        WHERE bookings.role = 'outsider-renter'";
+$admin_name = strtoupper($_SESSION['admin_name']);
+if (isset($_GET["date_from"]) && isset($_GET["date_to"]) && isset($_GET["status"])) {
+    $date_from = $_GET['date_from'];
+    $date_to = $_GET['date_to'];
+    $selectedStatus = $_GET['status'];
 
-$stmt = $pdo->prepare($sql);
-$stmt->execute();
+    $sql = "SELECT bookings.*, office_users.first_name, office_users.last_name, office_users.email, office_users.phone
+            FROM bookings
+            INNER JOIN office_users ON bookings.office_id = office_users.office_id
+            WHERE bookings.role = 'office-head'";
+
+    $params = [];
+
+    if (!empty($date_from) && !empty($date_to)) {
+        $sql .= ' AND CONCAT(start_date, " ", start_time) >= :date_from AND CONCAT(end_date, " ", end_time) <= :date_to';
+        $params[':date_from'] = $date_from;
+        $params[':date_to'] = $date_to;
+    }
+
+    if (!empty($selectedStatus)) {
+        $sql .= ' AND status = :status';
+        $params[':status'] = $selectedStatus;
+    }
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
 
 // Extend the TCPDF class to create custom Header and Footer
 class MYPDF extends TCPDF {
@@ -167,13 +185,15 @@ $pdf->Cell(155, 5, '', 0, 1);
 $pdf->SetFont('helvetica', '', 10);
 $content = "
     <p style=\"line-height: 3.5; \">Prepared by:</p>
-    <p style=\"line-height: 0.5; text-decoration: underline; \"><strong>$cashier_name</strong></p>
-    <p style=\"line-height: 0.5; \">Cashier</p>
+    <p style=\"line-height: 0.5; text-decoration: underline; \"><strong>$admin_name</strong></p>
+    <p style=\"line-height: 0.5; \">Income Generating Project, Head</p>
 ";
 
 
 $pdf->writeHTML($content, true, 0, true, 0);
 
-$pdf->Output('transaction-Report.pdf', 'I');
-exit;  // Ensure no further output after download
+$pdf->Output('Customer-Bookings-Report-'.$currentDate.'.pdf', 'I');
+exit;   // Ensure no further output after download
+}
 ?>
+

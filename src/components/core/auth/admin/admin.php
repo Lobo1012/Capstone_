@@ -53,6 +53,7 @@ function adminLogin(object $pdo, string $username, string $password): bool {
             session_regenerate_id();
             $_SESSION['admin_id'] = $admin['admin_id'];
             $_SESSION['username'] = $admin['username'];
+            $_SESSION['admin_name'] = $admin['first_name'] . ' ' . $admin['middle_initial'] . ' ' . $admin['last_name'];
             $_SESSION['admin_last_regeneration'] = time();
             return true;
         }

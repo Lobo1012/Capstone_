@@ -23,7 +23,7 @@
             <div class="col-12">
                 <div class="card shadow">
                     <div class="card-header">
-                    <?php 
+                                <?php 
                                     $date_from = !empty($_GET['date_from']) ? $_GET['date_from'] : '';
                                     $date_to = !empty($_GET['date_to']) ? $_GET['date_to'] : '';
                                     $selectedStatus = !empty($_GET['status']) ? $_GET['status'] : '';
@@ -73,7 +73,7 @@
                                 </div>
                             </div>
                         </form>
-                        <a href="../components/core/admin/pdf/customer_bookings.php?date_from=<?= urlencode($date_from); ?>&date_to=<?= urlencode($date_to); ?>&paymentMethod=<?= urlencode($selectedPaymentMethod); ?>" title="Maya Payments PDF" class="btn btn-danger btn-sm"><i class="bi bi-file-earmark-pdf-fill"></i> Export PDF</a>
+                        <a href="../components/core/admin/pdf/customer_bookings.php?date_from=<?= urlencode($date_from); ?>&date_to=<?= urlencode($date_to); ?>&status=<?= urlencode($selectedStatus); ?>" title="Maya Payments PDF" class="btn btn-danger btn-sm"><i class="bi bi-file-earmark-pdf-fill"></i> Export PDF</a>
                     
                     </div>
 
