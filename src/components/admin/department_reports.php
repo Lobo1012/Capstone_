@@ -49,14 +49,14 @@
                                 <div class="col-lg-2">
                                     <div class="mb-2">
                                     <label for="date_from" class="h6">From</label>
-                                        <input type="date" class="form-control" name="date_from" id="date_from" required="required">
+                                        <input type="date" class="form-control" name="date_from" id="date_from" required>
                                     </div>
                                 </div>
 
                                 <div class="col-lg-2">
                                     <div class="mb-2">
                                     <label for="date_to" class="h6">Until</label>
-                                        <input type="date" class="form-control" name="date_to" id="date_to" required="required">
+                                        <input type="date" class="form-control" name="date_to" id="date_to" required>
                                     </div>
                                 </div>
 

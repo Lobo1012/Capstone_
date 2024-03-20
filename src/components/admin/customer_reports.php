@@ -18,45 +18,50 @@
 
 <!-- Bookings content -->
 <section class="content">
-    <div class="container">
+    <div class="container-fluid">
         <div class="row">
             <div class="col-12">
                 <div class="card shadow">
                     <div class="card-header">
-                                <?php 
-                                    $date_from = !empty($_GET['date_from']) ? $_GET['date_from'] : '';
-                                    $date_to = !empty($_GET['date_to']) ? $_GET['date_to'] : '';
-                                    $selectedStatus = !empty($_GET['status']) ? $_GET['status'] : '';
-                                ?>
-                        <form action="" id="filter-form">
-                            <h4>Date Range</h4>
-                            <div class="d-flex justify-content-between  mb-2">
+                        <?php 
+                            $date_from = !empty($_GET['date_from']) ? $_GET['date_from'] : '';
+                            $date_to = !empty($_GET['date_to']) ? $_GET['date_to'] : '';
+                            $selectedStatus = !empty($_GET['status']) ? $_GET['status'] : '';
+                        ?>
+                        <form id="filter-form">
+                            <h5>Date Range</h5>
+                            <div class="d-flex justify-content-between mb-2">
                             <?php if (empty($date_from) || empty($date_to)) { ?>
-                                <span class="text-muted">(All Dates)</span>
+                                <h6 class="text-muted">All Dates</h6>
                             <?php } else { ?>
-                                <span class="text-muted">From <?php echo date('M d Y', strtotime($date_from)); ?>
-                                to <?php echo date('M d Y', strtotime($date_to)); ?></span>
+                                <h6 class="text-muted">From 
+                                    <span class="text-primary"><?php echo date('M d Y', strtotime($date_from)); ?></span> to 
+                                    <span class="text-primary"><?php echo date('M d Y', strtotime($date_to)); ?></span>
+                                </h6>
                             <?php } ?>
 
-                            <span class="text-muted">Booking Status: <?php echo !empty($selectedStatus) ? ucfirst($selectedStatus) : 'All'; ?></span>
+                            <h6 class="text-muted">Booking Status: 
+                                <span class="text-primary"><?php echo !empty($selectedStatus) ? ucfirst($selectedStatus) : 'All'; ?></span>
+                            </h6>
                             </div>
                             <div class="row align-items-end">
-                                <div class="col-lg-2 col-md-6 col-sm-12 col-xs-12">
-                                    <div class="form-group">
-                                        <label for="date_from" class="control-label">From</label>
-                                        <input type="date" class="form-control form-control-sm rounded-0" name="date_from" id="date_from" required="required">
+                                <div class="col-lg-2">
+                                    <div class="mb-2">
+                                    <label for="date_from" class="h6">From</label>
+                                        <input type="date" class="form-control" name="date_from" id="date_from" required="required">
                                     </div>
                                 </div>
-                                <div class="col-lg-2 col-md-6 col-sm-12 col-xs-12">
-                                    <div class="form-group">
-                                        <label for="date_to" class="control-label">Until</label>
-                                        <input type="date" class="form-control form-control-sm rounded-0" name="date_to" id="date_to" required="required">
+
+                                <div class="col-lg-2">
+                                    <div class="mb-2">
+                                        <label for="date_to" class="h6">Until</label>
+                                        <input type="date" class="form-control" name="date_to" id="date_to" required="required">
                                     </div>
                                 </div>
-                                <div class="col-lg-2 col-md-6 col-sm-12 col-xs-12">
-                                    <div class="form-group">
-                                        <label for="status" class="control-label">Booking Status</label>
-                                        <select class="form-control form-control-sm rounded-0" name="status" id="status" >
+                                <div class="col-lg-2">
+                                    <div class="mb-2">
+                                        <label for="status" class="h6">Booking Status</label>
+                                        <select class="form-control" style="width: 100%;" name="status" id="status" >
                                             <option value="">Select Status</option>
                                             <option value="ongoing">Ongoing</option>
                                             <option value="scheduled">Scheduled</option>
@@ -66,15 +71,14 @@
                                     </div>
                                 </div>
 
-                                <div class="col-lg-2 col-md-6 col-sm-12 col-xs-12">
-                                <div class="form-group">
-                                    <button class="btn btn-sm btn-flat btn-primary"><i class="bi bi-filter"></i> Filter</button>
-                                </div>
+                                <div class="col-lg-2">
+                                    <div class="mt-2 mb-2">
+                                        <button class="btn btn-sm-block btn-primary"><i class="bi bi-filter"></i> Filter</button>
+                                    </div>
                                 </div>
                             </div>
                         </form>
-                        <a href="../components/core/admin/pdf/customer_bookings.php?date_from=<?= urlencode($date_from); ?>&date_to=<?= urlencode($date_to); ?>&status=<?= urlencode($selectedStatus); ?>" title="Maya Payments PDF" class="btn btn-danger btn-sm"><i class="bi bi-file-earmark-pdf-fill"></i> Export PDF</a>
-                    
+                        <a href="../components/core/admin/pdf/customer_bookings.php?date_from=<?= urlencode($date_from); ?>&date_to=<?= urlencode($date_to); ?>&status=<?= urlencode($selectedStatus); ?>" title="Maya Payments PDF" class="btn btn-default btn-sm mt-2"><i class="bi bi-file-earmark-pdf"></i> Export PDF</a>
                     </div>
 
                     <div class="card-body">

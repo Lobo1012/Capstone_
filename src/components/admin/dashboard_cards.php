@@ -100,35 +100,39 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-12">
-                    <div class="card-body">
-                        <form action="" id="filter-form">
-                            <div class="row align-items-end">
-                                <div class="col-lg-4 col-md-6 col-sm-12 col-xs-12">
-                                    <div class="form-group">
-                                        <label for="year" class="control-label">Choose Year</label>
+                <div class="card-body">
+                    <form id="filter-form">
+                        <div class="row align-items-end">
+                            <div class="col-lg-2">
+                                <div class="mb-2">
+                                    <label for="year" class="h6 text-muted">Choose Year: 
+                                        <span class="text-primary"><?php echo !empty($selectedStatus) ? ucfirst($selectedStatus) : 'All'; ?></span>
+                                    </label>
+                                    <?php
+                                    // Get the current year
+                                    $currentYear = date('Y');
+                                    ?>
+                                    <select class="form-control" style="width: 100%;" name="year" id="year" required>
                                         <?php
-                                        // Get the current year
-                                        $currentYear = date('Y');
-                                        ?>
-                                        <select class="form-control form-control-sm rounded-0" name="year" id="year" required="required">
-                                            <?php
-                                            // Loop through years from 2020 to the current year
-                                            for ($year = 2020; $year <= $currentYear; $year++) {
-                                                // Set the selected attribute for the current year
-                                                $selected = ($year == $currentYear) ? 'selected' : '';
-                                                echo "<option value=\"$year\" $selected>$year</option>";
-                                            }
-                                            ?>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="form-group">
-                                    <button class="btn btn-m btn-flat btn-primary"><i class="bi bi-filter"></i><span>Filter</span></button>
+                                        // Loop through years from 2020 to the current year
+                                        for ($year = 2020; $year <= $currentYear; $year++) {
+                                        // Set the selected attribute for the current year
+                                        $selected = ($year == $currentYear) ? 'selected' : '';
+                                        echo "<option value=\"$year\" $selected>$year</option>";
+                                        }
+                                    ?>
+                                    </select>
                                 </div>
                             </div>
-                        </form>
-                        
-                    </div>
+
+                            <div class="col-lg-2">
+                                <div class="mb-2">
+                                    <button class="btn btn-sm-block btn-primary"><i class="bi bi-filter"></i> Filter</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>    
+                </div>
             </div>
             <!-- ApexChart Js Total Profit Per month-->
             <div class="col-lg-6">
