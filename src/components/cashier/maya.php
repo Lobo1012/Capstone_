@@ -24,8 +24,10 @@
             <div class="col-12">
                 <div class="card shadow">
                     <div class="card-header">
-                        <a href="../components/core/admin/excel_reports/Maya_payments.php" title="Maya Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export Csv</a>
+                        <a href="../components/core/admin/excel_reports/Maya_payments.php" title="Maya Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export</a>
+                        <!-- Temp removed
                         <a href="../components/core/admin/pdf/transaction_receipt.php" title="Maya Payments PDF" class="btn btn-danger btn-sm"><i class="bi bi-file-earmark-pdf-fill"></i> Export PDF</a>
+                        -->
                     </div>
 
                     <div class="card-body">

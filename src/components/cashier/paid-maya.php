@@ -24,8 +24,8 @@
             <div class="col-12">
                 <div class="card shadow">
                     <div class="card-header">
-                    <fieldset>
-                        <form action="" id="filter-form">
+                        <!-- Temp removed
+                        <form id="filter-form">
                             <div class="row align-items-end">
                                 <div class="col-lg-4 col-md-6 col-sm-12 col-xs-12">
                                     <div class="form-group">
@@ -48,9 +48,11 @@
                                 </div>
                             </div>
                         </form>
-                    </fieldset>
-                        <a href="../components/core/admin/excel_reports/Maya_payments.php" title="Maya Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i></a>
+                        -->
+                        <a href="../components/core/admin/excel_reports/Maya_payments.php" title="Maya Payments Csv" class="btn btn-default btn-sm"><i class="bi bi-filetype-xlsx"></i> Export</a>
+                        <!-- Temp removed
                         <a href="../components/core/admin/pdf/maya_paid.php" title="Maya Payments PDF" class="btn btn-danger btn-sm"><i class="bi bi-file-earmark-pdf-fill"></i></a>
+                        -->
                     </div>
 
                     <div class="card-body">
