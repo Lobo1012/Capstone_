@@ -30,8 +30,9 @@
                                 <span class="badge bg-primary ml-2">Customer</span>
                                 <span class="badge bg-success ml-2">Department</span>
                                 <span class="badge bg-warning ml-2">Office</span>
-                                <span class="badge bg-danger ml-2">School Events</span></h5>
-                        </div>
+                                <span class="badge bg-danger ml-2">School Events</span>
+                            </h5>
+                            </div>
                         <div id="calendar"></div>
                     </div>
                 </div>
