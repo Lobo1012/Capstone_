@@ -2,7 +2,7 @@
 <div class="login-box">
     <div class="card shadow rounded-lg">
         <div class="card-body rounded-lg">
-            <h3 class="text-gray-900 text-center mt-2 mb-4">Sign In</h3>
+            <h3 class="text-gray-900 text-center mt-2 mb-4">Cashier Login</h3>
                 <form action="../components/core/auth/cashier/cashier_login.php" id="evsu-form" method="post" autocomplete="on">
                     <!-- Email input -->
                     <div class="input-control mb-2">
