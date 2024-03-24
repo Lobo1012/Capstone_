@@ -258,7 +258,7 @@
                     <!-- New Venue -->
                     <div class="mb-2">
                         <label class="h6" for="request_venue">Change Venue</label>
-                        <select name="new_venue" class="form-select"style="width: 100%;" id="request_venue">
+                        <select name="new_venue" class="form-select"style="width: 100%;" id="request_venue" required>
                             <option selected disabled value="">Choose Venue</option>
                             <?= displayVenueOptions($pdo) ?>
                         </select>
