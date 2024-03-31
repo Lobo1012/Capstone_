@@ -67,7 +67,7 @@
                                         <td>
                                             <?php if ($paymentStatus === 'pending'): ?>
                                                 <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-receipt" title="Confirm Payment"></i></button>
+                                                <button class="btn btn-primary btn-sm showPaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-check-lg" title="Confirm Payment"></i></button>
                                             <?php elseif ($paymentStatus === 'paid'): ?>
                                                 <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <button class="btn btn-warning btn-sm showUnpaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-receipt-cutoff" title="Unpaid booking"></i></button>

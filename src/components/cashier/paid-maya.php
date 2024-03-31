@@ -99,7 +99,7 @@
                                         <td>
                                             <?php if ($paymentStatus === 'unpaid'): ?>
                                                 <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
-                                                <button class="btn btn-success btn-sm showPaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-receipt" title="Paid Booking"></i></button>
+                                                <button class="btn btn-primary btn-sm showPaidBtn" data-id="<?= $booking_id  ?> "><i class="bi bi-check-lg" title="Paid Booking"></i></button>
                                             <?php elseif ($paymentStatus === 'paid'): ?>
                                                 <button class="btn btn-secondary btn-sm showBookingDetails" data-id="<?= $booking_id  ?>" title="Details"><i class="bi bi-search"></i></button>
                                                 <a class="btn btn-primary btn-sm" href="../components/core/admin/pdf/transaction_receipt.php?customer_id=<?= $customer_id?> & booking_id= <?= $booking_id ?> & booking_id= <?= $booking_id ?>" title="Transaction PDF"><i class="bi bi-file-earmark-pdf-fill"></i></a>
