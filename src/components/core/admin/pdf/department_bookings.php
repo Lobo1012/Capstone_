@@ -64,8 +64,8 @@ $pdf = new MYPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8',
 // set document information
 $pdf->SetCreator(PDF_CREATOR);
 $pdf->SetAuthor('EVERDEV');
-$pdf->SetTitle('Transaction-Report');
-$pdf->SetSubject('Transaction-Report');
+$pdf->SetTitle('Department-Bookings-Report');
+$pdf->SetSubject('Department-Bookings-Report');
 $pdf->SetKeywords('TCPDF, PDF, example, test, guide');
 
 // set default header data
@@ -111,7 +111,7 @@ $currentDate = date("F j, Y g:i A"); // Get the current date and time
 
 $pdf->Cell(155, 5, '', 0, 1);
 $pdf->SetFont('helvetica', 'B', 10);
-$pdf->Cell(0, 10, 'CUSTOMER BOOKINGS REPORT', 0, 1, 'C');
+$pdf->Cell(0, 10, 'DEPARTMENT BOOKINGS REPORT', 0, 1, 'C');
 
 // set font
 $pdf->SetFont('helvetica', 'B', 9);
@@ -192,7 +192,7 @@ $content = "
 
 $pdf->writeHTML($content, true, 0, true, 0);
 
-$pdf->Output('Customer-Bookings-Report-'.$currentDate.'.pdf', 'I');
+$pdf->Output('Department-Bookings-Report-'.$currentDate.'.pdf', 'I');
 exit;   // Ensure no further output after download
 }
 ?>

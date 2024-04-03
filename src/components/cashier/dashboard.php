@@ -87,13 +87,14 @@
                                 <div class="row align-items-end">
                                     <div class="col-lg-2">
                                         <div class="mb-2">
-                                            <label for="year" class="text-muted h6">Choose Year: 
-                                                <span class="text-primary"><?php echo !empty($selectedStatus) ? ucfirst($selectedStatus) : 'All'; ?></span>
-                                            </label>
-                                            <?php
+                                        <?php
                                             // Get the current year
                                             $currentYear = date('Y');
                                             ?>
+                                            <label for="year" class="text-muted h6">Choose Year: 
+                                                <span class="text-primary"><?php echo !empty($_GET['year']) ? ucfirst($_GET['year']) : $currentYear; ?></span>
+                                            </label>
+                                            
                                             <select class="form-control" name="year" id="year" required="required">
                                                 <?php
                                                 // Loop through years from 2020 to the current year

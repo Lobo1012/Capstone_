@@ -25,10 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $notif_message = $user. ' ' . "booking id number, ".$booking_id." has been cancelled.";
                 insertAdminNotification($pdo, $notif_type, $notif_message);
 
-                $notification_type = "department payment";
-                $notification_message = $user. ' ' . "booking id number, ".$booking_id." has been cancelled.";
-                insertCashierNotification($pdo, $notification_type, $notification_message);
-
                 // History
                 $role = 'Department';
                 $message = 'Department '. $user . ' '." cancelled his/her booking with id number, ".$booking_id.".";
