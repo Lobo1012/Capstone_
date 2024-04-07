@@ -39,7 +39,7 @@
                     <div class="col">
                         <div class="input-control mb-2">
                             <label class="h6" for="phone">Phone Number</label>
-                            <input type="number" class="form-control" name="register-phone" id="phone" value="63">
+                            <input type="number" class="form-control" name="register-phone" id="phone" placeholder="63 +">
                             <div class="error"></div>
                         </div>
                     </div>

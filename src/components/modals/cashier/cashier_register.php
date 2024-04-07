@@ -35,7 +35,7 @@
                     <!-- Phone -->
                     <div class="mb-2">
                         <label class="h6" for="phone">Phone Number</label>
-                        <input type="number" class="form-control" name="register-phone" id="phone" required>
+                        <input type="number" class="form-control" name="register-phone" placeholder="63 +" id="phone" required>
                     </div>
 
                     <!-- Password Input -->
