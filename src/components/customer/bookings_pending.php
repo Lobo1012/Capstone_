@@ -18,7 +18,7 @@
 </section>
     
 <!-- Pending Bookings Content -->
-<section class="content">1
+<section class="content">
     <div class="container">
         <div class="row">
             <div class="col-12">
