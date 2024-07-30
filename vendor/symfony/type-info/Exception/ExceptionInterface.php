@@ -9,8 +9,14 @@
  * file that was distributed with this source code.
  */
 
-if (\PHP_VERSION_ID < 80000) {
-    class UnhandledMatchError extends Error
-    {
-    }
+namespace Symfony\Component\TypeInfo\Exception;
+
+/**
+ * @author Mathias Arlaud <mathias.arlaud@gmail.com>
+ * @author Baptiste Leduc <baptiste.leduc@gmail.com>
+ *
+ * @experimental
+ */
+interface ExceptionInterface extends \Throwable
+{
 }
