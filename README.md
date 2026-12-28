@@ -1,57 +1,106 @@
-# Capstone
+# EVSU Venue Reservation System
 
-[![License: MIT](https://shields.io)](https://opensource.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
-Creating the evsu_venue_reservation Database
+A venue reservation system backed by a MySQL database (`evsu_venue_reservation`), with integrated PayPal and Maya sandbox payment workflows and Infobip SMS notifications.
 
-To create the evsu_venue_reservation database, follow these steps:
+---
 
-Open a terminal window.
-Navigate to the directory where you want to create the database.
-Run the following command:
-create database evsu_venue_reservation;
-Importing the SQL
+## Table of Contents
 
-To import the SQL into the database, follow these steps:
+- [Prerequisites](#prerequisites)
+- [Database Setup](#database-setup)
+- [Default Admin Credentials](#default-admin-credentials)
+- [Payment Gateway Testing (Sandbox)](#payment-gateway-testing-sandbox)
+  - [PayPal Sandbox](#paypal-sandbox)
+  - [Maya Sandbox](#maya-sandbox)
+- [SMS Notifications (Infobip)](#sms-notifications-infobip)
+- [License](#license)
 
-Open a terminal window.
-Navigate to the directory where the SQL file is located.
-Run the following command:
+---
+
+## Prerequisites
+
+- **MySQL** (or MariaDB) installed and accessible via the `mysql` CLI
+- The `evsu_venue_reservation.sql` dump file from this repository
+
+---
+
+## Database Setup
+
+### 1. Create the Database
+
+Run the following command in your terminal to create the database:
+
+```bash
+mysql -u root -p -e "CREATE DATABASE evsu_venue_reservation;"
+```
+
+*(Alternatively, open the MySQL shell with `mysql -u root -p` and execute `CREATE DATABASE evsu_venue_reservation;` directly.)*
+
+### 2. Import the SQL Dump
+
+Navigate to the folder containing `evsu_venue_reservation.sql`, then import it:
+
+```bash
 mysql -u root -p evsu_venue_reservation < evsu_venue_reservation.sql
-Admin Login
+```
 
-To log in to the admin account, use the following credentials:
+---
 
-Username: admin
-Password: Admin@1234
+## Default Admin Credentials
 
-Sandbox Paypal Accounts:
+> **Warning:** These credentials are for local development and testing only. Change the default admin password before deploying to production.
 
-Email: sb-rl4fb29166156@personal.example.com
-Password: !s2b+%Sc
+| Role  | Username | Password     |
+| ----- | -------- | ------------ |
+| Admin | `admin`  | `Admin@1234` |
 
-Email: jamesreid123@personal.example.com
-Password: James@2024
+---
 
-# Maya Account
+## Payment Gateway Testing (Sandbox)
 
+### PayPal Sandbox
+
+Use these sandbox personal accounts when testing PayPal checkout flows:
+
+| Email                                   | Password     |
+| --------------------------------------- | ------------ |
+| `sb-rl4fb29166156@personal.example.com` | `!s2b+%Sc`   |
+| `jamesreid123@personal.example.com`     | `James@2024` |
+
+### Maya Sandbox
+
+**Public API Key (Maya Sandbox Documentation):**
+
+```text
 pk-Z0OSzLvIcOI2UIvDhdTGVVfRSSeiGStnceqwUE7n0Ah
+```
 
-E-wallet Test Account  Username: 09193890579
-Password: Password@1
-OTP: 123456
-You sent
-TEST BANK ACCOUNT MAYA
+**E-Wallet Test Account**
 
-Account Number: 4012001037167778
-Expiry Date: 12/2027
-CSC/CVV : 990
+| Field    | Value         |
+| -------- | ------------- |
+| Username | `09193890579` |
+| Password | `Password@1`  |
+| OTP      | `123456`      |
 
-# Infobip SMS
-Note!!
+**Test Card (Mock Visa — 3DS Enrolled, Success)**
 
-Registered no in infobip ( 5 max recipients or contact number )
+| Field           | Value              |
+| --------------- | ------------------ |
+| Card Number     | `4012001037167778` |
+| Expiry Date     | `12/2027`          |
+| CVV / CSC       | `990`              |
 
-These are ready for testing, only these number can receive the message!!
+---
 
-new update
+## SMS Notifications (Infobip)
+
+> **Note:** Infobip free trial accounts limit outbound SMS delivery to up to **5 verified recipient numbers**. Only phone numbers registered and verified in the connected Infobip account will receive test SMS messages during development.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).
