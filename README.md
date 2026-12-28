@@ -1,5 +1,7 @@
 # Capstone
 
+[![License: MIT](https://shields.io)](https://opensource.org)
+
 Creating the evsu_venue_reservation Database
 
 To create the evsu_venue_reservation database, follow these steps:
