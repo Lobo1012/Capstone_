@@ -50,9 +50,6 @@ Note!!
 
 Registered no in infobip ( 5 max recipients or contact number )
 
-639084915344
-638619602740
-
 These are ready for testing, only these number can receive the message!!
 
 new update
